@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0upwrfm,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:datavalidation,UID:ServiceTask_0bqaodk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid,UID:ExclusiveGateway_0h04v29,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:datainput,UID:UserTask_07x71nh;[ST] outgoing_null;[AN] type:ServiceTask,name:datavalidation,UID:ServiceTask_0bqaodk
+[NG] [AN] type:ServiceTask,name:send activate mail,UID:ServiceTask_1krh6ri;[ST] outgoing_null;[AN] type:UserTask,name:confirmingregistration,UID:ConfirmingRegistration
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ikcxu8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0chmazg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ikcxu8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:confirm reviewer,UID:ConfirmAsReviewer
+[NG] [AN] type:ServiceTask,name:confirmingreviewer,UID:ConfirmingReviewer;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0chmazg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:activatinguser,UID:ServiceTask_1i28c70;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ikcxu8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:confirmingregistration,UID:ConfirmingRegistration;[ST] outgoing_null;[AN] type:ServiceTask,name:activatinguser,UID:ServiceTask_1i28c70
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0chmazg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0k4coy3
+[NG] [AN] type:ServiceTask,name:creatinguser,UID:ServiceTask_0k3fuyj;[ST] outgoing_null;[AN] type:ServiceTask,name:send activate mail,UID:ServiceTask_1krh6ri
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:ExclusiveGateway_0h04v29,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:creatinguser,UID:ServiceTask_0k3fuyj
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:ExclusiveGateway_0h04v29,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no ;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0upwrfm,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0upwrfm,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:datainput,UID:UserTask_07x71nh
+[NG] [AN] type:UserTask,name:confirm reviewer,UID:ConfirmAsReviewer;[ST] outgoing_null;[AN] type:ServiceTask,name:confirmingreviewer,UID:ConfirmingReviewer

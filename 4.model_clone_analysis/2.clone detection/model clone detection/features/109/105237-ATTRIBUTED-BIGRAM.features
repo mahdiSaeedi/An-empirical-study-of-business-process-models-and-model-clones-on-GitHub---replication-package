@@ -1,0 +1,27 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:fix asset purchase,UID:_2
+[NG] [AN] type:UserTask,name:fix asset purchase,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:department manager,UID:_3
+[NG] [AN] type:UserTask,name:department manager,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_4
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_5
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_5;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_6
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transfer material within building,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:material pick request department manager,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_10;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:department manager,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_11;[ST] outgoing_null;[AN] type:UserTask,name:department manager,UID:_12
+[NG] [AN] type:UserTask,name:department manager,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:department manager,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:department manager,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping clerk,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:department manager,UID:_14;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_15
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping clerk,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_16;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_18;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping clerk,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_19;[ST] outgoing_null;[AN] type:UserTask,name:fix asset record,UID:_20
+[NG] [AN] type:UserTask,name:fix asset record,UID:_20;[ST] outgoing_null;[AN] type:UserTask,name:miscellaneous shipment,UID:_21
+[NG] [AN] type:UserTask,name:miscellaneous shipment,UID:_21;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_22
+[NG] [AN] type:ExclusiveGateway,name:transfer material within building,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_8
+[NG] [AN] type:ExclusiveGateway,name:transfer material within building,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:department manager,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:material pick request department manager,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_10
+[NG] [AN] type:ExclusiveGateway,name:material pick request department manager,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_11
+[NG] [AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping clerk,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:department manager,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:department manager,UID:_13
+[NG] [AN] type:ExclusiveGateway,name:shipping clerk,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_16
+[NG] [AN] type:ExclusiveGateway,name:shipping clerk,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_19

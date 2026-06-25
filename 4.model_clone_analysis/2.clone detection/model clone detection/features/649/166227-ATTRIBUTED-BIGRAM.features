@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:pre-process request,UID:preProcessRequest,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:pserver flag check -lrb- -rrb-,UID:checkPserverFlag,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:vf flag check -lrb- -rrb-,UID:vfFlagCheck,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:pre-process request,UID:preProcessRequest,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:send synch response,UID:sendSynchResponse,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send synch response,UID:sendSynchResponse,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:pserver flag check -lrb- -rrb-,UID:checkPserverFlag,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:vf flag check -lrb- -rrb-,UID:vfFlagCheck,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:vf flag set -lrb- -rrb-,UID:vfFlagSet,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:lock -lrb- app-c -rrb-,UID:lockAppC,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:health check -lrb- app-c -rrb-,UID:healthCheckAppC,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:health check -lrb- app-c -rrb-,UID:healthCheckAppC,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:health diagnostic -lrb- sdn-o -rrb-,UID:healthDiagnosticSDNO,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:health diagnostic -lrb- sdn-o -rrb-,UID:healthDiagnosticSDNO,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:stop vf module -lrb- app-c -rrb-,UID:stopVfModuleController,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:stop vf module -lrb- app-c -rrb-,UID:stopVfModuleController,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:doupdatevfmodule -lrb- prep -rrb-,UID:doUpdateVfModulePrep,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:health check -lrb- app-c -rrb-,UID:healthCheckController,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:start vf module -lrb- app-c -rrb-,UID:startVfModuleController,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:start vf module -lrb- app-c -rrb-,UID:startVfModuleController,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:vf flag unset -lrb- -rrb-,UID:vFFlagUnset,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:vf flag unset -lrb- -rrb-,UID:vFFlagUnset,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:unlock -lrb- app-c -rrb-,UID:unlockAppC,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:unlock -lrb- app-c -rrb-,UID:unlockAppC,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:post-upgrade health check -lrb- app-c -rrb-,UID:postUpgradeHealthCheckController,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:post-upgrade health check -lrb- app-c -rrb-,UID:postUpgradeHealthCheckController,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:doupdatevfmodule -lrb- prep -rrb-,UID:doUpdateVfModulePrep,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:doupdatevfmodule,UID:CallActivity_12if1z7
+[NG] [AN] type:ScriptTask,name:completion handler -lrb- prep -rrb-,UID:completionHandlerPrep,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:completion handler,UID:CallActivity_1mn9pxh
+[NG] [AN] type:ScriptTask,name:set success indicator,UID:setSuccessIndicator,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:health check -lrb- app-c -rrb-,UID:healthCheckController,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:vf flag set -lrb- -rrb-,UID:vfFlagSet,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:lock -lrb- app-c -rrb-,UID:lockAppC,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:doupdatevfmodule,UID:CallActivity_12if1z7;[ST] outgoing_null;[AN] type:ScriptTask,name:completion handler -lrb- prep -rrb-,UID:completionHandlerPrep,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:doupdatevfmodule,UID:CallActivity_12if1z7;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:completion handler,UID:CallActivity_1mn9pxh;[ST] outgoing_null;[AN] type:ScriptTask,name:set success indicator,UID:setSuccessIndicator,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:completion handler,UID:CallActivity_1mn9pxh;[ST] calledElementRef;[AN] type:CallableElement,name:-

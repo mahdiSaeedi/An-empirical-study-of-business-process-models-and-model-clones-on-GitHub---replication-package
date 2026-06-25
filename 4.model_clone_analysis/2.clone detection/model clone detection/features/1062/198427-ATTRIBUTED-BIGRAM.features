@@ -1,0 +1,29 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:init,UID:_16
+[NG] [AN] type:Task,name:stage poll,UID:_32;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ok;[AN] type:Task,name:job complete,UID:_39
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_error;[AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:converge,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:staging,UID:_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stagingcheck,UID:_22,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:notification,UID:_38;[ST] outgoing_null;[AN] type:EndEvent,name:error,UID:_34,eventDefinition:escalationeventdefinitionimpl
+[NG] [AN] type:Task,name:notification,UID:_38;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:submit,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:submitcheck,UID:_24,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:job complete,UID:_39;[ST] outgoing_null;[AN] type:Task,name:notification,UID:_37
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:converge,gatewayInFlowSize:6,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:notification,UID:_38
+[NG] [AN] type:Task,name:notification,UID:_37;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_8,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:notification,UID:_37;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:fetch,UID:_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:fetchcheck,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:submitwait,UID:_10,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:staging,UID:_3
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_12,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:submitwait,UID:_10,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:init,UID:_16;[ST] outgoing_null;[AN] type:ParallelGateway,name:submitwait,UID:_10,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:fetchcheck,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:Task,name:stage poll,UID:_32
+[NG] [AN] type:ExclusiveGateway,name:fetchcheck,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_constraint;[AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:converge,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:stagingcheck,UID:_22,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_error;[AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:converge,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:stagingcheck,UID:_22,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:Task,name:stage poll,UID:_26
+[NG] [AN] type:ExclusiveGateway,name:submitcheck,UID:_24,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_error;[AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:converge,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:submitcheck,UID:_24,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:polling,UID:_29
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:Task,name:submit,UID:_4
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_error;[AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:converge,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:stage poll,UID:_26;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:polling,UID:_29;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_30,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:polling,UID:_29;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_30,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_error;[AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:converge,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_30,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sucess;[AN] type:Task,name:fetch,UID:_7

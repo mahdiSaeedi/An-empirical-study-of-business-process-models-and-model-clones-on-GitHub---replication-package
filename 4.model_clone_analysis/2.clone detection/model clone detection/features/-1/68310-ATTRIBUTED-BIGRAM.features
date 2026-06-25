@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:book extension request receive,UID:StartEvent_0ld0sti,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get transaction detail,UID:ServiceTask_1vx0p07
+[NG] [AN] type:ExclusiveGateway,name:transaction valid,UID:ExclusiveGateway_10i432j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:ignore invalid transaction id,UID:EndEvent_17uhalc
+[NG] [AN] type:ExclusiveGateway,name:transaction valid,UID:ExclusiveGateway_10i432j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:parse transaction,UID:ScriptTask_000qd1l,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16bdmbz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_is aproved;[AN] type:ServiceTask,name:update transaction cost duration,UID:ServiceTask_04tidav
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16bdmbz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_is not approved  ;[AN] type:UserTask,name:notify user rental extension,UID:UserTask_0zw5fya
+[NG] [AN] type:ServiceTask,name:update transaction cost duration,UID:ServiceTask_04tidav;[ST] outgoing_null;[AN] type:UserTask,name:notify user rental extension successful,UID:UserTask_0d235i7
+[NG] [AN] type:ScriptTask,name:parse transaction,UID:ScriptTask_000qd1l,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ServiceTask,name:get car information,UID:ServiceTask_0cxrerg
+[NG] [AN] type:UserTask,name:process verify extension payment,UID:UserTask_0dirl2v;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16bdmbz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:notify user rental extension,UID:UserTask_0zw5fya;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1h9y38s
+[NG] [AN] type:UserTask,name:notify user rental extension successful,UID:UserTask_0d235i7;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0pvuixb
+[NG] [AN] type:ServiceTask,name:get car information,UID:ServiceTask_0cxrerg;[ST] outgoing_null;[AN] type:ScriptTask,name:parse car info,UID:ScriptTask_17y0dpk,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:parse car info,UID:ScriptTask_17y0dpk,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:process verify extension payment,UID:UserTask_0dirl2v
+[NG] [AN] type:ServiceTask,name:get transaction detail,UID:ServiceTask_1vx0p07;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transaction valid,UID:ExclusiveGateway_10i432j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:read rrp instruction,UID:ManualTask_1ofy9yz
+[NG] [AN] type:ManualTask,name:read rrp instruction,UID:ManualTask_1ofy9yz;[ST] outgoing_null;[AN] type:UserTask,name:enter submission info,UID:AddInfo
+[NG] [AN] type:UserTask,name:enter submission info,UID:AddInfo;[ST] outgoing_null;[AN] type:UserTask,name:enter lab detail,UID:LabInfo
+[NG] [AN] type:UserTask,name:enter lab detail,UID:LabInfo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:animal use,UID:Gateway_191l7i1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ManualTask,name:review plan,UID:Activity_0rv3far;[ST] outgoing_null;[AN] type:ScriptTask,name:generate rrp,UID:Task_1cw2y6r,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:generate rrp,UID:Task_1cw2y6r,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_09wp7av
+[NG] [AN] type:UserTask,name:enter animal research info,UID:UserTask_0ww2o4i;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:grant support,UID:Gateway_06s8ygl,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:animal use,UID:Gateway_191l7i1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:enter animal research info,UID:UserTask_0ww2o4i
+[NG] [AN] type:ExclusiveGateway,name:animal use,UID:Gateway_191l7i1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:grant support,UID:Gateway_06s8ygl,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:enter grant support,UID:UserTask_1cx8349;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_01p9hbs,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:grant support,UID:Gateway_06s8ygl,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:enter grant support,UID:UserTask_1cx8349
+[NG] [AN] type:ExclusiveGateway,name:grant support,UID:Gateway_06s8ygl,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:Gateway_01p9hbs,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_01p9hbs,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ManualTask,name:review plan,UID:Activity_0rv3far

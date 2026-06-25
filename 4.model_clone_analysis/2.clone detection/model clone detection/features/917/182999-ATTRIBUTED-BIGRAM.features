@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:customer want credit,UID:Event_10vgszu,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:send contract,UID:Gateway_0b9poin,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:bank review,UID:Activity_0cgiz6u;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1wj5997,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:send contract,UID:Gateway_0b9poin,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_via internet;[AN] type:Task,name:check credit volume,UID:Activity_0p5pwj2
+[NG] [AN] type:ExclusiveGateway,name:send contract,UID:Gateway_0b9poin,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_via mail;[AN] type:Task,name:check credit volume,UID:Activity_0p5pwj2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1wj5997,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:request decline archive,UID:Activity_06sa8l7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1wj5997,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:request accept,UID:Activity_05lx1sb
+[NG] [AN] type:Task,name:request decline archive,UID:Activity_06sa8l7;[ST] outgoing_null;[AN] type:EndEvent,name:customer inform,UID:Event_1sbvtbi
+[NG] [AN] type:Task,name:request accept,UID:Activity_05lx1sb;[ST] outgoing_null;[AN] type:Task,name:two copy send customer,UID:Activity_1jktnet
+[NG] [AN] type:Task,name:two copy send customer,UID:Activity_1jktnet;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0aa5l0x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0aa5l0x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:customer send one sign contract back,UID:Activity_0k8nses
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0aa5l0x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:customer decline,UID:Event_130fq63
+[NG] [AN] type:Task,name:customer send one sign contract back,UID:Activity_0k8nses;[ST] outgoing_null;[AN] type:EndEvent,name:customer get money,UID:Event_0to4my8
+[NG] [AN] type:Task,name:check credit volume,UID:Activity_0p5pwj2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1siylna,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1siylna,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_credit volume to high;[AN] type:Task,name:request decline archive,UID:Activity_06sa8l7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1siylna,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_credit volume okay;[AN] type:Task,name:bank review,UID:Activity_0cgiz6u

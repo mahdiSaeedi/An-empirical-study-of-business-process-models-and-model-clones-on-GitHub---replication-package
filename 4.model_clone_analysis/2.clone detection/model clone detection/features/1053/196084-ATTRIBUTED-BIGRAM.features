@@ -1,0 +1,7 @@
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_0dod96r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:Event_0jjxq19
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_0dod96r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:request flight weather,UID:Activity_0uomha7
+[NG] [AN] type:BusinessRuleTask,name:validate business rule,UID:Activity_0hxod45;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:Gateway_0dod96r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:order flight,UID:order_flightPurchase,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:validate business rule,UID:Activity_0hxod45
+[NG] [AN] type:ServiceTask,name:request flight weather,UID:Activity_0uomha7;[ST] outgoing_null;[AN] type:UserTask,name:select flight,UID:Activity_04kccxi
+[NG] [AN] type:UserTask,name:select flight,UID:Activity_04kccxi;[ST] outgoing_null;[AN] type:ServiceTask,name:proceed purchase,UID:Activity_0pthlpf
+[NG] [AN] type:ServiceTask,name:proceed purchase,UID:Activity_0pthlpf;[ST] outgoing_null;[AN] type:EndEvent,name:purchase complete,UID:Event_1cb5why

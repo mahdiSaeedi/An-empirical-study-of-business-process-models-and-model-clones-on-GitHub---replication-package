@@ -1,0 +1,10 @@
+[NG] [AN] type:Task,name:ass risk,UID:Activity_0s6sorv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0k1e5w6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:organize disbursement,UID:Activity_1alp6s4;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1887hdg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:0
+[NG] [AN] type:Task,name:ass simple risk,UID:Activity_03ixe5k;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_14h1wym,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:ass advance risk,UID:Activity_0zgmocd;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_14h1wym,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:notify customer,UID:Activity_12j5a2q;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1887hdg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:0
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0k1e5w6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_risk under threshold;[AN] type:Task,name:ass simple risk,UID:Activity_03ixe5k
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0k1e5w6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_risk above threshold;[AN] type:Task,name:ass advance risk,UID:Activity_0zgmocd
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_14h1wym,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:notify customer,UID:Activity_12j5a2q
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_14h1wym,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:organize disbursement,UID:Activity_1alp6s4
+[NG] [AN] type:StartEvent,name:new credit request,UID:Event_0onx46o,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:ass risk,UID:Activity_0s6sorv

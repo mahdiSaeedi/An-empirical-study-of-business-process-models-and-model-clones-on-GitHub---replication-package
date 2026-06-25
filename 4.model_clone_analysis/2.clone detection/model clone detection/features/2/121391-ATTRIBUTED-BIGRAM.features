@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:invoice receive,UID:startEvent_aa43d044-b389-4366-8431-ba62d2ef9bd0,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:assign approver,UID:userTask_e6ed2085-155a-43fc-906c-d357a8d296df
+[NG] [AN] type:UserTask,name:assign approver,UID:userTask_e6ed2085-155a-43fc-906c-d357a8d296df;[ST] outgoing_null;[AN] type:UserTask,name:approve invoice,UID:approveInvoice
+[NG] [AN] type:UserTask,name:approve invoice,UID:approveInvoice;[ST] outgoing_null;[AN] type:ParallelGateway,name:fork,UID:fork,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ParallelGateway,name:fork,UID:fork,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:scriptTask_04d1f4ce-db6d-4d02-9781-832fc918e52e,scriptFormat:null
+[NG] [AN] type:ParallelGateway,name:fork,UID:fork,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:userTask_edd7e245-88b2-4cb9-924b-c44850eef64b
+[NG] [AN] type:ParallelGateway,name:fork,UID:fork,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:userTask_98f21bd3-85b4-4edc-aab9-e55b8c0fdce0
+[NG] [AN] type:ScriptTask,name:-,UID:scriptTask_04d1f4ce-db6d-4d02-9781-832fc918e52e,scriptFormat:null;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:join,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:join,UID:join,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent_68198e95-7080-4cda-be21-c77a4c15bf79
+[NG] [AN] type:UserTask,name:-,UID:userTask_edd7e245-88b2-4cb9-924b-c44850eef64b;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:join,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:-,UID:userTask_98f21bd3-85b4-4edc-aab9-e55b8c0fdce0;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:join,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1

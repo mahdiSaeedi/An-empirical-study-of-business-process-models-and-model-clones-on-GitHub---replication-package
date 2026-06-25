@@ -1,0 +1,24 @@
+[NG] [AN] type:StartEvent,name:game start,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:deal,UID:_27
+[NG] [AN] type:Task,name:decide pick skat,UID:_8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:player pick skat,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:player pick skat,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:discard,UID:_12
+[NG] [AN] type:ExclusiveGateway,name:player pick skat,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:announce game,UID:_14
+[NG] [AN] type:Task,name:discard,UID:_12;[ST] outgoing_null;[AN] type:Task,name:announce game,UID:_14
+[NG] [AN] type:Task,name:announce game,UID:_14;[ST] outgoing_null;[AN] type:SubProcess,name:play trick,UID:_17,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:play trick,UID:_17,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:calculate game result,UID:_19
+[NG] [AN] type:Task,name:calculate game result,UID:_19;[ST] outgoing_null;[AN] type:EndEvent,name:game end,UID:_5
+[NG] [AN] type:Task,name:deal,UID:_27;[ST] outgoing_null;[AN] type:SubProcess,name:bidding,UID:_6,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:fore hand pass,UID:_51,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:bidding end,UID:_31,containingSubprocess:bidding
+[NG] [AN] type:ExclusiveGateway,name:fore hand pass,UID:_51,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:announce pass rear hand,UID:_36,containingSubprocess:bidding
+[NG] [AN] type:Task,name:hold pass fore hand,UID:_49,containingSubprocess:bidding;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:fore hand pass,UID:_51,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:announce pass fore hand,UID:_46,containingSubprocess:bidding;[ST] outgoing_null;[AN] type:EndEvent,name:bidding end,UID:_31,containingSubprocess:bidding
+[NG] [AN] type:ExclusiveGateway,name:rear hand pass,UID:_44,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:announce pass fore hand,UID:_46,containingSubprocess:bidding
+[NG] [AN] type:ExclusiveGateway,name:rear hand pass,UID:_44,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:hold pass fore hand,UID:_49,containingSubprocess:bidding
+[NG] [AN] type:ExclusiveGateway,name:fore hand pass,UID:_40,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:announce pass rear hand,UID:_36,containingSubprocess:bidding
+[NG] [AN] type:ExclusiveGateway,name:fore hand pass,UID:_40,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:announce pass middle hand,UID:_32,containingSubprocess:bidding
+[NG] [AN] type:Task,name:hold pass fore hand,UID:_38,containingSubprocess:bidding;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:fore hand pass,UID:_40,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:announce pass rear hand,UID:_36,containingSubprocess:bidding;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:rear hand pass,UID:_44,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:middle hand pass,UID:_34,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:announce pass rear hand,UID:_36,containingSubprocess:bidding
+[NG] [AN] type:ExclusiveGateway,name:middle hand pass,UID:_34,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:hold pass fore hand,UID:_38,containingSubprocess:bidding
+[NG] [AN] type:Task,name:announce pass middle hand,UID:_32,containingSubprocess:bidding;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:middle hand pass,UID:_34,containingSubprocess:bidding,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:bidding start,UID:_30,containingSubprocess:bidding,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:announce pass middle hand,UID:_32,containingSubprocess:bidding
+[NG] [AN] type:SubProcess,name:bidding,UID:_6,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:decide pick skat,UID:_8

@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:vacation form submission,UID:TweetSubmittedStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:vacation approval employee,UID:ReviewTheTweetTask
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ApprovedGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:-,UID:PublishTweetTask
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ApprovedGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:reject,UID:RejectTweetTask,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:reject,UID:RejectTweetTask,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:vacation reject,UID:TweetRejectedEndEvent
+[NG] [AN] type:UserTask,name:vacation approval employee,UID:ReviewTheTweetTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:ApprovedGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_1ee3biv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:completeapproval,UID:vacapproved,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_1ee3biv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:vacation reject,UID:vacreject,scriptFormat:javascript
+[NG] [AN] type:UserTask,name:-,UID:PublishTweetTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:Gateway_1ee3biv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:vacation reject,UID:vacreject,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:vacation reject,UID:Event_18bjd7y
+[NG] [AN] type:ScriptTask,name:completeapproval,UID:vacapproved,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:vacation approve,UID:Event_0q1hmlv

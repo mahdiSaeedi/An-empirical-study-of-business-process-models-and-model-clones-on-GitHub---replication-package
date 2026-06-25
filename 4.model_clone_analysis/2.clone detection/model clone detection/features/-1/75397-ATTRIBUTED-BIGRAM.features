@@ -1,0 +1,7 @@
+[NG] [AN] type:ScriptTask,name:prepare loop datum,UID:_2,scriptFormat:python;[ST] outgoing_null;[AN] type:Task,name:build germanium image -lcb- loopvalue -rcb-,UID:_5
+[NG] [AN] type:ScriptTask,name:prepare loop datum,UID:_2,scriptFormat:python;[ST] outgoing_null;[AN] type:SubProcess,name:test platform -lcb- loopvalue -rcb-,UID:_10,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start event,UID:_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare loop datum,UID:_2,scriptFormat:python
+[NG] [AN] type:Task,name:build germanium image -lcb- loopvalue -rcb-,UID:_5;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_7
+[NG] [AN] type:Task,name:test browser -lcb- loopvalue -rcb- -lcb- dataplatform -rcb-,UID:_9,containingSubprocess:test platform -lcb- loopvalue -rcb-;[ST] outgoing_null;[AN] type:Task,name:cleanup platform -lcb- loopvalue -rcb-,UID:_15,containingSubprocess:test platform -lcb- loopvalue -rcb-
+[NG] [AN] type:ScriptTask,name:prepare test datum,UID:_13,containingSubprocess:test platform -lcb- loopvalue -rcb-,scriptFormat:python;[ST] outgoing_null;[AN] type:Task,name:test browser -lcb- loopvalue -rcb- -lcb- dataplatform -rcb-,UID:_9,containingSubprocess:test platform -lcb- loopvalue -rcb-
+[NG] [AN] type:SubProcess,name:test platform -lcb- loopvalue -rcb-,UID:_10,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_7

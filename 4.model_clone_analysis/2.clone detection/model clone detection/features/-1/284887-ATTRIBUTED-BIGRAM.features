@@ -1,0 +1,30 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:obtain product complaint,UID:_27
+[NG] [AN] type:UserTask,name:check miss information,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:enough information,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:check miss information,UID:_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:enough information,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:gateway,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:enough information,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:collect need information,UID:_28
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reasonable;[AN] type:Task,name:offer customer new product,UID:_9
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not reasonable;[AN] type:Task,name:request physical evidence,UID:_12
+[NG] [AN] type:Task,name:offer customer new product,UID:_9;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_10,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:request physical evidence,UID:_12;[ST] outgoing_null;[AN] type:ManualTask,name:obtain physical evidence,UID:_13
+[NG] [AN] type:ManualTask,name:obtain physical evidence,UID:_13;[ST] outgoing_null;[AN] type:UserTask,name:check product stock,UID:_26
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not on stock;[AN] type:SendTask,name:order product supplier,UID:_17
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_on stock;[AN] type:ExclusiveGateway,name:gateway,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:order product supplier,UID:_17;[ST] outgoing_null;[AN] type:ManualTask,name:obtain product supplier,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:send product customer,UID:_29
+[NG] [AN] type:ManualTask,name:obtain product supplier,UID:_18;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:appologize offer money,UID:_23;[ST] outgoing_null;[AN] type:UserTask,name:send money back,UID:_31
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_22,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:appologize offer money,UID:_23
+[NG] [AN] type:UserTask,name:check request reason,UID:_25;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:check request reason,UID:_25;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:check request reason,UID:_25
+[NG] [AN] type:UserTask,name:obtain product complaint,UID:_27;[ST] outgoing_null;[AN] type:UserTask,name:check miss information,UID:_4
+[NG] [AN] type:UserTask,name:obtain product complaint,UID:_27;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:obtain product complaint,UID:_27;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:obtain product complaint,UID:_27;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:check product stock,UID:_26;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:check product stock,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SendTask,name:send product customer,UID:_29;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_20,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:collect need information,UID:_28;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:collect need information,UID:_28;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:send money back,UID:_31;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_2,eventDefinition:terminateeventdefinitionimpl

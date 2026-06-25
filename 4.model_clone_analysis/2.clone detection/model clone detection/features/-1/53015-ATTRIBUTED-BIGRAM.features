@@ -1,0 +1,31 @@
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0zzjvsj,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ok;[AN] type:ServiceTask,name:give approval,UID:approve
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0zzjvsj,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_nok;[AN] type:Task,name:look next sample,UID:Activity_0hmglyl
+[NG] [AN] type:UserTask,name:validation,UID:validate_analysis;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0zzjvsj,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:validation,UID:validate_analysis;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_12z29g0
+[NG] [AN] type:UserTask,name:validation,UID:validate_analysis;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_12z29g0
+[NG] [AN] type:BusinessRuleTask,name:check physican isreview require,UID:Activity_191wmwy;[ST] outgoing_null;[AN] type:ServiceTask,name:store order,UID:store_order
+[NG] [AN] type:UserTask,name:submit test result,UID:submit_test_result;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Parallel_0q7r3r2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:submit test result,UID:submit_test_result;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:recommendation engine,UID:DataStoreReference_0t6qamb
+[NG] [AN] type:UserTask,name:submit test result,UID:submit_test_result;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:batch storage,UID:DataStoreReference_0rub543
+[NG] [AN] type:UserTask,name:submit test result,UID:submit_test_result;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_12z29g0
+[NG] [AN] type:StartEvent,name:capacity order sample available,UID:Event_0lbe6fs,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:look next sample,UID:Activity_0hmglyl
+[NG] [AN] type:ManualTask,name:withdraw sample,UID:Activity_1e3y89f;[ST] outgoing_null;[AN] type:ManualTask,name:perform test,UID:Activity_00ymm66
+[NG] [AN] type:ManualTask,name:store sample,UID:Activity_0l0mr4i;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1mz2axn,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ManualTask,name:store sample,UID:Activity_0l0mr4i;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_0n0qfuo
+[NG] [AN] type:ManualTask,name:perform test,UID:Activity_00ymm66;[ST] outgoing_null;[AN] type:UserTask,name:submit test result,UID:submit_test_result
+[NG] [AN] type:Task,name:look next sample,UID:Activity_0hmglyl;[ST] outgoing_null;[AN] type:ManualTask,name:withdraw sample,UID:Activity_1e3y89f
+[NG] [AN] type:Task,name:look next sample,UID:Activity_0hmglyl;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_12z29g0
+[NG] [AN] type:ServiceTask,name:ml recommen-dation,UID:ml_recommendation;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check physican isreview require,UID:Activity_191wmwy
+[NG] [AN] type:ServiceTask,name:ml recommen-dation,UID:ml_recommendation;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:recommendation engine,UID:DataStoreReference_0t6qamb
+[NG] [AN] type:ServiceTask,name:ml recommen-dation,UID:ml_recommendation;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_12z29g0
+[NG] [AN] type:ServiceTask,name:store order,UID:store_order;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1mz2axn,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:store order,UID:store_order;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_12z29g0
+[NG] [AN] type:ServiceTask,name:give approval,UID:approve;[ST] outgoing_null;[AN] type:ServiceTask,name:send report billing,UID:send_report
+[NG] [AN] type:ServiceTask,name:give approval,UID:approve;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_0n0qfuo
+[NG] [AN] type:ServiceTask,name:store order,UID:store_order_2;[ST] outgoing_null;[AN] type:EndEvent,name:order complete,UID:Event_0r4r0el
+[NG] [AN] type:ServiceTask,name:send report billing,UID:send_report;[ST] outgoing_null;[AN] type:ServiceTask,name:store order,UID:store_order_2
+[NG] [AN] type:ParallelGateway,name:-,UID:Parallel_0q7r3r2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:ml recommen-dation,UID:ml_recommendation
+[NG] [AN] type:ParallelGateway,name:-,UID:Parallel_0q7r3r2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ManualTask,name:store sample,UID:Activity_0l0mr4i
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1mz2axn,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_18enwu6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_18enwu6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:give approval,UID:approve
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_18enwu6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:validation,UID:validate_analysis

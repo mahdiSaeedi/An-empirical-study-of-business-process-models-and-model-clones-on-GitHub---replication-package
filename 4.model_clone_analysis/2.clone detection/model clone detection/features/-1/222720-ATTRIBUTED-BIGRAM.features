@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:entrega de trabalho escolar,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:aluno envia trabalho,UID:Activity_0r1on4i
+[NG] [AN] type:UserTask,name:aluno envia trabalho,UID:Activity_0r1on4i;[ST] outgoing_null;[AN] type:ScriptTask,name:script groovy,UID:Activity_1gaj6if,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:professor recebe trabalho,UID:Activity_15zh5uw;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:conceito,UID:Activity_08d8usp
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0cqifp4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Aprovado;[AN] type:ServiceTask,name:envia email aprovado,UID:Activity_1uyjdmh
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0cqifp4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Reprovado;[AN] type:ServiceTask,name:grava nota,UID:Activity_0px3lvz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0cqifp4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Aluno em Recuperação;[AN] type:UserTask,name:aluno em recuperao,UID:Activity_1pr89fn
+[NG] [AN] type:UserTask,name:aluno aprovado,UID:Activity_1r3fahw;[ST] outgoing_null;[AN] type:EndEvent,name:trabalho recebido,UID:Event_0ezlg3t
+[NG] [AN] type:UserTask,name:aluno reprovado,UID:Activity_1w7zsjs;[ST] outgoing_null;[AN] type:EndEvent,name:trabalho recebido,UID:Event_0ezlg3t
+[NG] [AN] type:BusinessRuleTask,name:conceito,UID:Activity_08d8usp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0cqifp4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:aluno em recuperao,UID:Activity_1pr89fn;[ST] outgoing_null;[AN] type:UserTask,name:aluno envia trabalho,UID:Activity_0r1on4i
+[NG] [AN] type:ServiceTask,name:envia email aprovado,UID:Activity_1uyjdmh;[ST] outgoing_null;[AN] type:UserTask,name:aluno aprovado,UID:Activity_1r3fahw
+[NG] [AN] type:ServiceTask,name:grava nota,UID:Activity_0px3lvz;[ST] outgoing_null;[AN] type:UserTask,name:aluno reprovado,UID:Activity_1w7zsjs
+[NG] [AN] type:ScriptTask,name:script groovy,UID:Activity_1gaj6if,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:professor recebe trabalho,UID:Activity_15zh5uw

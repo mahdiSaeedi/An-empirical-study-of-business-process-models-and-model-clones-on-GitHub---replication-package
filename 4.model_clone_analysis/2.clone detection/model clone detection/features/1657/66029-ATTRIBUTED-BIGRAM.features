@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:review asset,UID:usertask1
+[NG] [AN] type:UserTask,name:review asset,UID:usertask1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:ScriptTask,name:change status,UID:scripttask1,scriptFormat:liferayjavascript
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:UserTask,name:rework asset,UID:usertask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:ScriptTask,name:deny asset,UID:scripttask2,scriptFormat:liferayjavascript
+[NG] [AN] type:ScriptTask,name:change status,UID:scripttask1,scriptFormat:liferayjavascript;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ScriptTask,name:deny asset,UID:scripttask2,scriptFormat:liferayjavascript;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:rework asset,UID:usertask2;[ST] outgoing_;[AN] type:UserTask,name:review asset,UID:usertask1

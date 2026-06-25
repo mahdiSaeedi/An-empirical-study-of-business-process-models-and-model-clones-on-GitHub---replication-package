@@ -1,0 +1,20 @@
+[NG] [AN] type:ServiceTask,name:national id lookup,UID:ACT12930650974044;[ST] outgoing_sf12930651956465;[AN] type:ExclusiveGateway,name:nationalid valid,UID:GTW12930654316953,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:national id lookup,UID:ACT12930650974044;[ST] dataInputAssociations;[AN] type:DataObject,name:validatecustomerdo,UID:validateCustomerDO,isCollection:false
+[NG] [AN] type:ServiceTask,name:national id lookup,UID:ACT12930650974044;[ST] dataOutputAssociations;[AN] type:DataObject,name:querynationalidentitydo,UID:queryNationalIdentityDO,isCollection:false
+[NG] [AN] type:ServiceTask,name:query custome rid,UID:ACT12930652766943;[ST] outgoing_sf12930654039568;[AN] type:ExclusiveGateway,name:customer valid,UID:GTW13373239394017,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:query custome rid,UID:ACT12930652766943;[ST] dataInputAssociations;[AN] type:DataObject,name:validatecustomerdo,UID:validateCustomerDO,isCollection:false
+[NG] [AN] type:ServiceTask,name:query custome rid,UID:ACT12930652766943;[ST] dataOutputAssociations;[AN] type:DataObject,name:queryaccountdo,UID:queryAccountDO,isCollection:false
+[NG] [AN] type:BusinessRuleTask,name:account open rule,UID:ACT12930663460491;[ST] outgoing_sf1293066390760;[AN] type:EndEvent,name:end,UID:EVT12930576571622,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:account open rule,UID:ACT12930663460491;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:BusinessRuleTask,name:account open rule,UID:ACT12930663460491;[ST] dataOutputAssociations;[AN] type:DataOutput,name:accountopenrulesrespdo,isCollection:false
+[NG] [AN] type:ScriptTask,name:set rule parameter,UID:ACT12930669689441,scriptFormat:null;[ST] outgoing_sf13373261317722;[AN] type:EndEvent,name:end,UID:EVT12930576571622,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:set rule parameter,UID:ACT12930669689441,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataOutput,name:accountopenrulesrespdo,isCollection:false
+[NG] [AN] type:ScriptTask,name:set rule parameter,UID:ACT12997497227894,scriptFormat:null;[ST] outgoing_sf12997498294734;[AN] type:BusinessRuleTask,name:account open rule,UID:ACT12930663460491
+[NG] [AN] type:ScriptTask,name:set rule parameter,UID:ACT12997497227894,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ScriptTask,name:set invalid customer,UID:ACT13373251520332,scriptFormat:null;[ST] outgoing_sf13373253883289;[AN] type:EndEvent,name:end,UID:EVT12930576571622,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:set invalid customer,UID:ACT13373251520332,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataOutput,name:accountopenrulesrespdo,isCollection:false
+[NG] [AN] type:StartEvent,name:start,UID:EVT12930576571681,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:false;[ST] outgoing_sf12930576571790;[AN] type:ServiceTask,name:national id lookup,UID:ACT12930650974044
+[NG] [AN] type:ExclusiveGateway,name:nationalid valid,UID:GTW12930654316953,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf12930654861845;[AN] type:ServiceTask,name:query custome rid,UID:ACT12930652766943
+[NG] [AN] type:ExclusiveGateway,name:nationalid valid,UID:GTW12930654316953,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf12930657848520;[AN] type:ScriptTask,name:set rule parameter,UID:ACT12930669689441,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:customer valid,UID:GTW13373239394017,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13373241601886;[AN] type:ScriptTask,name:set rule parameter,UID:ACT12997497227894,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:customer valid,UID:GTW13373239394017,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13373263170521;[AN] type:ScriptTask,name:set invalid customer,UID:ACT13373251520332,scriptFormat:null

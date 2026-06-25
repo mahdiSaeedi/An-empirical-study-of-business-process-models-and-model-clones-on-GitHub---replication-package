@@ -1,0 +1,26 @@
+[NG] [AN] type:ExclusiveGateway,name:require team lead approval,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:team lead approval,UID:UserTask_2
+[NG] [AN] type:ExclusiveGateway,name:require team lead approval,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:team lead approval,UID:UserTask_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:team lead approve,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:operation director approval,UID:UserTask_3
+[NG] [AN] type:StartEvent,name:start process,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:submit leave,UID:UserTask_1
+[NG] [AN] type:ScriptTask,name:init approval level model,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:BusinessRuleTask,name:check approval level requirement,UID:BusinessRuleTask_1
+[NG] [AN] type:BusinessRuleTask,name:check approval level requirement,UID:BusinessRuleTask_1;[ST] outgoing_;[AN] type:ScriptTask,name:email leave requester leaddirector,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:email leave requester leaddirector,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:require team lead approval,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:email hr leave requester,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:end process,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:team lead approve,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:reject email leave requester hr,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:team lead approve,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:send email operational director,UID:ScriptTask_6,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:send email operational director,UID:ScriptTask_6,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:operation director approval,UID:UserTask_3;[ST] outgoing_;[AN] type:ScriptTask,name:email hr leave requester,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:UserTask,name:operation director approval,UID:UserTask_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:operation director approval,UID:UserTask_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:operation director approval,UID:UserTask_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:operation director approval,UID:UserTask_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:operation director approval,UID:UserTask_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:submit leave,UID:UserTask_1;[ST] outgoing_;[AN] type:ScriptTask,name:init approval level model,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:UserTask,name:submit leave,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:submit leave,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:submit leave,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:submit leave,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:submit leave,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:submit leave,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:reject email leave requester hr,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:end process,UID:EndEvent_3

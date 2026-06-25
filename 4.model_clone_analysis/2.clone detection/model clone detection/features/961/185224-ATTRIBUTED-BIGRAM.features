@@ -1,0 +1,30 @@
+[NG] [AN] type:StartEvent,name:-,UID:Event_1eumayv,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:assign supervisor,UID:Activity_1np7g0f
+[NG] [AN] type:ServiceTask,name:assign supervisor,UID:Activity_1np7g0f;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait deo selection,UID:Activity_0ncmo8w,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait deo selection,UID:Activity_0ncmo8w,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:assign deo,UID:Activity_1201cnc
+[NG] [AN] type:ServiceTask,name:assign deo,UID:Activity_1201cnc;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait deo register claim,UID:Activity_1lnju3i,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait deo register claim,UID:Activity_1lnju3i,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:mark deo task complete,UID:Activity_0r1rlyz
+[NG] [AN] type:ServiceTask,name:mark deo task complete,UID:Activity_0r1rlyz;[ST] outgoing_if rejected?, END;[AN] type:EndEvent,name:-,UID:Event_0e35rvo
+[NG] [AN] type:ServiceTask,name:mark deo task complete,UID:Activity_0r1rlyz;[ST] outgoing_null;[AN] type:ServiceTask,name:create reserve,UID:Activity_04ohkml
+[NG] [AN] type:ServiceTask,name:create reserve,UID:Activity_04ohkml;[ST] outgoing_null;[AN] type:ServiceTask,name:assign disease procedure classifier,UID:Activity_0zvx24s
+[NG] [AN] type:ServiceTask,name:assign disease procedure classifier,UID:Activity_0zvx24s;[ST] outgoing_null;[AN] type:ServiceTask,name:mark disease procedure classifier task complete,UID:Activity_1422tnc
+[NG] [AN] type:ServiceTask,name:mark disease procedure classifier task complete,UID:Activity_1422tnc;[ST] outgoing_null;[AN] type:ServiceTask,name:assign commercial adjudication,UID:Activity_08f00vi
+[NG] [AN] type:ServiceTask,name:assign commercial adjudication,UID:Activity_08f00vi;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait adjudication completion,UID:Activity_0rq8uqt,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait adjudication completion,UID:Activity_0rq8uqt,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:mark commercial adjudication complete,UID:Activity_1lsqv4e
+[NG] [AN] type:ReceiveTask,name:wait adjudication completion,UID:Activity_0rq8uqt,instantiate:false;[ST] outgoing_If assign to DEO ?;[AN] type:ServiceTask,name:mark deo task complete,UID:Activity_0r1rlyz
+[NG] [AN] type:ReceiveTask,name:wait adjudication completion,UID:Activity_0rq8uqt,instantiate:false;[ST] outgoing_If assign to disease classifier ?;[AN] type:ServiceTask,name:assign disease procedure classifier,UID:Activity_0zvx24s
+[NG] [AN] type:ServiceTask,name:mark commercial adjudication complete,UID:Activity_1lsqv4e;[ST] outgoing_null;[AN] type:ServiceTask,name:assign medical adjudication,UID:Activity_00omdc6
+[NG] [AN] type:ServiceTask,name:assign medical adjudication,UID:Activity_00omdc6;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait medical adjudication,UID:Activity_1kfepny,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait medical adjudication,UID:Activity_1kfepny,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:mark medical adjudication complete,UID:Activity_0p42xjr
+[NG] [AN] type:ReceiveTask,name:wait medical adjudication,UID:Activity_1kfepny,instantiate:false;[ST] outgoing_If assign to DEO ?;[AN] type:ServiceTask,name:mark deo task complete,UID:Activity_0r1rlyz
+[NG] [AN] type:ReceiveTask,name:wait medical adjudication,UID:Activity_1kfepny,instantiate:false;[ST] outgoing_If assign to disease classifier ?;[AN] type:ServiceTask,name:assign disease procedure classifier,UID:Activity_0zvx24s
+[NG] [AN] type:ReceiveTask,name:wait medical adjudication,UID:Activity_1kfepny,instantiate:false;[ST] outgoing_If assign to commercial adjudicator?;[AN] type:ServiceTask,name:assign commercial adjudication,UID:Activity_08f00vi
+[NG] [AN] type:ServiceTask,name:mark medical adjudication complete,UID:Activity_0p42xjr;[ST] outgoing_if approved ?;[AN] type:ServiceTask,name:send approval letter,UID:Activity_13p9idl
+[NG] [AN] type:ServiceTask,name:mark medical adjudication complete,UID:Activity_0p42xjr;[ST] outgoing_If TATA AIG Employee?;[AN] type:ServiceTask,name:assign cco,UID:Activity_0djuunb
+[NG] [AN] type:ServiceTask,name:mark medical adjudication complete,UID:Activity_0p42xjr;[ST] outgoing_if rejected ?;[AN] type:ServiceTask,name:assign next adjudicator financial authority,UID:Activity_10wky29
+[NG] [AN] type:ServiceTask,name:assign cco,UID:Activity_0djuunb;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait cco response,UID:Activity_0xj5sxb,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait cco response,UID:Activity_0xj5sxb,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:mark cco task complete,UID:Activity_1odduqw
+[NG] [AN] type:ServiceTask,name:mark cco task complete,UID:Activity_1odduqw;[ST] outgoing_if approved ?;[AN] type:ServiceTask,name:send approval letter,UID:Activity_13p9idl
+[NG] [AN] type:ServiceTask,name:mark cco task complete,UID:Activity_1odduqw;[ST] outgoing_if rejected ?;[AN] type:ServiceTask,name:assign next adjudicator financial authority,UID:Activity_10wky29
+[NG] [AN] type:ServiceTask,name:assign next adjudicator financial authority,UID:Activity_10wky29;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait second adjudicator response,UID:Activity_0jdeusb,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait second adjudicator response,UID:Activity_0jdeusb,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:mark second adjudicator task complete,UID:Activity_1fw7cmc
+[NG] [AN] type:ServiceTask,name:mark second adjudicator task complete,UID:Activity_1fw7cmc;[ST] outgoing_null;[AN] type:ServiceTask,name:send rejection letter,UID:Activity_07hyxuo

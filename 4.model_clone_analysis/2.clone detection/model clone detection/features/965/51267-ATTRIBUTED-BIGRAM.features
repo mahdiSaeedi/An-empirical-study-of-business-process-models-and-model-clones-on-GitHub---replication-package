@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:assign bed,UID:Task_1
+[NG] [AN] type:Task,name:assign bed,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:bed assign,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:assign bed,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:assign bed,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:assign bed,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:assign bed,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:bed assign,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:coordinatestaff,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:bed assign,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:notify rejection ambulance,UID:Task_3
+[NG] [AN] type:Task,name:notify rejection ambulance,UID:Task_3;[ST] outgoing_;[AN] type:EndEvent,name:stop,UID:EndEvent_2
+[NG] [AN] type:UserTask,name:coordinatestaff,UID:UserTask_1;[ST] outgoing_;[AN] type:Task,name:notify gate ambulance,UID:Task_2
+[NG] [AN] type:Task,name:notify gate ambulance,UID:Task_2;[ST] outgoing_;[AN] type:UserTask,name:checkin patient,UID:UserTask_2
+[NG] [AN] type:Task,name:notify gate ambulance,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:checkin patient,UID:UserTask_2;[ST] outgoing_;[AN] type:EndEvent,name:stop,UID:EndEvent_1

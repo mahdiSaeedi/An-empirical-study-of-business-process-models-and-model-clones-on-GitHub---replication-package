@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:thestart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway -,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ParallelGateway,name:parallel gateway -,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:meeting,UID:domeetingtask
+[NG] [AN] type:ParallelGateway,name:parallel gateway -,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:check hardware,UID:hardwaretask
+[NG] [AN] type:ParallelGateway,name:parallel gateway -,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:check software,UID:softwaretask
+[NG] [AN] type:UserTask,name:meeting,UID:domeetingtask;[ST] outgoing_null;[AN] type:EndEvent,name:meeting end,UID:endmeetingtask
+[NG] [AN] type:UserTask,name:check hardware,UID:hardwaretask;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway -,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:check software,UID:softwaretask;[ST] outgoing_null;[AN] type:UserTask,name:check firmware,UID:firmwaretask
+[NG] [AN] type:UserTask,name:check firmware,UID:firmwaretask;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway -,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway -,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:write report,UID:usertaskreport
+[NG] [AN] type:UserTask,name:write report,UID:usertaskreport;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:notification,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:-,UID:notification,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:theend

@@ -1,0 +1,12 @@
+[NG] [AN] type:Task,name:evaluate,UID:Activity_0973sxi;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:send notification mail,UID:Activity_0q5d34u;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:Event_0jc52di
+[NG] [AN] type:Task,name:create new bank account,UID:Activity_19eheb5;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0n9isgp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:send welcome pack,UID:Activity_0kjmgja;[ST] outgoing_null;[AN] type:EndEvent,name:application approve,UID:Event_0shei7g
+[NG] [AN] type:Task,name:send bank card,UID:Activity_0row7qw;[ST] outgoing_null;[AN] type:EndEvent,name:application approve,UID:Event_0shei7g
+[NG] [AN] type:Task,name:send pin number,UID:Activity_10n8enq;[ST] outgoing_null;[AN] type:EndEvent,name:application approve,UID:Event_0shei7g
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0n9isgp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send pin number,UID:Activity_10n8enq
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0n9isgp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send bank card,UID:Activity_0row7qw
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0n9isgp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send welcome pack,UID:Activity_0kjmgja
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reject;[AN] type:Task,name:send notification mail,UID:Activity_0q5d34u
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:Task,name:create new bank account,UID:Activity_19eheb5
+[NG] [AN] type:StartEvent,name:online application,UID:Event_1vhsd5l,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:evaluate,UID:Activity_0973sxi

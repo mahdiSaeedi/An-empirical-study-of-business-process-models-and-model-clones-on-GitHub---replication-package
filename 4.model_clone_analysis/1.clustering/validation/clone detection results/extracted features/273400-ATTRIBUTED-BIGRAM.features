@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:debugincome,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:debugincome,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:enviar recivido,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:enviar recivido,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:UserTask,name:procesar solicitud,UID:UserTask_1
+[NG] [AN] type:UserTask,name:procesar solicitud,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:procesar solicitud,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:request
+[NG] [AN] type:UserTask,name:procesar solicitud,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:firstname
+[NG] [AN] type:UserTask,name:procesar solicitud,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:decision
+[NG] [AN] type:UserTask,name:procesar solicitud,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:decisioncomment
+[NG] [AN] type:UserTask,name:procesar solicitud,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:lastname
+[NG] [AN] type:UserTask,name:procesar solicitud,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:username
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:enviar aprobado,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:enviar rechazado,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:enviar aprobado,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:twitterok,UID:Task_1
+[NG] [AN] type:ScriptTask,name:enviar rechazado,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_5
+[NG] [AN] type:Task,name:twitterok,UID:Task_1;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_3

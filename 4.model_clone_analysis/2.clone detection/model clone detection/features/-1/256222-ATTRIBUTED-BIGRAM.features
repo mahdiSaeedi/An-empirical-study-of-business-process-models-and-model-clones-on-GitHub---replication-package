@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:storeresume,UID:storeResume
+[NG] [AN] type:ServiceTask,name:storeresume,UID:storeResume;[ST] outgoing_null;[AN] type:UserTask,name:reviewresume,UID:reviewResume
+[NG] [AN] type:UserTask,name:reviewresume,UID:reviewResume;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reviewdresume,UID:reviewdApplication,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:reviewdresume,UID:reviewdApplication,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_isRejected;[AN] type:ServiceTask,name:sendrejection,UID:sendDecline
+[NG] [AN] type:ExclusiveGateway,name:reviewdresume,UID:reviewdApplication,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_isAccepted;[AN] type:UserTask,name:interviewcall,UID:reviewCall
+[NG] [AN] type:ServiceTask,name:sendrejection,UID:sendDecline;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:ServiceTask,name:sendapproval,UID:sendApproval;[ST] outgoing_null;[AN] type:EndEvent,name:endeventapproval,UID:EndEvent_2
+[NG] [AN] type:UserTask,name:interviewcall,UID:reviewCall;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reviewedcall,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:reviewedcall,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_isAccepted;[AN] type:ServiceTask,name:sendapproval,UID:sendApproval
+[NG] [AN] type:ExclusiveGateway,name:reviewedcall,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_isRejected;[AN] type:ServiceTask,name:sendrejection,UID:sendDecline2
+[NG] [AN] type:ServiceTask,name:sendrejection,UID:sendDecline2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_4

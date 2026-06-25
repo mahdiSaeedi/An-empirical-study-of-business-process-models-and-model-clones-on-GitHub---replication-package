@@ -1,0 +1,18 @@
+[NG] [AN] type:StartEvent,name:start develop,UID:Event_1vmot0t,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:generate id,UID:Activity_0okybsz
+[NG] [AN] type:Task,name:generate id,UID:Activity_0okybsz;[ST] outgoing_null;[AN] type:Task,name:generate dsl-stub,UID:Activity_1ta5ttg
+[NG] [AN] type:Task,name:generate id,UID:Activity_0okybsz;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:cawemobpmn,UID:DataObjectReference_0qnk4tu
+[NG] [AN] type:Task,name:generate id,UID:Activity_0okybsz;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:with-id bpmn,UID:DataObjectReference_0gsnk3u
+[NG] [AN] type:Task,name:merge dsl camunda bpmn,UID:Activity_16dckyd;[ST] outgoing_null;[AN] type:Task,name:generate bpmn xml,UID:Activity_0rkf2hg
+[NG] [AN] type:Task,name:generate bpmn xml,UID:Activity_0rkf2hg;[ST] outgoing_null;[AN] type:Task,name:validate test bpmn dmn,UID:Activity_029u529
+[NG] [AN] type:Task,name:generate bpmn xml,UID:Activity_0rkf2hg;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:with-id bpmn,UID:DataObjectReference_0gsnk3u
+[NG] [AN] type:Task,name:generate bpmn xml,UID:Activity_0rkf2hg;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:to-deploy bpmn,UID:DataObjectReference_1skf46f
+[NG] [AN] type:Task,name:deploy,UID:Activity_0150t03;[ST] outgoing_null;[AN] type:EndEvent,name:iteration finish,UID:Event_1tczrho
+[NG] [AN] type:Task,name:deploy,UID:Activity_0150t03;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:to-deploy bpmn,UID:DataObjectReference_1skf46f
+[NG] [AN] type:Task,name:bundle deployment artifact,UID:Activity_04yor5g;[ST] outgoing_null;[AN] type:Task,name:deploy,UID:Activity_0150t03
+[NG] [AN] type:Task,name:validate test bpmn dmn,UID:Activity_029u529;[ST] outgoing_null;[AN] type:Task,name:bundle deployment artifact,UID:Activity_04yor5g
+[NG] [AN] type:Task,name:compare exisitng dsl-bpmn,UID:Activity_1sae9m5;[ST] outgoing_null;[AN] type:ManualTask,name:develop process bpmn dsl,UID:Activity_1mcp9rg
+[NG] [AN] type:ManualTask,name:develop process bpmn dsl,UID:Activity_1mcp9rg;[ST] outgoing_null;[AN] type:Task,name:merge dsl camunda bpmn,UID:Activity_16dckyd
+[NG] [AN] type:Task,name:generate dsl-stub,UID:Activity_1ta5ttg;[ST] outgoing_null;[AN] type:Task,name:compare exisitng dsl-bpmn,UID:Activity_1sae9m5
+[NG] [AN] type:StartEvent,name:start modeling,UID:Event_0k84r97,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:create bpmn dmn,UID:Activity_1nadsgg
+[NG] [AN] type:ManualTask,name:create bpmn dmn,UID:Activity_1nadsgg;[ST] outgoing_null;[AN] type:EndEvent,name:business model ready,UID:Event_1jky68z,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ManualTask,name:create bpmn dmn,UID:Activity_1nadsgg;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:cawemobpmn,UID:DataObjectReference_0qnk4tu

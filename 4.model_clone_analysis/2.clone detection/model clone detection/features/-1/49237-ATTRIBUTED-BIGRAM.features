@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:startComplexRoute,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:formtypeservicegetformtype -lrb- -rrb-,UID:confirmTask
+[NG] [AN] type:ServiceTask,name:formtypeservicegetformtype -lrb- -rrb-,UID:confirmTask;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:-,UID:specificInfo
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:java service task,UID:baseInfo
+[NG] [AN] type:UserTask,name:-,UID:specificInfo;[ST] outgoing_;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:java service task,UID:baseInfo;[ST] outgoing_;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:-,UID:archiveTask;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:-,UID:archiveTask
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:formtypeservicegetformtype -lrb- -rrb-,UID:confirmTask

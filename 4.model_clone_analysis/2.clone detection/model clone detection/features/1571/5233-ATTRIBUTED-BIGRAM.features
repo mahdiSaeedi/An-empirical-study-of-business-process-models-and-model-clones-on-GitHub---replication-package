@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,lane:dev,process:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:create pr,UID:create-pr,lane:dev,process:null
+[NG] [AN] type:Task,name:create pr,UID:create-pr,lane:dev,process:null;[ST] outgoing_request a review;[AN] type:Task,name:review pr,UID:review-pr,lane:reviewer,process:null
+[NG] [AN] type:Task,name:fix pr,UID:fix-pr,lane:dev,process:null;[ST] outgoing_request re-review;[AN] type:Task,name:review pr,UID:review-pr,lane:reviewer,process:null
+[NG] [AN] type:Task,name:review pr,UID:review-pr,lane:reviewer,process:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check mergeability,UID:merge-check,lane:reviewer,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:check mergeability,UID:merge-check,lane:reviewer,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ok;[AN] type:ServiceTask,name:merge pr,UID:merge-pr,lane:reviewer,process:null
+[NG] [AN] type:ExclusiveGateway,name:check mergeability,UID:merge-check,lane:reviewer,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ng;[AN] type:Task,name:fix pr,UID:fix-pr,lane:dev,process:null
+[NG] [AN] type:ServiceTask,name:merge pr,UID:merge-pr,lane:reviewer,process:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0fiy5ns,lane:reviewer,process:null

@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:Start_AssignServiceInstanceBB,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:aai create -lrb- svc subscrip -rrb-,UID:Task_CreateServiceSubscription
+[NG] [AN] type:ServiceTask,name:aai create -lrb- svc instance -rrb-,UID:Task_CreateServiceInstance;[ST] outgoing_null;[AN] type:ServiceTask,name:aai create -lrb- project -rrb-,UID:Task_CreateProject
+[NG] [AN] type:ServiceTask,name:aai create -lrb- project -rrb-,UID:Task_CreateProject;[ST] outgoing_null;[AN] type:ServiceTask,name:aai create -lrb- entity -rrb-,UID:Task_CreateOwningEntity
+[NG] [AN] type:ServiceTask,name:aai create -lrb- entity -rrb-,UID:Task_CreateOwningEntity;[ST] outgoing_null;[AN] type:ServiceTask,name:sdnc create assign request -lrb- svc instance -rrb-,UID:Task_AssignServiceInstance
+[NG] [AN] type:ServiceTask,name:sdnc create assign request -lrb- svc instance -rrb-,UID:Task_AssignServiceInstance;[ST] outgoing_null;[AN] type:CallActivity,name:sdnc assign -lrb- svc instance -rrb-,UID:CallActivity_sdncHandler
+[NG] [AN] type:ServiceTask,name:aai update -lrb- svc instance -rrb-,UID:Task_UpdateServiceOstatusToAssigned;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:End_AssignServiceInstanceBB
+[NG] [AN] type:ServiceTask,name:aai create -lrb- svc subscrip -rrb-,UID:Task_CreateServiceSubscription;[ST] outgoing_null;[AN] type:ServiceTask,name:aai create -lrb- svc instance -rrb-,UID:Task_CreateServiceInstance
+[NG] [AN] type:CallActivity,name:sdnc assign -lrb- svc instance -rrb-,UID:CallActivity_sdncHandler;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- svc instance -rrb-,UID:Task_UpdateServiceOstatusToAssigned
+[NG] [AN] type:CallActivity,name:sdnc assign -lrb- svc instance -rrb-,UID:CallActivity_sdncHandler;[ST] calledElementRef;[AN] type:CallableElement,name:-

@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:befor process,UID:usertask1
+[NG] [AN] type:UserTask,name:befor process,UID:usertask1;[ST] outgoing_null;[AN] type:SubProcess,name:sub process,UID:subprocess1,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,containingSubprocess:sub process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask3,containingSubprocess:sub process
+[NG] [AN] type:UserTask,name:-,UID:usertask3,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask4,containingSubprocess:sub process
+[NG] [AN] type:UserTask,name:-,UID:usertask4,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,containingSubprocess:sub process
+[NG] [AN] type:SubProcess,name:sub process,UID:subprocess1,triggeredByEvent:false;[ST] outgoing_null;[AN] type:UserTask,name:process,UID:usertask2
+[NG] [AN] type:UserTask,name:process,UID:usertask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:-,UID:usertask5,containingSubprocess:event sub process;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask6,containingSubprocess:event sub process
+[NG] [AN] type:UserTask,name:-,UID:usertask6,containingSubprocess:event sub process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3,containingSubprocess:event sub process
+[NG] [AN] type:StartEvent,name:error start,UID:errorstartevent1,containingSubprocess:event sub process,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask5,containingSubprocess:event sub process

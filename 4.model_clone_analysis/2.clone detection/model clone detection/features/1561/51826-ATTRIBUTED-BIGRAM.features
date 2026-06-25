@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:precheckrulesubprocess,UID:_jbpm-unique-11
+[NG] [AN] type:CallActivity,name:precheckrulesubprocess,UID:_jbpm-unique-11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:policyruleflag,UID:_jbpm-unique-20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:precheckrulesubprocess,UID:_jbpm-unique-11;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:scorecardsubprocess,UID:_jbpm-unique-12;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:risklevel,UID:_jbpm-unique-13
+[NG] [AN] type:CallActivity,name:scorecardsubprocess,UID:_jbpm-unique-12;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:BusinessRuleTask,name:risklevel,UID:_jbpm-unique-13;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:amountthresh,UID:_jbpm-unique-15
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:riskrate,UID:_jbpm-unique-16
+[NG] [AN] type:BusinessRuleTask,name:amountthresh,UID:_jbpm-unique-15;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:riskrate,UID:_jbpm-unique-16;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:finalamount,UID:_jbpm-unique-19
+[NG] [AN] type:BusinessRuleTask,name:finalamount,UID:_jbpm-unique-19;[ST] outgoing_null;[AN] type:CallActivity,name:policyrulesubprocess,UID:_jbpm-unique-3
+[NG] [AN] type:ExclusiveGateway,name:policyruleflag,UID:_jbpm-unique-20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_>=10;[AN] type:CallActivity,name:scorecardsubprocess,UID:_jbpm-unique-12
+[NG] [AN] type:ExclusiveGateway,name:policyruleflag,UID:_jbpm-unique-20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_<10;[AN] type:ScriptTask,name:precheckrulefail,UID:_jbpm-unique-21,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:precheckrulefail,UID:_jbpm-unique-21,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_jbpm-unique-22,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:policyrulesubprocess,UID:_jbpm-unique-3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_jbpm-unique-18,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:policyrulesubprocess,UID:_jbpm-unique-3;[ST] calledElementRef;[AN] type:CallableElement,name:-

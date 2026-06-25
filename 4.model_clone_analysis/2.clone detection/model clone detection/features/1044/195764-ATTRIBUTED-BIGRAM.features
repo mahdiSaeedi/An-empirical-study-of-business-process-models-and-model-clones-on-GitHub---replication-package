@@ -1,0 +1,19 @@
+[NG] [AN] type:UserTask,name:analyze request,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:search full time trainer,UID:_43
+[NG] [AN] type:UserTask,name:search full time trainer,UID:_43;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:find,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:search full time trainer,UID:_43;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:_74
+[NG] [AN] type:UserTask,name:search freelance trainer,UID:_47;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:find,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:search freelance trainer,UID:_47;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:_74
+[NG] [AN] type:UserTask,name:search equipment,UID:_49;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:find,UID:_59,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:search equipment,UID:_49;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:_78
+[NG] [AN] type:UserTask,name:mix trainer,UID:_54;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:find,UID:_56,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:mix trainer,UID:_54;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:_74
+[NG] [AN] type:UserTask,name:schedule training,UID:_62;[ST] outgoing_null;[AN] type:EndEvent,name:success,UID:_72
+[NG] [AN] type:StartEvent,name:request,UID:_3,parellelMultiple:false,isInterrupting:false;[ST] outgoing_null;[AN] type:UserTask,name:analyze request,UID:_2
+[NG] [AN] type:ExclusiveGateway,name:find,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:search freelance trainer,UID:_47
+[NG] [AN] type:ExclusiveGateway,name:find,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:search equipment,UID:_49
+[NG] [AN] type:ExclusiveGateway,name:find,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:search equipment,UID:_49
+[NG] [AN] type:ExclusiveGateway,name:find,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:mix trainer,UID:_54
+[NG] [AN] type:ExclusiveGateway,name:find,UID:_56,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:search equipment,UID:_49
+[NG] [AN] type:ExclusiveGateway,name:find,UID:_56,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end process,UID:_66
+[NG] [AN] type:ExclusiveGateway,name:find,UID:_59,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:EndEvent,name:end process,UID:_33
+[NG] [AN] type:ExclusiveGateway,name:find,UID:_59,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:schedule training,UID:_62

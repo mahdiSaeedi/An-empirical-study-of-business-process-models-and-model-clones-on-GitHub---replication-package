@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:prepareparam,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepareparam,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:generate process diagram layer,UID:servicetask1;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:merge layer,UID:servicetask2;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:ServiceTask,name:generate process diagram layer,UID:servicetask1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:ServiceTask,name:highlight node,UID:servicetask3
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:ServiceTask,name:write count,UID:servicetask4
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ScriptTask,name:prepareparam merge,UID:scripttask2,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:highlight node,UID:servicetask3;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:write count,UID:servicetask4;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:prepareparam merge,UID:scripttask2,scriptFormat:groovy;[ST] outgoing_;[AN] type:ServiceTask,name:merge layer,UID:servicetask2

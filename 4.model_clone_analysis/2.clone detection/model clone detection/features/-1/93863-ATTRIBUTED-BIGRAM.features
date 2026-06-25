@@ -1,0 +1,34 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:eim service get employee info,UID:eimService1
+[NG] [AN] type:ServiceTask,name:eim service get employee info,UID:eimService1;[ST] outgoing_null;[AN] type:ScriptTask,name:get employee info,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:eim service get remain day,UID:eimService2;[ST] outgoing_null;[AN] type:ScriptTask,name:get remain day judge,UID:scripttask2,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:drool service get approval info,UID:droolsService1;[ST] outgoing_null;[AN] type:ScriptTask,name:get approval info,UID:scripttask4,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:drool service get attachment info,UID:droolsService2;[ST] outgoing_null;[AN] type:ScriptTask,name:get attachment info,UID:scripttask3,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:get employee info,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:eim service get remain day,UID:eimService2
+[NG] [AN] type:ScriptTask,name:get remain day judge,UID:scripttask2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:drool service get attachment info,UID:droolsService2
+[NG] [AN] type:ScriptTask,name:get attachment info,UID:scripttask3,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:drool service get approval info,UID:droolsService1
+[NG] [AN] type:ScriptTask,name:get approval info,UID:scripttask4,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:leave application approval,UID:usertask1
+[NG] [AN] type:UserTask,name:leave application approval,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:send mail refuse info,UID:scripttask5,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:mail,UID:mailService1
+[NG] [AN] type:ServiceTask,name:mail,UID:mailService1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:refuseEnd
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_refuse;[AN] type:ScriptTask,name:send mail refuse info,UID:scripttask5,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_agree;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_substitute;[AN] type:ScriptTask,name:send mail substitute info,UID:scripttask6,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_need not substitute;[AN] type:ScriptTask,name:send mail leave related personnel,UID:scripttask7,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send mail substitute info,UID:scripttask6,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:mail,UID:mailService2
+[NG] [AN] type:ServiceTask,name:mail,UID:mailService2;[ST] outgoing_null;[AN] type:ScriptTask,name:send mail leave related personnel,UID:scripttask7,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send mail leave related personnel,UID:scripttask7,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:mail,UID:mailService3
+[NG] [AN] type:ServiceTask,name:mail,UID:mailService3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_need provide attachment;[AN] type:IntermediateCatchEvent,name:timercatchevent,UID:timerintermediatecatchevent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_need not add attachment;[AN] type:UserTask,name:confirm task,UID:usertask2
+[NG] [AN] type:IntermediateCatchEvent,name:timercatchevent,UID:timerintermediatecatchevent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:send mail staff provide attachment,UID:scripttask8,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send mail staff provide attachment,UID:scripttask8,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:mail,UID:mailService4
+[NG] [AN] type:ServiceTask,name:mail,UID:mailService4;[ST] outgoing_null;[AN] type:UserTask,name:provide certify document,UID:usertask3,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:confirm task,UID:usertask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_changed leave type;[AN] type:ScriptTask,name:construct eim sevice body,UID:scripttask10,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not changed leave type;[AN] type:EndEvent,name:end,UID:successEnd
+[NG] [AN] type:ScriptTask,name:get remain day judge send mail,UID:scripttask9,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:mail,UID:mailService5
+[NG] [AN] type:ServiceTask,name:mail,UID:mailService5;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:successEnd
+[NG] [AN] type:ServiceTask,name:eim service get remain day,UID:eimService3;[ST] outgoing_null;[AN] type:ScriptTask,name:get remain day judge send mail,UID:scripttask9,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:construct eim sevice body,UID:scripttask10,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:eim service get remain day,UID:eimService3
+[NG] [AN] type:UserTask,name:provide certify document,UID:usertask3,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:confirm task,UID:usertask2
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer2,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:confirm task,UID:usertask2

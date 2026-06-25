@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:tmreviewreport,UID:tmReviewReport
+[NG] [AN] type:UserTask,name:tmreviewreport,UID:tmReviewReport;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:tmreviewgate,UID:tmReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:tmreviewgate,UID:tmReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_通过;[AN] type:UserTask,name:qmreviewreport,UID:qmReviewReport
+[NG] [AN] type:ExclusiveGateway,name:tmreviewgate,UID:tmReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_不通过;[AN] type:UserTask,name:tssubmitreport,UID:tsSubmitReport
+[NG] [AN] type:UserTask,name:qmreviewreport,UID:qmReviewReport;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:qmreviewgate,UID:qmReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:qmreviewgate,UID:qmReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_通过;[AN] type:UserTask,name:cusreviewreport,UID:cusReviewReport
+[NG] [AN] type:ExclusiveGateway,name:qmreviewgate,UID:qmReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_不通过;[AN] type:UserTask,name:tssubmitreport,UID:tsSubmitReport
+[NG] [AN] type:UserTask,name:cusreviewreport,UID:cusReviewReport;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:cusreviewgate,UID:cusReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:cusreviewgate,UID:cusReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_通过;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:ExclusiveGateway,name:cusreviewgate,UID:cusReviewGate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_不通过;[AN] type:UserTask,name:tssubmitreport,UID:tsSubmitReport
+[NG] [AN] type:UserTask,name:tssubmitreport,UID:tsSubmitReport;[ST] outgoing_null;[AN] type:UserTask,name:tmreviewreport,UID:tmReviewReport

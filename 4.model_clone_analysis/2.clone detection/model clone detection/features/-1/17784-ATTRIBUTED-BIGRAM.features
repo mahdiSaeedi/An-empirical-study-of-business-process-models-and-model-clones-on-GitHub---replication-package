@@ -1,0 +1,31 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:upload apply,UID:UploadCustomerApply
+[NG] [AN] type:UserTask,name:upload apply,UID:UploadCustomerApply;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:first trial,UID:firstTrial;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:second trial,UID:secondTrial
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:upload apply,UID:UploadCustomerApply
+[NG] [AN] type:UserTask,name:second trial,UID:secondTrial;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:refund,UID:refund;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:face trial,UID:faceTrial
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:upload apply,UID:UploadCustomerApply
+[NG] [AN] type:UserTask,name:face interview,UID:faceInterview;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_\;[AN] type:UserTask,name:appointment vist,UID:appointmentVist
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:home vist,UID:homeVisting;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:insurance affirm,UID:insuranceAffirm
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:insurance affirm,UID:insuranceAffirm;[ST] outgoing_null;[AN] type:UserTask,name:car confirm,UID:carConfirm
+[NG] [AN] type:UserTask,name:final judgment,UID:finalJudgment;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:send car,UID:sendcar
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:refund,UID:refund
+[NG] [AN] type:UserTask,name:make loan,UID:makeLoans;[ST] outgoing_null;[AN] type:UserTask,name:send card cm,UID:sendCardCustomerManager
+[NG] [AN] type:UserTask,name:send car,UID:sendcar;[ST] outgoing_null;[AN] type:UserTask,name:install gpr,UID:installGPRS
+[NG] [AN] type:UserTask,name:install gpr,UID:installGPRS;[ST] outgoing_null;[AN] type:UserTask,name:make loan,UID:makeLoans
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:first trial,UID:firstTrial
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:face trial,UID:faceTrial;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:notify facesign,UID:notifyFaceSign
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:notify facesign,UID:notifyFaceSign;[ST] outgoing_null;[AN] type:UserTask,name:face interview,UID:faceInterview
+[NG] [AN] type:UserTask,name:appointment vist,UID:appointmentVist;[ST] outgoing_null;[AN] type:UserTask,name:home vist,UID:homeVisting
+[NG] [AN] type:UserTask,name:car confirm,UID:carConfirm;[ST] outgoing_null;[AN] type:UserTask,name:final judgment,UID:finalJudgment
+[NG] [AN] type:UserTask,name:send card cm,UID:sendCardCustomerManager;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

@@ -1,0 +1,3 @@
+-run Lingua_labelBased.java to filter out non-English models
+-removedModels.txt includes models which are filtered out
+-resultModels.txt includes models that are left after the filtering

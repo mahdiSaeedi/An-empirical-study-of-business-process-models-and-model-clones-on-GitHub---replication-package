@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start user setup,UID:CollectUserDetailsAndCreate,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:get user detail,UID:ServiceTask_0cwu95f
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0bzcdfr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Email;[AN] type:ServiceTask,name:sendemail,UID:ServiceTask_1lhn0pf
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0bzcdfr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Both;[AN] type:ServiceTask,name:sendemail sm,UID:ServiceTask_0cf0evk
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0bzcdfr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_SMS;[AN] type:ServiceTask,name:sendsm,UID:ServiceTask_0dxx245
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0c6v3hv,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:print user detail,UID:ServiceTask_15ztmun
+[NG] [AN] type:ServiceTask,name:sendemail,UID:ServiceTask_1lhn0pf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0c6v3hv,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:sendsm,UID:ServiceTask_0dxx245;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0c6v3hv,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:sendemail sm,UID:ServiceTask_0cf0evk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0c6v3hv,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:create user,UID:ServiceTask_0zih19s;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0bzcdfr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:print user detail,UID:ServiceTask_15ztmun;[ST] outgoing_null;[AN] type:EndEvent,name:user setup,UID:EndEvent_12so4hy
+[NG] [AN] type:UserTask,name:get user detail,UID:ServiceTask_0cwu95f;[ST] outgoing_null;[AN] type:ServiceTask,name:create user,UID:ServiceTask_0zih19s

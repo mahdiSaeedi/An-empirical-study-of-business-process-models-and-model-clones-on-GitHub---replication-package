@@ -1,0 +1,25 @@
+[NG] [AN] type:StartEvent,name:start flow,UID:StartEvent_0212h2r,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess incoming request,UID:ScriptTask_06phzgv,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess incoming request,UID:ScriptTask_06phzgv,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call aai generic getservice,UID:CallActivity_076pc2z
+[NG] [AN] type:CallActivity,name:call aai genericdelete service,UID:CallActivity_06izbke;[ST] outgoing_null;[AN] type:ScriptTask,name:post process aai delete,UID:ScriptTask_01erufg,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call aai genericdelete service,UID:CallActivity_06izbke;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:post process aai get,UID:ScriptTask_1rtnsh8,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource oper status,UID:ScriptTask_146jt8v,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:post process aai delete,UID:ScriptTask_01erufg,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1uqzt26
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0sf5lpt,containingSubprocess:sub-process unexpectederror,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:log print unexpected error,UID:ScriptTask_0nha3pr,containingSubprocess:sub-process unexpectederror,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:log print unexpected error,UID:ScriptTask_0nha3pr,containingSubprocess:sub-process unexpectederror,scriptFormat:groovy;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_06utmg4,containingSubprocess:sub-process unexpectederror
+[NG] [AN] type:CallActivity,name:call network service delete vepc,UID:CallActivity_Del_VFC;[ST] outgoing_null;[AN] type:ScriptTask,name:post process vfc delete,UID:ScriptTask_0mdub03,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call network service delete vepc,UID:CallActivity_Del_VFC;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:prepare resource delele vepc,UID:ScriptTask_0vcz9mj,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call network service delete vepc,UID:CallActivity_Del_VFC
+[NG] [AN] type:ScriptTask,name:post process vfc delete,UID:ScriptTask_0mdub03,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call aai genericdelete service,UID:CallActivity_06izbke
+[NG] [AN] type:ScriptTask,name:post process sdnc delete,UID:ScriptTask_1g0tsto,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource delele vim,UID:Task_0z1x3sg,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare resource delele overlay,UID:ScriptTask_0z30dax,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:call custom delete sdnc overlay,UID:CallActivity_Del_SDNC_cust
+[NG] [AN] type:ScriptTask,name:prepare resource delele vim,UID:Task_0z1x3sg,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call network service delete vim,UID:Task_0963dho
+[NG] [AN] type:CallActivity,name:call network service delete vim,UID:Task_0963dho;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource delele vepc,UID:ScriptTask_0vcz9mj,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call network service delete vim,UID:Task_0963dho;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:call custom delete sdnc overlay,UID:CallActivity_Del_SDNC_cust;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource delele underlay,UID:Task_14erap6,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare resource delele underlay,UID:Task_14erap6,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:call custom delete sdnc underlay,UID:Task_1j1u666
+[NG] [AN] type:ServiceTask,name:call custom delete sdnc underlay,UID:Task_1j1u666;[ST] outgoing_null;[AN] type:ServiceTask,name:call delete sdnc service topology,UID:Task_0edkv0m
+[NG] [AN] type:ServiceTask,name:call delete sdnc service topology,UID:Task_0edkv0m;[ST] outgoing_null;[AN] type:ScriptTask,name:post process sdnc delete,UID:ScriptTask_1g0tsto,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare resource oper status,UID:ScriptTask_146jt8v,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:init resource oper status,UID:ServiceTask_00tg69u
+[NG] [AN] type:ServiceTask,name:init resource oper status,UID:ServiceTask_00tg69u;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource delele overlay,UID:ScriptTask_0z30dax,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call aai generic getservice,UID:CallActivity_076pc2z;[ST] outgoing_null;[AN] type:ScriptTask,name:post process aai get,UID:ScriptTask_1rtnsh8,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call aai generic getservice,UID:CallActivity_076pc2z;[ST] calledElementRef;[AN] type:CallableElement,name:-

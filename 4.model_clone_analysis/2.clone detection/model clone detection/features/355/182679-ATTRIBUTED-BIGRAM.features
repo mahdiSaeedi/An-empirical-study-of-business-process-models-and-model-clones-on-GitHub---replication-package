@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:check product availability,UID:Activity_1iew8qk,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1jz36te,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:place order,UID:Activity_0dn28lh,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1jz36te,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:cancel order,UID:Activity_0vxkzdm,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:check product availability,UID:Activity_1iew8qk,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1jz36te,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:check product availability,UID:Activity_1iew8qk,scriptFormat:javascript;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:product inventory,UID:DataStoreReference_1cr3z0h
+[NG] [AN] type:ScriptTask,name:place order,UID:Activity_0dn28lh,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ScriptTask,name:dispatch order,UID:Activity_18tr07n,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:place order,UID:Activity_0dn28lh,scriptFormat:javascript;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:product inventory,UID:DataStoreReference_1cr3z0h
+[NG] [AN] type:ScriptTask,name:cancel order,UID:Activity_0vxkzdm,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1wnmbon
+[NG] [AN] type:ScriptTask,name:dispatch order,UID:Activity_18tr07n,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1wnmbon

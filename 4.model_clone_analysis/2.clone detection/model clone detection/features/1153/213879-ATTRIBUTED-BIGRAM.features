@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:case create,UID:CreateCase
+[NG] [AN] type:UserTask,name:case create,UID:CreateCase;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:CreateCaseGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:CreateCaseGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:draft response,UID:DraftResponse
+[NG] [AN] type:ExclusiveGateway,name:-,UID:CreateCaseGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:response require,UID:NRR
+[NG] [AN] type:ExclusiveGateway,name:-,UID:CreateCaseGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:refer dcu,UID:ReferToDCU
+[NG] [AN] type:UserTask,name:draft response,UID:DraftResponse;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:DraftResponseGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:DraftResponseGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:case create,UID:CreateCase
+[NG] [AN] type:ExclusiveGateway,name:-,UID:DraftResponseGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:qa review,UID:QAReview
+[NG] [AN] type:UserTask,name:qa review,UID:QAReview;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:QAReviewGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:QAReviewGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:draft response,UID:DraftResponse
+[NG] [AN] type:ExclusiveGateway,name:-,UID:QAReviewGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:dispatch,UID:Dispatch
+[NG] [AN] type:UserTask,name:dispatch,UID:Dispatch;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:draft response,UID:DraftResponse
+[NG] [AN] type:ExclusiveGateway,name:-,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent
+[NG] [AN] type:UserTask,name:response require,UID:NRR;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:NRRGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:NRRGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:case create,UID:CreateCase
+[NG] [AN] type:ExclusiveGateway,name:-,UID:NRRGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent
+[NG] [AN] type:UserTask,name:refer dcu,UID:ReferToDCU;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:OGDGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:OGDGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:case create,UID:CreateCase
+[NG] [AN] type:ExclusiveGateway,name:-,UID:OGDGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent

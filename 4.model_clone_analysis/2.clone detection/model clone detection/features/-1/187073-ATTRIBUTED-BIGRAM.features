@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:abstract submit,UID:blog_post_abstract_submitted_event,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:approve reject submit abstract,UID:approve_reject_abstract_task
+[NG] [AN] type:ExclusiveGateway,name:-,UID:approve_reject_blog_abstrat_egw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Abstract Rejected;[AN] type:EndEvent,name:-,UID:EndEvent_1cpe0qy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:approve_reject_blog_abstrat_egw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Abstract Approved;[AN] type:UserTask,name:work blog post,UID:Task_08fgu1h
+[NG] [AN] type:UserTask,name:approve reject submit abstract,UID:approve_reject_abstract_task;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:approve_reject_blog_abstrat_egw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:work blog post,UID:Task_08fgu1h;[ST] outgoing_null;[AN] type:UserTask,name:review blog post,UID:Task_1l83msb
+[NG] [AN] type:UserTask,name:review blog post,UID:Task_1l83msb;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_00yx456,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_00yx456,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Review comments added;[AN] type:UserTask,name:work blog post,UID:Task_08fgu1h
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_00yx456,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Blog post approved;[AN] type:ServiceTask,name:publish blog post,UID:Task_0fu4diu
+[NG] [AN] type:ServiceTask,name:publish blog post,UID:Task_0fu4diu;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1cpe0qy

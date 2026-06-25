@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:timercatchevent,UID:timerintermediatecatchevent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:timercatchevent,UID:timerintermediatecatchevent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${changePortTaskReady.isReady("ChangePortReady",execution) == true};[AN] type:ServiceTask,name:changeportready,UID:STChangePortReady
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:timercatchevent,UID:timerintermediatecatchevent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:changeportready,UID:STChangePortReady;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:STSendSMS
+[NG] [AN] type:ServiceTask,name:-,UID:STSendSMS;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:STRemoveOldContract
+[NG] [AN] type:ServiceTask,name:-,UID:STRemoveOldContract;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:STNewContract
+[NG] [AN] type:ServiceTask,name:-,UID:STNewContract;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:STInform
+[NG] [AN] type:ServiceTask,name:-,UID:STInform;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:StartEvent,name:error start,UID:errorstartevent1,containingSubprocess:event sub process,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:UTProblemHandling,containingSubprocess:event sub process
+[NG] [AN] type:UserTask,name:-,UID:UTProblemHandling,containingSubprocess:event sub process;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:STInformAfterErrorFix,containingSubprocess:event sub process
+[NG] [AN] type:ServiceTask,name:-,UID:STInformAfterErrorFix,containingSubprocess:event sub process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,containingSubprocess:event sub process

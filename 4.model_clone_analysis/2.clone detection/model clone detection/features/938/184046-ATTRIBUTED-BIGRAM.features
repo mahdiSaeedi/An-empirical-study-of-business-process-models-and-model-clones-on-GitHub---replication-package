@@ -1,0 +1,114 @@
+[NG] [AN] type:UserTask,name:ask customer name wireless connection try connect trouble connect,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Set Up Assistance (never worked) OR SSID not found;[AN] type:UserTask,name:educate customer set wireless connection,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:modeminfo - check modem make model available rx -lrb- ac -rrb-,UID:Task_14
+[NG] [AN] type:UserTask,name:educate customer set wireless connection,UID:Task_2;[ST] outgoing_;[AN] type:ScriptTask,name:ticket node,UID:ScriptTask_2,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:ticket node,UID:ScriptTask_2,scriptFormat:null;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:UserTask,name:ask customer make model modem,UID:Task_4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:ask customer make model modem,UID:Task_4;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:check modem compatible service order,UID:Task_7
+[NG] [AN] type:ScriptTask,name:call set-up-assistance troubleshoot connection,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:UserTask,name:ask customer name wireless connection try connect trouble connect,UID:Task_1
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:call set-up-assistance troubleshoot connection,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:UserTask,name:check modem compatible service order,UID:Task_7;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:Task,name:modemsupport - check modem ac compatible,UID:Task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N or Unknown;[AN] type:CallActivity,name:call rma,UID:CallActivity_1
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:modemsupport - check modem ac compatible,UID:Task_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:modemsupport - check modem ac compatible,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:Task,name:modemstatus,UID:Task_11
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:UserTask,name:instruct customer check modem firmware date,UID:Task_12
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] outgoing_;[AN] type:UserTask,name:instruct educate customer connect,UID:Task_6
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:CallActivity,name:call firmupdate,UID:CallActivity_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:modemfirmwareupdate,UID:Task_8;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:modemfirmwareupdate,UID:Task_8;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:modemfirmwareupdate,UID:Task_8;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:modemfirmwareupdate,UID:Task_8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:CallActivity,name:call associate modem,UID:CallActivity_3
+[NG] [AN] type:CallActivity,name:call associate modem,UID:CallActivity_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:call associate modem,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call associate modem,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call associate modem,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:modemstatus,UID:Task_11;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:modemstatus,UID:Task_11;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:modemstatus,UID:Task_11;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:instruct customer check modem firmware date,UID:Task_12;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] outgoing_;[AN] type:UserTask,name:instruct educate customer connect verify connection status device,UID:Task_10
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:CallActivity,name:call firmupdate,UID:CallActivity_4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:advise firmware update ask customer able surf non-ctl site,UID:Task_13
+[NG] [AN] type:UserTask,name:instruct educate customer connect verify connection status device,UID:Task_10;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ScriptTask,name:ticket node,UID:ScriptTask_6,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5
+[NG] [AN] type:UserTask,name:advise firmware update ask customer able surf non-ctl site,UID:Task_13;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:ticket node,UID:ScriptTask_6,scriptFormat:null;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_6
+[NG] [AN] type:Task,name:modeminfo - check modem make model available rx -lrb- ac -rrb-,UID:Task_14;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:modeminfo - check modem make model available rx -lrb- ac -rrb-,UID:Task_14;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:modeminfo - check modem make model available rx -lrb- ac -rrb-,UID:Task_14;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_5
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call wirelessconnectionstatus,UID:CallActivity_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:instruct educate customer connect,UID:Task_6;[ST] outgoing_;[AN] type:Task,name:check connect device ac least one device connect via active,UID:Task_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:advise firmware update ask customer able surf non-ctl site,UID:Task_9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ScriptTask,name:ticket node,UID:ScriptTask_4,scriptFormat:null
+[NG] [AN] type:UserTask,name:advise firmware update ask customer able surf non-ctl site,UID:Task_9;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:ticket node,UID:ScriptTask_4,scriptFormat:null;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ScriptTask,name:todo bpm call,UID:ScriptTask_3,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:todo bpm call,UID:ScriptTask_3,scriptFormat:null;[ST] outgoing_;[AN] type:CallActivity,name:-,UID:CallActivity_6
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_9
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_6;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:check connect device ac least one device connect via active,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check connect device ac least one device connect via active,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:check connect device ac least one device connect via active,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:-

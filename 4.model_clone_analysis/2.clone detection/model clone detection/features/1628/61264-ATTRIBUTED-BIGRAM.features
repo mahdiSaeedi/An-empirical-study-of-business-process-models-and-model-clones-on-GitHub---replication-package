@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:request compensation,UID:Event_1hf31nl,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:retrieve file,UID:Activity_159w9g0
+[NG] [AN] type:Task,name:retrieve file,UID:Activity_159w9g0;[ST] outgoing_null;[AN] type:Task,name:check requst acceptable file,UID:Activity_0urksvm
+[NG] [AN] type:Task,name:retrieve file,UID:Activity_159w9g0;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:premise contract,UID:DataStoreReference_1gyegmu
+[NG] [AN] type:Task,name:retrieve file,UID:Activity_159w9g0;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:file premise,UID:DataObjectReference_15q0b0t
+[NG] [AN] type:Task,name:check requst acceptable file,UID:Activity_0urksvm;[ST] outgoing_null;[AN] type:Task,name:set hearing date,UID:Activity_15nm6gq
+[NG] [AN] type:Task,name:check requst acceptable file,UID:Activity_0urksvm;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:request,UID:DataObjectReference_1cw72bl
+[NG] [AN] type:Task,name:check requst acceptable file,UID:Activity_0urksvm;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:file premise,UID:DataObjectReference_15q0b0t
+[NG] [AN] type:Task,name:set hearing date,UID:Activity_15nm6gq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0teej8h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:allocate hearing date,UID:Activity_1mkcpp2;[ST] outgoing_null;[AN] type:EndEvent,name:process complete,UID:Event_19q9oht
+[NG] [AN] type:Task,name:produce fee notice,UID:Activity_01z5jfg;[ST] outgoing_null;[AN] type:Task,name:wait owner pay,UID:Activity_1nswo9s
+[NG] [AN] type:Task,name:produce fee notice,UID:Activity_01z5jfg;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:fee notice,UID:DataObjectReference_0nxd0u0
+[NG] [AN] type:Task,name:wait owner pay,UID:Activity_1nswo9s;[ST] outgoing_null;[AN] type:Task,name:allocate hearing date,UID:Activity_1mkcpp2
+[NG] [AN] type:Task,name:wait owner pay,UID:Activity_1nswo9s;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:payment invorce,UID:DataObjectReference_04c978o
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0teej8h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_fees paid;[AN] type:Task,name:allocate hearing date,UID:Activity_1mkcpp2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0teej8h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_fees not paid;[AN] type:Task,name:produce fee notice,UID:Activity_01z5jfg

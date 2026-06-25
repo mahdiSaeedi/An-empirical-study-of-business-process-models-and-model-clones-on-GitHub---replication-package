@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare order datum,UID:servicetask1
+[NG] [AN] type:UserTask,name:find fastfood,UID:find_fastfood;[ST] outgoing_null;[AN] type:ServiceTask,name:mail task,UID:mailtask1
+[NG] [AN] type:UserTask,name:vote,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:select meal,UID:select_meal_process,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Zmian restauracje;[AN] type:UserTask,name:find fastfood,UID:find_fastfood
+[NG] [AN] type:UserTask,name:order food,UID:usertask2;[ST] outgoing_null;[AN] type:ServiceTask,name:mail task,UID:mailtask2
+[NG] [AN] type:ServiceTask,name:mail task,UID:mailtask1;[ST] outgoing_null;[AN] type:UserTask,name:vote,UID:usertask1
+[NG] [AN] type:UserTask,name:select meal,UID:select_meal,containingSubprocess:select meal,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:save order,UID:servicetask2,containingSubprocess:select meal
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,containingSubprocess:select meal,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,containingSubprocess:select meal
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,containingSubprocess:select meal,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:select meal,UID:select_meal,containingSubprocess:select meal,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ManualTask,name:pay,UID:pay_task,containingSubprocess:select meal;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1,containingSubprocess:select meal
+[NG] [AN] type:ServiceTask,name:save order,UID:servicetask2,containingSubprocess:select meal;[ST] outgoing_null;[AN] type:ManualTask,name:pay,UID:pay_task,containingSubprocess:select meal
+[NG] [AN] type:SubProcess,name:select meal,UID:select_meal_process,triggeredByEvent:false;[ST] outgoing_null;[AN] type:UserTask,name:order food,UID:usertask2
+[NG] [AN] type:ServiceTask,name:mail task,UID:mailtask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:prepare order datum,UID:servicetask1;[ST] outgoing_null;[AN] type:UserTask,name:find fastfood,UID:find_fastfood

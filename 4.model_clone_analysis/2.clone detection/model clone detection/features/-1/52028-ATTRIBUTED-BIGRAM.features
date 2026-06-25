@@ -1,0 +1,40 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:biranje casopisa,UID:cghnfgn
+[NG] [AN] type:UserTask,name:biranje casopisa,UID:cghnfgn;[ST] outgoing_null;[AN] type:ServiceTask,name:provera clanarine,UID:Task_0ll4g9t
+[NG] [AN] type:ServiceTask,name:provera clanarine,UID:Task_0ll4g9t;[ST] outgoing_not open access and no payment;[AN] type:SubProcess,name:uplata clanarine,UID:Task_1canaxd,triggeredByEvent:false
+[NG] [AN] type:ServiceTask,name:provera clanarine,UID:Task_0ll4g9t;[ST] outgoing_open access;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1urq8z6,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:uno osnovnih,UID:Task_1mphuvx;[ST] outgoing_null;[AN] type:ServiceTask,name:procesiranje podataka,UID:Task_0tsongk
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1ni5iwo,containingSubprocess:uplata clanarine,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:uplata clanarine,UID:Task_0bzdtbl,containingSubprocess:uplata clanarine
+[NG] [AN] type:ServiceTask,name:uplata clanarine,UID:Task_0bzdtbl,containingSubprocess:uplata clanarine;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1ylwd3w,containingSubprocess:uplata clanarine
+[NG] [AN] type:SubProcess,name:uplata clanarine,UID:Task_1canaxd,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1urq8z6,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1urq8z6,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:uno osnovnih,UID:Task_1mphuvx
+[NG] [AN] type:ServiceTask,name:procesiranje podataka,UID:Task_0tsongk;[ST] outgoing_null;[AN] type:UserTask,name:tematska relevantnost,UID:Task_0eua7j4
+[NG] [AN] type:UserTask,name:tematska relevantnost,UID:Task_0eua7j4;[ST] outgoing_null;[AN] type:ServiceTask,name:rad tematski prihvatljiv,UID:Task_1jvx4ff
+[NG] [AN] type:UserTask,name:tematska relevantnost,UID:Task_0eua7j4;[ST] outgoing_null;[AN] type:ServiceTask,name:rad odbijen nije tematski prikladan,UID:Task_17xhv4k
+[NG] [AN] type:UserTask,name:pregled pdf-a,UID:Task_1scvf3y;[ST] outgoing_null;[AN] type:ServiceTask,name:formatiranje pogresno,UID:Task_1vxktta
+[NG] [AN] type:UserTask,name:pregled pdf-a,UID:Task_1scvf3y;[ST] outgoing_null;[AN] type:ServiceTask,name:biranje urednika,UID:Task_1k5153w
+[NG] [AN] type:ServiceTask,name:formatiranje pogresno,UID:Task_1vxktta;[ST] outgoing_null;[AN] type:UserTask,name:ispravak pdf-a,UID:Task_0c79go8,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:ispravak pdf-a,UID:Task_0c79go8,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:procesiranje podataka,UID:Task_0tsongk
+[NG] [AN] type:ServiceTask,name:rad odbijen iz tehnickih razloga,UID:Task_00bs4bn;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_02u9xm9
+[NG] [AN] type:ServiceTask,name:biranje urednika,UID:Task_1k5153w;[ST] outgoing_null;[AN] type:UserTask,name:izbor recenzenta,UID:Task_0ye6jax
+[NG] [AN] type:UserTask,name:izbor recenzenta,UID:Task_0ye6jax;[ST] outgoing_null;[AN] type:ServiceTask,name:obrada,UID:Task_010d38v
+[NG] [AN] type:UserTask,name:recenziranje,UID:Task_07j6b0a,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:obrada,UID:Task_18gdrw2
+[NG] [AN] type:ServiceTask,name:obrada,UID:Task_010d38v;[ST] outgoing_null;[AN] type:UserTask,name:recenziranje,UID:Task_07j6b0a,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:obrada,UID:Task_18gdrw2;[ST] outgoing_null;[AN] type:UserTask,name:pregledanje rezultata recenzenta,UID:Task_1pru5rq
+[NG] [AN] type:BoundaryEvent,name:-,UID:IntermediateThrowEvent_1p5mzr1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:biranje drugog recenzenta,UID:Task_11ibiu7
+[NG] [AN] type:UserTask,name:pregledanje rezultata recenzenta,UID:Task_1pru5rq;[ST] outgoing_null;[AN] type:ServiceTask,name:odobren rad,UID:Task_0nncidx
+[NG] [AN] type:UserTask,name:pregledanje rezultata recenzenta,UID:Task_1pru5rq;[ST] outgoing_null;[AN] type:ServiceTask,name:notificiranje za ispravljanje,UID:Task_0qindjs
+[NG] [AN] type:UserTask,name:pregledanje rezultata recenzenta,UID:Task_1pru5rq;[ST] outgoing_null;[AN] type:ServiceTask,name:odbijen rad,UID:Task_0b7h55w
+[NG] [AN] type:ServiceTask,name:odobren rad,UID:Task_0nncidx;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1p9g9jl
+[NG] [AN] type:UserTask,name:biranje drugog recenzenta,UID:Task_11ibiu7;[ST] outgoing_null;[AN] type:ServiceTask,name:obrada,UID:Task_010d38v
+[NG] [AN] type:ServiceTask,name:notificiranje za ispravljanje,UID:Task_0qindjs;[ST] outgoing_null;[AN] type:UserTask,name:ispravak,UID:Task_1okdjzv,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:pregled urednika,UID:Task_0xmw675;[ST] outgoing_null;[AN] type:UserTask,name:recenziranje,UID:Task_07j6b0a,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:pregled urednika,UID:Task_0xmw675;[ST] outgoing_null;[AN] type:ServiceTask,name:odobren rad,UID:Task_0nncidx
+[NG] [AN] type:UserTask,name:pregled urednika,UID:Task_0xmw675;[ST] outgoing_null;[AN] type:ServiceTask,name:notificiranje za ispravljanje,UID:Task_0qindjs
+[NG] [AN] type:UserTask,name:pregled urednika,UID:Task_0xmw675;[ST] outgoing_null;[AN] type:ServiceTask,name:odbijen rad,UID:Task_0t6wxyx
+[NG] [AN] type:ServiceTask,name:rad odbijen nije tematski prikladan,UID:Task_17xhv4k;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_016vsbb
+[NG] [AN] type:BoundaryEvent,name:-,UID:IntermediateThrowEvent_1w4tcnc,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:obrada,UID:Task_0ehfqwd
+[NG] [AN] type:ServiceTask,name:obrada,UID:Task_0ehfqwd;[ST] outgoing_null;[AN] type:UserTask,name:pregled urednika,UID:Task_0xmw675
+[NG] [AN] type:ServiceTask,name:odbijen rad,UID:Task_0b7h55w;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1iw6qbk
+[NG] [AN] type:ServiceTask,name:odbijen rad,UID:Task_0t6wxyx;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0vaus8e
+[NG] [AN] type:ServiceTask,name:rad tematski prihvatljiv,UID:Task_1jvx4ff;[ST] outgoing_null;[AN] type:UserTask,name:pregled pdf-a,UID:Task_1scvf3y
+[NG] [AN] type:BoundaryEvent,name:-,UID:IntermediateThrowEvent_0gtu2m4,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:rad odbijen iz tehnickih razloga,UID:Task_00bs4bn

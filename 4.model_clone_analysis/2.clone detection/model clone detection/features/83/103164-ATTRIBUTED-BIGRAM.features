@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:th,UID:usertask1
+[NG] [AN] type:UserTask,name:th,UID:usertask1;[ST] outgoing_通过;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:th,UID:usertask1;[ST] outgoing_未通过;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:bbo,UID:usertask2;[ST] outgoing_通过;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:bbo,UID:usertask2;[ST] outgoing_驳回;[AN] type:UserTask,name:th,UID:usertask1
+[NG] [AN] type:UserTask,name:agent,UID:usertask3;[ST] outgoing_通过;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:agent,UID:usertask3
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:bbo,UID:usertask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_类型为2;[AN] type:UserTask,name:sdcaseassigner,UID:SD_Case_Assigner
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_类型为1;[AN] type:UserTask,name:sdmaker,UID:SD_Maker
+[NG] [AN] type:UserTask,name:sdcaseassigner,UID:SD_Case_Assigner;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:sdmaker,UID:SD_Maker;[ST] outgoing_通过;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:sdmaker,UID:SD_Maker;[ST] outgoing_驳回;[AN] type:UserTask,name:th,UID:usertask1

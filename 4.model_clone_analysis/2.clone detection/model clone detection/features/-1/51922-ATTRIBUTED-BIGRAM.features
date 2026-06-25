@@ -1,0 +1,11 @@
+[NG] [AN] type:ServiceTask,name:getorderrequest,UID:ServiceTask_1;[ST] outgoing_null;[AN] type:ServiceTask,name:verifyorder,UID:Task_008puqo
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0hhvjbc,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:getorderrequest,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:verifyorder,UID:Task_008puqo;[ST] outgoing_null;[AN] type:ReceiveTask,name:confirmorder,UID:ReceiveTask_ConfirmOrder,instantiate:false
+[NG] [AN] type:ReceiveTask,name:confirmorder,UID:ReceiveTask_ConfirmOrder,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:add trunk group order,UID:Task_01syoo6,boundaryEventName:null,boundaryEventType:compensateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:notify customer,UID:Task_1emee2n;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1m6ymcj
+[NG] [AN] type:ServiceTask,name:add trunk group order,UID:Task_01syoo6,boundaryEventName:null,boundaryEventType:compensateeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:add tn order,UID:Task_1fp5bhu,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:add tn order,UID:Task_1fp5bhu,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:notify customer,UID:Task_1emee2n
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1jk61qr,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_1l6flk3,eventDefinition:compensateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:clean order,UID:Task_1eqp39r;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0lmh00p
+[NG] [AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_1l6flk3,eventDefinition:compensateeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:clean order,UID:Task_1eqp39r
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1u3utsh,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1cazgvx,eventDefinition:compensateeventdefinitionimpl

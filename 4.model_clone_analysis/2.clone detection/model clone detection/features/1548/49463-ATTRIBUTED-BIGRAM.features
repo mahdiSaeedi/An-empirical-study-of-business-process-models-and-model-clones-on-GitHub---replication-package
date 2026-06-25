@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:init variable,UID:_10,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:init variable,UID:_10,scriptFormat:null;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:call child process,UID:_3,triggeredByEvent:false
+[NG] [AN] type:ParallelGateway,name:-,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:startsubprocess,UID:_3-1,containingSubprocess:call child process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:callactivity,UID:_3-2,containingSubprocess:call child process
+[NG] [AN] type:CallActivity,name:callactivity,UID:_3-2,containingSubprocess:call child process;[ST] outgoing_null;[AN] type:ScriptTask,name:show list,UID:_3-3,containingSubprocess:call child process,scriptFormat:null
+[NG] [AN] type:CallActivity,name:callactivity,UID:_3-2,containingSubprocess:call child process;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:CallActivity,name:callactivity,UID:_3-2,containingSubprocess:call child process;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:callactivity,UID:_3-2,containingSubprocess:call child process;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:callactivity,UID:_3-2,containingSubprocess:call child process;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:show list,UID:_3-3,containingSubprocess:call child process,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:endsubprocess,UID:_3-4,containingSubprocess:call child process
+[NG] [AN] type:SubProcess,name:call child process,UID:_3,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SubProcess,name:call child process,UID:_3,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:join,UID:_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:event,UID:_4,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:event,UID:_4,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:add,UID:_11,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:add,UID:_11,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:split,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_6,eventDefinition:terminateeventdefinitionimpl

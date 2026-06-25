@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get google set,UID:settings
+[NG] [AN] type:ScriptTask,name:generate sign jwt,UID:jwt,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ServiceTask,name:generate google access token,UID:token
+[NG] [AN] type:ServiceTask,name:generate google access token,UID:token;[ST] outgoing_null;[AN] type:ServiceTask,name:get user google,UID:users
+[NG] [AN] type:ServiceTask,name:get user google,UID:users;[ST] outgoing_null;[AN] type:ScriptTask,name:transform user item,UID:transform,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:get user,UID:more_users,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:ExclusiveGateway,name:get user,UID:more_users,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:get user google,UID:users
+[NG] [AN] type:ScriptTask,name:transform user item,UID:transform,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ServiceTask,name:bulk index item,UID:bulk
+[NG] [AN] type:ServiceTask,name:bulk index item,UID:bulk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:get user,UID:more_users,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:get google set,UID:settings;[ST] outgoing_null;[AN] type:ScriptTask,name:generate sign jwt,UID:jwt,scriptFormat:javascript

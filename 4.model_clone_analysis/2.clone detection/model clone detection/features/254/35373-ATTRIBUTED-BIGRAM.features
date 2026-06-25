@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:check credit,UID:checkCredit,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:create application,UID:createApplication;[ST] outgoing_null;[AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:check credit,UID:checkCredit,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:create application,UID:createApplication
+[NG] [AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:timer,UID:escalationTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:evaluate loan request manager,UID:evaluateRequestByManager
+[NG] [AN] type:UserTask,name:evaluate loan request manager,UID:evaluateRequestByManager;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:inform user deny,UID:informUserOfDenying,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:process request,UID:processRequest,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:inform user deny,UID:informUserOfDenying,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ScriptTask,name:process request,UID:processRequest,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

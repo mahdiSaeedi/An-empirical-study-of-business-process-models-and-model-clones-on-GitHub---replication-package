@@ -1,0 +1,15 @@
+[NG] [AN] type:ScriptTask,name:send synch response,UID:ScriptTask_1,scriptFormat:groovy;[ST] outgoing_;[AN] type:ScriptTask,name:doupdatevfmodule -lrb- prep -rrb-,UID:ScriptTask_7,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:pre-process request,UID:ScriptTask_2,scriptFormat:groovy;[ST] outgoing_;[AN] type:ScriptTask,name:send synch response,UID:ScriptTask_1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:doupdatevfmodule -lrb- prep -rrb-,UID:ScriptTask_7,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:doupdatevfmodule,UID:ScriptTask_6
+[NG] [AN] type:CallActivity,name:completion handler,UID:CallActivity_1;[ST] outgoing_;[AN] type:ScriptTask,name:set success indicator,UID:ScriptTask_4,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:completion handler,UID:CallActivity_1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:set success indicator,UID:ScriptTask_4,scriptFormat:groovy;[ST] outgoing_;[AN] type:EndEvent,name:theend,UID:EndEvent_1,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:completion handler -lrb- prep -rrb-,UID:ScriptTask_10,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:completion handler,UID:CallActivity_1
+[NG] [AN] type:StartEvent,name:catch error,UID:StartEvent_3,containingSubprocess:error handler,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:fallout handler -lrb- prep -rrb-,UID:ScriptTask_3,containingSubprocess:error handler,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:fallout handler -lrb- prep -rrb-,UID:ScriptTask_3,containingSubprocess:error handler,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:fallout handler,UID:CallActivity_2,containingSubprocess:error handler
+[NG] [AN] type:CallActivity,name:fallout handler,UID:CallActivity_2,containingSubprocess:error handler;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2,containingSubprocess:error handler,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:fallout handler,UID:CallActivity_2,containingSubprocess:error handler;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:pre-process request,UID:ScriptTask_2,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:doupdatevfmodule,UID:ScriptTask_6;[ST] outgoing_;[AN] type:ScriptTask,name:completion handler -lrb- prep -rrb-,UID:ScriptTask_10,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:doupdatevfmodule,UID:ScriptTask_6;[ST] calledElementRef;[AN] type:CallableElement,name:-

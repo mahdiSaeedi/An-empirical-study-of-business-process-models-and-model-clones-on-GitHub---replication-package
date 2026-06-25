@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:kindly fill application form - -lrb- applicant -rrb-,UID:submitApplication
+[NG] [AN] type:UserTask,name:kindly fill application form - -lrb- applicant -rrb-,UID:submitApplication;[ST] outgoing_null;[AN] type:ScriptTask,name:review application,UID:reviewApps,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:review application,UID:reviewApps,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:accept reject,UID:usertask1
+[NG] [AN] type:ServiceTask,name:send rejection email candidate - -lrb- manager -rrb-,UID:rejected;[ST] outgoing_Rejected;[AN] type:EndEvent,name:reject,UID:endevent1
+[NG] [AN] type:UserTask,name:accept reject,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:send rejection email candidate - -lrb- manager -rrb-,UID:rejected
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:call interview,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:call interview,UID:servicetask1;[ST] outgoing_null;[AN] type:ManualTask,name:conduct interview,UID:manualtask1
+[NG] [AN] type:ManualTask,name:conduct interview,UID:manualtask1;[ST] outgoing_null;[AN] type:UserTask,name:judge decide,UID:Judge
+[NG] [AN] type:ExclusiveGateway,name:accept reject,UID:AcceptorReject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Candidate Rejected;[AN] type:ServiceTask,name:send rejection email candidate,UID:Reject_Candidate
+[NG] [AN] type:ExclusiveGateway,name:accept reject,UID:AcceptorReject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Candidate Accepted;[AN] type:ServiceTask,name:send confirmation email candidate,UID:Accepted
+[NG] [AN] type:ServiceTask,name:send confirmation email candidate,UID:Accepted;[ST] outgoing_Get Hired!!!;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:send rejection email candidate,UID:Reject_Candidate;[ST] outgoing_Rejected;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:UserTask,name:judge decide,UID:Judge;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accept reject,UID:AcceptorReject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:look customer,UID:findCustomers
+[NG] [AN] type:ServiceTask,name:look customer,UID:findCustomers;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:customer present,UID:ExclusiveGateway_0mpwj0k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:look customer,UID:findCustomers;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:customerdatabase,UID:dbRef01
+[NG] [AN] type:ExclusiveGateway,name:customer present,UID:ExclusiveGateway_0mpwj0k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:return customer name,UID:returnCustNames
+[NG] [AN] type:ExclusiveGateway,name:customer present,UID:ExclusiveGateway_0mpwj0k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end,UID:EndEvent_1h6jufr
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1v048ll,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:find particular customer id,UID:findCustById,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:find particular customer id,UID:findCustById,containingSubprocess:null;[ST] outgoing_null;[AN] type:ServiceTask,name:return customer account detail,UID:returnAccDetails,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:find particular customer id,UID:findCustById,containingSubprocess:null;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:dbRef02
+[NG] [AN] type:ServiceTask,name:return customer account detail,UID:returnAccDetails,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_0foca2m,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:return customer name,UID:returnCustNames;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:SubProcess_1pvse7a,triggeredByEvent:false

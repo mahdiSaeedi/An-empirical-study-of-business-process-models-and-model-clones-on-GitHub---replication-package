@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:approve reject request,UID:approveTask
+[NG] [AN] type:UserTask,name:approve reject request,UID:approveTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:confirm email,UID:confirmEmail
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:send rejection email,UID:cancel
+[NG] [AN] type:ServiceTask,name:confirm email,UID:confirmEmail;[ST] outgoing_null;[AN] type:UserTask,name:holiday approve,UID:emailConfirmed
+[NG] [AN] type:UserTask,name:holiday approve,UID:emailConfirmed;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:approveEnd
+[NG] [AN] type:ServiceTask,name:send rejection email,UID:cancel;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:rejectEnd

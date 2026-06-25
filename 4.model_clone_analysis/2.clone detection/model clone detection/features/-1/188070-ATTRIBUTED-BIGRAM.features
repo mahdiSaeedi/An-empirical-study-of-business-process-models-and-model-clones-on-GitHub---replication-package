@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:customer order product,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:processing customer demand,UID:Task_1jjid1q
+[NG] [AN] type:Task,name:processing customer demand,UID:Task_1jjid1q;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send customer order,UID:IntermediateThrowEvent_10ljq80,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:information production,UID:StartEvent_0hzaxuj,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:sell product customer,UID:Task_0ixs112
+[NG] [AN] type:Task,name:sell product customer,UID:Task_0ixs112;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1861y7k
+[NG] [AN] type:StartEvent,name:receive customer order,UID:StartEvent_1gtnfem,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:determine demand component accord plan,UID:Task_0cbm6yb
+[NG] [AN] type:Task,name:determine demand component accord plan,UID:Task_0cbm6yb;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:part miss,UID:ExclusiveGateway_18hrdeq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:part miss,UID:ExclusiveGateway_18hrdeq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1haebrj,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:part miss,UID:ExclusiveGateway_18hrdeq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:purchase miss part put stock,UID:Task_0745pwi
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1haebrj,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:inform production,UID:EndEvent_0mesqdp,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:purchase miss part put stock,UID:Task_0745pwi;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1haebrj,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:information,UID:IntermediateThrowEvent_15nmhwf,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:perform production,UID:Task_0aifi0g
+[NG] [AN] type:Task,name:perform production,UID:Task_0aifi0g;[ST] outgoing_null;[AN] type:Task,name:perform quality check,UID:Task_1b46fby
+[NG] [AN] type:Task,name:perform quality check,UID:Task_1b46fby;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1m8gs1n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1m8gs1n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:fill product packaging,UID:Task_05e79dg
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1m8gs1n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:perform follow-up production,UID:Task_0exx0cq
+[NG] [AN] type:Task,name:fill product packaging,UID:Task_05e79dg;[ST] outgoing_null;[AN] type:Task,name:pack label product,UID:Task_1mknzyr
+[NG] [AN] type:Task,name:perform follow-up production,UID:Task_0exx0cq;[ST] outgoing_null;[AN] type:Task,name:fill product packaging,UID:Task_05e79dg
+[NG] [AN] type:Task,name:pack label product,UID:Task_1mknzyr;[ST] outgoing_null;[AN] type:Task,name:transport product warehouse,UID:Task_1tpbwjp
+[NG] [AN] type:Task,name:transport product warehouse,UID:Task_1tpbwjp;[ST] outgoing_null;[AN] type:Task,name:perform quality check,UID:Task_09p03cz
+[NG] [AN] type:Task,name:perform quality check,UID:Task_09p03cz;[ST] outgoing_null;[AN] type:EndEvent,name:inform otc,UID:EndEvent_1coe0mg,eventDefinition:messageeventdefinitionimpl

@@ -1,0 +1,20 @@
+[NG] [AN] type:Task,name:dispute receive,UID:_6B9494B8-E9A5-403A-882D-AA3C28412D3F;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check automate chargeback,UID:_17122605-834D-43A7-84AA-E6C5E11169BB
+[NG] [AN] type:ScriptTask,name:log case start,UID:_B69C376B-470C-45F0-898C-1608A4FA8BBE,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:dispute receive,UID:_45D9F297-155C-4FB3-ADDC-0597C6F78231,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_17122605-834D-43A7-84AA-E6C5E11169BB;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_8027E4F4-3081-4CD6-ACBF-EC1BE5718C43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_17122605-834D-43A7-84AA-E6C5E11169BB;[ST] dataInputAssociations;[AN] type:Property,name:casefilecardholder
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_17122605-834D-43A7-84AA-E6C5E11169BB;[ST] dataInputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_17122605-834D-43A7-84AA-E6C5E11169BB;[ST] dataOutputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_17122605-834D-43A7-84AA-E6C5E11169BB;[ST] dataOutputAssociations;[AN] type:Property,name:casefilecardholder
+[NG] [AN] type:Task,name:dispute reject,UID:_3DB6B027-9527-4928-A34B-E77D8FB967A7;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_5F0CF85B-BFAD-412A-9D2F-0DD10ADE8716,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_8027E4F4-3081-4CD6-ACBF-EC1BE5718C43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_automatic;[AN] type:BusinessRuleTask,name:automatic approval,UID:_C82953B5-2A14-492B-AA2E-3AD09E977AE4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_8027E4F4-3081-4CD6-ACBF-EC1BE5718C43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_manual;[AN] type:BusinessRuleTask,name:manual approval,UID:_D76D6E75-8009-49B0-A0E2-3514468B6763
+[NG] [AN] type:BusinessRuleTask,name:manual approval,UID:_D76D6E75-8009-49B0-A0E2-3514468B6763;[ST] outgoing_null;[AN] type:UserTask,name:manual approval,UID:_4AA94DFA-C881-4B2B-9DC7-E3575AE44308
+[NG] [AN] type:BusinessRuleTask,name:manual approval,UID:_D76D6E75-8009-49B0-A0E2-3514468B6763;[ST] dataInputAssociations;[AN] type:Property,name:casefilecardholder
+[NG] [AN] type:BusinessRuleTask,name:manual approval,UID:_D76D6E75-8009-49B0-A0E2-3514468B6763;[ST] dataInputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:manual approval,UID:_D76D6E75-8009-49B0-A0E2-3514468B6763;[ST] dataOutputAssociations;[AN] type:Property,name:casefilecardholder
+[NG] [AN] type:BusinessRuleTask,name:manual approval,UID:_D76D6E75-8009-49B0-A0E2-3514468B6763;[ST] dataOutputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:automatic approval,UID:_C82953B5-2A14-492B-AA2E-3AD09E977AE4;[ST] dataInputAssociations;[AN] type:Property,name:casefilecardholder
+[NG] [AN] type:BusinessRuleTask,name:automatic approval,UID:_C82953B5-2A14-492B-AA2E-3AD09E977AE4;[ST] dataInputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:automatic approval,UID:_C82953B5-2A14-492B-AA2E-3AD09E977AE4;[ST] dataOutputAssociations;[AN] type:Property,name:casefileapprovedchargeback
+[NG] [AN] type:BusinessRuleTask,name:automatic approval,UID:_C82953B5-2A14-492B-AA2E-3AD09E977AE4;[ST] dataOutputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:Task,name:chargeback approve,UID:_617CBC15-4E27-4A0A-BDDC-C677AFCCAA03;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_091F0246-81C7-45B8-AC0D-109AFCF0D6F6,eventDefinition:terminateeventdefinitionimpl

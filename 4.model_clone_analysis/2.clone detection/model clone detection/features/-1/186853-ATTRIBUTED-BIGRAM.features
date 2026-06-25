@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:start wurlitzer,UID:scriptStartWurlitzer,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:start wurlitzer,UID:scriptStartWurlitzer,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:download parse csv,UID:scriptParseCSV,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:start webview,UID:scriptStartWebView,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:wait user input,UID:cont
+[NG] [AN] type:ScriptTask,name:delete fld-script,UID:scriptDelete,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ScriptTask,name:download parse csv,UID:scriptParseCSV,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:download fld-script agent,UID:scriptDownload,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:download fld-script agent,UID:scriptDownload,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:start webview,UID:scriptStartWebView,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:shouldstop -lrb- -rrb-,UID:scriptShouldStop,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:delete fld-script,UID:scriptDelete,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:wait user input,UID:cont;[ST] outgoing_null;[AN] type:ScriptTask,name:shouldstop -lrb- -rrb-,UID:scriptShouldStop,scriptFormat:groovy

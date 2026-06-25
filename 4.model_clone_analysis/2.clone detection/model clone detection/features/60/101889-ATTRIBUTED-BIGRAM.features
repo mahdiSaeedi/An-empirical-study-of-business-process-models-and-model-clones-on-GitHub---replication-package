@@ -1,0 +1,33 @@
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_1cxl1ok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Stock Parcial;[AN] type:Task,name:buscar alternativas,UID:Activity_0pflv3a
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_1cxl1ok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Si;[AN] type:Task,name:preparar pre-ticket proforma,UID:Activity_18gkkn9
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_1cxl1ok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_No;[AN] type:Task,name:comunicar stock,UID:Activity_16euui8
+[NG] [AN] type:Task,name:validar pago,UID:Activity_144mhmc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exito,UID:Gateway_10i1bby,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:generar ticket,UID:Activity_0dduktf;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1d51use
+[NG] [AN] type:Task,name:anular venta,UID:Activity_0vxy3ll;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1grmtuv
+[NG] [AN] type:Task,name:validar venta,UID:Activity_0xn5lt5;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:venta,UID:DataStoreReference_1orkd65
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_10i1bby,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:validar venta,UID:Activity_0xn5lt5
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_10i1bby,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:anular venta,UID:Activity_0vxy3ll
+[NG] [AN] type:Task,name:validar stock,UID:Activity_1sggulp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exito,UID:Gateway_1cxl1ok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:validar stock,UID:Activity_1sggulp;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_1ckzc6x
+[NG] [AN] type:Task,name:cotizar descuento,UID:Activity_0remmgl;[ST] outgoing_null;[AN] type:Task,name:preparar pre-ticket proforma,UID:Activity_18gkkn9
+[NG] [AN] type:Task,name:cotizar descuento,UID:Activity_0remmgl;[ST] outgoing_null;[AN] type:Task,name:buscar alternativas,UID:Activity_0pflv3a
+[NG] [AN] type:Task,name:cotizar descuento,UID:Activity_0remmgl;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:cliente,UID:DataStoreReference_075rmoo
+[NG] [AN] type:Task,name:renovar stock,UID:Activity_0cn21sf;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_1ckzc6x
+[NG] [AN] type:Task,name:renovar stock,UID:Activity_0cn21sf;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_1ckzc6x
+[NG] [AN] type:Task,name:encolar pedido,UID:Activity_0n45505;[ST] outgoing_null;[AN] type:Task,name:preparar pedido,UID:Activity_0zg3teq
+[NG] [AN] type:Task,name:encolar pedido,UID:Activity_0n45505;[ST] outgoing_null;[AN] type:Task,name:calcular fecha de entrega,UID:Activity_0l9il9t
+[NG] [AN] type:Task,name:encolar pedido,UID:Activity_0n45505;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1d51use
+[NG] [AN] type:Task,name:preparar pedido,UID:Activity_0zg3teq;[ST] outgoing_null;[AN] type:Task,name:renovar stock,UID:Activity_0cn21sf
+[NG] [AN] type:Task,name:programar compra,UID:Activity_07rde31;[ST] outgoing_null;[AN] type:Task,name:renovar stock,UID:Activity_0cn21sf
+[NG] [AN] type:Task,name:programar compra,UID:Activity_07rde31;[ST] outgoing_null;[AN] type:Task,name:encolar pedido,UID:Activity_0n45505
+[NG] [AN] type:Task,name:preparar boletafactura,UID:Activity_1cvtbls;[ST] outgoing_null;[AN] type:Task,name:aguardar validacion,UID:Activity_08wjuyj
+[NG] [AN] type:Task,name:preparar boletafactura,UID:Activity_1cvtbls;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1d51use
+[NG] [AN] type:Task,name:emitir boletafactura,UID:Activity_1bbkt6p;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:venta,UID:DataStoreReference_1orkd65
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_0aed4jy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:emitir boletafactura,UID:Activity_1bbkt6p
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_0aed4jy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:eliminar boletafactura temporal,UID:Activity_1wgmueq
+[NG] [AN] type:Task,name:aguardar validacion,UID:Activity_08wjuyj;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exito,UID:Gateway_0aed4jy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:Event_0wtd3m1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:hacer pedido,UID:Activity_1qfbif6
+[NG] [AN] type:Task,name:recepcionar informacion de la venta,UID:Activity_18ejxgn;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_05cv94u
+[NG] [AN] type:Task,name:analizar opcione,UID:Activity_0nrr9fc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:acepta,UID:Gateway_14nbwgn,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:acepta,UID:Gateway_14nbwgn,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:aceptar costo,UID:Activity_01i8cd5
+[NG] [AN] type:ExclusiveGateway,name:acepta,UID:Gateway_14nbwgn,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:Event_05cv94u

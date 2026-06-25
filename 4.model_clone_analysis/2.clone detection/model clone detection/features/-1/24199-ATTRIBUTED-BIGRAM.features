@@ -1,0 +1,16 @@
+[NG] [AN] type:UserTask,name:send letter,UID:UserTask_1fy2i6e,boundaryEventName:bulk action start,boundaryEventType:messageeventdefinitionimpl;[ST] outgoing_Perform print task individually (non bulk);[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1nrw5rr,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:stuff,UID:Task_0eblj9l;[ST] outgoing_null;[AN] type:UserTask,name:send letter,UID:UserTask_1fy2i6e,boundaryEventName:bulk action start,boundaryEventType:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:stuff,UID:Task_0ic29zw;[ST] outgoing_null;[AN] type:EndEvent,name:core processing end,UID:EndEvent_1o75jih
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1nrw5rr,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:stuff,UID:Task_0ic29zw
+[NG] [AN] type:IntermediateCatchEvent,name:bulk action complete,UID:IntermediateCatchEvent_0l2blvt,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1nrw5rr,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BoundaryEvent,name:bulk action start,UID:BoundaryEvent_0amf0xr,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:bulk action complete,UID:IntermediateCatchEvent_0l2blvt,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:core processing want,UID:StartEvent_0s3wvu5,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:stuff,UID:Task_0eblj9l
+[NG] [AN] type:StartEvent,name:bulk want,UID:StartEvent_0iw9hoa,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:select task,UID:UserTask_0i3e7wy
+[NG] [AN] type:ServiceTask,name:fetch task information,UID:ServiceTask_1nzx5h2;[ST] outgoing_null;[AN] type:SendTask,name:bulk action start,UID:SendTask_07xtvzr
+[NG] [AN] type:UserTask,name:select task,UID:UserTask_0i3e7wy;[ST] outgoing_null;[AN] type:ServiceTask,name:fetch task information,UID:ServiceTask_1nzx5h2
+[NG] [AN] type:SendTask,name:bulk action start,UID:SendTask_07xtvzr;[ST] outgoing_null;[AN] type:UserTask,name:download pdf,UID:UserTask_141qr3h
+[NG] [AN] type:UserTask,name:download pdf,UID:UserTask_141qr3h;[ST] outgoing_null;[AN] type:ManualTask,name:print send letter,UID:ManualTask_1pj93mp
+[NG] [AN] type:ManualTask,name:print send letter,UID:ManualTask_1pj93mp;[ST] outgoing_null;[AN] type:UserTask,name:confirm send,UID:UserTask_04xbcc0
+[NG] [AN] type:ServiceTask,name:deactivate dossier,UID:ServiceTask_0n4by69;[ST] outgoing_null;[AN] type:EndEvent,name:buld send finish,UID:EndEvent_1xeestd
+[NG] [AN] type:SendTask,name:bulk action complete,UID:SendTask_197sta5;[ST] outgoing_null;[AN] type:ServiceTask,name:deactivate dossier,UID:ServiceTask_0n4by69
+[NG] [AN] type:UserTask,name:confirm send,UID:UserTask_04xbcc0;[ST] outgoing_null;[AN] type:SendTask,name:bulk action complete,UID:SendTask_197sta5

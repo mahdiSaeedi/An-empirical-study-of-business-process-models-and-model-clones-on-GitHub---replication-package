@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:setup process,UID:setupTask
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,containingSubprocess:dockerfile image management,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:generate puppet node file,UID:puppetTask,containingSubprocess:dockerfile image management
+[NG] [AN] type:ServiceTask,name:generate dockerfile,UID:dockerTask,containingSubprocess:dockerfile image management;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1,containingSubprocess:dockerfile image management
+[NG] [AN] type:ServiceTask,name:generate puppet node file,UID:puppetTask,containingSubprocess:dockerfile image management;[ST] outgoing_null;[AN] type:ServiceTask,name:generate dockerfile,UID:dockerTask,containingSubprocess:dockerfile image management
+[NG] [AN] type:SubProcess,name:dockerfile image management,UID:subDockerPuppetPrepare,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:run,UID:r10kTask
+[NG] [AN] type:ServiceTask,name:setup process,UID:setupTask;[ST] outgoing_null;[AN] type:SubProcess,name:dockerfile image management,UID:subDockerPuppetPrepare,triggeredByEvent:false
+[NG] [AN] type:ServiceTask,name:run,UID:r10kTask;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare docker compose file,UID:taskDockerComposeFile
+[NG] [AN] type:ServiceTask,name:prepare docker compose file,UID:taskDockerComposeFile;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd

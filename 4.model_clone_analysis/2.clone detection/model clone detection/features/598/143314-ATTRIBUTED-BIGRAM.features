@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:startrwmo,UID:starteventRWMO,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create type request container process variable,UID:createTypeRequestContainer
+[NG] [AN] type:UserTask,name:conferma ricezione contain unit,UID:usertaskRWMO;[ST] outgoing_null;[AN] type:EndEvent,name:endrwmo,UID:endeventRWMO
+[NG] [AN] type:ServiceTask,name:crea contain unit,UID:servicetaskCreateCU;[ST] outgoing_null;[AN] type:ServiceTask,name:crea wamat object,UID:servicetaskCreateWMO
+[NG] [AN] type:ServiceTask,name:crea wamat object,UID:servicetaskCreateWMO;[ST] outgoing_null;[AN] type:UserTask,name:stampa wamat barcode,UID:usertaskPrintWB
+[NG] [AN] type:UserTask,name:stampa wamat barcode,UID:usertaskPrintWB;[ST] outgoing_null;[AN] type:UserTask,name:conferma ricezione contain unit,UID:usertaskRWMO
+[NG] [AN] type:ExclusiveGateway,name:tipo di richiesta gateway,UID:RequestTypeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Container richiesto o esistente;[AN] type:ServiceTask,name:crea contain unit,UID:servicetaskCreateCU
+[NG] [AN] type:ExclusiveGateway,name:tipo di richiesta gateway,UID:RequestTypeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Container non richiesto;[AN] type:ServiceTask,name:crea wamat object,UID:servicetaskCreateWMO
+[NG] [AN] type:BusinessRuleTask,name:valutare tipo richiesta,UID:evaluateRequestType;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:tipo di richiesta gateway,UID:RequestTypeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:create type request container process variable,UID:createTypeRequestContainer;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:valutare tipo richiesta,UID:evaluateRequestType

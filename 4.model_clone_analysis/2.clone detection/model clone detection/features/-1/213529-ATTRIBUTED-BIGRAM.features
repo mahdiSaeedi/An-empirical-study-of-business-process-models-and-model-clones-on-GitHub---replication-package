@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:build request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:checkout source,UID:Activity_1flchx5
+[NG] [AN] type:Task,name:checkout source,UID:Activity_1flchx5;[ST] outgoing_null;[AN] type:Task,name:scan dependency know vulnerability,UID:Activity_0kejj21
+[NG] [AN] type:Task,name:scan dependency know vulnerability,UID:Activity_0kejj21;[ST] outgoing_null;[AN] type:Task,name:examine code quality,UID:Activity_1qhvohs
+[NG] [AN] type:ExclusiveGateway,name:error,UID:Gateway_04dsuac,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:build project,UID:Activity_03ufkcj
+[NG] [AN] type:ExclusiveGateway,name:error,UID:Gateway_04dsuac,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:collect test result,UID:Task_12pzwen
+[NG] [AN] type:Task,name:build project,UID:Activity_03ufkcj;[ST] outgoing_null;[AN] type:Task,name:perform unit test,UID:Activity_0x21mnf
+[NG] [AN] type:Task,name:perform unit test,UID:Activity_0x21mnf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:test failure coverage reduce,UID:Gateway_16tfmm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:test failure coverage reduce,UID:Gateway_16tfmm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:collect test result,UID:Task_12pzwen
+[NG] [AN] type:ExclusiveGateway,name:test failure coverage reduce,UID:Gateway_16tfmm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:build docker image,UID:Activity_0o1sz0d
+[NG] [AN] type:Task,name:examine code quality,UID:Activity_1qhvohs;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:error,UID:Gateway_04dsuac,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:build docker image,UID:Activity_0o1sz0d;[ST] outgoing_null;[AN] type:Task,name:scan docker image,UID:Task_0kng6vr
+[NG] [AN] type:Task,name:deploy docker image repo,UID:Activity_03lf7l1;[ST] outgoing_null;[AN] type:EndEvent,name:build complete,UID:Event_1twambf
+[NG] [AN] type:Task,name:scan docker image,UID:Task_0kng6vr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:error,UID:ExclusiveGateway_1earsrs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:error,UID:ExclusiveGateway_1earsrs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:deploy docker image repo,UID:Activity_03lf7l1
+[NG] [AN] type:ExclusiveGateway,name:error,UID:ExclusiveGateway_1earsrs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:collect test result,UID:Task_12pzwen
+[NG] [AN] type:Task,name:collect test result,UID:Task_12pzwen;[ST] outgoing_Yes;[AN] type:EndEvent,name:build stop,UID:Event_0yg6h6f

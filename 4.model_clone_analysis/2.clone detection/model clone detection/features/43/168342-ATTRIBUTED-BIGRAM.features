@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:usertaskA
+[NG] [AN] type:UserTask,name:user task,UID:usertaskA;[ST] outgoing_null;[AN] type:Task,name:go,UID:middletask
+[NG] [AN] type:Task,name:go,UID:middletask;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:usertask2
+[NG] [AN] type:UserTask,name:user task,UID:usertask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Never true 2;[AN] type:ExclusiveGateway,name:-,UID:decision2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Never true;[AN] type:Task,name:finish,UID:finishtask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Always true;[AN] type:UserTask,name:user task,UID:usertaskA
+[NG] [AN] type:Task,name:finish,UID:finishtask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Never true 3;[AN] type:UserTask,name:user task,UID:usertaskA
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Never true;[AN] type:Task,name:finish,UID:finishtask

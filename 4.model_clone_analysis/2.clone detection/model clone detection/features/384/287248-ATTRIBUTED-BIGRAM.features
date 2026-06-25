@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare task,UID:decisionPrep,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare task,UID:decisionPrep,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:onboard approval,UID:decideApprovalTask
+[NG] [AN] type:UserTask,name:onboard approval,UID:decideApprovalTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision make,UID:decisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:decision make,UID:decisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:create user,UID:createManagedUser,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:decision make,UID:decisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:deny email,UID:sendDenyNotification,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:create user,UID:createManagedUser,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:read user,UID:serviceTask
+[NG] [AN] type:ServiceTask,name:read user,UID:serviceTask;[ST] outgoing_null;[AN] type:ScriptTask,name:accept email,UID:sendAcceptNotification,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:accept email,UID:sendAcceptNotification,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ScriptTask,name:deny email,UID:sendDenyNotification,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

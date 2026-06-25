@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:initiate workflow,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:system fetch analysis profile form value provide user db,UID:profileService
+[NG] [AN] type:ServiceTask,name:system fetch analysis profile form value provide user db,UID:profileService;[ST] outgoing_null;[AN] type:ServiceTask,name:create bitbucket repository user,UID:repoService
+[NG] [AN] type:ServiceTask,name:create bitbucket repository user,UID:repoService;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:user opt additional programming support,UID:supportDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:user opt additional programming support,UID:supportDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end point,UID:end
+[NG] [AN] type:ExclusiveGateway,name:user opt additional programming support,UID:supportDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:manager receive url request assign dev,UID:emailService
+[NG] [AN] type:UserTask,name:manager assign dev support,UID:managerTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:managerDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:manager receive url request assign dev,UID:emailService;[ST] outgoing_null;[AN] type:UserTask,name:manager assign dev support,UID:managerTask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:managerDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_dev Not assigned;[AN] type:EndEvent,name:end point,UID:end
+[NG] [AN] type:ExclusiveGateway,name:-,UID:managerDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_dev assigned;[AN] type:ServiceTask,name:assign dev,UID:assignDevService
+[NG] [AN] type:ServiceTask,name:assign dev,UID:assignDevService;[ST] outgoing_null;[AN] type:EndEvent,name:end point,UID:end

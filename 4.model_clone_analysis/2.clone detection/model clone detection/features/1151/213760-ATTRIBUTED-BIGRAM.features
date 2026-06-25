@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:first party report,UID:FirstPartyReport
+[NG] [AN] type:UserTask,name:first party report,UID:FirstPartyReport;[ST] outgoing_null;[AN] type:UserTask,name:second party check,UID:SecondPartyCheck
+[NG] [AN] type:UserTask,name:second party check,UID:SecondPartyCheck;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:inspect product,UID:InspectProduct
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:rejection task,UID:RejectionTask
+[NG] [AN] type:UserTask,name:inspect product,UID:InspectProduct;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:rejection task,UID:RejectionTask;[ST] outgoing_null;[AN] type:UserTask,name:reviewtask,UID:ReviewTask
+[NG] [AN] type:UserTask,name:reviewtask,UID:ReviewTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:accept task,UID:AcceptTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:rejection task,UID:RejectionTask2
+[NG] [AN] type:UserTask,name:accept task,UID:AcceptTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:rejection task,UID:RejectionTask2;[ST] outgoing_null;[AN] type:UserTask,name:reviewtask,UID:ReviewTask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:inspect product,UID:InspectProduct
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:reviewtask,UID:ReviewTask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2

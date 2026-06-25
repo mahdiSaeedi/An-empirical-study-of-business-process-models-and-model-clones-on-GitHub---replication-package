@@ -1,0 +1,28 @@
+[NG] [AN] type:StartEvent,name:start,UID:_4,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:call activity,UID:_34
+[NG] [AN] type:Task,name:activity db,UID:_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:make choice,UID:_12,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:make choice,UID:_12,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Choice1;[AN] type:Task,name:choice,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:make choice,UID:_12,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Choice2;[AN] type:Task,name:choice reply db,UID:_16
+[NG] [AN] type:Task,name:choice,UID:_14;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_25
+[NG] [AN] type:Task,name:choice reply db,UID:_16;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_22
+[NG] [AN] type:CallActivity,name:call activity,UID:_34;[ST] outgoing_null;[AN] type:Task,name:activity db,UID:_9
+[NG] [AN] type:CallActivity,name:call activity,UID:_34;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:task,UID:_7;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway join,UID:_29,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:task,UID:_7
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:para exclusive gateway,UID:_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:parallel gateway join,UID:_29,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_11
+[NG] [AN] type:StartEvent,name:start,UID:_38,containingSubprocess:sub-process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:-,UID:_39,containingSubprocess:sub-process
+[NG] [AN] type:Task,name:-,UID:_39,containingSubprocess:sub-process;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:_40,containingSubprocess:sub-process,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:_40,containingSubprocess:sub-process,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:_43,containingSubprocess:sub-process
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:_40,containingSubprocess:sub-process,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:service task,UID:_45,containingSubprocess:sub-process
+[NG] [AN] type:UserTask,name:user task,UID:_43,containingSubprocess:sub-process;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive,UID:_47,containingSubprocess:sub-process,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:service task,UID:_45,containingSubprocess:sub-process;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive,UID:_47,containingSubprocess:sub-process,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:inclusive,UID:_47,containingSubprocess:sub-process,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_50,containingSubprocess:sub-process
+[NG] [AN] type:SubProcess,name:sub-process,UID:_37,boundaryEventName:boundary event,boundaryEventType:erroreventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_55
+[NG] [AN] type:StartEvent,name:start,UID:_53,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:sub-process,UID:_37,boundaryEventName:boundary event,boundaryEventType:erroreventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:BoundaryEvent,name:boundary event,UID:_52,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_56
+[NG] [AN] type:ExclusiveGateway,name:para exclusive gateway,UID:_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:para xor choice,UID:_27
+[NG] [AN] type:ExclusiveGateway,name:para exclusive gateway,UID:_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:para xor choice,UID:_31
+[NG] [AN] type:Task,name:para xor choice,UID:_27;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_59,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:para xor choice,UID:_31;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_59,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_59,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway join,UID:_29,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

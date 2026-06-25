@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:order place,UID:order-placed,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:collect money,UID:collect-money
+[NG] [AN] type:ServiceTask,name:collect money,UID:collect-money;[ST] outgoing_null;[AN] type:ServiceTask,name:fetch item,UID:fetch-items
+[NG] [AN] type:ServiceTask,name:fetch item,UID:fetch-items;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transport insurance,UID:ExclusiveGateway_1nxbuey,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:ship parcel transport insurance,UID:ship-parcel-with-insurance;[ST] outgoing_null;[AN] type:EndEvent,name:order deliver incurance,UID:order-delivered-with-insurance
+[NG] [AN] type:ExclusiveGateway,name:transport insurance,UID:ExclusiveGateway_1nxbuey,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_$.totalPrice > 100;[AN] type:ServiceTask,name:ship parcel transport insurance,UID:ship-parcel-with-insurance
+[NG] [AN] type:ExclusiveGateway,name:transport insurance,UID:ExclusiveGateway_1nxbuey,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:ship parcel,UID:ServiceTask_1agud13
+[NG] [AN] type:ServiceTask,name:ship parcel,UID:ServiceTask_1agud13;[ST] outgoing_null;[AN] type:EndEvent,name:order deliver,UID:order-delivered

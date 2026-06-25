@@ -1,0 +1,21 @@
+[NG] [AN] type:ServiceTask,name:readfile,UID:ACT13052661487396;[ST] outgoing_sf13052667666220;[AN] type:ExclusiveGateway,name:readfile - success,UID:GTW13052778662038,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:readfile,UID:ACT13052661487396;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:readfile,UID:ACT13052661487396;[ST] dataOutputAssociations;[AN] type:DataObject,name:rsdata,UID:rsData,isCollection:false
+[NG] [AN] type:ServiceTask,name:readfile,UID:ACT13052661487396;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:createdata,UID:ACT1305271815956;[ST] outgoing_sf13052731042864;[AN] type:ExclusiveGateway,name:createdata - success,UID:GTW13052781044253,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:createdata,UID:ACT1305271815956;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:createdata,UID:ACT1305271815956;[ST] dataOutputAssociations;[AN] type:DataObject,name:rsdata,UID:rsData,isCollection:false
+[NG] [AN] type:ServiceTask,name:createdata,UID:ACT1305271815956;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:createfile,UID:ACT1305273232512;[ST] outgoing_sf1305277420786;[AN] type:ExclusiveGateway,name:account entry,UID:GTW13425287528456,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:createfile,UID:ACT1305273232512;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:createfile,UID:ACT1305273232512;[ST] dataOutputAssociations;[AN] type:DataObject,name:rsdata,UID:rsData,isCollection:false
+[NG] [AN] type:ServiceTask,name:prefilegeneration,UID:ACT1309632861171;[ST] outgoing_sf13096330521668;[AN] type:ServiceTask,name:readfile,UID:ACT13052661487396
+[NG] [AN] type:ServiceTask,name:posfiletgeneration,UID:ACT13096331019741;[ST] outgoing_sf13096333309336;[AN] type:EndEvent,name:end,UID:EVT13052476162723
+[NG] [AN] type:ServiceTask,name:posfiletgeneration,UID:ACT13096331019741;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:StartEvent,name:start,UID:EVT1305247616273,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:false;[ST] outgoing_sf1305247616282;[AN] type:ServiceTask,name:prefilegeneration,UID:ACT1309632861171
+[NG] [AN] type:ExclusiveGateway,name:readfile - success,UID:GTW13052778662038,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13052780212745;[AN] type:ServiceTask,name:createdata,UID:ACT1305271815956
+[NG] [AN] type:ExclusiveGateway,name:readfile - success,UID:GTW13052778662038,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13052783294817;[AN] type:EndEvent,name:end,UID:EVT13052476162723
+[NG] [AN] type:ExclusiveGateway,name:createdata - success,UID:GTW13052781044253,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13052782586179;[AN] type:ServiceTask,name:createfile,UID:ACT1305273232512
+[NG] [AN] type:ExclusiveGateway,name:createdata - success,UID:GTW13052781044253,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13052784072820;[AN] type:EndEvent,name:end,UID:EVT13052476162723
+[NG] [AN] type:ExclusiveGateway,name:account entry,UID:GTW13425287528456,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13425289928924;[AN] type:ServiceTask,name:posfiletgeneration,UID:ACT13096331019741
+[NG] [AN] type:ExclusiveGateway,name:account entry,UID:GTW13425287528456,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13425296174025;[AN] type:EndEvent,name:end,UID:EVT13052476162723

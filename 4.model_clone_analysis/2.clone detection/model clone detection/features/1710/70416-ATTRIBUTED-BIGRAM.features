@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:startuploadfile,UID:startUploadFile,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:savefile,UID:saveFileTask
+[NG] [AN] type:ServiceTask,name:savefile,UID:saveFileTask;[ST] outgoing_null;[AN] type:ServiceTask,name:generateattribute,UID:generateAttributeService
+[NG] [AN] type:ServiceTask,name:generateattribute,UID:generateAttributeService;[ST] outgoing_null;[AN] type:UserTask,name:judge file suitable gisuser,UID:JudgeTheFilesSuitableOrNot
+[NG] [AN] type:UserTask,name:judge file suitable gisuser,UID:JudgeTheFilesSuitableOrNot;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_15,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_15,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_unpass;[AN] type:ServiceTask,name:unsuitable file,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_15,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_pass;[AN] type:UserTask,name:judge result stuser,UID:JudgeTheResultByST
+[NG] [AN] type:ServiceTask,name:unsuitable file,UID:_18;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:_22
+[NG] [AN] type:UserTask,name:judge result stuser,UID:JudgeTheResultByST;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:_22

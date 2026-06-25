@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:START,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:process start,UID:FIRST_TASK
+[NG] [AN] type:SendTask,name:call payment service,UID:CALL_SERVICE;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:JOIN,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:process start,UID:FIRST_TASK;[ST] outgoing_Need payment?;[AN] type:InclusiveGateway,name:-,UID:FORK,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:process start,UID:FIRST_TASK;[ST] outgoing_null;[AN] type:ServiceTask,name:gift,UID:GIFT
+[NG] [AN] type:ReceiveTask,name:wait callback,UID:CALLBACK_01,instantiate:false;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:JOIN,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:process end,UID:PROCESS_END;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1qwklci
+[NG] [AN] type:ServiceTask,name:gift,UID:GIFT;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait,UID:TIMER,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:wait,UID:TIMER,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:process end,UID:PROCESS_END
+[NG] [AN] type:InclusiveGateway,name:-,UID:JOIN,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait,UID:TIMER,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:InclusiveGateway,name:-,UID:FORK,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:call payment service,UID:CALL_SERVICE
+[NG] [AN] type:InclusiveGateway,name:-,UID:FORK,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait callback,UID:CALLBACK_01,instantiate:false

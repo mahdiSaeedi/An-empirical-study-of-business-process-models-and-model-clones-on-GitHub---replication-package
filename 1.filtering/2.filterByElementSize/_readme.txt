@@ -1,0 +1,3 @@
+-run filterByElementSize.ipynb to filter models by element size
+-removedModels.txt includes models which are filtered out
+-resultModels.txt includes models that are left after the filtering

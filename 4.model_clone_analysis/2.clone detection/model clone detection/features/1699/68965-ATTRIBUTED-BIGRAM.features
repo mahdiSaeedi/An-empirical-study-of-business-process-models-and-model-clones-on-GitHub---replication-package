@@ -1,0 +1,27 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:retrieve selection rule,UID:_9
+[NG] [AN] type:InclusiveGateway,name:splitter,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_has Photos route;[AN] type:Task,name:google photo adapter -lsb- retrieve -rsb-,UID:_5
+[NG] [AN] type:InclusiveGateway,name:splitter,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_has Docs route;[AN] type:Task,name:google doc adapter -lsb- retrieve -rsb-,UID:_6
+[NG] [AN] type:InclusiveGateway,name:splitter,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_has Amazon S3 route;[AN] type:Task,name:amazon retrieve process,UID:_13
+[NG] [AN] type:InclusiveGateway,name:splitter,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_has Dropbox route;[AN] type:Task,name:dropbox adapter -lsb- retrieve -rsb-,UID:_14
+[NG] [AN] type:InclusiveGateway,name:splitter,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_no Route;[AN] type:EndEvent,name:end,UID:_15,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:google photo adapter -lsb- retrieve -rsb-,UID:_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:merger,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:google photo adapter -lsb- retrieve -rsb-,UID:_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:google doc adapter -lsb- retrieve -rsb-,UID:_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:merger,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:google doc adapter -lsb- retrieve -rsb-,UID:_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:retrieve selection rule,UID:_9;[ST] outgoing_null;[AN] type:InclusiveGateway,name:splitter,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5
+[NG] [AN] type:Task,name:retrieve selection rule,UID:_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:retrieve selection rule,UID:_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:aggregator,UID:_10;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_27,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:aggregator,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:aggregator,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:aggregator,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:aggregator,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:merger,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:type enforcer -lsb- operationstatus -rsb-,UID:_16
+[NG] [AN] type:Task,name:amazon retrieve process,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:merger,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:amazon retrieve process,UID:_13;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:dropbox adapter -lsb- retrieve -rsb-,UID:_14;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:merger,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:dropbox adapter -lsb- retrieve -rsb-,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:type enforcer -lsb- operationstatus -rsb-,UID:_16;[ST] outgoing_null;[AN] type:Task,name:aggregator,UID:_10
+[NG] [AN] type:Task,name:type enforcer -lsb- operationstatus -rsb-,UID:_16;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:finalize signal,UID:_20,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_27,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_27,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_25,eventDefinition:terminateeventdefinitionimpl

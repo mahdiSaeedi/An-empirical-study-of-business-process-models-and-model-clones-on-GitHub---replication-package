@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:first validator,UID:validator1
+[NG] [AN] type:UserTask,name:first validator,UID:validator1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:second validator,UID:validator2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:first approval reject call rejection service,UID:rejection1
+[NG] [AN] type:ServiceTask,name:first approval reject call rejection service,UID:rejection1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent
+[NG] [AN] type:UserTask,name:second validator,UID:validator2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:task approve call approve service,UID:approve
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:second approval reject call rejection service,UID:rejection2
+[NG] [AN] type:ServiceTask,name:second approval reject call rejection service,UID:rejection2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent
+[NG] [AN] type:ServiceTask,name:task approve call approve service,UID:approve;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent

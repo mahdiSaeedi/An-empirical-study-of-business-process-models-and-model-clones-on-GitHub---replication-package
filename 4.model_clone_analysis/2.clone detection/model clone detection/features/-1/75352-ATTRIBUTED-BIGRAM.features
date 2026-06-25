@@ -1,0 +1,27 @@
+[NG] [AN] type:Task,name:run tool mypy,UID:_7;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:_23,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:ensure tooling version-manager,UID:_9;[ST] outgoing_null;[AN] type:Task,name:run tool version-manager,UID:_43
+[NG] [AN] type:Task,name:read parameter,UID:_16;[ST] outgoing_null;[AN] type:Task,name:run tool version-manager,UID:_43
+[NG] [AN] type:Task,name:read parameter,UID:_16;[ST] outgoing_null;[AN] type:Task,name:ensure tooling mypy,UID:_67
+[NG] [AN] type:Task,name:gb,UID:_26;[ST] outgoing_null;[AN] type:ComplexGateway,name:release version,UID:_24,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:checkout code,UID:_4;[ST] outgoing_null;[AN] type:Task,name:run tool mypy,UID:_7
+[NG] [AN] type:Task,name:checkout code,UID:_4;[ST] outgoing_null;[AN] type:SubProcess,name:test gb -lrb- -lcb- loopitem -rcb- -rrb-,UID:_12,triggeredByEvent:false
+[NG] [AN] type:Task,name:pypi publish pypitest,UID:_32;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_28
+[NG] [AN] type:Task,name:pypi publish pypitest,UID:_32;[ST] outgoing_null;[AN] type:Task,name:pypi publish pypi,UID:_33
+[NG] [AN] type:Task,name:pypi publish pypi,UID:_33;[ST] outgoing_null;[AN] type:Task,name:wait pypi availability,UID:_3
+[NG] [AN] type:Task,name:run tool version-manager,UID:_43;[ST] outgoing_null;[AN] type:Task,name:checkout code,UID:_4
+[NG] [AN] type:InclusiveGateway,name:-,UID:_23,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:gb,UID:_26
+[NG] [AN] type:InclusiveGateway,name:-,UID:_23,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:test gb integration -lrb- -lcb- loopitem -rcb- -rrb-,UID:_49,triggeredByEvent:false
+[NG] [AN] type:ComplexGateway,name:release version,UID:_24,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_28
+[NG] [AN] type:ComplexGateway,name:release version,UID:_24,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:pypi publish pypitest,UID:_32
+[NG] [AN] type:ScriptTask,name:define test feature matrix,UID:_54,scriptFormat:python;[ST] outgoing_null;[AN] type:Task,name:run tool version-manager,UID:_43
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:read parameter,UID:_16
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:define test feature matrix,UID:_54,scriptFormat:python
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:ensure tooling version-manager,UID:_9
+[NG] [AN] type:ScriptTask,name:set process model variable,UID:_52,containingSubprocess:test gb integration -lrb- -lcb- loopitem -rcb- -rrb-,scriptFormat:python;[ST] outgoing_null;[AN] type:Task,name:gb integration test -lcb- parallelprocessing -rcb-,UID:_40,containingSubprocess:test gb integration -lrb- -lcb- loopitem -rcb- -rrb-
+[NG] [AN] type:SubProcess,name:test gb integration -lrb- -lcb- loopitem -rcb- -rrb-,UID:_49,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ComplexGateway,name:release version,UID:_24,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:set process model variable,UID:_50,containingSubprocess:test gb -lrb- -lcb- loopitem -rcb- -rrb-,scriptFormat:python;[ST] outgoing_null;[AN] type:Task,name:gb test -lcb- parallelprocessing -rcb-,UID:_13,containingSubprocess:test gb -lrb- -lcb- loopitem -rcb- -rrb-
+[NG] [AN] type:SubProcess,name:test gb -lrb- -lcb- loopitem -rcb- -rrb-,UID:_12,triggeredByEvent:false;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:_23,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:publish docker image,UID:_60;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_28
+[NG] [AN] type:Task,name:build docker image,UID:_58;[ST] outgoing_null;[AN] type:Task,name:publish docker image,UID:_60
+[NG] [AN] type:Task,name:wait pypi availability,UID:_3;[ST] outgoing_null;[AN] type:Task,name:build docker image,UID:_58
+[NG] [AN] type:Task,name:ensure tooling mypy,UID:_67;[ST] outgoing_null;[AN] type:Task,name:run tool mypy,UID:_7

@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:call sniro,UID:callSniro
+[NG] [AN] type:StartEvent,name:-,UID:catchBpmnError,containingSubprocess:error handle subprocess,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:process error,UID:processBpmnError,containingSubprocess:error handle subprocess,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:process error,UID:processBpmnError,containingSubprocess:error handle subprocess,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endBpmnError,containingSubprocess:error handle subprocess,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:process error,UID:processJavaException,containingSubprocess:null,scriptFormat:groovy;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:endJavaException,containingSubprocess:null,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:-,UID:catchJavaException,containingSubprocess:null,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:process error,UID:processJavaException,containingSubprocess:null,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:receive async callback,UID:callReceiveAsync;[ST] outgoing_null;[AN] type:ServiceTask,name:process solution,UID:processSolution
+[NG] [AN] type:CallActivity,name:receive async callback,UID:callReceiveAsync;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:call sniro,UID:callSniro;[ST] outgoing_null;[AN] type:CallActivity,name:receive async callback,UID:callReceiveAsync
+[NG] [AN] type:ServiceTask,name:process solution,UID:processSolution;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end,eventDefinition:terminateeventdefinitionimpl

@@ -1,0 +1,43 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Update Entity;[AN] type:Task,name:latest approve,UID:_36
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Create New;[AN] type:ExclusiveGateway,name:gateway,UID:_37,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:trigger eternal workflow,UID:_9
+[NG] [AN] type:ScriptTask,name:prepare variable,UID:_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ScriptTask,name:log error,UID:_38,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_13,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:latest approve,UID:_36;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_37,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_37,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_31,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Eternal;[AN] type:Task,name:read entity,UID:_44
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Ignore Update;[AN] type:EndEvent,name:end,UID:_16,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Delete;[AN] type:Task,name:read delete entity,UID:_50
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_EPG;[AN] type:Task,name:read epg entity,UID:_jbpm-unique-3
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_42,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:set master,UID:_40,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:last version,UID:_43;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_42,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:trigger eternal workflow,UID:_9;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_10,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:trigger eternal workflow,UID:_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set master,UID:_40,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_11,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:log error,UID:_38,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Current Version;[AN] type:ExclusiveGateway,name:gateway,UID:_42,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Last Version;[AN] type:Task,name:last version,UID:_43
+[NG] [AN] type:Task,name:signal eternal workflow,UID:_47;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_46,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:read entity,UID:_44;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:purge,UID:_45;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_48,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:purge,UID:_45;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_45;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_45;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_45;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_45;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_45;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare variable,UID:_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_11,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:Task,name:read delete entity,UID:_50;[ST] outgoing_null;[AN] type:Task,name:purge,UID:_45
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_48,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Eternal;[AN] type:Task,name:signal eternal workflow,UID:_47
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_48,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Eternal;[AN] type:EndEvent,name:end,UID:_49,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:pend approval,UID:_29;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:pend approval,UID:_29;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_31,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No QA;[AN] type:ExclusiveGateway,name:gateway,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_31,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_QA;[AN] type:Task,name:pend approval,UID:_29
+[NG] [AN] type:Task,name:read epg entity,UID:_jbpm-unique-3;[ST] outgoing_null;[AN] type:Task,name:publish,UID:_jbpm-unique-5
+[NG] [AN] type:Task,name:publish,UID:_jbpm-unique-5;[ST] outgoing_null;[AN] type:Task,name:mark publish,UID:_jbpm-unique-7
+[NG] [AN] type:Task,name:publish,UID:_jbpm-unique-5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:mark publish,UID:_jbpm-unique-7;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_jbpm-unique-6,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:mark publish,UID:_jbpm-unique-7;[ST] dataInputAssociations;[AN] type:Property,name:-

@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:votestartevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:create list user,UID:listVotersscripttask2,scriptFormat:groovy
+[NG] [AN] type:StartEvent,name:start,UID:votingstartevent2,containingSubprocess:vote,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:set comment variable,UID:setCommentscripttask1,containingSubprocess:vote,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:set comment variable,UID:setCommentscripttask1,containingSubprocess:vote,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:approvereject access request,UID:voteusertask1,containingSubprocess:vote
+[NG] [AN] type:UserTask,name:approvereject access request,UID:voteusertask1,containingSubprocess:vote;[ST] outgoing_null;[AN] type:ScriptTask,name:store comment,UID:storeCommentscripttask5,containingSubprocess:vote,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:store comment,UID:storeCommentscripttask5,containingSubprocess:vote,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:voteendevent3,containingSubprocess:vote
+[NG] [AN] type:SubProcess,name:vote,UID:votingsubprocess1,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ScriptTask,name:count vote,UID:countingVotesscripttask6,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:create list user,UID:listVotersscripttask2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:SubProcess,name:vote,UID:votingsubprocess1,triggeredByEvent:false
+[NG] [AN] type:ScriptTask,name:count vote,UID:countingVotesscripttask6,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:votingendevent4

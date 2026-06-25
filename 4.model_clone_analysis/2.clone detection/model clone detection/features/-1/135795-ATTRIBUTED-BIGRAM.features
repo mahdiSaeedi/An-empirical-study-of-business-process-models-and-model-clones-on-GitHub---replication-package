@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:uytkownik chce zobaczy widok startowy,UID:StartEvent_15nize8,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0b3y9kx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0b3y9kx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:poaczenie si google map api pobranie mapy,UID:Task_1ot7lmc
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0b3y9kx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:pobranie znacznikw znajomych,UID:Task_0jkcorz
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0b3y9kx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:pobranie znacznikw proponowanych miejsc spotka,UID:Task_1moa767
+[NG] [AN] type:Task,name:wywietl map,UID:Task_0algmtm;[ST] outgoing_null;[AN] type:Task,name:dodaj znacznik na map,UID:Task_1ipdsmy
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_14yaz69,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:dodaj znacznik na map,UID:Task_1ipdsmy
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_09t0nnk,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:dodaj znacznik na map,UID:Task_1ipdsmy
+[NG] [AN] type:Task,name:dodaj znacznik na map,UID:Task_1ipdsmy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_12309xb
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1l7k6ha,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:wywietl map,UID:Task_0algmtm
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0p627z2,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_12309xb
+[NG] [AN] type:StartEvent,name:google key,UID:StartEvent_0kv83up,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:autoryzacja,UID:Task_0l6ba9h
+[NG] [AN] type:Task,name:autoryzacja,UID:Task_0l6ba9h;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:oprawne,UID:ExclusiveGateway_1l1q7zh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:oprawne,UID:ExclusiveGateway_1l1q7zh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_tak;[AN] type:Task,name:pobierz dane mapy,UID:Task_00wbogr
+[NG] [AN] type:ExclusiveGateway,name:oprawne,UID:ExclusiveGateway_1l1q7zh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_nie;[AN] type:Task,name:error message,UID:Task_130uulz

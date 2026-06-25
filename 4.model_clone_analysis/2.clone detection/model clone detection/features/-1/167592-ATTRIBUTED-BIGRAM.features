@@ -1,0 +1,37 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare publication,UID:servicetask1
+[NG] [AN] type:StartEvent,name:start,UID:startevent4,containingSubprocess:review process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:notify reviewer,UID:servicetaskR1,containingSubprocess:review process
+[NG] [AN] type:ServiceTask,name:notify reviewer,UID:servicetaskR1,containingSubprocess:review process;[ST] outgoing_null;[AN] type:UserTask,name:review,UID:usertask2,containingSubprocess:review process,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:review,UID:usertask2,containingSubprocess:review process,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:collect,UID:servicetaskR2,containingSubprocess:review process
+[NG] [AN] type:ServiceTask,name:notify publisher,UID:servicetaskR3,containingSubprocess:review process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,containingSubprocess:review process
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer2,containingSubprocess:review process,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:remind reviewer,UID:servicetaskR11,containingSubprocess:review process
+[NG] [AN] type:ServiceTask,name:collect,UID:servicetaskR2,containingSubprocess:review process;[ST] outgoing_null;[AN] type:ServiceTask,name:notify publisher,UID:servicetaskR3,containingSubprocess:review process
+[NG] [AN] type:BoundaryEvent,name:signal,UID:boundarysignal2,containingSubprocess:review process,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,containingSubprocess:review process
+[NG] [AN] type:ServiceTask,name:lock,UID:servicetask3;[ST] outgoing_null;[AN] type:ServiceTask,name:notify moderator,UID:servicetask4
+[NG] [AN] type:ServiceTask,name:unlock,UID:servicetask51;[ST] outgoing_null;[AN] type:ServiceTask,name:notify initier,UID:servicetask52
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:review process,UID:review,triggeredByEvent:false
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:notify publisher,UID:servicetask7
+[NG] [AN] type:ExclusiveGateway,name:super user,UID:isSuperUser,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_non;[AN] type:ServiceTask,name:lock,UID:servicetask3
+[NG] [AN] type:ExclusiveGateway,name:super user,UID:isSuperUser,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_oui;[AN] type:ServiceTask,name:grade,UID:servicetask21
+[NG] [AN] type:ServiceTask,name:notify moderator,UID:servicetask4;[ST] outgoing_null;[AN] type:ServiceTask,name:update status,UID:servicetask5
+[NG] [AN] type:ServiceTask,name:update status,UID:servicetask5;[ST] outgoing_null;[AN] type:UserTask,name:moderate,UID:usertask1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:moderate,UID:usertask1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_refused;[AN] type:ServiceTask,name:unlock,UID:servicetask51
+[NG] [AN] type:UserTask,name:moderate,UID:usertask1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_accepted;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:remind moderator,UID:servicetask50
+[NG] [AN] type:ServiceTask,name:notify initier,UID:servicetask52;[ST] outgoing_null;[AN] type:ServiceTask,name:update status,UID:servicetask53
+[NG] [AN] type:ServiceTask,name:update status,UID:servicetask53;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:notify publisher,UID:servicetask7;[ST] outgoing_null;[AN] type:UserTask,name:publish,UID:usertask3,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:publish,UID:usertask3,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_accepted;[AN] type:IntermediateThrowEvent,name:signalthrowevent,UID:signalintermediatethrowevent1,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:UserTask,name:publish,UID:usertask3,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_refused;[AN] type:IntermediateThrowEvent,name:signalthrowevent,UID:signalintermediatethrowevent2,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:signalthrowevent,UID:signalintermediatethrowevent1,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:unlock,UID:servicetask9
+[NG] [AN] type:ServiceTask,name:grade,UID:servicetask21;[ST] outgoing_null;[AN] type:ServiceTask,name:tag,UID:servicetask10
+[NG] [AN] type:ServiceTask,name:unlock,UID:servicetask9;[ST] outgoing_null;[AN] type:ServiceTask,name:grade,UID:servicetask55
+[NG] [AN] type:ServiceTask,name:tag,UID:servicetask10;[ST] outgoing_null;[AN] type:ServiceTask,name:publish,UID:servicetask11
+[NG] [AN] type:ServiceTask,name:publish,UID:servicetask11;[ST] outgoing_null;[AN] type:ServiceTask,name:generate handle,UID:servicetask12
+[NG] [AN] type:ServiceTask,name:generate handle,UID:servicetask12;[ST] outgoing_null;[AN] type:ServiceTask,name:notify initier,UID:servicetask13
+[NG] [AN] type:ServiceTask,name:notify initier,UID:servicetask13;[ST] outgoing_null;[AN] type:ServiceTask,name:update status,UID:servicetask14
+[NG] [AN] type:ServiceTask,name:update status,UID:servicetask14;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:prepare publication,UID:servicetask1;[ST] outgoing_null;[AN] type:ServiceTask,name:notify initier,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:notify initier,UID:servicetask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:super user,UID:isSuperUser,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer3,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:remind publisher,UID:servicetask54
+[NG] [AN] type:ServiceTask,name:grade,UID:servicetask55;[ST] outgoing_null;[AN] type:ServiceTask,name:tag,UID:servicetask10
+[NG] [AN] type:IntermediateThrowEvent,name:signalthrowevent,UID:signalintermediatethrowevent2,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:unlock,UID:servicetask51

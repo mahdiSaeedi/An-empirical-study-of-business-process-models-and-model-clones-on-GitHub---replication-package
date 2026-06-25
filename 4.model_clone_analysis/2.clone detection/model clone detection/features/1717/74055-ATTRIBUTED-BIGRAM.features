@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:save draft,UID:save-draft
+[NG] [AN] type:ServiceTask,name:save draft,UID:save-draft;[ST] outgoing_null;[AN] type:UserTask,name:review content item,UID:review-content-item
+[NG] [AN] type:UserTask,name:review content item,UID:review-content-item;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:approved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:review content item second,UID:review-content-item-second;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:approved2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:approved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:save draft,UID:save-draft
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:approved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:review content item second,UID:review-content-item-second
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:approved2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:publish content item,UID:publish-content-item
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:approved2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:save draft,UID:save-draft
+[NG] [AN] type:ServiceTask,name:publish content item,UID:publish-content-item;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0vf671e

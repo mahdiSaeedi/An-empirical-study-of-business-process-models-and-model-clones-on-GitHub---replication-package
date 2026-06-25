@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:build request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:checkout source,UID:Activity_1flchx5
+[NG] [AN] type:Task,name:checkout source,UID:Activity_1flchx5;[ST] outgoing_null;[AN] type:Task,name:reset database,UID:Task_0nsgwg1
+[NG] [AN] type:ExclusiveGateway,name:error,UID:Gateway_04dsuac,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:build project,UID:Activity_03ufkcj
+[NG] [AN] type:ExclusiveGateway,name:error,UID:Gateway_04dsuac,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:collect test result,UID:Task_12pzwen
+[NG] [AN] type:Task,name:build project,UID:Activity_03ufkcj;[ST] outgoing_null;[AN] type:Task,name:perform unit test,UID:Activity_0x21mnf
+[NG] [AN] type:Task,name:perform unit test,UID:Activity_0x21mnf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:test failure coverage reduce,UID:Gateway_16tfmm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:test failure coverage reduce,UID:Gateway_16tfmm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:collect test result,UID:Task_12pzwen
+[NG] [AN] type:ExclusiveGateway,name:test failure coverage reduce,UID:Gateway_16tfmm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:examine code quality -lrb- disabled -rrb-,UID:Activity_1qhvohs
+[NG] [AN] type:Task,name:examine code quality -lrb- disabled -rrb-,UID:Activity_1qhvohs;[ST] outgoing_null;[AN] type:Task,name:generate test datum,UID:Task_1uwi1kh
+[NG] [AN] type:Task,name:collect test result,UID:Task_12pzwen;[ST] outgoing_Yes;[AN] type:EndEvent,name:build stop,UID:Event_0yg6h6f
+[NG] [AN] type:Task,name:reset database,UID:Task_0nsgwg1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:error,UID:Gateway_04dsuac,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:generate test datum,UID:Task_1uwi1kh;[ST] outgoing_null;[AN] type:EndEvent,name:build complete,UID:Event_1twambf

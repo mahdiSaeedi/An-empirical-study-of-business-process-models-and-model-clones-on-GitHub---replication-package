@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:start,UID:obj.21100,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:fill use resource -lrb- uor -rrb-,UID:obj.21160
+[NG] [AN] type:ServiceTask,name:calculate direct cost,UID:obj.21103;[ST] outgoing_;[AN] type:ServiceTask,name:fill direct cost model,UID:obj.21106
+[NG] [AN] type:ServiceTask,name:fill direct cost model,UID:obj.21106;[ST] outgoing_;[AN] type:ServiceTask,name:calculate indirect cost,UID:obj.21115
+[NG] [AN] type:ServiceTask,name:fill direct cost model,UID:obj.21106;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:form -lsb- empty -rsb-,UID:obj.21109
+[NG] [AN] type:ServiceTask,name:fill direct cost model,UID:obj.21106;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:budget summary,UID:obj.21154
+[NG] [AN] type:ServiceTask,name:fill direct cost model,UID:obj.21106;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:form -lsb- direct cost -rsb-,UID:obj.21166
+[NG] [AN] type:ServiceTask,name:calculate indirect cost,UID:obj.21115;[ST] outgoing_;[AN] type:ServiceTask,name:fill indirect cost model,UID:obj.21118
+[NG] [AN] type:ServiceTask,name:calculate indirect cost,UID:obj.21115;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:form -lsb- direct cost fill -rsb-,UID:obj.21112
+[NG] [AN] type:ServiceTask,name:fill indirect cost model,UID:obj.21118;[ST] outgoing_;[AN] type:ServiceTask,name:calculate total cost,UID:obj.21121
+[NG] [AN] type:ServiceTask,name:fill indirect cost model,UID:obj.21118;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:form -lsb- direct cost fill -rsb-,UID:obj.21112
+[NG] [AN] type:ServiceTask,name:fill indirect cost model,UID:obj.21118;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:form -lsb- fill -rsb-,UID:obj.21124
+[NG] [AN] type:ServiceTask,name:calculate total cost,UID:obj.21121;[ST] outgoing_;[AN] type:UserTask,name:set request contribution,UID:obj.21127
+[NG] [AN] type:ServiceTask,name:calculate total cost,UID:obj.21121;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:form -lsb- fill -rsb-,UID:obj.21169
+[NG] [AN] type:UserTask,name:set request contribution,UID:obj.21127;[ST] outgoing_;[AN] type:UserTask,name:include activity doc,UID:obj.21151
+[NG] [AN] type:ExclusiveGateway,name:budget higher,UID:obj.21130,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:exclusive,UID:obj.21133,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:budget higher,UID:obj.21130,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ManualTask,name:scan certificate financial statement,UID:obj.21142
+[NG] [AN] type:ExclusiveGateway,name:exclusive,UID:obj.21133,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:obj.21148
+[NG] [AN] type:UserTask,name:provide certificate financial statement,UID:obj.21136;[ST] outgoing_;[AN] type:ExclusiveGateway,name:exclusive,UID:obj.21133,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:provide certificate financial statement,UID:obj.21136;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:certificate financial statement,UID:obj.21145
+[NG] [AN] type:ManualTask,name:scan certificate financial statement,UID:obj.21142;[ST] outgoing_;[AN] type:UserTask,name:provide certificate financial statement,UID:obj.21136
+[NG] [AN] type:ManualTask,name:scan certificate financial statement,UID:obj.21142;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:certificate financial statement,UID:obj.21139
+[NG] [AN] type:ManualTask,name:scan certificate financial statement,UID:obj.21142;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:certificate financial statement,UID:obj.21172
+[NG] [AN] type:UserTask,name:include activity doc,UID:obj.21151;[ST] outgoing_;[AN] type:ExclusiveGateway,name:budget higher,UID:obj.21130,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:include activity doc,UID:obj.21151;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:activity doc,UID:obj.21157
+[NG] [AN] type:UserTask,name:fill use resource -lrb- uor -rrb-,UID:obj.21160;[ST] outgoing_;[AN] type:ServiceTask,name:calculate direct cost,UID:obj.21103
+[NG] [AN] type:UserTask,name:fill use resource -lrb- uor -rrb-,UID:obj.21160;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:timesheet,UID:obj.21163

@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:validate,UID:_2
+[NG] [AN] type:BusinessRuleTask,name:validate,UID:_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:failure,UID:_4,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:email,UID:_5
+[NG] [AN] type:Task,name:email,UID:_5;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_6
+[NG] [AN] type:ScriptTask,name:log,UID:_7,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_8,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_invalid;[AN] type:Task,name:email,UID:_10
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_valid;[AN] type:AdHocSubProcess,name:ad-hoc sub-process,UID:_14,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:Task,name:email,UID:_10;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_11,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:timer,UID:_12,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:escalation,UID:_13
+[NG] [AN] type:UserTask,name:escalation,UID:_13;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_15
+[NG] [AN] type:UserTask,name:investigate,UID:_14-2,containingSubprocess:ad-hoc sub-process;[ST] outgoing_null;[AN] type:UserTask,name:approve,UID:_14-4,containingSubprocess:ad-hoc sub-process
+[NG] [AN] type:AdHocSubProcess,name:ad-hoc sub-process,UID:_14,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ScriptTask,name:log,UID:_7,scriptFormat:null

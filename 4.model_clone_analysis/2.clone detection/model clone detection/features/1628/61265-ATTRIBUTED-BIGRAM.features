@@ -1,0 +1,19 @@
+[NG] [AN] type:Task,name:retrieve file,UID:Activity_14f5yrx;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1u68sx7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1u68sx7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:acceptable fill,UID:Activity_1xw2qqo
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1u68sx7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:compliant description,UID:Activity_1ohkzsq
+[NG] [AN] type:Task,name:acceptable fill,UID:Activity_1xw2qqo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0yf6cqj,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0yf6cqj,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:need set hearing date,UID:Activity_0tqol2f
+[NG] [AN] type:Task,name:compliant description,UID:Activity_1ohkzsq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0yf6cqj,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:need set hearing date,UID:Activity_0tqol2f;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_085o00p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:need set hearing date,UID:Activity_0tqol2f;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:hearing date,UID:DataObjectReference_0j7tsiq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_085o00p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_paid?;[AN] type:Task,name:cahier allocate hearing date,UID:Activity_0llh90v
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_085o00p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not paid?;[AN] type:Task,name:fee notice,UID:Activity_1t0gph2
+[NG] [AN] type:Task,name:cahier allocate hearing date,UID:Activity_0llh90v;[ST] outgoing_null;[AN] type:EndEvent,name:event end,UID:Event_1uz4scf
+[NG] [AN] type:Task,name:cahier allocate hearing date,UID:Activity_0llh90v;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:casher db,UID:DataStoreReference_18z37hr
+[NG] [AN] type:Task,name:fee notice,UID:Activity_1t0gph2;[ST] outgoing_null;[AN] type:Task,name:wait owner pay fee,UID:Activity_1b399rl
+[NG] [AN] type:Task,name:fee notice,UID:Activity_1t0gph2;[ST] outgoing_null;[AN] type:EndEvent,name:fee information,UID:Event_1dzkd3j,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:wait owner pay fee,UID:Activity_1b399rl;[ST] outgoing_null;[AN] type:Task,name:owner pay fee,UID:Activity_1mf0qzd
+[NG] [AN] type:Task,name:owner pay fee,UID:Activity_1mf0qzd;[ST] outgoing_null;[AN] type:EndEvent,name:event end,UID:Event_06za8ce
+[NG] [AN] type:Task,name:owner pay fee,UID:Activity_1mf0qzd;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:casher db,UID:DataStoreReference_18z37hr
+[NG] [AN] type:Task,name:owner pay fee,UID:Activity_1mf0qzd;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:cashier db,UID:DataStoreReference_00hbqde
+[NG] [AN] type:StartEvent,name:receive request start event,UID:Event_15xujul,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:retrieve file,UID:Activity_14f5yrx

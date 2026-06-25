@@ -1,0 +1,9 @@
+[NG] [AN] type:Task,name:enter cb,UID:task_1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:one week prior start,UID:timerIntermediateEvent_6,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:assign new course,UID:task_2;[ST] outgoing_null;[AN] type:Task,name:rebook cb,UID:task_4
+[NG] [AN] type:Task,name:receive course less,UID:task_3;[ST] outgoing_null;[AN] type:Task,name:enter cb,UID:task_1
+[NG] [AN] type:Task,name:rebook cb,UID:task_4;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent_0
+[NG] [AN] type:StartEvent,name:receive first course description,UID:messageStartEvent_10,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:receive course less,UID:task_3
+[NG] [AN] type:IntermediateCatchEvent,name:one week prior start,UID:timerIntermediateEvent_6,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:send list student,UID:task_5
+[NG] [AN] type:Task,name:choose student,UID:Activity_1hi5jts;[ST] outgoing_null;[AN] type:EndEvent,name:send lose,UID:messageIntermediateThrowEvent_7,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:send description,UID:messageIntermediateCatchEvent_15,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receive student list,UID:timerIntermediateEvent_12,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:receive student list,UID:timerIntermediateEvent_12,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_too many students;[AN] type:Task,name:choose student,UID:Activity_1hi5jts

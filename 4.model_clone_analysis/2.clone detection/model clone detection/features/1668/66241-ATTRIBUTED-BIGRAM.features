@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:september year,UID:_6-84,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:send nomination form,UID:_6-97
+[NG] [AN] type:Task,name:send nomination form,UID:_6-97;[ST] outgoing_;[AN] type:Task,name:collect complete form,UID:_6-346
+[NG] [AN] type:Task,name:send nomination form,UID:_6-97;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:nominator,UID:_6-1235
+[NG] [AN] type:Task,name:collect complete form,UID:_6-346;[ST] outgoing_;[AN] type:Task,name:screen select preliminary candidate,UID:_6-429
+[NG] [AN] type:Task,name:collect complete form,UID:_6-346;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:complete nomination form,UID:_6-53
+[NG] [AN] type:Task,name:screen select preliminary candidate,UID:_6-429;[ST] outgoing_;[AN] type:Task,name:determine need expert assistance,UID:_6-1102
+[NG] [AN] type:Task,name:screen select preliminary candidate,UID:_6-429;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:complete nomination form,UID:_6-53
+[NG] [AN] type:Task,name:screen select preliminary candidate,UID:_6-429;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:preliminary candidate,UID:_6-399
+[NG] [AN] type:Task,name:send list select preliminary candidate,UID:_6-495;[ST] outgoing_;[AN] type:Task,name:collect candidate work assessment report,UID:_6-695
+[NG] [AN] type:Task,name:send list select preliminary candidate,UID:_6-495;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:preliminary candidate,UID:_6-399
+[NG] [AN] type:Task,name:collect candidate work assessment report,UID:_6-695;[ST] outgoing_;[AN] type:Task,name:select final candidate work,UID:_6-1244
+[NG] [AN] type:Task,name:collect candidate work assessment report,UID:_6-695;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:candidate assessment,UID:_6-486
+[NG] [AN] type:ExclusiveGateway,name:expert assistance require,UID:_6-675,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:send list select preliminary candidate,UID:_6-495
+[NG] [AN] type:ExclusiveGateway,name:expert assistance require,UID:_6-675,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:write recommendation report,UID:_6-176
+[NG] [AN] type:Task,name:determine need expert assistance,UID:_6-1102;[ST] outgoing_;[AN] type:ExclusiveGateway,name:expert assistance require,UID:_6-675,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:write recommendation report,UID:_6-176;[ST] outgoing_;[AN] type:Task,name:submit report recommendation,UID:_6-669
+[NG] [AN] type:Task,name:write recommendation report,UID:_6-176;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:report recommendation,UID:_6-337
+[NG] [AN] type:Task,name:submit report recommendation,UID:_6-669;[ST] outgoing_;[AN] type:Task,name:hold nobel prize award ceremony,UID:_6-414
+[NG] [AN] type:Task,name:submit report recommendation,UID:_6-669;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:report recommendation,UID:_6-337
+[NG] [AN] type:Task,name:hold nobel prize award ceremony,UID:_6-414;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:_6-801
+[NG] [AN] type:Task,name:select final candidate work,UID:_6-1244;[ST] outgoing_;[AN] type:Task,name:write recommendation report,UID:_6-176
+[NG] [AN] type:Task,name:select final candidate work,UID:_6-1244;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:candidate assessment,UID:_6-486

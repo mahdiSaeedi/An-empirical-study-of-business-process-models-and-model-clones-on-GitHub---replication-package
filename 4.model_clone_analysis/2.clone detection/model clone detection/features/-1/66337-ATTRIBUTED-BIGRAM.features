@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:find credit card,UID:Task_0hn0ze6
+[NG] [AN] type:Task,name:find credit card,UID:Task_0hn0ze6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid credit card,UID:ExclusiveGateway_0ehj6l8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid credit card,UID:ExclusiveGateway_0ehj6l8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:find balance,UID:Task_1vra5yo
+[NG] [AN] type:ExclusiveGateway,name:valid credit card,UID:ExclusiveGateway_0ehj6l8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:EndEvent_10b70rr
+[NG] [AN] type:Task,name:find balance,UID:Task_1vra5yo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:sufficient fund,UID:ExclusiveGateway_1kgjhny,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:sufficient fund,UID:ExclusiveGateway_1kgjhny,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:add provisional debit -lrb- pend -rrb-,UID:Task_0dhkv8c
+[NG] [AN] type:ExclusiveGateway,name:sufficient fund,UID:ExclusiveGateway_1kgjhny,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:EndEvent_10b70rr
+[NG] [AN] type:Task,name:add provisional debit -lrb- pend -rrb-,UID:Task_0dhkv8c;[ST] outgoing_null;[AN] type:Task,name:add message queue,UID:Task_19e7a6z
+[NG] [AN] type:Task,name:add message queue,UID:Task_19e7a6z;[ST] outgoing_null;[AN] type:SubProcess,name:queue listener,UID:SubProcess_1bmovbn,triggeredByEvent:false
+[NG] [AN] type:Task,name:add message queue,UID:Task_19e7a6z;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0jrsrqv
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1m2ty76,containingSubprocess:queue listener,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:execute debit transaction,UID:Task_0kksxep,containingSubprocess:queue listener
+[NG] [AN] type:Task,name:execute debit transaction,UID:Task_0kksxep,containingSubprocess:queue listener;[ST] outgoing_null;[AN] type:Task,name:change provisional debit register,UID:Task_12towdd,containingSubprocess:queue listener
+[NG] [AN] type:Task,name:change provisional debit register,UID:Task_12towdd,containingSubprocess:queue listener;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0d0qfzy,containingSubprocess:queue listener

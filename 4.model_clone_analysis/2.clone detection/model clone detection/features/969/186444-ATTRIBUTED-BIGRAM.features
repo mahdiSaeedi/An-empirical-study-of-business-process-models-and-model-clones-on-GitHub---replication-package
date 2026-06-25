@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:customer join queue,UID:Event_0jpp9tr,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:queue exit,UID:Activity_0w3e1p8,instantiate:false
+[NG] [AN] type:ReceiveTask,name:queue exit,UID:Activity_0w3e1p8,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:ticket reserve,UID:Activity_0e3bbyt,instantiate:false
+[NG] [AN] type:ReceiveTask,name:ticket reserve,UID:Activity_0e3bbyt,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:payment send,UID:Activity_0x1u8c5,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,instantiate:false
+[NG] [AN] type:ReceiveTask,name:payment send,UID:Activity_0x1u8c5,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:payment authorize,UID:Activity_0vrn3yu,instantiate:false
+[NG] [AN] type:ReceiveTask,name:payment authorize,UID:Activity_0vrn3yu,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:ticket purchase,UID:Event_0qczi3x
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_1uqu9xq,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:payment reminder,UID:Activity_0ocnk12
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_00j1ebx,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:reservation time,UID:Activity_1ttesp5
+[NG] [AN] type:ServiceTask,name:reservation time,UID:Activity_1ttesp5;[ST] outgoing_null;[AN] type:EndEvent,name:time reservation,UID:Event_0x80dde

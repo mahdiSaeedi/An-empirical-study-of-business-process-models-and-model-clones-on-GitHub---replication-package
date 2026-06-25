@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:check credit,UID:checkCredit,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:check credit,UID:checkCredit,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:create application,UID:createApplication
+[NG] [AN] type:ServiceTask,name:create application,UID:createApplication;[ST] outgoing_null;[AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:escalatetimer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:escalatetimer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:escalatetimer,UID:escalateTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:evaluate request manager,UID:evaluateRequestByManager
+[NG] [AN] type:UserTask,name:evaluate request manager,UID:evaluateRequestByManager;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_not approved;[AN] type:ServiceTask,name:inform customer denial,UID:informCustomer
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:UserTask,name:process request,UID:processRequest
+[NG] [AN] type:ServiceTask,name:inform customer denial,UID:informCustomer;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:process request,UID:processRequest;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

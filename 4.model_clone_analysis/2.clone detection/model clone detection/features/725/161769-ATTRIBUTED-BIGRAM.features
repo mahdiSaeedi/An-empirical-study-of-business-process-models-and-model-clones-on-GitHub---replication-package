@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:request barcode url,UID:Task_06y4ss3
+[NG] [AN] type:SendTask,name:send barcode url,UID:Task_1u1zqon;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait payment,UID:ReceiveTask_0e8b1mn,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,instantiate:false
+[NG] [AN] type:SendTask,name:request barcode url,UID:Task_06y4ss3;[ST] outgoing_null;[AN] type:SendTask,name:send barcode url,UID:Task_1u1zqon
+[NG] [AN] type:SendTask,name:send payment success notification,UID:SendTask_03fe79x;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0gi07dr,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ReceiveTask,name:wait payment,UID:ReceiveTask_0e8b1mn,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:send payment success notification,UID:SendTask_03fe79x
+[NG] [AN] type:SendTask,name:send payment timeout notification,UID:SendTask_0k8pt2e;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0gi07dr,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_148eu8f,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:send payment timeout notification,UID:SendTask_0k8pt2e

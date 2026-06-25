@@ -1,0 +1,22 @@
+[NG] [AN] type:Task,name:receive packing slip,UID:1207608476;[ST] outgoing_;[AN] type:Task,name:record packing slip,UID:1912960603
+[NG] [AN] type:Task,name:reprocess order,UID:550302731;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorjoin approve order,UID:778731861,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send order,UID:900636745;[ST] outgoing_;[AN] type:ParallelGateway,name:andsplit send order,UID:1727361096,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:xorsplit check inventory,UID:1483298597,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorjoin end,UID:1250442005,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:xorsplit check inventory,UID:1483298597,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:create order,UID:1201173334
+[NG] [AN] type:Task,name:create order,UID:1201173334;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorjoin approve order,UID:778731861,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:xorsplit approve order,UID:503642634,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:reprocess order,UID:550302731
+[NG] [AN] type:ExclusiveGateway,name:xorsplit approve order,UID:503642634,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:reserve fund,UID:259219561
+[NG] [AN] type:Task,name:release fund,UID:1110031167;[ST] outgoing_;[AN] type:Task,name:issue payment,UID:2146338580
+[NG] [AN] type:Task,name:approve order,UID:1456339771;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorsplit approve order,UID:503642634,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:andjoin release fund,UID:1297502382,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:release fund,UID:1110031167
+[NG] [AN] type:Task,name:reserve fund,UID:259219561;[ST] outgoing_;[AN] type:Task,name:send order,UID:900636745
+[NG] [AN] type:Task,name:record invoice,UID:1839337592;[ST] outgoing_;[AN] type:ParallelGateway,name:andjoin release fund,UID:1297502382,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:issue payment,UID:2146338580;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorjoin end,UID:1250442005,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check inventory,UID:730923082;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorsplit check inventory,UID:1483298597,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:receive invoice,UID:686989583;[ST] outgoing_;[AN] type:Task,name:record invoice,UID:1839337592
+[NG] [AN] type:ParallelGateway,name:andsplit send order,UID:1727361096,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:receive packing slip,UID:1207608476
+[NG] [AN] type:ParallelGateway,name:andsplit send order,UID:1727361096,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:receive invoice,UID:686989583
+[NG] [AN] type:ExclusiveGateway,name:xorjoin end,UID:1250442005,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:800281454
+[NG] [AN] type:StartEvent,name:start,UID:379478400,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:check inventory,UID:730923082
+[NG] [AN] type:Task,name:record packing slip,UID:1912960603;[ST] outgoing_;[AN] type:ParallelGateway,name:andjoin release fund,UID:1297502382,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:xorjoin approve order,UID:778731861,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:approve order,UID:1456339771

@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:CreateVolumeGroupBB_Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:sdnc get -lrb- vnf -rrb-,UID:QueryVfModuleSDNC
+[NG] [AN] type:ServiceTask,name:create request,UID:CreateVolumeGroupVnfAdapter;[ST] outgoing_null;[AN] type:CallActivity,name:vnf adapter,UID:Vnf_Adapter
+[NG] [AN] type:ServiceTask,name:aai update -lrb- volume -rrb-,UID:UpdateVolumeGroupAAI;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:CreateVolumeGroupBB_End
+[NG] [AN] type:ServiceTask,name:sdnc get -lrb- vnf -rrb-,UID:QueryVfModuleSDNC;[ST] outgoing_null;[AN] type:ServiceTask,name:create request,UID:CreateVolumeGroupVnfAdapter
+[NG] [AN] type:CallActivity,name:vnf adapter,UID:Vnf_Adapter;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- volume -rrb-,UID:UpdateVolumeGroupHeatStackId
+[NG] [AN] type:CallActivity,name:vnf adapter,UID:Vnf_Adapter;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:aai update -lrb- volume -rrb-,UID:UpdateVolumeGroupHeatStackId;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- volume -rrb-,UID:UpdateVolumeGroupAAI
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1f7qpgu,containingSubprocess:error handle,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0zycnsk,containingSubprocess:error handle,eventDefinition:terminateeventdefinitionimpl

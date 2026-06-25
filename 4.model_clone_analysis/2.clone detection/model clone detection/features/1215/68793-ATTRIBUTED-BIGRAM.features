@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:write vacation,UID:writeVacation
+[NG] [AN] type:UserTask,name:manager audit,UID:managerAudit;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:hr audit,UID:hrAudit;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:boss audit,UID:bossAudit;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:boss audit,UID:bossAudit
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:manager audit,UID:managerAudit
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:hr audit,UID:hrAudit
+[NG] [AN] type:UserTask,name:write vacation,UID:writeVacation;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

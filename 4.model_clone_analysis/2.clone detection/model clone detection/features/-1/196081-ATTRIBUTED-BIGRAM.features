@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:job offer,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:salary amount,UID:Gateway_135wcph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:salary amount,UID:Gateway_135wcph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_< 65.000 kr.;[AN] type:BusinessRuleTask,name:benefit,UID:Activity_14xiyke
+[NG] [AN] type:ExclusiveGateway,name:salary amount,UID:Gateway_135wcph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_>= 65.000 kr.;[AN] type:UserTask,name:user acceptance,UID:Activity_1lnxiag
+[NG] [AN] type:BusinessRuleTask,name:benefit,UID:Activity_14xiyke;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:good benefit,UID:Gateway_00x0t7n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:user acceptance,UID:Activity_1lnxiag;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:Gateway_0zsuusc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:good benefit,UID:Gateway_00x0t7n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:user acceptance,UID:Activity_1lnxiag
+[NG] [AN] type:ExclusiveGateway,name:good benefit,UID:Gateway_00x0t7n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:decline,UID:Activity_14c3hrm
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_0zsuusc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:decline,UID:Activity_14c3hrm
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_0zsuusc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:accept,UID:Activity_14glp2l
+[NG] [AN] type:ServiceTask,name:decline,UID:Activity_14c3hrm;[ST] outgoing_null;[AN] type:EndEvent,name:job offer decline,UID:Event_1eifsxs
+[NG] [AN] type:ServiceTask,name:accept,UID:Activity_14glp2l;[ST] outgoing_null;[AN] type:EndEvent,name:job offer decline,UID:Event_0onuao9

@@ -1,0 +1,12 @@
+[NG] [AN] type:ReceiveTask,name:acknowledge application,UID:Task_03gxu5s,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:check deadline,UID:Task_1e9ekgo
+[NG] [AN] type:SendTask,name:inform applicant acceptance,UID:Task_1dttpg7;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0tfcdwh
+[NG] [AN] type:SendTask,name:accept applicant,UID:Task_0y458zi;[ST] outgoing_null;[AN] type:SendTask,name:inform applicant acceptance,UID:Task_1dttpg7
+[NG] [AN] type:ExclusiveGateway,name:grade okay,UID:ExclusiveGateway_0eoqd6v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_05rr4xv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:grade okay,UID:ExclusiveGateway_0eoqd6v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:accept applicant,UID:Task_0y458zi
+[NG] [AN] type:ExclusiveGateway,name:within deadline,UID:ExclusiveGateway_0gwctdo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:BusinessRuleTask,name:check grade,UID:Task_06yx8yh
+[NG] [AN] type:ExclusiveGateway,name:within deadline,UID:ExclusiveGateway_0gwctdo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_05rr4xv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:check deadline,UID:Task_1e9ekgo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:within deadline,UID:ExclusiveGateway_0gwctdo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:incoming application,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:acknowledge application,UID:Task_03gxu5s,instantiate:false
+[NG] [AN] type:SendTask,name:reject applicant,UID:Task_0h8qaud;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0tfcdwh
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_05rr4xv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:reject applicant,UID:Task_0h8qaud
+[NG] [AN] type:BusinessRuleTask,name:check grade,UID:Task_06yx8yh;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:grade okay,UID:ExclusiveGateway_0eoqd6v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

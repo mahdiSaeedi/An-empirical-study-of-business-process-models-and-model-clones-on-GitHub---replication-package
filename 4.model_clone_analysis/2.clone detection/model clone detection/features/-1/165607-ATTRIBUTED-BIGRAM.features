@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:inicio,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:give coin player,UID:give-coins,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:give coin player,UID:give-coins,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:call wonder power,UID:call-wonder,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:call wonder power,UID:call-wonder,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway juego con lidere,UID:gateway-juego-con-lideres,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:shuffle leader,UID:shuffle-leaders;[ST] outgoing_null;[AN] type:ServiceTask,name:distribute leader,UID:distribute-leaders
+[NG] [AN] type:ServiceTask,name:hand leader,UID:hand-out-leaders;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway seleccion lidere,UID:gateway-seleccion-lideres,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway juego con lidere,UID:gateway-juego-con-lideres,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:gateway juego con lidere,UID:gateway-juego-con-lideres,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Playing with Leaders;[AN] type:ServiceTask,name:shuffle leader,UID:shuffle-leaders
+[NG] [AN] type:ExclusiveGateway,name:gateway seleccion lidere,UID:gateway-seleccion-lideres,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:gateway seleccion lidere,UID:gateway-seleccion-lideres,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_There are leaders left to choose;[AN] type:ScriptTask,name:choose leader,UID:choose-leader,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:distribute leader,UID:distribute-leaders;[ST] outgoing_null;[AN] type:ScriptTask,name:choose leader,UID:choose-leader,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:choose leader,UID:choose-leader,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:hand leader,UID:hand-out-leaders

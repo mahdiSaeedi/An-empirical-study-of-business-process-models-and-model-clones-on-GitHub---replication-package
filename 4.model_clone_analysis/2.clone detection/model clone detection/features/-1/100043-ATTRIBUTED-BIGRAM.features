@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:input datum journal,UID:Task_0n3bbio
+[NG] [AN] type:UserTask,name:input datum journal,UID:Task_0n3bbio;[ST] outgoing_null;[AN] type:ServiceTask,name:validation,UID:Task_0lunq66
+[NG] [AN] type:ServiceTask,name:create new journal,UID:ServiceTask_130maiv;[ST] outgoing_null;[AN] type:UserTask,name:add editor recenzent,UID:Task_1vw3xu8
+[NG] [AN] type:UserTask,name:add editor recenzent,UID:Task_1vw3xu8;[ST] outgoing_null;[AN] type:ServiceTask,name:save datum,UID:Task_0hg3t1u
+[NG] [AN] type:ServiceTask,name:save datum,UID:Task_0hg3t1u;[ST] outgoing_null;[AN] type:UserTask,name:review datum activate journal,UID:Task_1uu5cdo
+[NG] [AN] type:UserTask,name:review datum activate journal,UID:Task_1uu5cdo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1a8jrj4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1a8jrj4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_dont need rewrite;[AN] type:ServiceTask,name:save activation status,UID:Task_1wzfgk8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1a8jrj4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_need rewrite;[AN] type:UserTask,name:input datum journal,UID:Task_0n3bbio
+[NG] [AN] type:ServiceTask,name:save activation status,UID:Task_1wzfgk8;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_12j873k
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15bm7of,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_correctData;[AN] type:ServiceTask,name:create new journal,UID:ServiceTask_130maiv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15bm7of,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_invalid data;[AN] type:UserTask,name:input datum journal,UID:Task_0n3bbio
+[NG] [AN] type:ServiceTask,name:validation,UID:Task_0lunq66;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15bm7of,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

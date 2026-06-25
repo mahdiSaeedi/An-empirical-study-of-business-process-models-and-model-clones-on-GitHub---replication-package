@@ -1,0 +1,27 @@
+[NG] [AN] type:Task,name:prepare offer,UID:task_1;[ST] outgoing_null;[AN] type:EventBasedGateway,name:-,UID:Gateway_0aqz97f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:Task,name:receive response,UID:task_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:cancel order,UID:task_5;[ST] outgoing_null;[AN] type:EndEvent,name:order cancel,UID:endEvent_15
+[NG] [AN] type:Task,name:check response,UID:task_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_25,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:receive response,UID:task_8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:update order,UID:task_9;[ST] outgoing_null;[AN] type:Task,name:receive response,UID:task_12
+[NG] [AN] type:Task,name:update offer,UID:task_10;[ST] outgoing_null;[AN] type:Task,name:receive response,UID:task_8
+[NG] [AN] type:Task,name:receive response,UID:task_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:update order,UID:task_13;[ST] outgoing_null;[AN] type:Task,name:receive response,UID:task_3
+[NG] [AN] type:Task,name:process order,UID:task_14;[ST] outgoing_null;[AN] type:EndEvent,name:order fulfil,UID:endEvent_19
+[NG] [AN] type:Task,name:process order,UID:task_17;[ST] outgoing_null;[AN] type:EndEvent,name:order fulfil,UID:endEvent_18
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_order change;[AN] type:Task,name:update order,UID:task_9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_order cancellation or noresponse in 48 hours;[AN] type:Task,name:cancel order,UID:task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_order confirmation;[AN] type:Task,name:process order,UID:task_17
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Confirmed;[AN] type:Task,name:process order,UID:task_14
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_cancelled, changed no response;[AN] type:Task,name:cancel order,UID:task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:cancel order,UID:task_5
+[NG] [AN] type:StartEvent,name:request receive,UID:messageStartEvent_16,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:prepare offer,UID:task_1
+[NG] [AN] type:IntermediateCatchEvent,name:hour,UID:timerIntermediateEvent_22,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:EventBasedGateway,name:-,UID:Gateway_0aqz97f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_response;[AN] type:Task,name:check response,UID:task_6
+[NG] [AN] type:EventBasedGateway,name:-,UID:Gateway_0aqz97f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_no response;[AN] type:IntermediateCatchEvent,name:hour,UID:timerIntermediateEvent_22,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_25,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Order confirmation;[AN] type:Task,name:process order,UID:task_17
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_25,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_order change;[AN] type:Task,name:update order,UID:task_13
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_25,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_order cancelled or no response;[AN] type:Task,name:cancel order,UID:task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_order change;[AN] type:Task,name:update offer,UID:task_10
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_confirmed;[AN] type:Task,name:process order,UID:task_17

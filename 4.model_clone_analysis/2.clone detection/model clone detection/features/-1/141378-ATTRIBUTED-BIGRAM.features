@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0t5ljon,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:register reader,UID:registrationReaderForm;[ST] outgoing_null;[AN] type:ServiceTask,name:validation check,UID:Activity_1wt3ros
+[NG] [AN] type:ServiceTask,name:create request registration,UID:createRequest;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal email link click,UID:signal,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:validation check,UID:Activity_1wt3ros;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid,UID:Gateway_1u4mkkx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:Gateway_1u4mkkx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not valid;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0t5ljon,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:Gateway_1u4mkkx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_valid;[AN] type:ServiceTask,name:create request registration,UID:createRequest
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0t5ljon,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:register reader,UID:registrationReaderForm
+[NG] [AN] type:ServiceTask,name:emailapprove,UID:emailApprove;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1atkf3p
+[NG] [AN] type:IntermediateCatchEvent,name:signal email link click,UID:signal,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:emailapprove,UID:emailApprove

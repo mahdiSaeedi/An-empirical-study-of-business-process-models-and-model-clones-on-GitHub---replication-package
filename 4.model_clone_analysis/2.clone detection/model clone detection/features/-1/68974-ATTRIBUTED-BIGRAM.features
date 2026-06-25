@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:start_workflow,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:initialize variable,UID:scripttask1,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:send email register datum disabled object,UID:emailRegisteredData;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:end_workflow
+[NG] [AN] type:ScriptTask,name:initialize variable,UID:scripttask1,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ServiceTask,name:save db,UID:save_to_db
+[NG] [AN] type:ServiceTask,name:save db,UID:save_to_db;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:send email savetodb failure,UID:mailtask1;[ST] outgoing_null;[AN] type:ServiceTask,name:send email register datum disabled object,UID:emailRegisteredData
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:send email savetodb failure,UID:mailtask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:send email register datum disabled object,UID:emailRegisteredData

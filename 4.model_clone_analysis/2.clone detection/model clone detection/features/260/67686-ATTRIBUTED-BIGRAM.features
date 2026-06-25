@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:customerNumberProvided,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:customerNumberProvided,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:provide additional customer info,UID:AdditionalCustomerInfoTask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:customerNumberProvided,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:toRetrieve,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:provide additional customer info,UID:AdditionalCustomerInfoTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:toRetrieve,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:toRetrieve,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:RetrieveCustomerTask
+[NG] [AN] type:ServiceTask,name:-,UID:RetrieveCustomerTask;[ST] outgoing_null;[AN] type:UserTask,name:handle customer find,UID:HandleCustomerNotFoundTask
+[NG] [AN] type:ServiceTask,name:-,UID:RetrieveCustomerTask;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:StoreOpportunityTask
+[NG] [AN] type:UserTask,name:handle customer find,UID:HandleCustomerNotFoundTask;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:StoreOpportunityTask
+[NG] [AN] type:ServiceTask,name:-,UID:StoreOpportunityTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd

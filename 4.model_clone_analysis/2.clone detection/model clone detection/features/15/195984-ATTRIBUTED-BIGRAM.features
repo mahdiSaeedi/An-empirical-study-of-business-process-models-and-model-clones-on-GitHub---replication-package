@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:hungry pizza,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:study menu,UID:Task_6_8
+[NG] [AN] type:Task,name:eat pizza,UID:Task_4;[ST] outgoing_;[AN] type:Task,name:rate pizza,UID:Task_4_8
+[NG] [AN] type:Task,name:pay pizza,UID:Task_3;[ST] outgoing_;[AN] type:Task,name:eat pizza,UID:Task_4
+[NG] [AN] type:Task,name:rate pizza,UID:Task_4_8;[ST] outgoing_;[AN] type:EndEvent,name:hunger satisfied,UID:EndEvent_2
+[NG] [AN] type:Task,name:study menu,UID:Task_6_8;[ST] outgoing_;[AN] type:Task,name:select pizza,UID:Task_1
+[NG] [AN] type:Task,name:select pizza,UID:Task_1;[ST] outgoing_;[AN] type:Task,name:order pizza,UID:Task_2
+[NG] [AN] type:Task,name:order pizza,UID:Task_2;[ST] outgoing_;[AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_7_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:IntermediateCatchEvent,name:pizza recieve,UID:IntermediateCatchEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:Task,name:pay pizza,UID:Task_3
+[NG] [AN] type:Task,name:ask pizza,UID:Task_7_8;[ST] outgoing_;[AN] type:Task,name:order pizza,UID:Task_2
+[NG] [AN] type:IntermediateCatchEvent,name:minute,UID:IntermediateCatchEvent_7_2,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_;[AN] type:Task,name:ask pizza,UID:Task_7_8
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_7_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:pizza recieve,UID:IntermediateCatchEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_7_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:minute,UID:IntermediateCatchEvent_7_2,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:deliever pizza,UID:Task_6,lane:delievery boy,process:pizza vendor;[ST] outgoing_;[AN] type:Task,name:recieve payment,UID:Task_7,lane:delievery boy,process:pizza vendor
+[NG] [AN] type:Task,name:recieve payment,UID:Task_7,lane:delievery boy,process:pizza vendor;[ST] outgoing_;[AN] type:EndEvent,name:pizza deliever,UID:EndEvent_1,lane:delievery boy,process:pizza vendor,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:bake pizza,UID:Task_5,lane:pizza chef,process:pizza vendor;[ST] outgoing_;[AN] type:Task,name:deliever pizza,UID:Task_6,lane:delievery boy,process:pizza vendor
+[NG] [AN] type:StartEvent,name:order recieve,UID:StartEvent_2,lane:clerk,process:pizza vendor,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_7_1,lane:clerk,process:pizza vendor,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_7_1,lane:clerk,process:pizza vendor,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:bake pizza,UID:Task_5,lane:pizza chef,process:pizza vendor
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_7_1,lane:clerk,process:pizza vendor,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:pizza,UID:IntermediateCatchEvent_7_3,lane:clerk,process:pizza vendor,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:pizza,UID:IntermediateCatchEvent_7_3,lane:clerk,process:pizza vendor,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:Task,name:calm customer,UID:Task_7_9,lane:clerk,process:pizza vendor
+[NG] [AN] type:Task,name:calm customer,UID:Task_7_9,lane:clerk,process:pizza vendor;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:pizza,UID:IntermediateCatchEvent_7_3,lane:clerk,process:pizza vendor,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:check review,UID:Task_5_8;[ST] outgoing_;[AN] type:Task,name:put review website,UID:Task_5_9
+[NG] [AN] type:Task,name:put review website,UID:Task_5_9;[ST] outgoing_;[AN] type:EndEvent,name:review submit,UID:EndEvent_5_3
+[NG] [AN] type:StartEvent,name:review recieve,UID:StartEvent_5_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:check review,UID:Task_5_8

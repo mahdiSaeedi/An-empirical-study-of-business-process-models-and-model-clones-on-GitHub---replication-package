@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:choose color,UID:UserTask_1
+[NG] [AN] type:UserTask,name:show error,UID:UserTask_3;[ST] outgoing_null;[AN] type:EndEvent,name:end error,UID:EndEventTerminate,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:show cake,UID:UserTask_2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEventOk
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b2e1ic,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:show cake,UID:UserTask_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b2e1ic,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:show error,UID:UserTask_3
+[NG] [AN] type:UserTask,name:choose color,UID:UserTask_1;[ST] outgoing_null;[AN] type:ServiceTask,name:record color,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:record color,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ServiceTask,name:wait external task,UID:ExternalTask_1
+[NG] [AN] type:ServiceTask,name:wait external task,UID:ExternalTask_1;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:pick cake,UID:DecisionTask_1
+[NG] [AN] type:BusinessRuleTask,name:pick cake,UID:DecisionTask_1;[ST] outgoing_null;[AN] type:ServiceTask,name:record cake,UID:ServiceTask_2
+[NG] [AN] type:ServiceTask,name:record cake,UID:ServiceTask_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b2e1ic,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

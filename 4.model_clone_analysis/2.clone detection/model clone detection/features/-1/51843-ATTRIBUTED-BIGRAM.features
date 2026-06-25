@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:trip request,UID:tripRequest,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:get suitable driver,UID:getSuitableDrivers;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:accept passenger,UID:acceptPassenger;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:log cancellation,UID:logCancellation,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:rate driver,UID:rateDriver
+[NG] [AN] type:ScriptTask,name:log cancellation,UID:logCancellation,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ScriptTask,name:log suitable driver,UID:logSuitableDrivers,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:accept passenger,UID:acceptPassenger
+[NG] [AN] type:UserTask,name:rate driver,UID:rateDriver;[ST] outgoing_null;[AN] type:ServiceTask,name:process rating,UID:processRating
+[NG] [AN] type:ServiceTask,name:process rating,UID:processRating;[ST] outgoing_null;[AN] type:ServiceTask,name:update driver detail,UID:updateDriverDetails
+[NG] [AN] type:ServiceTask,name:update driver detail,UID:updateDriverDetails;[ST] outgoing_null;[AN] type:ScriptTask,name:process,UID:scripttask1,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:get driver location,UID:getListAllDrivers;[ST] outgoing_null;[AN] type:ServiceTask,name:update available driver,UID:getAvailableDriver
+[NG] [AN] type:ServiceTask,name:submit trip request,UID:submitTripRequest;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:get driver location,UID:getListAllDrivers
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:submit trip request,UID:submitTripRequest
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:log suitable driver,UID:logSuitableDrivers,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:update available driver,UID:getAvailableDriver;[ST] outgoing_null;[AN] type:ServiceTask,name:get suitable driver,UID:getSuitableDrivers
+[NG] [AN] type:ScriptTask,name:process,UID:scripttask1,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2

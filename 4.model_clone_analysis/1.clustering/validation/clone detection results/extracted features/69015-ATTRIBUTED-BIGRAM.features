@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_Request Translation;[AN] type:UserTask,name:translate document,UID:usertask1
+[NG] [AN] type:UserTask,name:translate document,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:evaluate translation,UID:usertask2;[ST] outgoing_Evaluate;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:save correspondence,UID:servicetask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Changes Requested;[AN] type:UserTask,name:translate document,UID:usertask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Accepted;[AN] type:ServiceTask,name:save correspondence,UID:servicetask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Abandon;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Translated;[AN] type:UserTask,name:evaluate translation,UID:usertask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Submit Questions;[AN] type:UserTask,name:answer question,UID:usertask3
+[NG] [AN] type:UserTask,name:answer question,UID:usertask3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Answered;[AN] type:UserTask,name:translate document,UID:usertask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Abandon;[AN] type:EndEvent,name:end,UID:endevent3

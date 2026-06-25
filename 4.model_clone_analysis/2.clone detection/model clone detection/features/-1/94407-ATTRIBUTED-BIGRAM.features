@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:review initialization,UID:serviceTask1
+[NG] [AN] type:ServiceTask,name:review initialization,UID:serviceTask1;[ST] outgoing_null;[AN] type:UserTask,name:screening,UID:userTask1
+[NG] [AN] type:UserTask,name:screening,UID:userTask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:rejection email,UID:serviceTask2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:rejection email,UID:serviceTask2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:event1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:schedule interview,UID:userTask2
+[NG] [AN] type:UserTask,name:schedule interview,UID:userTask2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait interview date,UID:intermediateEvent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:wait interview date,UID:intermediateEvent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:interview,UID:userTask3
+[NG] [AN] type:UserTask,name:interview,UID:userTask3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_non happy path;[AN] type:ServiceTask,name:email step,UID:serviceTask3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_happy path;[AN] type:ServiceTask,name:approval email,UID:serviceTask4
+[NG] [AN] type:ServiceTask,name:email step,UID:serviceTask3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:approval email,UID:serviceTask4;[ST] outgoing_null;[AN] type:UserTask,name:paperwork,UID:userTask4
+[NG] [AN] type:UserTask,name:paperwork,UID:userTask4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

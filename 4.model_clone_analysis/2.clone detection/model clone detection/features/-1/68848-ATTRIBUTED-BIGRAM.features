@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:buy pizza process start,UID:Event_150kc0d,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:buy pizza,UID:Activity_1tvhxyl
+[NG] [AN] type:ServiceTask,name:check payment value,UID:Activity_0s6uwwg,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:payment ok,UID:Gateway_1nz3k76,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:payment ok,UID:Gateway_1nz3k76,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:refuse buy,UID:Activity_16p2x76
+[NG] [AN] type:ExclusiveGateway,name:payment ok,UID:Gateway_1nz3k76,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:make pizza,UID:Activity_181rbwt
+[NG] [AN] type:ServiceTask,name:refuse buy,UID:Activity_16p2x76;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0fh5nlk
+[NG] [AN] type:ServiceTask,name:make pizza,UID:Activity_181rbwt;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0y3ffxh
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_0uzstb6,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:retry payment,UID:Activity_1u06sbj
+[NG] [AN] type:UserTask,name:retry payment,UID:Activity_1u06sbj;[ST] outgoing_null;[AN] type:ServiceTask,name:check payment value,UID:Activity_0s6uwwg,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:UserTask,name:buy pizza,UID:Activity_1tvhxyl;[ST] outgoing_null;[AN] type:ServiceTask,name:check payment value,UID:Activity_0s6uwwg,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl

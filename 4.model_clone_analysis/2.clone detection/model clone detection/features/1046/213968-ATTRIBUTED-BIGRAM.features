@@ -1,0 +1,11 @@
+[NG] [AN] type:UserTask,name:addedit form,UID:form;[ST] outgoing_;[AN] type:ServiceTask,name:saveobject,UID:save_object
+[NG] [AN] type:UserTask,name:deleteobject,UID:delete_object;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4
+[NG] [AN] type:ServiceTask,name:saveobject,UID:save_object;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4;[ST] outgoing_save_then_list;[AN] type:UserTask,name:listobject,UID:list_objects
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4;[ST] outgoing_save_then_add ;[AN] type:UserTask,name:addedit form,UID:form
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4;[ST] outgoing_fin_to_delete;[AN] type:UserTask,name:deleteobject,UID:delete_object
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4;[ST] outgoing_fin_to_show;[AN] type:UserTask,name:showobject,UID:show_object
+[NG] [AN] type:UserTask,name:listobject,UID:list_objects;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4
+[NG] [AN] type:UserTask,name:showobject,UID:show_object;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4
+[NG] [AN] type:ServiceTask,name:init,UID:init;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:4
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:init,UID:init

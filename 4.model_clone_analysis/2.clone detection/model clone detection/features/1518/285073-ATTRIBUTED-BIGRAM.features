@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:transform string document,UID:Task_1
+[NG] [AN] type:Task,name:transform string document,UID:Task_1;[ST] outgoing_null;[AN] type:Task,name:document recognize,UID:Task_2
+[NG] [AN] type:Task,name:transform string document,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:parameter
+[NG] [AN] type:Task,name:transform string document,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:document recognize,UID:Task_2;[ST] outgoing_null;[AN] type:Task,name:validate scheme document,UID:Task_3
+[NG] [AN] type:Task,name:document recognize,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:document recognize,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:validate scheme document,UID:Task_3;[ST] outgoing_null;[AN] type:Task,name:validate business document,UID:Task_4
+[NG] [AN] type:Task,name:validate scheme document,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:validate scheme document,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:validate business document,UID:Task_4;[ST] outgoing_null;[AN] type:Task,name:parse document,UID:Task_5
+[NG] [AN] type:Task,name:validate business document,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:validate business document,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:parse document,UID:Task_5;[ST] outgoing_null;[AN] type:ScriptTask,name:dermine recipient document,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:parse document,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:parse document,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:ScriptTask,name:dermine recipient document,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:SubProcess,name:sub process,UID:SubProcess_1,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_2,containingSubprocess:sub process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:send document,UID:Task_7,containingSubprocess:sub process
+[NG] [AN] type:Task,name:send document,UID:Task_7,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2,containingSubprocess:sub process
+[NG] [AN] type:Task,name:send document,UID:Task_7,containingSubprocess:sub process;[ST] dataInputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:send document,UID:Task_7,containingSubprocess:sub process;[ST] dataInputAssociations;[AN] type:Property,name:recipient
+[NG] [AN] type:SubProcess,name:sub process,UID:SubProcess_1,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:SubProcess,name:sub process,UID:SubProcess_1,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:recipient

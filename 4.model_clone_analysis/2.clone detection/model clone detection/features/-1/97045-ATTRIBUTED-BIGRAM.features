@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:message,UID:_8,scriptFormat:null
+[NG] [AN] type:BusinessRuleTask,name:pre-qualification,UID:_2;[ST] outgoing_null;[AN] type:InclusiveGateway,name:gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:qualification,UID:_3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_6,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:recommendation,UID:_4;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_7,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:InclusiveGateway,name:gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_constraint;[AN] type:BusinessRuleTask,name:qualification,UID:_3
+[NG] [AN] type:InclusiveGateway,name:gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_constraint;[AN] type:BusinessRuleTask,name:recommendation,UID:_4
+[NG] [AN] type:ScriptTask,name:message,UID:_8,scriptFormat:null;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:pre-qualification,UID:_2

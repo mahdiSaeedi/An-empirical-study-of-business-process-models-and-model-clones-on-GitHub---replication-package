@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:call machine learn model,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:call machine learn model,UID:servicetask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:autoapprove,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:autoapprove,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_AutoRelease == YES;[AN] type:ServiceTask,name:release promotion,UID:servicetask2
+[NG] [AN] type:ExclusiveGateway,name:autoapprove,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_AutoRelease == NO;[AN] type:ScriptTask,name:script task,UID:scripttask1,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:release promotion,UID:servicetask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:human review,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:script task,UID:scripttask1,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:human review,UID:usertask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_HumanApproved == YES;[AN] type:ServiceTask,name:release promotion,UID:servicetask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_HumanApproved == NO;[AN] type:EndEvent,name:end,UID:endevent1

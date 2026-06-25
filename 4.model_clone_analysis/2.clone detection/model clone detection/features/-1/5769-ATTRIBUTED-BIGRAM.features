@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:order start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get order detail orderid -lcb- orderid -rcb-,UID:getOrderDetails
+[NG] [AN] type:ServiceTask,name:get order detail orderid -lcb- orderid -rcb-,UID:getOrderDetails;[ST] outgoing_null;[AN] type:UserTask,name:verify order -lcb- orderid -rcb-,UID:verifyOrder
+[NG] [AN] type:UserTask,name:verify order -lcb- orderid -rcb-,UID:verifyOrder;[ST] outgoing_null;[AN] type:ServiceTask,name:update order,UID:updateOrder
+[NG] [AN] type:ServiceTask,name:update order,UID:updateOrder;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:order status decision,UID:statusDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:order status decision,UID:statusDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:success mail,UID:sucessMail
+[NG] [AN] type:ExclusiveGateway,name:order status decision,UID:statusDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:failure male,UID:failureMail
+[NG] [AN] type:ServiceTask,name:success mail,UID:sucessMail;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:failure male,UID:failureMail;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2

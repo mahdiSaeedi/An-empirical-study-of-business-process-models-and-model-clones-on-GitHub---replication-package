@@ -1,0 +1,14 @@
+[NG] [AN] type:Task,name:prepare offer,UID:task_2;[ST] outgoing_null;[AN] type:Task,name:send offer ask confirmation,UID:task_10
+[NG] [AN] type:Task,name:prepare offer,UID:task_2;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:offer,UID:dataObjectReference_1
+[NG] [AN] type:Task,name:receive order change,UID:task_5;[ST] outgoing_null;[AN] type:Task,name:update order,UID:task_8
+[NG] [AN] type:Task,name:receive order change,UID:task_5;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:information confirmation order,UID:DataObjectReference_0nm6bj5
+[NG] [AN] type:Task,name:processing order,UID:task_6;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:eventBasedGateway_16,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:update order,UID:task_8;[ST] outgoing_3;[AN] type:Task,name:send offer ask confirmation,UID:task_10
+[NG] [AN] type:Task,name:receive order confirmation,UID:task_9;[ST] outgoing_null;[AN] type:Task,name:processing order,UID:task_6
+[NG] [AN] type:Task,name:receive order confirmation,UID:task_9;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:information confirmation order,UID:DataObjectReference_0nm6bj5
+[NG] [AN] type:Task,name:receive response,UID:task_12;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:eventBasedGateway_16,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:cancel order,UID:task_13;[ST] outgoing_null;[AN] type:EndEvent,name:process complete,UID:endEvent_14
+[NG] [AN] type:Task,name:receive order cancellation,UID:task_11;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:eventBasedGateway_16,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:receive order cancellation,UID:task_11;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:information confirmation order,UID:DataObjectReference_0nm6bj5
+[NG] [AN] type:InclusiveGateway,name:-,UID:eventBasedGateway_16,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:cancel order,UID:task_13
+[NG] [AN] type:Task,name:receive offer,UID:Activity_0byt8f9;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:Gateway_1lk3lgf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:0

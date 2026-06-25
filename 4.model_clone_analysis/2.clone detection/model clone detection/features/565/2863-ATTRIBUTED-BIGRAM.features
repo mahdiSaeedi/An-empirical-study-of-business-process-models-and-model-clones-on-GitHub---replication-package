@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:auto operation,UID:_jbpm-unique-21
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:pre check,UID:_jbpm-unique-22
+[NG] [AN] type:BusinessRuleTask,name:auto operation,UID:_jbpm-unique-21;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:pre check,UID:_jbpm-unique-22;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:post check,UID:_jbpm-unique-24
+[NG] [AN] type:BusinessRuleTask,name:post check,UID:_jbpm-unique-24;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:operate car,UID:_jbpm-unique-28
+[NG] [AN] type:BusinessRuleTask,name:operate car,UID:_jbpm-unique-28;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:end trip,UID:_jbpm-unique-29
+[NG] [AN] type:BusinessRuleTask,name:end trip,UID:_jbpm-unique-29;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_jbpm-unique-25,eventDefinition:terminateeventdefinitionimpl

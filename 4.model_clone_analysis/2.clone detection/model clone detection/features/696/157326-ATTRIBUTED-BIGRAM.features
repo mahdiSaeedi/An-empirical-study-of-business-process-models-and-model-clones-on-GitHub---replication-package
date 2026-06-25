@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:user issue find,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:help desk,UID:UserTask_1
+[NG] [AN] type:UserTask,name:help desk,UID:UserTask_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:select team,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:select team,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:technical team,UID:UserTask_3
+[NG] [AN] type:ExclusiveGateway,name:select team,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:support team,UID:UserTask_2
+[NG] [AN] type:UserTask,name:technical team,UID:UserTask_3;[ST] outgoing_;[AN] type:UserTask,name:user submit task,UID:UserTask_5
+[NG] [AN] type:UserTask,name:support team,UID:UserTask_2;[ST] outgoing_;[AN] type:UserTask,name:user submit task,UID:UserTask_5
+[NG] [AN] type:ExclusiveGateway,name:issue verification,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:help desk,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:issue verification,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:send mail,UID:ServiceTask_2
+[NG] [AN] type:ServiceTask,name:send mail,UID:ServiceTask_2;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:UserTask,name:user submit task,UID:UserTask_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:issue verification,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

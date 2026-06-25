@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:Event_1vclcim,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive order,UID:Activity_0nvjp5h,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_01on795,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:resolve issue,UID:Activity_1izmr1l
+[NG] [AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_01on795,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0i8tmdf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:issue resolve,UID:Gateway_0wlfdjq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:SendTask,name:send response bad order,UID:Activity_05ydgsf
+[NG] [AN] type:ExclusiveGateway,name:issue resolve,UID:Gateway_0wlfdjq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0i8tmdf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0i8tmdf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:enter order information,UID:Activity_1cygq4z
+[NG] [AN] type:ReceiveTask,name:receive order,UID:Activity_0nvjp5h,instantiate:false;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check order integrity,UID:Activity_19nu6gm
+[NG] [AN] type:BusinessRuleTask,name:check order integrity,UID:Activity_19nu6gm;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_01on795,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:check order integrity,UID:Activity_19nu6gm;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:Flow_00bswu5
+[NG] [AN] type:UserTask,name:resolve issue,UID:Activity_1izmr1l;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:issue resolve,UID:Gateway_0wlfdjq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:enter order information,UID:Activity_1cygq4z;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1hgzakq,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:UserTask,name:enter order information,UID:Activity_1cygq4z;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:Flow_00bswu5
+[NG] [AN] type:SendTask,name:send response bad order,UID:Activity_05ydgsf;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_00697y3

@@ -1,0 +1,51 @@
+[NG] [AN] type:StartEvent,name:receive order status update,UID:Event_03uh2dg,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:create pick list,UID:Activity_0nmr3b9
+[NG] [AN] type:IntermediateThrowEvent,name:inform shipping company,UID:Event_182pjlp,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ManualTask,name:handover order shipping comany,UID:Activity_1m12jwl
+[NG] [AN] type:ManualTask,name:handover order shipping comany,UID:Activity_1m12jwl;[ST] outgoing_null;[AN] type:EndEvent,name:send shipping confirmation customer,UID:Event_15fn2sj,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:add pick list information system,UID:Activity_0m7orl8;[ST] outgoing_null;[AN] type:ServiceTask,name:get pick list,UID:Activity_0tvvr33
+[NG] [AN] type:ServiceTask,name:add pick list information system,UID:Activity_0m7orl8;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ServiceTask,name:get pick list,UID:Activity_0tvvr33;[ST] outgoing_null;[AN] type:UserTask,name:display pick list detail,UID:Activity_1ie1ckh
+[NG] [AN] type:ServiceTask,name:get pick list,UID:Activity_0tvvr33;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:UserTask,name:display pick list detail,UID:Activity_1ie1ckh;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0xbcmuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0xbcmuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:pick pack product,UID:Activity_0vraq4a
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0xbcmuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1akx2se
+[NG] [AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1akx2se;[ST] outgoing_null;[AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_06vn4fr
+[NG] [AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1akx2se;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_06vn4fr;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_068gv5h,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_06vn4fr;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_068gv5h,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:Event_03alp55,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_03alp55,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:display print label delivery note,UID:Activity_0tcegau
+[NG] [AN] type:UserTask,name:display print label delivery note,UID:Activity_0tcegau;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:inform shipping company,UID:Event_182pjlp,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:pick pack product,UID:Activity_0vraq4a;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_068gv5h,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:pick pack product,UID:Activity_0vraq4a;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:pick list,UID:Flow_1oikd5b
+[NG] [AN] type:Task,name:create pick list,UID:Activity_0nmr3b9;[ST] outgoing_null;[AN] type:ServiceTask,name:add pick list information system,UID:Activity_0m7orl8
+[NG] [AN] type:Task,name:create pick list,UID:Activity_0nmr3b9;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:pick list,UID:Flow_1oikd5b
+[NG] [AN] type:ExclusiveGateway,name:user eligible pick,UID:Gateway_170q612,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:get pickup list,UID:Activity_1qf62o1
+[NG] [AN] type:ExclusiveGateway,name:user eligible pick,UID:Gateway_170q612,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:erecycle process end,UID:Event_12q6oy6
+[NG] [AN] type:ServiceTask,name:get pickup list,UID:Activity_1qf62o1;[ST] outgoing_null;[AN] type:UserTask,name:display available pick date time,UID:Activity_1yq21qe
+[NG] [AN] type:ServiceTask,name:get pickup list,UID:Activity_1qf62o1;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_023aiv6
+[NG] [AN] type:UserTask,name:display available pick date time,UID:Activity_1yq21qe;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:forward pick time date location pick partner,UID:Event_1aybwwg,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:forward pick time date location pick partner,UID:Event_1aybwwg,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:Event_0kr5jfa,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_0kr5jfa,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:scan receive item,UID:Activity_0zb7hoj
+[NG] [AN] type:ServiceTask,name:get scan information,UID:Activity_0oncmc7;[ST] outgoing_null;[AN] type:UserTask,name:display confirm item receive,UID:Activity_0tbln0f
+[NG] [AN] type:ServiceTask,name:get scan information,UID:Activity_0oncmc7;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_023aiv6
+[NG] [AN] type:ServiceTask,name:scan receive item,UID:Activity_0zb7hoj;[ST] outgoing_null;[AN] type:ServiceTask,name:get scan information,UID:Activity_0oncmc7
+[NG] [AN] type:ServiceTask,name:scan receive item,UID:Activity_0zb7hoj;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_023aiv6
+[NG] [AN] type:UserTask,name:display confirm item receive,UID:Activity_0tbln0f;[ST] outgoing_null;[AN] type:ServiceTask,name:generate voucher,UID:Activity_0r3bqgv
+[NG] [AN] type:ServiceTask,name:get voucher,UID:Activity_0174kdy;[ST] outgoing_null;[AN] type:UserTask,name:show order handle,UID:Activity_1595870
+[NG] [AN] type:ServiceTask,name:get voucher,UID:Activity_0174kdy;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_023aiv6
+[NG] [AN] type:ServiceTask,name:generate voucher,UID:Activity_0r3bqgv;[ST] outgoing_null;[AN] type:ServiceTask,name:get voucher,UID:Activity_0174kdy
+[NG] [AN] type:ServiceTask,name:generate voucher,UID:Activity_0r3bqgv;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_023aiv6
+[NG] [AN] type:UserTask,name:show order handle,UID:Activity_1595870;[ST] outgoing_null;[AN] type:EndEvent,name:ercycle inquiry successful,UID:Event_1206wyd,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:erecycle inquiry initiate,UID:Event_04pmhjl,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:add erecycle category,UID:Activity_146mxma
+[NG] [AN] type:Task,name:add erecycle category,UID:Activity_146mxma;[ST] outgoing_null;[AN] type:Task,name:check pick postcode eligibility,UID:Activity_0yvt94m
+[NG] [AN] type:Task,name:check pick postcode eligibility,UID:Activity_0yvt94m;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:user eligible pick,UID:Gateway_170q612,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check pick postcode eligibility,UID:Activity_0yvt94m;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:db,UID:Flow_0sfx5q8
+[NG] [AN] type:StartEvent,name:receive order,UID:Event_07ittq1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check order integrity,UID:Activity_1mvj9i9
+[NG] [AN] type:UserTask,name:display order handle detail,UID:Activity_0wo0pqq;[ST] outgoing_null;[AN] type:EndEvent,name:send order status ready send id,UID:Event_0afcqws,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:get order detail fulfillment,UID:Activity_1aiav8u;[ST] outgoing_null;[AN] type:UserTask,name:display order handle detail,UID:Activity_0wo0pqq
+[NG] [AN] type:ServiceTask,name:get order detail fulfillment,UID:Activity_1aiav8u;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ServiceTask,name:add order detail system,UID:Activity_117pukh;[ST] outgoing_null;[AN] type:ServiceTask,name:get order detail fulfillment,UID:Activity_1aiav8u
+[NG] [AN] type:ServiceTask,name:add order detail system,UID:Activity_117pukh;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_110o2ph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:send bad response,UID:Event_0ovturr,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_110o2ph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:add order detail system,UID:Activity_117pukh
+[NG] [AN] type:Task,name:check order integrity,UID:Activity_1mvj9i9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_110o2ph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

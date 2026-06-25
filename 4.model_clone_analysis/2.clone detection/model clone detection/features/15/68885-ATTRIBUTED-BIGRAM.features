@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:pizza order receive,UID:StartEvent_0z55xd6,lane:pizza service,process:null,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create order,UID:Task_02ejw45,lane:pizza service,process:null
+[NG] [AN] type:ServiceTask,name:create order,UID:Task_02ejw45,lane:pizza service,process:null;[ST] outgoing_null;[AN] type:UserTask,name:bake pizza,UID:Task_0x10x9r,lane:pizza service,process:null
+[NG] [AN] type:ServiceTask,name:create order,UID:Task_02ejw45,lane:pizza service,process:null;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:crm,UID:DataStoreReference_0elmzu3
+[NG] [AN] type:UserTask,name:bake pizza,UID:Task_0x10x9r,lane:pizza service,process:null;[ST] outgoing_null;[AN] type:UserTask,name:deliver pizza,UID:Task_1io3xtp,lane:courier,process:null
+[NG] [AN] type:UserTask,name:bake pizza,UID:Task_0x10x9r,lane:pizza service,process:null;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:crm,UID:DataStoreReference_0elmzu3
+[NG] [AN] type:UserTask,name:deliver pizza,UID:Task_1io3xtp,lane:courier,process:null;[ST] outgoing_null;[AN] type:ServiceTask,name:update payment,UID:Task_15r08ui,lane:pizza service,process:null
+[NG] [AN] type:UserTask,name:deliver pizza,UID:Task_1io3xtp,lane:courier,process:null;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:crm,UID:DataStoreReference_0elmzu3
+[NG] [AN] type:ServiceTask,name:update payment,UID:Task_15r08ui,lane:pizza service,process:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:receipt want,UID:ExclusiveGateway_0d639o8,lane:pizza service,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:update payment,UID:Task_15r08ui,lane:pizza service,process:null;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:crm,UID:DataStoreReference_0elmzu3
+[NG] [AN] type:ExclusiveGateway,name:receipt want,UID:ExclusiveGateway_0d639o8,lane:pizza service,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:send receipt,UID:Task_0ijrsu7,lane:pizza service,process:null
+[NG] [AN] type:ExclusiveGateway,name:receipt want,UID:ExclusiveGateway_0d639o8,lane:pizza service,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:pizza deliver,UID:EndEvent_0t8xnxn,lane:pizza service,process:null
+[NG] [AN] type:SendTask,name:send receipt,UID:Task_0ijrsu7,lane:pizza service,process:null;[ST] outgoing_null;[AN] type:EndEvent,name:pizza deliver,UID:EndEvent_0t8xnxn,lane:pizza service,process:null
+[NG] [AN] type:ServiceTask,name:catch hook,UID:Task_1vtli4a;[ST] outgoing_null;[AN] type:ServiceTask,name:send email,UID:Task_04iz093
+[NG] [AN] type:ServiceTask,name:catch hook,UID:Task_0a33qpl;[ST] outgoing_null;[AN] type:SendTask,name:send email,UID:Task_0mj99jy

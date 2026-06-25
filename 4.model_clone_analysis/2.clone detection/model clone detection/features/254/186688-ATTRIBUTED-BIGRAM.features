@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:checkCredit,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:-,UID:checkCredit,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:createApplication
+[NG] [AN] type:ServiceTask,name:-,UID:createApplication;[ST] outgoing_null;[AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:-,UID:escalationTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:evaluate loan request manager,UID:evaluateRequestByManager
+[NG] [AN] type:UserTask,name:evaluate loan request manager,UID:evaluateRequestByManager;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:informCustomer
+[NG] [AN] type:ExclusiveGateway,name:-,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:process loan request,UID:processRequest
+[NG] [AN] type:ServiceTask,name:-,UID:informCustomer;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd
+[NG] [AN] type:UserTask,name:process loan request,UID:processRequest;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd

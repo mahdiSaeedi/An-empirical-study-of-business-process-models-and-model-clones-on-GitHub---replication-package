@@ -1,0 +1,13 @@
+[NG] [AN] type:ScriptTask,name:log error,UID:_84,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_86,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_87,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:error,UID:_23,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_87,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:read related entity,UID:_82
+[NG] [AN] type:Task,name:signal related entity,UID:_81;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_83
+[NG] [AN] type:Task,name:signal related entity,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_80,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_79,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:error,UID:_23,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:log error,UID:_84,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:commit point,UID:_83;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_80,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:start,UID:_7,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_87,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:read related entity,UID:_82;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_80,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:read related entity,UID:_82;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_79,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More to Start;[AN] type:Task,name:signal related entity,UID:_81
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_79,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_All Started;[AN] type:EndEvent,name:end,UID:_25

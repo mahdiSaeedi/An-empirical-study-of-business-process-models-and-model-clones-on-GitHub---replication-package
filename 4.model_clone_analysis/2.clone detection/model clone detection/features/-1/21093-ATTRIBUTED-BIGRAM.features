@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:Start_Event1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:approve request,UID:Approve_Request
+[NG] [AN] type:ManualTask,name:approve request,UID:Approve_Request;[ST] outgoing_approved;[AN] type:ManualTask,name:sufficient fund,UID:Sufficient_Funds_
+[NG] [AN] type:ManualTask,name:approve request,UID:Approve_Request;[ST] outgoing_denied;[AN] type:ServiceTask,name:rejection notification,UID:Rejection_Notification
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gate1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:archive case,UID:Archive_case
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gate3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:accounting,UID:Accounting
+[NG] [AN] type:ManualTask,name:request transfer,UID:Request_Transfer;[ST] outgoing_null;[AN] type:ManualTask,name:approve transfer,UID:Approve_Transfer
+[NG] [AN] type:ManualTask,name:approve transfer,UID:Approve_Transfer;[ST] outgoing_approved;[AN] type:ExclusiveGateway,name:-,UID:Gate3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ManualTask,name:approve transfer,UID:Approve_Transfer;[ST] outgoing_denied;[AN] type:ServiceTask,name:rejection notification,UID:Rejection_Notification
+[NG] [AN] type:ManualTask,name:sufficient fund,UID:Sufficient_Funds_;[ST] outgoing_no;[AN] type:ManualTask,name:request transfer,UID:Request_Transfer
+[NG] [AN] type:ManualTask,name:sufficient fund,UID:Sufficient_Funds_;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:-,UID:Gate3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:archive case,UID:Archive_case;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:End3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:rejection notification,UID:Rejection_Notification;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gate1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:accept notification,UID:Accept_Notification;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gate1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:accounting,UID:Accounting;[ST] outgoing_null;[AN] type:ServiceTask,name:accept notification,UID:Accept_Notification

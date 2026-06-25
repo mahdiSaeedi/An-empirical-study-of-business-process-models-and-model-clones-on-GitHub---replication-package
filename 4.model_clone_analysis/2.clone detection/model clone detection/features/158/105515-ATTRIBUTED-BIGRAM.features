@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_constraint_firstclass;[AN] type:ScriptTask,name:firstclass,UID:_5,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_constraint_economy;[AN] type:ScriptTask,name:economy,UID:_6,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:firstclass,UID:_5,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:iva,UID:_10,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:economy,UID:_6,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:noiva,UID:_11,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:iva,UID:_10,scriptFormat:null;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:noiva,UID:_11,scriptFormat:null;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_13,eventDefinition:terminateeventdefinitionimpl

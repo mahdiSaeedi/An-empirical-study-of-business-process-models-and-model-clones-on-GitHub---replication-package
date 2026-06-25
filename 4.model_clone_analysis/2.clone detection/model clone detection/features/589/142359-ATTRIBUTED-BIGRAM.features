@@ -1,0 +1,100 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:determine read submission date,UID:_001
+[NG] [AN] type:ServiceTask,name:valid set value valid,UID:_003;[ST] outgoing_True;[AN] type:ServiceTask,name:record file type,UID:_005
+[NG] [AN] type:ServiceTask,name:valid set value valid,UID:_003;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_004
+[NG] [AN] type:ServiceTask,name:replacement read,UID:_008;[ST] outgoing_True;[AN] type:ServiceTask,name:check read already exist,UID:_009
+[NG] [AN] type:ServiceTask,name:replacement read,UID:_008;[ST] outgoing_False;[AN] type:ServiceTask,name:check read,UID:_020
+[NG] [AN] type:ServiceTask,name:read replace exist,UID:_011;[ST] outgoing_False;[AN] type:ServiceTask,name:mrv configure hold point,UID:_012
+[NG] [AN] type:ServiceTask,name:read replace exist,UID:_011;[ST] outgoing_True;[AN] type:ServiceTask,name:replacement read less subsequent read,UID:_015
+[NG] [AN] type:ServiceTask,name:replacement read less subsequent read,UID:_015;[ST] outgoing_False;[AN] type:ServiceTask,name:mrv configure hold point,UID:_016
+[NG] [AN] type:ServiceTask,name:replacement read less subsequent read,UID:_015;[ST] outgoing_True;[AN] type:ServiceTask,name:update read replace,UID:_019
+[NG] [AN] type:ServiceTask,name:update read replace,UID:_019;[ST] outgoing_null;[AN] type:ServiceTask,name:check read,UID:_020
+[NG] [AN] type:ServiceTask,name:open initial read,UID:_039;[ST] outgoing_False;[AN] type:ServiceTask,name:check last accept read present,UID:_045
+[NG] [AN] type:ServiceTask,name:open initial read,UID:_039;[ST] outgoing_True;[AN] type:ServiceTask,name:open read date within ssd tolerance,UID:_040
+[NG] [AN] type:ServiceTask,name:check read already exist,UID:_035;[ST] outgoing_False;[AN] type:ServiceTask,name:read less business day,UID:_037
+[NG] [AN] type:ServiceTask,name:check read already exist,UID:_035;[ST] outgoing_True;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_036
+[NG] [AN] type:ServiceTask,name:read less business day,UID:_037;[ST] outgoing_True;[AN] type:ServiceTask,name:open initial read,UID:_039
+[NG] [AN] type:ServiceTask,name:read less business day,UID:_037;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_038
+[NG] [AN] type:ServiceTask,name:check last accept read present,UID:_045;[ST] outgoing_False;[AN] type:ServiceTask,name:hold alert,UID:_046
+[NG] [AN] type:ServiceTask,name:check last accept read present,UID:_045;[ST] outgoing_True;[AN] type:ServiceTask,name:cv lookup successful,UID:_047
+[NG] [AN] type:ServiceTask,name:check mandatory field present,UID:_048;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_049
+[NG] [AN] type:ServiceTask,name:check mandatory field present,UID:_048;[ST] outgoing_True;[AN] type:ServiceTask,name:calculate energy,UID:_050
+[NG] [AN] type:ServiceTask,name:calculate energy,UID:_050;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate tolerance,UID:_051
+[NG] [AN] type:ServiceTask,name:calculate tolerance,UID:_051;[ST] outgoing_null;[AN] type:ServiceTask,name:stage one valid,UID:_052
+[NG] [AN] type:ServiceTask,name:stage one valid,UID:_052;[ST] outgoing_False;[AN] type:ServiceTask,name:stage two valid,UID:_053
+[NG] [AN] type:ServiceTask,name:stage one valid,UID:_052;[ST] outgoing_True;[AN] type:ServiceTask,name:converter fit,UID:_059
+[NG] [AN] type:ServiceTask,name:stage two valid,UID:_053;[ST] outgoing_True;[AN] type:ServiceTask,name:stage two parameter active,UID:_055
+[NG] [AN] type:ServiceTask,name:stage two valid,UID:_053;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_054
+[NG] [AN] type:ServiceTask,name:stage two parameter active,UID:_055;[ST] outgoing_True;[AN] type:ServiceTask,name:mrv configure hold point,UID:_056
+[NG] [AN] type:ServiceTask,name:stage two parameter active,UID:_055;[ST] outgoing_False;[AN] type:ServiceTask,name:converter fit,UID:_059
+[NG] [AN] type:ServiceTask,name:converter fit,UID:_059;[ST] outgoing_True;[AN] type:ServiceTask,name:converter ratio valid,UID:_060
+[NG] [AN] type:ServiceTask,name:converter fit,UID:_059;[ST] outgoing_False;[AN] type:ServiceTask,name:settlement class,UID:_062
+[NG] [AN] type:ServiceTask,name:converter ratio valid,UID:_060;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_061
+[NG] [AN] type:ServiceTask,name:converter ratio valid,UID:_060;[ST] outgoing_True;[AN] type:ServiceTask,name:settlement class,UID:_062
+[NG] [AN] type:ServiceTask,name:check read,UID:_020;[ST] outgoing_False;[AN] type:ServiceTask,name:onjob onupd,UID:_028
+[NG] [AN] type:ServiceTask,name:check read,UID:_020;[ST] outgoing_True;[AN] type:ServiceTask,name:settlement class two,UID:_021
+[NG] [AN] type:ServiceTask,name:store datum,UID:_026;[ST] outgoing_null;[AN] type:ServiceTask,name:issue sfn,UID:_027
+[NG] [AN] type:ServiceTask,name:settlement class,UID:_062;[ST] outgoing_True;[AN] type:ServiceTask,name:open read replacement read,UID:_063
+[NG] [AN] type:ServiceTask,name:settlement class,UID:_062;[ST] outgoing_False;[AN] type:ServiceTask,name:read pend,UID:_079
+[NG] [AN] type:ServiceTask,name:open read replacement read,UID:_063;[ST] outgoing_True;[AN] type:ServiceTask,name:set previous pend read issue,UID:_064
+[NG] [AN] type:ServiceTask,name:open read replacement read,UID:_063;[ST] outgoing_False;[AN] type:ServiceTask,name:batch frequency match last pend,UID:_067
+[NG] [AN] type:ServiceTask,name:set previous pend read issue,UID:_064;[ST] outgoing_null;[AN] type:ServiceTask,name:store datum,UID:_065
+[NG] [AN] type:ServiceTask,name:store datum,UID:_065;[ST] outgoing_null;[AN] type:ServiceTask,name:issue ubr,UID:_066
+[NG] [AN] type:ServiceTask,name:batch frequency match last pend,UID:_067;[ST] outgoing_False;[AN] type:ServiceTask,name:set pend issue,UID:_068
+[NG] [AN] type:ServiceTask,name:batch frequency match last pend,UID:_067;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum,UID:_071
+[NG] [AN] type:ServiceTask,name:set pend issue,UID:_068;[ST] outgoing_null;[AN] type:ServiceTask,name:store datum,UID:_069
+[NG] [AN] type:ServiceTask,name:store datum,UID:_069;[ST] outgoing_null;[AN] type:ServiceTask,name:issue ubr,UID:_070
+[NG] [AN] type:ServiceTask,name:store datum,UID:_071;[ST] outgoing_null;[AN] type:ServiceTask,name:issue read exist read date,UID:_072
+[NG] [AN] type:ServiceTask,name:issue read exist read date,UID:_072;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum,UID:_073
+[NG] [AN] type:ServiceTask,name:issue read exist read date,UID:_072;[ST] outgoing_False;[AN] type:ServiceTask,name:batch frequency hit,UID:_075
+[NG] [AN] type:ServiceTask,name:store datum,UID:_073;[ST] outgoing_null;[AN] type:ServiceTask,name:issue ubr,UID:_074
+[NG] [AN] type:ServiceTask,name:batch frequency hit,UID:_075;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum,UID:_076
+[NG] [AN] type:ServiceTask,name:batch frequency hit,UID:_075;[ST] outgoing_False;[AN] type:ServiceTask,name:success,UID:_078
+[NG] [AN] type:ServiceTask,name:store datum,UID:_076;[ST] outgoing_null;[AN] type:ServiceTask,name:issue ubr,UID:_077
+[NG] [AN] type:ServiceTask,name:read pend,UID:_079;[ST] outgoing_True;[AN] type:ServiceTask,name:mark issue,UID:_080
+[NG] [AN] type:ServiceTask,name:read pend,UID:_079;[ST] outgoing_False;[AN] type:ServiceTask,name:settlement class two,UID:_082
+[NG] [AN] type:ServiceTask,name:mark issue,UID:_080;[ST] outgoing_null;[AN] type:ServiceTask,name:issue ubr,UID:_081
+[NG] [AN] type:ServiceTask,name:issue ubr,UID:_081;[ST] outgoing_null;[AN] type:ServiceTask,name:settlement class two,UID:_082
+[NG] [AN] type:ServiceTask,name:settlement class two,UID:_082;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum,UID:_083
+[NG] [AN] type:ServiceTask,name:settlement class two,UID:_082;[ST] outgoing_False;[AN] type:ServiceTask,name:validation,UID:_085
+[NG] [AN] type:ServiceTask,name:store datum,UID:_083;[ST] outgoing_null;[AN] type:ServiceTask,name:issue udr,UID:_084
+[NG] [AN] type:ServiceTask,name:validation,UID:_085;[ST] outgoing_False;[AN] type:ServiceTask,name:store datum,UID:_086
+[NG] [AN] type:ServiceTask,name:validation,UID:_085;[ST] outgoing_True;[AN] type:ServiceTask,name:pass periodic validation,UID:_088
+[NG] [AN] type:ServiceTask,name:pass periodic validation,UID:_088;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum,UID:_086
+[NG] [AN] type:ServiceTask,name:pass periodic validation,UID:_088;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_089
+[NG] [AN] type:ServiceTask,name:store datum,UID:_086;[ST] outgoing_null;[AN] type:ServiceTask,name:issue umr,UID:_087
+[NG] [AN] type:ServiceTask,name:validation,UID:_002;[ST] outgoing_True;[AN] type:ServiceTask,name:valid set value valid,UID:_003
+[NG] [AN] type:ServiceTask,name:validation,UID:_002;[ST] outgoing_False;[AN] type:ServiceTask,name:record file type,UID:_007
+[NG] [AN] type:ServiceTask,name:record file type,UID:_005;[ST] outgoing_False;[AN] type:ServiceTask,name:replacement read,UID:_008
+[NG] [AN] type:ServiceTask,name:record file type,UID:_005;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum,UID:_006
+[NG] [AN] type:ServiceTask,name:open read date within ssd tolerance,UID:_040;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_041
+[NG] [AN] type:ServiceTask,name:open read date within ssd tolerance,UID:_040;[ST] outgoing_True;[AN] type:ServiceTask,name:read submission date within ssd tolerance,UID:_042
+[NG] [AN] type:ServiceTask,name:settlement class two,UID:_021;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum,UID:_022
+[NG] [AN] type:ServiceTask,name:settlement class two,UID:_021;[ST] outgoing_False;[AN] type:ServiceTask,name:store datum,UID:_026
+[NG] [AN] type:ServiceTask,name:cv lookup successful,UID:_047;[ST] outgoing_null;[AN] type:ServiceTask,name:check mandatory field present,UID:_048
+[NG] [AN] type:ServiceTask,name:onjob onupd,UID:_028;[ST] outgoing_FALSE;[AN] type:ServiceTask,name:sed populated read date within tolerance,UID:_033
+[NG] [AN] type:ServiceTask,name:onjob onupd,UID:_028;[ST] outgoing_TRUE;[AN] type:ServiceTask,name:install reposition removal,UID:_029
+[NG] [AN] type:ServiceTask,name:install reposition removal,UID:_029;[ST] outgoing_REMOVAL, REPOSITION;[AN] type:ServiceTask,name:read date read value last accept read date read value,UID:_030
+[NG] [AN] type:ServiceTask,name:install reposition removal,UID:_029;[ST] outgoing_INSTALL, REPRT, REFSH, APPNT, UPDTE;[AN] type:ServiceTask,name:store datum mrv,UID:_032
+[NG] [AN] type:ServiceTask,name:read date read value last accept read date read value,UID:_030;[ST] outgoing_FALSE;[AN] type:ServiceTask,name:hold alert,UID:_031
+[NG] [AN] type:ServiceTask,name:read date read value last accept read date read value,UID:_030;[ST] outgoing_TRUE;[AN] type:ServiceTask,name:store datum mrv,UID:_032
+[NG] [AN] type:ServiceTask,name:check read already exist,UID:_009;[ST] outgoing_False;[AN] type:ServiceTask,name:read replace exist,UID:_011
+[NG] [AN] type:ServiceTask,name:check read already exist,UID:_009;[ST] outgoing_True;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_010
+[NG] [AN] type:ServiceTask,name:record file type,UID:_007;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum,UID:_006
+[NG] [AN] type:ServiceTask,name:record file type,UID:_007;[ST] outgoing_False;[AN] type:ServiceTask,name:check read,UID:_023
+[NG] [AN] type:ServiceTask,name:check read,UID:_023;[ST] outgoing_False;[AN] type:ServiceTask,name:onjob onupd,UID:_024
+[NG] [AN] type:ServiceTask,name:check read,UID:_023;[ST] outgoing_True;[AN] type:ServiceTask,name:settlement class two,UID:_021
+[NG] [AN] type:ServiceTask,name:sed populated read date within tolerance,UID:_033;[ST] outgoing_True;[AN] type:ServiceTask,name:check read already exist,UID:_035
+[NG] [AN] type:ServiceTask,name:sed populated read date within tolerance,UID:_033;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_034
+[NG] [AN] type:ServiceTask,name:read submission date within ssd tolerance,UID:_042;[ST] outgoing_True;[AN] type:ServiceTask,name:check last accept read present,UID:_044
+[NG] [AN] type:ServiceTask,name:read submission date within ssd tolerance,UID:_042;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_043
+[NG] [AN] type:ServiceTask,name:check last accept read present,UID:_044;[ST] outgoing_True;[AN] type:ServiceTask,name:cv lookup successful,UID:_047
+[NG] [AN] type:ServiceTask,name:check last accept read present,UID:_044;[ST] outgoing_False;[AN] type:ServiceTask,name:settlement class,UID:_062
+[NG] [AN] type:ServiceTask,name:determine read submission date,UID:_001;[ST] outgoing_null;[AN] type:ServiceTask,name:validation,UID:_002
+[NG] [AN] type:ServiceTask,name:onjob onupd,UID:_024;[ST] outgoing_False;[AN] type:ServiceTask,name:settlement class,UID:_062
+[NG] [AN] type:ServiceTask,name:onjob onupd,UID:_024;[ST] outgoing_True;[AN] type:ServiceTask,name:store datum mrv,UID:_025
+[NG] [AN] type:ServiceTask,name:mrv configure hold point,UID:_056;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_057
+[NG] [AN] type:ServiceTask,name:mrv configure hold point,UID:_056;[ST] outgoing_True;[AN] type:ServiceTask,name:hold alert,UID:_058
+[NG] [AN] type:ServiceTask,name:mrv configure hold point,UID:_012;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_014
+[NG] [AN] type:ServiceTask,name:mrv configure hold point,UID:_012;[ST] outgoing_True;[AN] type:ServiceTask,name:hold alert,UID:_013
+[NG] [AN] type:ServiceTask,name:mrv configure hold point,UID:_016;[ST] outgoing_False;[AN] type:ServiceTask,name:suppress outbound industry flow raise alert,UID:_018
+[NG] [AN] type:ServiceTask,name:mrv configure hold point,UID:_016;[ST] outgoing_True;[AN] type:ServiceTask,name:hold alert,UID:_017

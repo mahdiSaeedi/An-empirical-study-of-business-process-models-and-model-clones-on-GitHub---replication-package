@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:info,UID:infoTask
+[NG] [AN] type:UserTask,name:info,UID:infoTask;[ST] outgoing_null;[AN] type:ParallelGateway,name:fork image analysis,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:fork image analysis,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:image analysis,UID:imageAnalysisTask1
+[NG] [AN] type:ParallelGateway,name:fork image analysis,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:image analysis,UID:imageAnalysisTask2
+[NG] [AN] type:UserTask,name:image analysis,UID:imageAnalysisTask1;[ST] outgoing_null;[AN] type:ParallelGateway,name:join image analysis,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:image analysis,UID:imageAnalysisTask2;[ST] outgoing_null;[AN] type:ParallelGateway,name:join image analysis,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:join image analysis,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:review,UID:reviewTask
+[NG] [AN] type:UserTask,name:review,UID:reviewTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:counter,UID:scripttask1,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:counter,UID:scripttask1,scriptFormat:null;[ST] outgoing_null;[AN] type:UserTask,name:info,UID:infoTask

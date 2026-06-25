@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:print hello world,UID:Activity_026agy8
+[NG] [AN] type:ServiceTask,name:print hello world,UID:Activity_026agy8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:dowait,UID:Gateway_0r32mu7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ReceiveTask,name:callback topic,UID:Activity_Callback1,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_08wf3fa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:echo finish,UID:Activity_0ypms1f;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0tb1u6r
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0x3pvxz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:callback topic,UID:Activity_Callback1,instantiate:false
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0x3pvxz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:callback topic,UID:Activity_Callback2,instantiate:false
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_08wf3fa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:echo finish,UID:Activity_0ypms1f
+[NG] [AN] type:ReceiveTask,name:callback topic,UID:Activity_Callback2,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_08wf3fa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:dowait,UID:Gateway_0r32mu7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_DoNotSkipWait;[AN] type:ParallelGateway,name:-,UID:Gateway_0x3pvxz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:dowait,UID:Gateway_0r32mu7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_SkipWait;[AN] type:ServiceTask,name:echo finish,UID:Activity_0ypms1f

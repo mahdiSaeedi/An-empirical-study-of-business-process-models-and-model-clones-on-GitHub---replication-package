@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:damage car return,UID:claim_arrives,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:fetch contract,UID:Task_0oadsea
+[NG] [AN] type:UserTask,name:record claim,UID:record_claim;[ST] outgoing_null;[AN] type:ServiceTask,name:create claim database,UID:create_claim_db
+[NG] [AN] type:SendTask,name:inform car co,UID:inform_carsco;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receive confirmation car pick,UID:receive_pickup,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:receive confirmation car pick,UID:receive_pickup,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:mark car pick,UID:mark_pickup
+[NG] [AN] type:UserTask,name:mark car pick,UID:mark_pickup;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receive quotation,UID:receive_quotation,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:receive quotation,UID:receive_quotation,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:transmit information capitol,UID:transmit_capitol
+[NG] [AN] type:SendTask,name:transmit information capitol,UID:transmit_capitol;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receive information case handle,UID:receive_from_capitol,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:receive information case handle,UID:receive_from_capitol,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:decide repair,UID:decide_repairs
+[NG] [AN] type:UserTask,name:decide repair,UID:decide_repairs;[ST] outgoing_null;[AN] type:SendTask,name:confirm repair,UID:confirm_repairs
+[NG] [AN] type:SendTask,name:confirm repair,UID:confirm_repairs;[ST] outgoing_null;[AN] type:EndEvent,name:case process,UID:case_done
+[NG] [AN] type:ServiceTask,name:fetch contract,UID:Task_0oadsea;[ST] outgoing_null;[AN] type:UserTask,name:record claim,UID:record_claim
+[NG] [AN] type:ServiceTask,name:create claim database,UID:create_claim_db;[ST] outgoing_null;[AN] type:SendTask,name:inform car co,UID:inform_carsco

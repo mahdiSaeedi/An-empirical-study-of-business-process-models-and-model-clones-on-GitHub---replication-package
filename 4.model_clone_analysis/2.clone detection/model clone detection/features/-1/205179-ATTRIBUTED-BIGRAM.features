@@ -1,0 +1,23 @@
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_102,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_93,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_104,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:query media category,UID:_103;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_95,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:query media category,UID:_103;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:commit point,UID:_100;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_98,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:commit point,UID:_101;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_102,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_98,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:query media category,UID:_103
+[NG] [AN] type:ScriptTask,name:control batch,UID:_99,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_97,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_97,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Control Batch;[AN] type:ExclusiveGateway,name:gateway,UID:_98,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_97,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Has Control Batch;[AN] type:Task,name:control register content,UID:_53
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_79,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Register Content;[AN] type:ScriptTask,name:control batch,UID:_99,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_79,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Bypass Control;[AN] type:EndEvent,name:end,UID:_88,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_104,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:get control mapper,UID:_84,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_104,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_20,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:get control mapper,UID:_84,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_79,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:error handle,UID:_19,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_37,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_20,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:error handle,UID:_19,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:control register content,UID:_53;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_100
+[NG] [AN] type:Task,name:control register content,UID:_53;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_95,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Category Processing;[AN] type:ExclusiveGateway,name:gateway,UID:_102,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_95,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Category Processing;[AN] type:Task,name:create category relation,UID:_91
+[NG] [AN] type:Task,name:create category relation,UID:_91;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_101
+[NG] [AN] type:Task,name:create category relation,UID:_91;[ST] dataInputAssociations;[AN] type:Property,name:-

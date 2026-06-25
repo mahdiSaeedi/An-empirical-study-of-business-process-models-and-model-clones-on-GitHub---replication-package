@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:StartEvent_0gwc9mo,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:reserve goods stock,UID:Task_1h8jioi
+[NG] [AN] type:ServiceTask,name:reserve goods stock,UID:Task_1h8jioi;[ST] outgoing_null;[AN] type:ServiceTask,name:create invoice,UID:Task_061z27f
+[NG] [AN] type:ServiceTask,name:create invoice,UID:Task_061z27f;[ST] outgoing_null;[AN] type:ServiceTask,name:create shipment,UID:Task_1656e9r,boundaryEventName:goods miss,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:create shipment,UID:Task_1656e9r,boundaryEventName:goods miss,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:inform customer,UID:Task_1p6tsjh
+[NG] [AN] type:SendTask,name:inform customer,UID:Task_1p6tsjh;[ST] outgoing_null;[AN] type:EndEvent,name:order fullfill,UID:EndEvent_0uju72w
+[NG] [AN] type:BoundaryEvent,name:goods miss,UID:BoundaryEvent_0kzqtfg,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:inform customer order cancellation,UID:Task_1on2u14
+[NG] [AN] type:SendTask,name:inform customer order cancellation,UID:Task_1on2u14;[ST] outgoing_null;[AN] type:EndEvent,name:order cancel,UID:EndEvent_0gngboi

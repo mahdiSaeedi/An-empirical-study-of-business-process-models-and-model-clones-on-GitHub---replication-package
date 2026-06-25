@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:_46119376-06E0-4D20-81C1-522970D04BF1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:arrange reverse pickup,UID:_1B8DCDC4-A0A5-44ED-8989-160EF4076E22
+[NG] [AN] type:UserTask,name:arrange reverse pickup,UID:_1B8DCDC4-A0A5-44ED-8989-160EF4076E22;[ST] outgoing_;[AN] type:UserTask,name:arrange refund,UID:_D601DEF2-307C-472A-84F7-6AB28FEE806F
+[NG] [AN] type:UserTask,name:arrange refund,UID:_D601DEF2-307C-472A-84F7-6AB28FEE806F;[ST] outgoing_;[AN] type:ExclusiveGateway,name:send approval,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:arrange refund,UID:_D601DEF2-307C-472A-84F7-6AB28FEE806F;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:send approval,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:approve amount,UID:_jbpm-unique-1
+[NG] [AN] type:ExclusiveGateway,name:send approval,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:stop gate,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:approve amount,UID:_jbpm-unique-1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:stop gate,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:stop gate,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ScriptTask,name:script task,UID:ScriptTask_1,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:script task,UID:ScriptTask_1,scriptFormat:null;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:_EDB4C306-7EE4-4DB3-92B7-3B404B8A5646,eventDefinition:terminateeventdefinitionimpl

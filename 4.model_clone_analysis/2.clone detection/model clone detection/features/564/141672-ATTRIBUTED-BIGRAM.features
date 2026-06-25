@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create bet,UID:Create_Bet
+[NG] [AN] type:ServiceTask,name:create bet,UID:Create_Bet;[ST] outgoing_null;[AN] type:ServiceTask,name:debit amount bet,UID:Debit_Amount_Bet
+[NG] [AN] type:ServiceTask,name:debit amount bet,UID:Debit_Amount_Bet;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:debit success,UID:Debit_Success,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:add bet people,UID:Add_Bet_To_People;[ST] outgoing_null;[AN] type:ServiceTask,name:finish bet,UID:Finish_Bet
+[NG] [AN] type:ServiceTask,name:finish fail,UID:Finish_Fail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:End_Event
+[NG] [AN] type:ServiceTask,name:finish bet,UID:Finish_Bet;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:End_Event
+[NG] [AN] type:ExclusiveGateway,name:debit success,UID:Debit_Success,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:ServiceTask,name:add bet people,UID:Add_Bet_To_People
+[NG] [AN] type:ExclusiveGateway,name:debit success,UID:Debit_Success,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:ServiceTask,name:finish fail,UID:Finish_Fail

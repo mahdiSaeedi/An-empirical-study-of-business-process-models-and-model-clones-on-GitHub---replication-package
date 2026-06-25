@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start process,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:define specification,UID:UserTask_1
+[NG] [AN] type:UserTask,name:define specification,UID:UserTask_1;[ST] outgoing_;[AN] type:UserTask,name:enter bom,UID:UserTask_2
+[NG] [AN] type:ServiceTask,name:check stock,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:item stock,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:item stock,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:item stock,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:create order,UID:ServiceTask_3
+[NG] [AN] type:ServiceTask,name:create order,UID:ServiceTask_3;[ST] outgoing_;[AN] type:UserTask,name:acknowledge order,UID:UserTask_3
+[NG] [AN] type:UserTask,name:acknowledge order,UID:UserTask_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:build prototype,UID:UserTask_4
+[NG] [AN] type:UserTask,name:build prototype,UID:UserTask_4;[ST] outgoing_;[AN] type:UserTask,name:test prototype,UID:UserTask_5
+[NG] [AN] type:UserTask,name:test prototype,UID:UserTask_5;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:UserTask,name:enter bom,UID:UserTask_2;[ST] outgoing_;[AN] type:ServiceTask,name:check stock,UID:ServiceTask_1

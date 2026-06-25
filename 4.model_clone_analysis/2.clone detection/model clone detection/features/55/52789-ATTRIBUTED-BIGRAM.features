@@ -1,0 +1,6 @@
+[NG] [AN] type:ServiceTask,name:request payment,UID:ServiceTask_1ml1wi1,boundaryEventName:payment fail,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:fetch goods,UID:ServiceTask_1n3mrww
+[NG] [AN] type:StartEvent,name:order place,UID:StartEvent_07z5rt3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:request payment,UID:ServiceTask_1ml1wi1,boundaryEventName:payment fail,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:fetch goods,UID:ServiceTask_1n3mrww;[ST] outgoing_null;[AN] type:ServiceTask,name:ship goods,UID:ServiceTask_17jmqca
+[NG] [AN] type:ServiceTask,name:ship goods,UID:ServiceTask_17jmqca;[ST] outgoing_null;[AN] type:EndEvent,name:order fulfil,UID:EndEvent_0yk1r04
+[NG] [AN] type:UserTask,name:follow-up customer,UID:UserTask_0h9n8eq;[ST] outgoing_null;[AN] type:ServiceTask,name:request payment,UID:ServiceTask_1ml1wi1,boundaryEventName:payment fail,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:payment fail,UID:BoundaryEvent_0nq0mzj,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:follow-up customer,UID:UserTask_0h9n8eq

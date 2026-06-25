@@ -1,0 +1,25 @@
+[NG] [AN] type:Task,name:book trip,UID:Task_07oabxo;[ST] outgoing_null;[AN] type:Task,name:update passenger app display trip information,UID:Task_1nu71ri
+[NG] [AN] type:UserTask,name:query trip,UID:UserTask_1jkdho2;[ST] outgoing_null;[AN] type:Task,name:passenger select option,UID:Task_1nd0gkq
+[NG] [AN] type:StartEvent,name:plan new trip,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:query trip,UID:UserTask_1jkdho2
+[NG] [AN] type:Task,name:update passenger app display trip information,UID:Task_1nu71ri;[ST] outgoing_null;[AN] type:Task,name:validate tickettrip,UID:Task_09y0ffw
+[NG] [AN] type:Task,name:passenger select option,UID:Task_1nd0gkq;[ST] outgoing_null;[AN] type:Task,name:book trip,UID:Task_07oabxo
+[NG] [AN] type:ServiceTask,name:query trip line base tsp,UID:ServiceTask_0xp274n;[ST] outgoing_null;[AN] type:Task,name:query trip on-demand free flow tsp,UID:Task_0beb3p8
+[NG] [AN] type:Task,name:add intermediate walk legstrip,UID:Task_1firdnt;[ST] outgoing_null;[AN] type:Task,name:combine result trip option,UID:Task_1iib5vw
+[NG] [AN] type:Task,name:query schedule select trip base realtime gtf,UID:Task_0bwpwq8;[ST] outgoing_null;[AN] type:Task,name:book leg pudo,UID:Task_1nk7tfh
+[NG] [AN] type:Task,name:book leg pudo,UID:Task_1nk7tfh;[ST] outgoing_null;[AN] type:Task,name:add intermediate walk legstrip,UID:Task_0l87p6t
+[NG] [AN] type:Task,name:add intermediate walk legstrip,UID:Task_0l87p6t;[ST] outgoing_null;[AN] type:Task,name:combine result trip,UID:Task_10fp44l
+[NG] [AN] type:Task,name:query trip on-demand free flow tsp,UID:Task_0beb3p8;[ST] outgoing_null;[AN] type:Task,name:add intermediate walk legstrip,UID:Task_1firdnt
+[NG] [AN] type:UserTask,name:store gtf datum,UID:UserTask_0v0q0tw;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:gtf datum,UID:DataStoreReference_1vs9xyx
+[NG] [AN] type:ServiceTask,name:query route call timetable look-up,UID:ServiceTask_1ixl061;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:gtf datum,UID:DataStoreReference_1vs9xyx
+[NG] [AN] type:UserTask,name:update route schedule datum,UID:UserTask_1vn6m07;[ST] outgoing_null;[AN] type:UserTask,name:store gtf datum,UID:UserTask_0v0q0tw
+[NG] [AN] type:StartEvent,name:new transport service,UID:StartEvent_1kg1l64,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:update route schedule datum,UID:UserTask_1vn6m07
+[NG] [AN] type:StartEvent,name:new transport service,UID:StartEvent_18gujef,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:manage vehicle position,UID:UserTask_1gevdzz
+[NG] [AN] type:UserTask,name:manage vehicle position,UID:UserTask_1gevdzz;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:vehicle datum tour plan position,UID:DataStoreReference_0oza3yr
+[NG] [AN] type:ServiceTask,name:query trip call real time dispatcher option mode,UID:ServiceTask_04fsdg3;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:vehicle datum tour plan position,UID:DataStoreReference_0oza3yr
+[NG] [AN] type:Task,name:book trip call real time dispatcher book mode,UID:Task_0xoh9xv;[ST] outgoing_null;[AN] type:Task,name:update tour vehicle,UID:Task_1ufeddz
+[NG] [AN] type:Task,name:book trip call real time dispatcher book mode,UID:Task_0xoh9xv;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:vehicle datum tour plan position,UID:DataStoreReference_0oza3yr
+[NG] [AN] type:Task,name:update tour vehicle,UID:Task_1ufeddz;[ST] outgoing_null;[AN] type:Task,name:recalc navigation information driver,UID:Task_0hjli80
+[NG] [AN] type:StartEvent,name:new vehicle,UID:StartEvent_092ujme,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:set availability,UID:Task_0wcxg3q
+[NG] [AN] type:ServiceTask,name:set availability,UID:Task_0wcxg3q;[ST] outgoing_null;[AN] type:Task,name:send position update,UID:Task_115jl5o
+[NG] [AN] type:ServiceTask,name:set availability,UID:Task_0wcxg3q;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:vehicle datum tour plan position,UID:DataStoreReference_0oza3yr
+[NG] [AN] type:Task,name:send position update,UID:Task_115jl5o;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:vehicle datum tour plan position,UID:DataStoreReference_0oza3yr

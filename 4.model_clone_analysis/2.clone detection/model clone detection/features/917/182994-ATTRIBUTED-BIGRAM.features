@@ -1,0 +1,14 @@
+[NG] [AN] type:ExclusiveGateway,name:high volume credit,UID:ExclusiveGateway_1to84m3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_more than double the customers salary;[AN] type:Task,name:credit get decline,UID:Task_0i17wal
+[NG] [AN] type:ExclusiveGateway,name:high volume credit,UID:ExclusiveGateway_1to84m3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_less than half the customers salary;[AN] type:Task,name:credit get accept,UID:Task_0x8ievy
+[NG] [AN] type:ExclusiveGateway,name:high volume credit,UID:ExclusiveGateway_1to84m3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:credit review bank official,UID:Task_1dgyj3s
+[NG] [AN] type:Task,name:credit get decline,UID:Task_0i17wal;[ST] outgoing_null;[AN] type:EndEvent,name:customer get money,UID:EndEvent_0bgd233
+[NG] [AN] type:Task,name:credit get accept,UID:Task_0x8ievy;[ST] outgoing_null;[AN] type:Task,name:credit put archive,UID:Task_0vyz66f
+[NG] [AN] type:Task,name:credit review bank official,UID:Task_1dgyj3s;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:bank official decide,UID:ExclusiveGateway_15c7sc0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:bank official decide,UID:ExclusiveGateway_15c7sc0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_He does not accept the credit;[AN] type:Task,name:credit get decline,UID:Task_0i17wal
+[NG] [AN] type:ExclusiveGateway,name:bank official decide,UID:ExclusiveGateway_15c7sc0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_He accepts the credit;[AN] type:Task,name:credit get accept,UID:Task_0x8ievy
+[NG] [AN] type:Task,name:credit put archive,UID:Task_0vyz66f;[ST] outgoing_null;[AN] type:Task,name:customer get two copy contract,UID:Task_1qkvru6
+[NG] [AN] type:Task,name:customer get two copy contract,UID:Task_1qkvru6;[ST] outgoing_null;[AN] type:Task,name:customer sign one contract,UID:Task_07kbpzh
+[NG] [AN] type:Task,name:customer sign one contract,UID:Task_07kbpzh;[ST] outgoing_null;[AN] type:Task,name:customer send back sign contract,UID:Task_11yk16s
+[NG] [AN] type:Task,name:customer send back sign contract,UID:Task_11yk16s;[ST] outgoing_null;[AN] type:EndEvent,name:customer get money,UID:EndEvent_0ha42li
+[NG] [AN] type:StartEvent,name:customer need credit,UID:StartEvent_13dw2gh,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:customer send request loan via internet mail,UID:Task_0jel5qo
+[NG] [AN] type:Task,name:customer send request loan via internet mail,UID:Task_0jel5qo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:high volume credit,UID:ExclusiveGateway_1to84m3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3

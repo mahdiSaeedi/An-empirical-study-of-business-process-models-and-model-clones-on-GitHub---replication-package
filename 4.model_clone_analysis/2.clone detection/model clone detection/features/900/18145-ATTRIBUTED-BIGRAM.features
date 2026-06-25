@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:SE-1279923112484-1100977151,parellelMultiple:false,isInterrupting:true;[ST] outgoing_start;[AN] type:Task,name:tradingsystem,UID:TK-1279923112484-1042053372
+[NG] [AN] type:Task,name:tradingsystem,UID:TK-1279923112484-1042053372;[ST] outgoing_validateTrade;[AN] type:Task,name:validationservice,UID:TK-1279923112484-327225935
+[NG] [AN] type:Task,name:validationservice,UID:TK-1279923112484-327225935;[ST] outgoing_--;[AN] type:ExclusiveGateway,name:-,UID:EG-1279923112484-1141095757,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:EG-1279923112484-1141095757,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_exceedsCreditLimit;[AN] type:Task,name:exceptionmanager,UID:TK-1279923112484-1042869660
+[NG] [AN] type:ExclusiveGateway,name:-,UID:EG-1279923112484-1141095757,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_unknownCounterParty;[AN] type:Task,name:exceptionmanager,UID:TK-1279923112484-1042869660
+[NG] [AN] type:ExclusiveGateway,name:-,UID:EG-1279923112484-1141095757,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_storeTrade;[AN] type:Task,name:tradestore,UID:TK-1279923112484-1756995563
+[NG] [AN] type:Task,name:exceptionmanager,UID:TK-1279923112484-1042869660;[ST] outgoing_end;[AN] type:EndEvent,name:-,UID:EE-1279923112484-159818987
+[NG] [AN] type:Task,name:tradestore,UID:TK-1279923112484-1756995563;[ST] outgoing_--;[AN] type:ParallelGateway,name:-,UID:AG-1279923112485-1944250771,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:AG-1279923112485-1944250771,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_updateRecords;[AN] type:Task,name:booksandrecord,UID:TK-1279923112484-245652363
+[NG] [AN] type:ParallelGateway,name:-,UID:AG-1279923112485-1944250771,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_generateDocuments;[AN] type:Task,name:documentgeneration,UID:TK-1279923112484-1245640098
+[NG] [AN] type:Task,name:booksandrecord,UID:TK-1279923112484-245652363;[ST] outgoing_end;[AN] type:EndEvent,name:-,UID:EE-1279923112484-159818987
+[NG] [AN] type:Task,name:documentgeneration,UID:TK-1279923112484-1245640098;[ST] outgoing_end;[AN] type:EndEvent,name:-,UID:EE-1279923112484-159818987

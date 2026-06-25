@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:validate purchase,UID:validatePurchase
+[NG] [AN] type:ExclusiveGateway,name:check purchase valid,UID:checkPurchaseValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:update customer,UID:updateCustomer
+[NG] [AN] type:ExclusiveGateway,name:check purchase valid,UID:checkPurchaseValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:EndEvent,name:error end,UID:errorEnd,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:validate purchase,UID:validatePurchase;[ST] outgoing_;[AN] type:ExclusiveGateway,name:check purchase valid,UID:checkPurchaseValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:update customer,UID:updateCustomer;[ST] outgoing_;[AN] type:ServiceTask,name:create contract,UID:createContract
+[NG] [AN] type:ServiceTask,name:create contract,UID:createContract;[ST] outgoing_;[AN] type:ServiceTask,name:create invoice,UID:createInvoice
+[NG] [AN] type:ServiceTask,name:create invoice,UID:createInvoice;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:end

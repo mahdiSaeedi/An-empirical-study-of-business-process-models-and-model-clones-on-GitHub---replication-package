@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get scientific field,UID:Task_1afma2m
+[NG] [AN] type:UserTask,name:registration form,UID:Task_10d30ag;[ST] outgoing_null;[AN] type:ServiceTask,name:check datum,UID:Task_1yqyiki
+[NG] [AN] type:ServiceTask,name:check datum,UID:Task_1yqyiki;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0x698qk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0x698qk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_data error;[AN] type:UserTask,name:registration form,UID:Task_10d30ag
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0x698qk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_data ok;[AN] type:ServiceTask,name:send verification email,UID:Task_184og8h
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0mdh5vr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reviewer;[AN] type:UserTask,name:approve reviewer,UID:Task_15jhlns
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0mdh5vr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_user;[AN] type:EndEvent,name:-,UID:EndEvent_0ln5je3
+[NG] [AN] type:UserTask,name:approve reviewer,UID:Task_15jhlns;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tg2bqm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tg2bqm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:ServiceTask,name:user status reviewer,UID:Task_1ky6yij
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tg2bqm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_denied;[AN] type:EndEvent,name:-,UID:EndEvent_0ln5je3
+[NG] [AN] type:ServiceTask,name:register user,UID:Task_17ly693;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0mdh5vr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:user status reviewer,UID:Task_1ky6yij;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0ln5je3
+[NG] [AN] type:ServiceTask,name:send verification email,UID:Task_184og8h;[ST] outgoing_null;[AN] type:UserTask,name:verify,UID:Task_0rw66vn
+[NG] [AN] type:UserTask,name:verify,UID:Task_0rw66vn;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rm19ys,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rm19ys,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_verified;[AN] type:ServiceTask,name:register user,UID:Task_17ly693
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rm19ys,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not verified;[AN] type:EndEvent,name:-,UID:EndEvent_0ln5je3
+[NG] [AN] type:ServiceTask,name:get scientific field,UID:Task_1afma2m;[ST] outgoing_null;[AN] type:UserTask,name:registration form,UID:Task_10d30ag

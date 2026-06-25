@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:workapplystart,UID:workApplyStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:deptleaderaudit,UID:deptLeaderAudit
+[NG] [AN] type:UserTask,name:deptleaderaudit,UID:deptLeaderAudit;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:exclusivegateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:exclusivegateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_leaderAgree;[AN] type:UserTask,name:hraudit,UID:hrAudit
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:exclusivegateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_leaderDisagree;[AN] type:UserTask,name:modifyapply,UID:modifyApply
+[NG] [AN] type:UserTask,name:hraudit,UID:hrAudit;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:modifyapply,UID:modifyApply;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_hrDisagree;[AN] type:UserTask,name:modifyapply,UID:modifyApply
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_hrAgree;[AN] type:UserTask,name:work,UID:reportBack
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_applyAgain;[AN] type:UserTask,name:deptleaderaudit,UID:deptLeaderAudit
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_giveupApply;[AN] type:EndEvent,name:endevent,UID:_12
+[NG] [AN] type:UserTask,name:work,UID:reportBack;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:_12

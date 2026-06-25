@@ -1,0 +1,9 @@
+[NG] [AN] type:ServiceTask,name:get release item,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ReceiveTask,name:waitgetreleaseitem,UID:ReceiveTask_1,instantiate:false
+[NG] [AN] type:ServiceTask,name:generate correspond voucher,UID:ServiceTask_2;[ST] outgoing_;[AN] type:ReceiveTask,name:waitgeneratecorrespondingvoucher,UID:ReceiveTask_2,instantiate:false
+[NG] [AN] type:ReceiveTask,name:waitgeneratecorrespondingvoucher,UID:ReceiveTask_2,instantiate:false;[ST] outgoing_;[AN] type:ServiceTask,name:associate generate voucher,UID:ServiceTask_3
+[NG] [AN] type:ReceiveTask,name:waitassociategeneratedvoucher,UID:ReceiveTask_3,instantiate:false;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:EAID_A2E2E067_7570_4c0f_9E2D_F5E658DD45AA
+[NG] [AN] type:ServiceTask,name:associate generate voucher,UID:ServiceTask_3;[ST] outgoing_;[AN] type:ReceiveTask,name:waitassociategeneratedvoucher,UID:ReceiveTask_3,instantiate:false
+[NG] [AN] type:ReceiveTask,name:waitgetreleaseitem,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_;[AN] type:ExclusiveGateway,name:voucher retrieve,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:voucher retrieve,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:generate correspond voucher,UID:ServiceTask_2
+[NG] [AN] type:ExclusiveGateway,name:voucher retrieve,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end,UID:EAID_A2E2E067_7570_4c0f_9E2D_F5E658DD45AA
+[NG] [AN] type:StartEvent,name:start,UID:EAID_4C07144B_2544_4ce0_BCBF_6A2D23F6BAA0,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:get release item,UID:ServiceTask_1

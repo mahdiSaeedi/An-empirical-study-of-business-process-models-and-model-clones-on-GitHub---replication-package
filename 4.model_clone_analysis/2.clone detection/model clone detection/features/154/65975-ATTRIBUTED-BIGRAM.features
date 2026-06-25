@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:LogIssue,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:-,UID:LogIssue,scriptFormat:groovy;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:developerSubProcess,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:theStartDeveloperSubProcess,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:complete jira issue,UID:DeveloperTask,containingSubprocess:null
+[NG] [AN] type:UserTask,name:complete jira issue,UID:DeveloperTask,containingSubprocess:null;[ST] outgoing_null;[AN] type:UserTask,name:test solution,UID:TestTask,containingSubprocess:null
+[NG] [AN] type:UserTask,name:test solution,UID:TestTask,containingSubprocess:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:TestOK,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:TestOK,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:DeveloperReady,containingSubprocess:null,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:TestOK,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:complete jira issue,UID:DeveloperTask,containingSubprocess:null
+[NG] [AN] type:ScriptTask,name:-,UID:DeveloperReady,containingSubprocess:null,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEndDeveloperSubProcess,containingSubprocess:null
+[NG] [AN] type:SubProcess,name:-,UID:developerSubProcess,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd
+[NG] [AN] type:BoundaryEvent,name:-,UID:escalationTimerDeveloper,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:jira issue complete time,UID:ProjectManagerEscalationTask
+[NG] [AN] type:UserTask,name:jira issue complete time,UID:ProjectManagerEscalationTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd

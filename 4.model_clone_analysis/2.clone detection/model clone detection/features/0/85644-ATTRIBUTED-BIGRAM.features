@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:approve reject request,UID:approveTask
+[NG] [AN] type:UserTask,name:approve reject request,UID:approveTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:enter holiday external system,UID:externalSystemCall
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:send rejection email,UID:sendRejectionMail
+[NG] [AN] type:ServiceTask,name:enter holiday external system,UID:externalSystemCall;[ST] outgoing_null;[AN] type:UserTask,name:holiday approve,UID:holidayApprovedTask
+[NG] [AN] type:UserTask,name:holiday approve,UID:holidayApprovedTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:approveEnd
+[NG] [AN] type:ServiceTask,name:send rejection email,UID:sendRejectionMail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:rejectEnd

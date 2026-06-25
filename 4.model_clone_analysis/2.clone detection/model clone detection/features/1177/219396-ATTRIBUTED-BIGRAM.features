@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get alertbyid setinprogress,UID:updateServiceTask
+[NG] [AN] type:ServiceTask,name:get alertbyid setinprogress,UID:updateServiceTask;[ST] outgoing_null;[AN] type:UserTask,name:user decision -lrb- approve reject -rrb-,UID:handleUserTask
+[NG] [AN] type:UserTask,name:user decision -lrb- approve reject -rrb-,UID:handleUserTask;[ST] outgoing_null;[AN] type:ServiceTask,name:store decision,UID:approveOrDissaprove
+[NG] [AN] type:ServiceTask,name:store decision,UID:approveOrDissaprove;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusiveGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusiveGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:accept task update status,UID:acceptServiceTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusiveGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:reject task update status,UID:rejectServiceTask
+[NG] [AN] type:ServiceTask,name:accept task update status,UID:acceptServiceTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd
+[NG] [AN] type:ServiceTask,name:reject task update status,UID:rejectServiceTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd

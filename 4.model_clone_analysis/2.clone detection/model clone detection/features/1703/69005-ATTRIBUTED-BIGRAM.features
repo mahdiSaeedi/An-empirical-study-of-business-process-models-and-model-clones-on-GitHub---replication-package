@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:start,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create candidate,UID:createCandidate
+[NG] [AN] type:ServiceTask,name:create candidate,UID:createCandidate;[ST] outgoing_null;[AN] type:UserTask,name:evaluate whether official correspondence,UID:evaluateOfficial
+[NG] [AN] type:UserTask,name:evaluate whether official correspondence,UID:evaluateOfficial;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:official,UID:isOfficialGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:determine recipient,UID:determineRecipient;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pick recipient,UID:pickRecipientGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:pick recipient,UID:pickRecipientGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Minister Response;[AN] type:UserTask,name:confirm minister response,UID:confirmMinister
+[NG] [AN] type:ExclusiveGateway,name:pick recipient,UID:pickRecipientGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Head Response;[AN] type:UserTask,name:acknowledge head response,UID:acknowledgeHead
+[NG] [AN] type:ExclusiveGateway,name:pick recipient,UID:pickRecipientGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Premier Response;[AN] type:UserTask,name:get signature,UID:getSignature
+[NG] [AN] type:ExclusiveGateway,name:official,UID:isOfficialGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Official Correspondence;[AN] type:UserTask,name:determine recipient,UID:determineRecipient
+[NG] [AN] type:ExclusiveGateway,name:official,UID:isOfficialGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Archive;[AN] type:ScriptTask,name:archive unofficial correspondence,UID:archive,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:archive unofficial correspondence,UID:archive,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:theEnd
+[NG] [AN] type:UserTask,name:acknowledge head response,UID:acknowledgeHead;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:theEnd
+[NG] [AN] type:UserTask,name:get signature,UID:getSignature;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:theEnd
+[NG] [AN] type:UserTask,name:confirm minister response,UID:confirmMinister;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:minister,UID:confirmMinisterGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:minister,UID:confirmMinisterGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:theEnd
+[NG] [AN] type:ExclusiveGateway,name:minister,UID:confirmMinisterGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:determine recipient,UID:determineRecipient

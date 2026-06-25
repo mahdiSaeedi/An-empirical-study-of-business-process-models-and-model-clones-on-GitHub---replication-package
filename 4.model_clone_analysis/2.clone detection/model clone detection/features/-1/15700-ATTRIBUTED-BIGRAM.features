@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:payment retrieval request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:payment amount,UID:ExclusiveGateway_0kqwykh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:charge credit card,UID:payment-retrieval-task;[ST] outgoing_null;[AN] type:ServiceTask,name:send order confirmation email,UID:Task_10bw2er
+[NG] [AN] type:ServiceTask,name:send order confirmation email,UID:Task_10bw2er;[ST] outgoing_null;[AN] type:EndEvent,name:payment receive,UID:EndEvent_0b4trpd
+[NG] [AN] type:ExclusiveGateway,name:payment amount,UID:ExclusiveGateway_0kqwykh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_>=$1000;[AN] type:BusinessRuleTask,name:approve payment,UID:Task_1gw6zhs
+[NG] [AN] type:ExclusiveGateway,name:payment amount,UID:ExclusiveGateway_0kqwykh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_<$1000;[AN] type:ServiceTask,name:charge credit card,UID:payment-retrieval-task
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_10z2ins,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:charge credit card,UID:payment-retrieval-task
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_10z2ins,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:send order rejection email,UID:rejection-email
+[NG] [AN] type:ServiceTask,name:send order rejection email,UID:rejection-email;[ST] outgoing_null;[AN] type:EndEvent,name:payment retrieval reject,UID:EndEvent_1y8l319
+[NG] [AN] type:BusinessRuleTask,name:approve payment,UID:Task_1gw6zhs;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_10z2ins,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

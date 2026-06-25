@@ -1,0 +1,21 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:validate loan,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:amount borrow,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_low;[AN] type:ExclusiveGateway,name:join rating,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:amount borrow,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_otherwise;[AN] type:CallActivity,name:rating calculation,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:join rating,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:process loan,UID:_12
+[NG] [AN] type:CallActivity,name:rating calculation,UID:_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:rating,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:rating calculation,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rating calculation,UID:_7;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rating calculation,UID:_7;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:rating,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_accept;[AN] type:ExclusiveGateway,name:join rating,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:rating,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_otherwise;[AN] type:Task,name:email,UID:_24
+[NG] [AN] type:Task,name:email,UID:_11;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:process loan,UID:_12;[ST] outgoing_null;[AN] type:ParallelGateway,name:join process,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:validate loan,UID:_14;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:validate,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:validate,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no errors;[AN] type:ExclusiveGateway,name:amount borrow,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:validate,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_otherwise;[AN] type:Task,name:email,UID:_25
+[NG] [AN] type:ParallelGateway,name:join process,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:transfer fund,UID:_26
+[NG] [AN] type:IntermediateCatchEvent,name:approve event,UID:_22,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:join process,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:email,UID:_25;[ST] outgoing_null;[AN] type:EndEvent,name:valid,UID:_21,eventDefinition:escalationeventdefinitionimpl
+[NG] [AN] type:Task,name:email,UID:_24;[ST] outgoing_null;[AN] type:EndEvent,name:low rating,UID:_19,eventDefinition:escalationeventdefinitionimpl
+[NG] [AN] type:Task,name:transfer fund,UID:_26;[ST] outgoing_null;[AN] type:Task,name:email,UID:_11
+[NG] [AN] type:Task,name:transfer fund,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-

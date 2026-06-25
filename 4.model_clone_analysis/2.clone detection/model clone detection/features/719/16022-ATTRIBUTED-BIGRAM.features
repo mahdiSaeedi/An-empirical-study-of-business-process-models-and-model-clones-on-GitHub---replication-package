@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:set inprogress state request,UID:scripttask11,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:set inprogress state request,UID:scripttask11,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:load name role,UID:load-role-name,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:find role guarantee resolve skip next task,UID:scripttask12,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:approve role change guarantee,UID:approveAutomaticRole
+[NG] [AN] type:UserTask,name:approve role change guarantee,UID:approveAutomaticRole;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:set disapprove state request,UID:scripttask13,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:filter item business role,UID:scripttask15,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:set disapprove state request,UID:scripttask13,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:send notification result disapprove,UID:scripttask17,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:set approve state request,UID:scripttask14,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:realization request -lrb- evoke event -rrb-,UID:servicetaskEvokeEvent
+[NG] [AN] type:ServiceTask,name:realization request -lrb- evoke event -rrb-,UID:servicetaskEvokeEvent;[ST] outgoing_null;[AN] type:ScriptTask,name:send notification result approve,UID:scripttask16,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:load name role,UID:load-role-name,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:generate process name,UID:generate-process-name
+[NG] [AN] type:ServiceTask,name:generate process name,UID:generate-process-name;[ST] outgoing_null;[AN] type:ScriptTask,name:find role guarantee resolve skip next task,UID:scripttask12,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:subprocess approve business role,UID:business-roles-sub;[ST] outgoing_null;[AN] type:ScriptTask,name:set approve state request,UID:scripttask14,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:subprocess approve business role,UID:business-roles-sub;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:filter item business role,UID:scripttask15,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:subprocess approve business role,UID:business-roles-sub
+[NG] [AN] type:ScriptTask,name:send notification result approve,UID:scripttask16,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent7
+[NG] [AN] type:ScriptTask,name:send notification result disapprove,UID:scripttask17,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent6

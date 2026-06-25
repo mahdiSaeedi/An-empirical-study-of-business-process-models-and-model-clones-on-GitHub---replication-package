@@ -1,0 +1,13 @@
+[NG] [AN] type:Task,name:assess risk,UID:Activity_0nlj1nn;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0dxgtl3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:carry advance risk assessment,UID:Activity_1wep0ls;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0fpoa2t,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:carry simple risk assessment,UID:Activity_1gyhewc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0fpoa2t,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:complete risk assessment,UID:Activity_1o5jten;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_12du2by,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:notify customer,UID:Activity_00z2wfr;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1hosutl,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:organize disbursement,UID:Activity_07ixe0n;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1hosutl,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0dxgtl3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_risk below threshold;[AN] type:Task,name:carry simple risk assessment,UID:Activity_1gyhewc
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0dxgtl3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_risk above threshold;[AN] type:Task,name:carry advance risk assessment,UID:Activity_1wep0ls
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0fpoa2t,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:complete risk assessment,UID:Activity_1o5jten
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_12du2by,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:organize disbursement,UID:Activity_07ixe0n
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_12du2by,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:notify customer,UID:Activity_00z2wfr
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1hosutl,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:request fulfil,UID:Event_1ol9j0l
+[NG] [AN] type:StartEvent,name:credit request receive,UID:Event_1xjukmt,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:assess risk,UID:Activity_0nlj1nn

@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:-,UID:processStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:load taxi registry,UID:_9D286BDC-0D46-4203-B44C-B357A1DCC243
+[NG] [AN] type:UserTask,name:ask position destination,UID:_CBAB6412-060D-4E4B-961E-67A0C50F4300;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:find nearest taxi,UID:_C46906C6-24FC-4790-9785-D6EC804F328B
+[NG] [AN] type:BusinessRuleTask,name:find nearest taxi,UID:_C46906C6-24FC-4790-9785-D6EC804F328B;[ST] outgoing_null;[AN] type:UserTask,name:ask client identification,UID:_BA1690D3-72F2-454D-AEFC-2552E01F664A
+[NG] [AN] type:BusinessRuleTask,name:find nearest taxi,UID:_C46906C6-24FC-4790-9785-D6EC804F328B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:BusinessRuleTask,name:calculate price,UID:_B3B8C219-3A52-4BF9-8FFA-3F02BFAA1FB2;[ST] outgoing_null;[AN] type:UserTask,name:communicate arrival time price,UID:_65A1D979-630A-4816-BFC4-7A7D63EEB6EE
+[NG] [AN] type:BusinessRuleTask,name:calculate price,UID:_B3B8C219-3A52-4BF9-8FFA-3F02BFAA1FB2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:BusinessRuleTask,name:calculate price,UID:_B3B8C219-3A52-4BF9-8FFA-3F02BFAA1FB2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:communicate arrival time price,UID:_65A1D979-630A-4816-BFC4-7A7D63EEB6EE;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:offer accept,UID:_A2BC8F81-9B58-4B54-AA27-9D0748A71DD5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:offer accept,UID:_A2BC8F81-9B58-4B54-AA27-9D0748A71DD5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:order cancel,UID:_485C5A6E-8D3E-474E-81E8-4D7956B9A8D1
+[NG] [AN] type:ExclusiveGateway,name:offer accept,UID:_A2BC8F81-9B58-4B54-AA27-9D0748A71DD5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:contact taxi driver,UID:_FF59AB34-0590-4B12-A0EA-E7EE4EA89AE8
+[NG] [AN] type:Task,name:load taxi registry,UID:_9D286BDC-0D46-4203-B44C-B357A1DCC243;[ST] outgoing_null;[AN] type:ScriptTask,name:insert fact,UID:_2DB1DFC0-2B1D-441C-99B0-645466DCD339,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:insert fact,UID:_2DB1DFC0-2B1D-441C-99B0-645466DCD339,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:UserTask,name:ask position destination,UID:_CBAB6412-060D-4E4B-961E-67A0C50F4300
+[NG] [AN] type:UserTask,name:ask client identification,UID:_BA1690D3-72F2-454D-AEFC-2552E01F664A;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:calculate price,UID:_B3B8C219-3A52-4BF9-8FFA-3F02BFAA1FB2
+[NG] [AN] type:Task,name:contact taxi driver,UID:_FF59AB34-0590-4B12-A0EA-E7EE4EA89AE8;[ST] outgoing_null;[AN] type:EndEvent,name:order finish,UID:_C9E2CCB0-A9DE-4895-A175-9D80B9A753A9

@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:new bug report,UID:new_bug_report_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_SequenceFlow;[AN] type:UserTask,name:handle bug,UID:Handle_bug_3
+[NG] [AN] type:UserTask,name:handle bug,UID:Handle_bug_3;[ST] outgoing_SequenceFlow;[AN] type:ExclusiveGateway,name:bug,UID:is_bug__3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:bug,UID:is_bug__3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:send notification customer,UID:Send_notification_to_customer_3
+[NG] [AN] type:ExclusiveGateway,name:bug,UID:is_bug__3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:insert issue tracker,UID:Insert_into_issue_tracker_3
+[NG] [AN] type:ServiceTask,name:insert issue tracker,UID:Insert_into_issue_tracker_3;[ST] outgoing_SequenceFlow;[AN] type:ExclusiveGateway,name:exclusivedatabasedgateway,UID:Exclusive_Databased_Gateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:send notification customer,UID:Send_notification_to_customer_3;[ST] outgoing_SequenceFlow;[AN] type:ExclusiveGateway,name:exclusivedatabasedgateway,UID:Exclusive_Databased_Gateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusivedatabasedgateway,UID:Exclusive_Databased_Gateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_SequenceFlow;[AN] type:EndEvent,name:endnoneevent,UID:EndNoneEvent_5
+[NG] [AN] type:StartEvent,name:stanje se poslaba,UID:stanje_se_poslab_a__3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_SequenceFlow;[AN] type:ManualTask,name:task,UID:Task_5
+[NG] [AN] type:ManualTask,name:task,UID:Task_5;[ST] outgoing_SequenceFlow;[AN] type:BusinessRuleTask,name:ali je ok,UID:Ali_je_ok__3
+[NG] [AN] type:BusinessRuleTask,name:ali je ok,UID:Ali_je_ok__3;[ST] outgoing_SequenceFlow;[AN] type:UserTask,name:task,UID:Task_6
+[NG] [AN] type:UserTask,name:task,UID:Task_6;[ST] outgoing_SequenceFlow;[AN] type:EndEvent,name:endnoneevent,UID:EndNoneEvent_6

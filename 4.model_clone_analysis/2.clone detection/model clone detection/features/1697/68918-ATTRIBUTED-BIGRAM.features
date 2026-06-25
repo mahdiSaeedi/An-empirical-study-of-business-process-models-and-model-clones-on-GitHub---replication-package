@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:application,UID:aplctnTask
+[NG] [AN] type:ServiceTask,name:application,UID:aplctnTask;[ST] outgoing_null;[AN] type:ServiceTask,name:approval,UID:apprvTask
+[NG] [AN] type:ServiceTask,name:approval,UID:apprvTask;[ST] outgoing_null;[AN] type:ReceiveTask,name:approval wait,UID:apprvWaitTask,instantiate:false
+[NG] [AN] type:ReceiveTask,name:approval wait,UID:apprvWaitTask,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approvalok,UID:apprvOKGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approvalok,UID:apprvOKGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:ServiceTask,name:create account,UID:createAccTask
+[NG] [AN] type:ExclusiveGateway,name:approvalok,UID:apprvOKGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:EndEvent,name:end,UID:endevent
+[NG] [AN] type:ServiceTask,name:create account,UID:createAccTask;[ST] outgoing_null;[AN] type:ServiceTask,name:provision,UID:prvsnTask
+[NG] [AN] type:ServiceTask,name:provision,UID:prvsnTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent

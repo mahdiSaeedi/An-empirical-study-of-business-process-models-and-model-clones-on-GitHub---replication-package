@@ -1,0 +1,114 @@
+[NG] [AN] type:StartEvent,name:-,UID:_290C2E72-59E5-4AE0-978D-5AEEDBDCBE57,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:shareplex validation,UID:_12DB039A-CB20-4CF0-9B02-6CD0D379ABD5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_67949735-0652-414A-8E7B-C152083FCA46,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Back Up Mode;[AN] type:ExclusiveGateway,name:-,UID:_45604FCD-96D0-40E3-B5BF-AE4625EFC453,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_67949735-0652-414A-8E7B-C152083FCA46,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_C706592B-4081-41C5-96AC-B457AC650CBF,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:shareplex validation,UID:_12DB039A-CB20-4CF0-9B02-6CD0D379ABD5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_67949735-0652-414A-8E7B-C152083FCA46,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_C706592B-4081-41C5-96AC-B457AC650CBF,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Schedule Run;[AN] type:ScriptTask,name:check business day,UID:_B5B5AEE5-C7F4-40BD-BDB7-3DCB7A8131BB,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_C706592B-4081-41C5-96AC-B457AC650CBF,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Manual Run;[AN] type:ExclusiveGateway,name:-,UID:_543A9192-52D1-42C2-94DB-1B474F2FAB76,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:check business day,UID:_B5B5AEE5-C7F4-40BD-BDB7-3DCB7A8131BB,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_8D488948-2BC7-4D57-966F-1C79599EF025,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_543A9192-52D1-42C2-94DB-1B474F2FAB76,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Run From WebGUI;[AN] type:ExclusiveGateway,name:-,UID:_CEB9774C-9BB4-401D-9F00-7133A9D591BC,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_543A9192-52D1-42C2-94DB-1B474F2FAB76,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:settlement run parameter,UID:_96557D05-C886-4125-9063-379C0D2040CF
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_CEB9774C-9BB4-401D-9F00-7133A9D591BC,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:create event schedule,UID:_82287980-E1FD-4417-BE80-5EF7EC35AB8E,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:create event schedule,UID:_82287980-E1FD-4417-BE80-5EF7EC35AB8E,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:_7A8245F2-3CCB-4BAF-9AFB-52EE0EE9CE4B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5
+[NG] [AN] type:UserTask,name:settlement run parameter,UID:_96557D05-C886-4125-9063-379C0D2040CF;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_CEB9774C-9BB4-401D-9F00-7133A9D591BC,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_8D488948-2BC7-4D57-966F-1C79599EF025,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Business Day;[AN] type:ExclusiveGateway,name:-,UID:_CEB9774C-9BB4-401D-9F00-7133A9D591BC,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_8D488948-2BC7-4D57-966F-1C79599EF025,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_45604FCD-96D0-40E3-B5BF-AE4625EFC453,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:-,UID:_7A8245F2-3CCB-4BAF-9AFB-52EE0EE9CE4B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_P-Run;[AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3
+[NG] [AN] type:InclusiveGateway,name:-,UID:_7A8245F2-3CCB-4BAF-9AFB-52EE0EE9CE4B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_S-Run;[AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B
+[NG] [AN] type:InclusiveGateway,name:-,UID:_7A8245F2-3CCB-4BAF-9AFB-52EE0EE9CE4B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:_F0C8CE1D-6A40-40DA-AB79-97038967D7B6,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:-,UID:_7A8245F2-3CCB-4BAF-9AFB-52EE0EE9CE4B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_F-Run;[AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264
+[NG] [AN] type:InclusiveGateway,name:-,UID:_7A8245F2-3CCB-4BAF-9AFB-52EE0EE9CE4B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_R-Run;[AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:_F0C8CE1D-6A40-40DA-AB79-97038967D7B6,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute p-run,UID:_47E19C85-233F-4804-AA04-32CC5904DAA3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:InclusiveGateway,name:-,UID:_F0C8CE1D-6A40-40DA-AB79-97038967D7B6,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:schedule risk check,UID:_E3B8C36B-89A4-4ADD-85AA-BD899E8F9345,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:schedule risk check,UID:_E3B8C36B-89A4-4ADD-85AA-BD899E8F9345,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:create risk report,UID:_48EA8108-027D-4894-87AC-0B21D8D744BA,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:schedule risk check,UID:_E3B8C36B-89A4-4ADD-85AA-BD899E8F9345,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_D4802534-6424-44D7-B2E4-289E6147DE7F,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:create risk report,UID:_48EA8108-027D-4894-87AC-0B21D8D744BA,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_D4802534-6424-44D7-B2E4-289E6147DE7F,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:solomon interface,UID:_D4A8BBA7-9C40-446A-BD4E-CFC2F5811671;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_74C139E7-D942-4C1B-81C6-086BCFDCC48E,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:solomon interface,UID:_D4A8BBA7-9C40-446A-BD4E-CFC2F5811671;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:solomon interface,UID:_D4A8BBA7-9C40-446A-BD4E-CFC2F5811671;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:solomon interface,UID:_D4A8BBA7-9C40-446A-BD4E-CFC2F5811671;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_D4802534-6424-44D7-B2E4-289E6147DE7F,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:CallActivity,name:solomon interface,UID:_D4A8BBA7-9C40-446A-BD4E-CFC2F5811671
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_74C139E7-D942-4C1B-81C6-086BCFDCC48E,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Invoice;[AN] type:ScriptTask,name:invoice generate,UID:_C5CF5280-8AD0-4C0B-9996-C63EC3CBB172,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_74C139E7-D942-4C1B-81C6-086BCFDCC48E,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_29DA7ED7-8570-4607-A3A9-E521F75218C1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:invoice generate,UID:_C5CF5280-8AD0-4C0B-9996-C63EC3CBB172,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_29DA7ED7-8570-4607-A3A9-E521F75218C1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_29DA7ED7-8570-4607-A3A9-E521F75218C1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:start daily prudential process,UID:_818F7EE5-E118-4FC3-9B75-18D2B730040F,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:start daily prudential process,UID:_818F7EE5-E118-4FC3-9B75-18D2B730040F,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:update event status,UID:_C79A67B5-2DC1-4DD9-A0D7-351A22300E29,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:update event status,UID:_C79A67B5-2DC1-4DD9-A0D7-351A22300E29,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_370838EA-5AAE-48C8-878B-72F609985C14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_370838EA-5AAE-48C8-878B-72F609985C14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_P/F Run;[AN] type:CallActivity,name:capture fsc penalty qty,UID:_6CA23EF6-C9A7-4417-8B6F-86CF5434523B
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_370838EA-5AAE-48C8-878B-72F609985C14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_028C6A5C-DC7F-4F39-88EF-A929EDF66EC8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:capture fsc penalty qty,UID:_6CA23EF6-C9A7-4417-8B6F-86CF5434523B;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_028C6A5C-DC7F-4F39-88EF-A929EDF66EC8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:capture fsc penalty qty,UID:_6CA23EF6-C9A7-4417-8B6F-86CF5434523B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:capture fsc penalty qty,UID:_6CA23EF6-C9A7-4417-8B6F-86CF5434523B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:capture fsc penalty qty,UID:_6CA23EF6-C9A7-4417-8B6F-86CF5434523B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_028C6A5C-DC7F-4F39-88EF-A929EDF66EC8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_13A194AB-673F-4759-8890-5261E176D6B2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_45604FCD-96D0-40E3-B5BF-AE4625EFC453,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_F7787A11-7210-48F1-AE44-6CAA19B36984
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:_F0C8CE1D-6A40-40DA-AB79-97038967D7B6,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute f-run,UID:_EF185FF6-C8E1-4662-BEE0-53A92BD3E264;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:_F0C8CE1D-6A40-40DA-AB79-97038967D7B6,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute r-run,UID:_128A66E0-58C3-4E3E-AAF4-C0A29E9B74DB;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:_F0C8CE1D-6A40-40DA-AB79-97038967D7B6,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:execute s-run,UID:_B6FE177B-62E5-4C8C-B335-91FF6094A29B;[ST] calledElementRef;[AN] type:CallableElement,name:-

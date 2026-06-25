@@ -1,0 +1,8 @@
+[NG] [AN] type:ServiceTask,name:send rejection notification,UID:service_task_send_rejection_notification;[ST] outgoing_;[AN] type:ExclusiveGateway,name:join,UID:gateway_join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:join,UID:gateway_join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:tweet handle,UID:end_event_tweet_handled
+[NG] [AN] type:StartEvent,name:tweet write,UID:start_event_new_tweet,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:review tweet,UID:user_task_review_tweet
+[NG] [AN] type:UserTask,name:review tweet,UID:user_task_review_tweet;[ST] outgoing_;[AN] type:ExclusiveGateway,name:approve,UID:gateway_approved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:gateway_approved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no ;[AN] type:ServiceTask,name:send rejection notification,UID:service_task_send_rejection_notification
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:gateway_approved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:append message,UID:service_task_append_content
+[NG] [AN] type:ServiceTask,name:append message,UID:service_task_append_content;[ST] outgoing_;[AN] type:ServiceTask,name:publish twitter,UID:service_task_publish_on_twitter
+[NG] [AN] type:ServiceTask,name:publish twitter,UID:service_task_publish_on_twitter;[ST] outgoing_;[AN] type:ExclusiveGateway,name:join,UID:gateway_join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:create,UID:UserTask_1
+[NG] [AN] type:UserTask,name:create,UID:UserTask_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_;[AN] type:UserTask,name:edit,UID:UserTask_2
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_;[AN] type:UserTask,name:delete,UID:UserTask_3
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_;[AN] type:UserTask,name:submit,UID:UserTask_4
+[NG] [AN] type:UserTask,name:edit,UID:UserTask_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:automatic approval,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:submit,UID:UserTask_4;[ST] outgoing_;[AN] type:Task,name:automatic approval,UID:Task_1
+[NG] [AN] type:UserTask,name:delete,UID:UserTask_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:EndEvent_1,eventDefinition:terminateeventdefinitionimpl

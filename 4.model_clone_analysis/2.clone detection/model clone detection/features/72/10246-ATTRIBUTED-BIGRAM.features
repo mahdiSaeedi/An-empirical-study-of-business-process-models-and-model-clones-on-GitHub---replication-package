@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:send invite,UID:sendInvite
+[NG] [AN] type:ServiceTask,name:send invite,UID:sendInvite;[ST] outgoing_null;[AN] type:UserTask,name:invite pend,UID:invitePending
+[NG] [AN] type:UserTask,name:invite pend,UID:invitePending;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:invite gateway,UID:inviteGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:invite gateway,UID:inviteGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:accept,UID:accepted
+[NG] [AN] type:ExclusiveGateway,name:invite gateway,UID:inviteGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:reject,UID:rejected
+[NG] [AN] type:ExclusiveGateway,name:invite gateway,UID:inviteGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:cancel,UID:cancelled
+[NG] [AN] type:ServiceTask,name:accept,UID:accepted;[ST] outgoing_null;[AN] type:UserTask,name:invitation accept,UID:inviteAccepted
+[NG] [AN] type:ServiceTask,name:reject,UID:rejected;[ST] outgoing_null;[AN] type:UserTask,name:invitation reject,UID:inviteRejected
+[NG] [AN] type:ServiceTask,name:cancel,UID:cancelled;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:UserTask,name:invitation accept,UID:inviteAccepted;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:UserTask,name:invitation reject,UID:inviteRejected;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

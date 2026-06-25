@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:add datum,UID:Task_06y8clr
+[NG] [AN] type:UserTask,name:add datum,UID:Task_06y8clr;[ST] outgoing_null;[AN] type:ServiceTask,name:register user,UID:Task_1lp5nw7
+[NG] [AN] type:ServiceTask,name:register user,UID:Task_1lp5nw7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check datum,UID:Gateway_08wxak8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:check datum,UID:Gateway_08wxak8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Data correct;[AN] type:ServiceTask,name:send confirm email,UID:Activity_15hbl8s
+[NG] [AN] type:ExclusiveGateway,name:check datum,UID:Gateway_08wxak8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Data not correct;[AN] type:ServiceTask,name:register user,UID:Task_1lp5nw7
+[NG] [AN] type:ServiceTask,name:send confirm email,UID:Activity_15hbl8s;[ST] outgoing_null;[AN] type:UserTask,name:confirm email,UID:Activity_087l9cv
+[NG] [AN] type:UserTask,name:confirm email,UID:Activity_087l9cv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:confirm token,UID:Gateway_1vifjyq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:confirm token,UID:Gateway_1vifjyq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No  ;[AN] type:EndEvent,name:-,UID:Event_08son00
+[NG] [AN] type:ExclusiveGateway,name:confirm token,UID:Gateway_1vifjyq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:add document,UID:Activity_1dvo3a1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0mhrxx3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Les then 2;[AN] type:UserTask,name:add document,UID:Activity_1dvo3a1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0mhrxx3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_2 or more;[AN] type:ServiceTask,name:notify admin,UID:Activity_1oqtkd4
+[NG] [AN] type:UserTask,name:add document,UID:Activity_1dvo3a1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0mhrxx3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:grade user,UID:Activity_0m4cyfc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0zo6ic7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:grade user,UID:Activity_0m4cyfc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0lkvosj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0zo6ic7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Need additional;[AN] type:ServiceTask,name:notifyuser,UID:Activity_1uely18,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0zo6ic7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:grade user,UID:Activity_0m4cyfc
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_01ixsq6,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0jdgl4q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0lkvosj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline notification,UID:Activity_1dimrud
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0lkvosj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:user approve notification,UID:Activity_1bzkrdk
+[NG] [AN] type:ServiceTask,name:decline notification,UID:Activity_1dimrud;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_08son00
+[NG] [AN] type:ServiceTask,name:user approve notification,UID:Activity_1bzkrdk;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:Event_0ksyxr9,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:notify admin,UID:Activity_1oqtkd4;[ST] outgoing_null;[AN] type:UserTask,name:grade user,UID:Activity_0m4cyfc
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_0ksyxr9,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:payment email,UID:Activity_1k39014
+[NG] [AN] type:ServiceTask,name:payment email,UID:Activity_1k39014;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_17klg5g
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0jdgl4q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:add document,UID:Activity_1dvo3a1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0jdgl4q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline notification,UID:Activity_1dimrud

@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:TLCStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:create event,UID:CreateAnEvent
+[NG] [AN] type:Task,name:create event,UID:CreateAnEvent;[ST] outgoing_null;[AN] type:Task,name:start event,UID:StartAnEvent
+[NG] [AN] type:Task,name:start event,UID:StartAnEvent;[ST] outgoing_null;[AN] type:Task,name:stop event,UID:StopAnEvent
+[NG] [AN] type:Task,name:stop event,UID:StopAnEvent;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:IsEventFinishedGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:IsEventFinishedGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:start event,UID:StartAnEvent
+[NG] [AN] type:ExclusiveGateway,name:-,UID:IsEventFinishedGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_event is finished;[AN] type:Task,name:close event,UID:CloseAnEvent
+[NG] [AN] type:Task,name:close event,UID:CloseAnEvent;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:TLCEndEvent

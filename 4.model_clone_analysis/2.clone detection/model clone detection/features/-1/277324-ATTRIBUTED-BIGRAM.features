@@ -1,0 +1,34 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:technical operation,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:start handle ownership,UID:StartEvent_2,containingSubprocess:handle ownership task,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:addownershiptask,UID:Task_3,containingSubprocess:handle ownership task
+[NG] [AN] type:Task,name:addownershiptask,UID:Task_3,containingSubprocess:handle ownership task;[ST] outgoing_null;[AN] type:EndEvent,name:end handle ownership,UID:EndEvent_3,containingSubprocess:handle ownership task
+[NG] [AN] type:Task,name:addownershiptask,UID:Task_3,containingSubprocess:handle ownership task;[ST] dataInputAssociations;[AN] type:Property,name:taskid
+[NG] [AN] type:Task,name:addownershiptask,UID:Task_3,containingSubprocess:handle ownership task;[ST] dataInputAssociations;[AN] type:Property,name:potowner
+[NG] [AN] type:SubProcess,name:handle ownership task,UID:SubProcess_1,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_2
+[NG] [AN] type:SubProcess,name:handle ownership task,UID:SubProcess_1,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:taskinstanceid
+[NG] [AN] type:Task,name:loadtask,UID:Task_1;[ST] outgoing_null;[AN] type:SubProcess,name:handle ownership task,UID:SubProcess_1,triggeredByEvent:false
+[NG] [AN] type:Task,name:loadtask,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:kiedeployment
+[NG] [AN] type:Task,name:loadtask,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:processdefinition
+[NG] [AN] type:Task,name:loadtask,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:kiedeployment
+[NG] [AN] type:Task,name:loadtask,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:processdefinition
+[NG] [AN] type:Task,name:loadtask,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:taskcreationdate
+[NG] [AN] type:Task,name:loadtask,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:taskinstanceid
+[NG] [AN] type:ExclusiveGateway,name:technical operation,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:loadtask,UID:Task_1
+[NG] [AN] type:ExclusiveGateway,name:technical operation,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:additional variable,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:loadprocess,UID:Task_2;[ST] outgoing_null;[AN] type:SubProcess,name:abort process,UID:SubProcess_5,triggeredByEvent:false
+[NG] [AN] type:Task,name:loadprocess,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:kiedeployment
+[NG] [AN] type:Task,name:loadprocess,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:processdefinition
+[NG] [AN] type:Task,name:loadprocess,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:variable
+[NG] [AN] type:Task,name:loadprocess,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:processinstanceid
+[NG] [AN] type:StartEvent,name:start abort process,UID:StartEvent_3,containingSubprocess:abort process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:abortprocesstask,UID:Task_4,containingSubprocess:abort process
+[NG] [AN] type:Task,name:abortprocesstask,UID:Task_4,containingSubprocess:abort process;[ST] outgoing_null;[AN] type:EndEvent,name:end abort process,UID:EndEvent_1,containingSubprocess:abort process
+[NG] [AN] type:Task,name:abortprocesstask,UID:Task_4,containingSubprocess:abort process;[ST] dataInputAssociations;[AN] type:Property,name:processid
+[NG] [AN] type:Task,name:abortprocesstask,UID:Task_4,containingSubprocess:abort process;[ST] dataInputAssociations;[AN] type:Property,name:kiedeployment
+[NG] [AN] type:SubProcess,name:abort process,UID:SubProcess_5,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_4
+[NG] [AN] type:SubProcess,name:abort process,UID:SubProcess_5,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:processinstanceid
+[NG] [AN] type:ExclusiveGateway,name:additional variable,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:InclusiveGateway,name:proceed abort,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:additional variable,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:loadcsv,UID:Task_5
+[NG] [AN] type:Task,name:loadcsv,UID:Task_5;[ST] outgoing_null;[AN] type:InclusiveGateway,name:proceed abort,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:loadcsv,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:csvheadernumber
+[NG] [AN] type:Task,name:loadcsv,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:csvfile
+[NG] [AN] type:Task,name:loadcsv,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:variable
+[NG] [AN] type:InclusiveGateway,name:proceed abort,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:loadprocess,UID:Task_2

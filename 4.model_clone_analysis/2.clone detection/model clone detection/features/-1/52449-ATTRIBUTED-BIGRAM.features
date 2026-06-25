@@ -1,0 +1,48 @@
+[NG] [AN] type:StartEvent,name:start,UID:Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_Create Release CR;[AN] type:UserTask,name:winaproach,UID:CRCreation
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] outgoing_Create Load TR;[AN] type:UserTask,name:winaproach,UID:TRCreation
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataOutputAssociations;[AN] type:DataOutput,name:releasecrcreationresult,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CRCreation;[ST] dataOutputAssociations;[AN] type:DataOutput,name:releasecrrecordid,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] outgoing_Deploy;[AN] type:UserTask,name:jenkin,UID:Deploy
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataInputAssociations;[AN] type:DataOutput,name:releasecrrecordid,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataOutputAssociations;[AN] type:DataOutput,name:loadtrtaskresult,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:TRCreation;[ST] dataOutputAssociations;[AN] type:DataOutput,name:loadtrrecordid,isCollection:false
+[NG] [AN] type:UserTask,name:jenkin,UID:Deploy;[ST] outgoing_Deploy Failed;[AN] type:UserTask,name:winaproach,UID:CloseTRLoadFailure
+[NG] [AN] type:UserTask,name:jenkin,UID:Deploy;[ST] outgoing_Deploy Succeeded;[AN] type:UserTask,name:winaproach,UID:CloseTRLoadSuccess
+[NG] [AN] type:UserTask,name:jenkin,UID:Deploy;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:jenkin,UID:Deploy;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:jenkin,UID:Deploy;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:jenkin,UID:Deploy;[ST] dataOutputAssociations;[AN] type:DataOutput,name:deployjenkinsjobexitstatus,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadFailure;[ST] outgoing_Close CR;[AN] type:UserTask,name:winaproach,UID:CloseCR
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadFailure;[ST] dataInputAssociations;[AN] type:DataOutput,name:loadtrrecordid,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadFailure;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadFailure;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadFailure;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadFailure;[ST] dataOutputAssociations;[AN] type:DataOutput,name:loadtrfailedresult,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadFailure;[ST] dataOutputAssociations;[AN] type:DataOutput,name:loadtrrecordid,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseCR;[ST] outgoing_Release Completed;[AN] type:EndEvent,name:success,UID:Success
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseCR;[ST] outgoing_Release Failed;[AN] type:EndEvent,name:failure,UID:Failed,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseCR;[ST] dataInputAssociations;[AN] type:DataOutput,name:releasecrrecordid,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseCR;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseCR;[ST] dataOutputAssociations;[AN] type:DataOutput,name:releasecrcloseresult,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseCR;[ST] dataOutputAssociations;[AN] type:DataOutput,name:releasecrrecordid,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadSuccess;[ST] outgoing_Close CR;[AN] type:UserTask,name:winaproach,UID:CloseCR
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadSuccess;[ST] dataInputAssociations;[AN] type:DataOutput,name:loadtrrecordid,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadSuccess;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadSuccess;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadSuccess;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadSuccess;[ST] dataOutputAssociations;[AN] type:DataOutput,name:loadtrsucceedresult,isCollection:false
+[NG] [AN] type:UserTask,name:winaproach,UID:CloseTRLoadSuccess;[ST] dataOutputAssociations;[AN] type:DataOutput,name:loadtrrecordid,isCollection:false

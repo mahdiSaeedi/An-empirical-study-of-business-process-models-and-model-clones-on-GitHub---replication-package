@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway elegir lider,UID:gateway-elegir-lider,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway elegir lider,UID:gateway-elegir-lider,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare age deck,UID:prepare-age-deck,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:gateway elegir lider,UID:gateway-elegir-lider,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_leaders | thrones;[AN] type:ServiceTask,name:play leader,UID:play-a-leader
+[NG] [AN] type:ServiceTask,name:change card hand,UID:change-cards-in-hand;[ST] outgoing_null;[AN] type:ServiceTask,name:play card,UID:choose-card-to-play
+[NG] [AN] type:ScriptTask,name:prepare age deck,UID:prepare-age-deck,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:play card,UID:choose-card-to-play
+[NG] [AN] type:ServiceTask,name:play card,UID:choose-card-to-play;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:discard last card,UID:discard-last-card;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_last card;[AN] type:ServiceTask,name:discard last card,UID:discard-last-card
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:change card hand,UID:change-cards-in-hand
+[NG] [AN] type:ServiceTask,name:play leader,UID:play-a-leader;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare age deck,UID:prepare-age-deck,scriptFormat:groovy

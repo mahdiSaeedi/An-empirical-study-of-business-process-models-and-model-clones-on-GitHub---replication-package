@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:template mail,UID:servicetask2
+[NG] [AN] type:UserTask,name:-,UID:requestCheck;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:checkresultgateway,UID:checkResultGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:checkresultgateway,UID:checkResultGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Spot Check;[AN] type:UserTask,name:-,UID:spotCheck
+[NG] [AN] type:ExclusiveGateway,name:checkresultgateway,UID:checkResultGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Reject;[AN] type:ServiceTask,name:reject mail,UID:reject-mail
+[NG] [AN] type:ExclusiveGateway,name:checkresultgateway,UID:checkResultGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Repair;[AN] type:ServiceTask,name:repair mail,UID:repair-mail
+[NG] [AN] type:UserTask,name:-,UID:spotCheck;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:autopsyGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:reject mail,UID:reject-mail;[ST] outgoing_Reject to end;[AN] type:EndEvent,name:end,UID:endEvent
+[NG] [AN] type:ServiceTask,name:repair mail,UID:repair-mail;[ST] outgoing_To supervisor mail;[AN] type:ServiceTask,name:supervisor mail,UID:notification-mail
+[NG] [AN] type:ServiceTask,name:supervisor mail,UID:notification-mail;[ST] outgoing_Mail supervisor to end;[AN] type:EndEvent,name:end,UID:endEvent
+[NG] [AN] type:ServiceTask,name:autopsy reject mail,UID:autopsy-reject-mail;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endEvent
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:autopsyGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:autopsy reject mail,UID:autopsy-reject-mail
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:autopsyGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:repair mail,UID:repair-mail
+[NG] [AN] type:ServiceTask,name:template mail,UID:servicetask2;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:requestCheck

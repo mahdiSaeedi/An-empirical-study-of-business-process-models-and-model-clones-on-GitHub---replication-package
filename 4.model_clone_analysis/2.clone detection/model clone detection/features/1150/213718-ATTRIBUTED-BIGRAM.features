@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:startevent,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit,UID:_4
+[NG] [AN] type:UserTask,name:submit,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:workshop approve,UID:_5
+[NG] [AN] type:UserTask,name:workshop approve,UID:_5;[ST] outgoing_pass;[AN] type:UserTask,name:business division audit,UID:_6
+[NG] [AN] type:UserTask,name:workshop approve,UID:_5;[ST] outgoing_reject;[AN] type:UserTask,name:submit,UID:_4
+[NG] [AN] type:UserTask,name:business division audit,UID:_6;[ST] outgoing_pass;[AN] type:UserTask,name:business division director approve,UID:_7
+[NG] [AN] type:UserTask,name:business division audit,UID:_6;[ST] outgoing_reject;[AN] type:UserTask,name:submit,UID:_4
+[NG] [AN] type:UserTask,name:business division director approve,UID:_7;[ST] outgoing_pass;[AN] type:UserTask,name:hr audit,UID:_8
+[NG] [AN] type:UserTask,name:business division director approve,UID:_7;[ST] outgoing_reject;[AN] type:UserTask,name:business division audit,UID:_6
+[NG] [AN] type:UserTask,name:hr audit,UID:_8;[ST] outgoing_pass;[AN] type:UserTask,name:hr director approve,UID:_9
+[NG] [AN] type:UserTask,name:hr audit,UID:_8;[ST] outgoing_reject;[AN] type:UserTask,name:business division audit,UID:_6
+[NG] [AN] type:UserTask,name:hr director approve,UID:_9;[ST] outgoing_reject;[AN] type:UserTask,name:hr audit,UID:_8
+[NG] [AN] type:UserTask,name:hr director approve,UID:_9;[ST] outgoing_pass;[AN] type:EndEvent,name:endevent,UID:_3

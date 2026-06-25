@@ -1,0 +1,22 @@
+[NG] [AN] type:CallActivity,name:call sdnc adapter topology unassign,UID:callSDNCAdapterTopologyUnassign;[ST] outgoing_;[AN] type:ScriptTask,name:postprocess sdnc adapter unassign request,UID:validateSDNCResponse,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call sdnc adapter topology unassign,UID:callSDNCAdapterTopologyUnassign;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:vnfadapter prep,UID:VNFAdapterPrep,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:invoke,UID:InvokeVNFAdapterRestV1
+[NG] [AN] type:ScriptTask,name:sdncadapter prep,UID:SDNCAdapterPrep2,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:call sdnc adapter topology unassign,UID:callSDNCAdapterTopologyUnassign
+[NG] [AN] type:CallActivity,name:invoke,UID:InvokeVNFAdapterRestV1;[ST] outgoing_null;[AN] type:ScriptTask,name:postprocess vnfadapter request,UID:PostProcessVNFAdapterRequest,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:invoke,UID:InvokeVNFAdapterRestV1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:postprocess sdnc adapter unassign request,UID:validateSDNCResponse,scriptFormat:groovy;[ST] outgoing_;[AN] type:ScriptTask,name:deleteaaivfmodule prep,UID:DeleteAAIVfModulePrep,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:initialize variable,UID:InitializeVariables,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:query aai vf module,UID:QueryAAIForVfModule,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:delete network policy aai,UID:DeleteNetworkPoliciesFromAAI,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:sdncadapter prep,UID:SDNCAdapterPrep2,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:postprocess vnfadapter request,UID:PostProcessVNFAdapterRequest,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:delete network policy aai,UID:DeleteNetworkPoliciesFromAAI,scriptFormat:groovy
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:initialize variable,UID:InitializeVariables,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess sdnc deactivate request,UID:preProcessSDNCDeactivateRequest,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call sdnc adapter topology deactivate,UID:callSDNCAdapterTopologyDeactivate
+[NG] [AN] type:CallActivity,name:call sdnc adapter topology deactivate,UID:callSDNCAdapterTopologyDeactivate;[ST] outgoing_null;[AN] type:ScriptTask,name:postprocess sdnc adapter deactivate request,UID:postProcessSDNCDeactivateRequest,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call sdnc adapter topology deactivate,UID:callSDNCAdapterTopologyDeactivate;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:postprocess sdnc adapter deactivate request,UID:postProcessSDNCDeactivateRequest,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:vnfadapter prep,UID:VNFAdapterPrep,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:query aai vf module,UID:QueryAAIForVfModule,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:validate vf module,UID:ValidateVfModule,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:validate vf module,UID:ValidateVfModule,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess sdnc deactivate request,UID:preProcessSDNCDeactivateRequest,scriptFormat:groovy
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1ebrix6,containingSubprocess:sub-process unexpectederror,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:log print unexpected error,UID:ScriptTask_1ypch9x,containingSubprocess:sub-process unexpectederror,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:log print unexpected error,UID:ScriptTask_1ypch9x,containingSubprocess:sub-process unexpectederror,scriptFormat:groovy;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_0yb2lmo,containingSubprocess:sub-process unexpectederror
+[NG] [AN] type:CallActivity,name:invoke deleteaaivfmodule,UID:DeleteAAIVfModule;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_9
+[NG] [AN] type:CallActivity,name:invoke deleteaaivfmodule,UID:DeleteAAIVfModule;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:deleteaaivfmodule prep,UID:DeleteAAIVfModulePrep,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:invoke deleteaaivfmodule,UID:DeleteAAIVfModule

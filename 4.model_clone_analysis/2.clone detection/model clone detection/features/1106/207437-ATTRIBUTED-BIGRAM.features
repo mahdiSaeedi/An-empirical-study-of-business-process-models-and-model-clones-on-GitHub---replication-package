@@ -1,0 +1,38 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:wait state,UID:_2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_12
+[NG] [AN] type:Task,name:wait state,UID:_2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_41,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:script,UID:_43,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:statusupdate,UID:_42-2-1,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:Task,name:debtor decision task,UID:_42-2-11,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:statusupdate,UID:_42-2-1,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_42-2-2,containingSubprocess:multiple instance,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:statusupdate,UID:_42-2-1,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:update debtor akritiv,UID:_42-2-4,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_42-2-5,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:update debtor akritiv,UID:_42-2-4,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:update debtor akritiv,UID:_42-2-4,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:Task,name:save entity,UID:_42-2-5,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:ScriptTask,name:script,UID:_42-2-6,containingSubprocess:multiple instance,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:save entity,UID:_42-2-5,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ScriptTask,name:script,UID:_42-2-6,containingSubprocess:multiple instance,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:update exposure,UID:_42-2-7,containingSubprocess:multiple instance
+[NG] [AN] type:CallActivity,name:update exposure,UID:_42-2-7,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_42-2-8,containingSubprocess:multiple instance
+[NG] [AN] type:CallActivity,name:update exposure,UID:_42-2-7,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update exposure,UID:_42-2-7,containingSubprocess:multiple instance;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save entity,UID:_42-2-8,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_42-2-9,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:save entity,UID:_42-2-8,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:Task,name:debtor decision task,UID:_42-2-11,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:Task,name:update debtor akritiv,UID:_42-2-4,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:debtor decision task,UID:_42-2-11,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:debtor decision task,UID:_42-2-11,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SubProcess,name:multiple instance,UID:_42,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_44
+[NG] [AN] type:SubProcess,name:multiple instance,UID:_42,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:_10,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:statusupdate,UID:_11
+[NG] [AN] type:ScriptTask,name:script,UID:_43,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:SubProcess,name:multiple instance,UID:_42,triggeredByEvent:false
+[NG] [AN] type:Task,name:statusupdate,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:statusupdate,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save entity,UID:_12;[ST] outgoing_null;[AN] type:ScriptTask,name:script,UID:_17,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:save entity,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save entity,UID:_16;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_15
+[NG] [AN] type:Task,name:save entity,UID:_16;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:script,UID:_17,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:update exposure,UID:_18
+[NG] [AN] type:CallActivity,name:update exposure,UID:_18;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_16
+[NG] [AN] type:CallActivity,name:update exposure,UID:_18;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update exposure,UID:_18;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_19,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:statusupdate,UID:_20
+[NG] [AN] type:Task,name:statusupdate,UID:_20;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:statusupdate,UID:_20;[ST] dataInputAssociations;[AN] type:Property,name:-

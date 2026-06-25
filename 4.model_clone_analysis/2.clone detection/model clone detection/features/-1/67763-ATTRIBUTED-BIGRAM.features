@@ -1,0 +1,8 @@
+[NG] [AN] type:ServiceTask,name:send mail student,UID:mailtask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:send reminder,UID:mailtask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:print stuff,UID:scripttask2,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:authorization approval,UID:authorizationApproval,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:send mail student,UID:mailtask1
+[NG] [AN] type:ScriptTask,name:print stuff,UID:scripttask2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:authorization approval,UID:authorizationApproval,boundaryEventName:,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:-,UID:stupidTimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ScriptTask,name:approve request,UID:scripttask13,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:approve request,UID:scripttask13,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:send mail student,UID:mailtask1
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:send reminder,UID:mailtask2

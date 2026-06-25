@@ -1,0 +1,2 @@
+-run Detect_nonBPMN.java to detect files not in BPMN notation
+-extractedActivityLabels.txt includes activity labels for the left files (actual BPMN models)

@@ -1,0 +1,16 @@
+[NG] [AN] type:ExclusiveGateway,name:risk result,UID:risk-result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_red (high risk);[AN] type:ServiceTask,name:reject application,UID:rejectApplication
+[NG] [AN] type:ExclusiveGateway,name:risk result,UID:risk-result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_green (low risk);[AN] type:ServiceTask,name:accept application,UID:acceptApplication
+[NG] [AN] type:ExclusiveGateway,name:risk result,UID:risk-result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_orange (medium risk);[AN] type:UserTask,name:manual acceptance,UID:manualAcceptance
+[NG] [AN] type:ExclusiveGateway,name:decision manual acceptance,UID:ExclusiveGateway_09liobf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reject;[AN] type:ServiceTask,name:reject application,UID:rejectApplication
+[NG] [AN] type:ExclusiveGateway,name:decision manual acceptance,UID:ExclusiveGateway_09liobf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_accept;[AN] type:ServiceTask,name:accept application,UID:acceptApplication
+[NG] [AN] type:BusinessRuleTask,name:rating,UID:rating;[ST] outgoing_rating;[AN] type:BusinessRuleTask,name:risk,UID:risks
+[NG] [AN] type:BusinessRuleTask,name:risk,UID:risks;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:risk result,UID:risk-result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:reject application,UID:rejectApplication;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:EndEvent_07cqsl6
+[NG] [AN] type:ServiceTask,name:accept application,UID:acceptApplication;[ST] outgoing_null;[AN] type:EndEvent,name:application accept,UID:EndEvent_1nmuotj
+[NG] [AN] type:UserTask,name:fill application,UID:Task_14qehia;[ST] outgoing_null;[AN] type:ServiceTask,name:check license plate,UID:Task_002312t
+[NG] [AN] type:StartEvent,name:start process,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:fill application,UID:Task_14qehia
+[NG] [AN] type:ExclusiveGateway,name:steal car,UID:ExclusiveGateway_1bg91xa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:BusinessRuleTask,name:rating,UID:rating
+[NG] [AN] type:ExclusiveGateway,name:steal car,UID:ExclusiveGateway_1bg91xa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:reject application,UID:rejectApplication
+[NG] [AN] type:ServiceTask,name:check license plate,UID:Task_002312t;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:steal car,UID:ExclusiveGateway_1bg91xa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:check license plate,UID:Task_002312t;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:steal license plate,UID:DataObjectReference_00m2xh1
+[NG] [AN] type:UserTask,name:manual acceptance,UID:manualAcceptance;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision manual acceptance,UID:ExclusiveGateway_09liobf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

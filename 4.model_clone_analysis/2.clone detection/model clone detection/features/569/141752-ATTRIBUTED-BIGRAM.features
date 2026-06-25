@@ -1,0 +1,79 @@
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:funcione,UID:ScriptTask_30,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:calculapaquete,UID:ScriptTask_1,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:aplicacompra,UID:ExclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:aplicacompra,UID:ExclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:message,UID:ScriptTask_8,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:aplicacompra,UID:ExclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ExclusiveGateway,name:promociona,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:getbalancebysubidentitytask,UID:ServiceTask_6;[ST] outgoing_null;[AN] type:ScriptTask,name:calculapaquete,UID:ScriptTask_1,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_6,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_4
+[NG] [AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_8;[ST] outgoing_null;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_6,scriptFormat:null
+[NG] [AN] type:ServiceTask,name:subscriberinfobyidentitytask,UID:ServiceTask_43;[ST] outgoing_null;[AN] type:ScriptTask,name:validasuscriptor,UID:ScriptTask_25,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validasuscriptor,UID:ScriptTask_25,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ispospaid,UID:ExclusiveGateway_17,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:ispospaid,UID:ExclusiveGateway_17,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:getbalancebysubidentitytask,UID:ServiceTask_6
+[NG] [AN] type:ExclusiveGateway,name:ispospaid,UID:ExclusiveGateway_17,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ScriptTask,name:message,UID:ScriptTask_2,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_27,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_11
+[NG] [AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_45;[ST] outgoing_null;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_27,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:funcione,UID:ScriptTask_30,scriptFormat:null;[ST] outgoing_null;[AN] type:ServiceTask,name:subscriberinfobyidentitytask,UID:ServiceTask_43
+[NG] [AN] type:ExclusiveGateway,name:promociona,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:promocionb,UID:ExclusiveGateway_9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:promociona,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_3
+[NG] [AN] type:ExclusiveGateway,name:promocionb,UID:ExclusiveGateway_9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:promocionc,UID:ExclusiveGateway_16,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:promocionb,UID:ExclusiveGateway_9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ScriptTask,name:validaoffer,UID:ScriptTask_17,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:promocionc,UID:ExclusiveGateway_16,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:promociond,UID:ExclusiveGateway_19,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:promocionc,UID:ExclusiveGateway_16,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ScriptTask,name:validaoffer,UID:ScriptTask_17,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:promociond,UID:ExclusiveGateway_19,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ScriptTask,name:validaoffer,UID:ScriptTask_19,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:promociond,UID:ExclusiveGateway_19,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:message,UID:ScriptTask_12,scriptFormat:null
+[NG] [AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_3;[ST] outgoing_null;[AN] type:ScriptTask,name:validacode,UID:ScriptTask_3,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validacode,UID:ScriptTask_3,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_21,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_21,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:message,UID:ScriptTask_18,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_21,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ServiceTask,name:masterstatuscreatesubscriberprofiletask,UID:ServiceTask_24
+[NG] [AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_7;[ST] outgoing_null;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_7,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_7,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2
+[NG] [AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_12;[ST] outgoing_null;[AN] type:ScriptTask,name:validacode,UID:ScriptTask_11,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validacode,UID:ScriptTask_11,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_14;[ST] outgoing_null;[AN] type:ScriptTask,name:validacode,UID:ScriptTask_14,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validacode,UID:ScriptTask_14,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:validacompra,UID:ScriptTask_20,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_23,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ScriptTask,name:message,UID:ScriptTask_28,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_23,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_10,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validacompra,UID:ScriptTask_20,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_23,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_18;[ST] outgoing_null;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_23,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_23,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_3
+[NG] [AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_22;[ST] outgoing_null;[AN] type:ScriptTask,name:validacode,UID:ScriptTask_26,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validacode,UID:ScriptTask_26,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_25;[ST] outgoing_null;[AN] type:ScriptTask,name:validacode,UID:ScriptTask_32,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validacode,UID:ScriptTask_32,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_27;[ST] outgoing_null;[AN] type:ScriptTask,name:validacode,UID:ScriptTask_36,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validacode,UID:ScriptTask_36,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:validacompra,UID:ScriptTask_39,scriptFormat:null
+[NG] [AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_30;[ST] outgoing_null;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_42,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:validacompra,UID:ScriptTask_39,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_25,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_42,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_7
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_25,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ScriptTask,name:message,UID:ScriptTask_31,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_25,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_13,scriptFormat:null
+[NG] [AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_2;[ST] outgoing_null;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_4,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_4,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_5
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:masterstatuscreatesubscriberprofiletask,UID:ServiceTask_10
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_14
+[NG] [AN] type:ServiceTask,name:masterstatuscreatesubscriberprofiletask,UID:ServiceTask_10;[ST] outgoing_null;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_14
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_10,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_8
+[NG] [AN] type:ServiceTask,name:masterstatuscreatesubscriberprofiletask,UID:ServiceTask_16;[ST] outgoing_null;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_25
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:masterstatuscreatesubscriberprofiletask,UID:ServiceTask_16
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_25
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:masterstatuscreatesubscriberprofiletask,UID:ServiceTask_19
+[NG] [AN] type:ExclusiveGateway,name:isvalid,UID:ExclusiveGateway_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_27
+[NG] [AN] type:ServiceTask,name:masterstatuscreatesubscriberprofiletask,UID:ServiceTask_19;[ST] outgoing_null;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_27
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_13,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_9
+[NG] [AN] type:ServiceTask,name:masterstatuscreatesubscriberprofiletask,UID:ServiceTask_24;[ST] outgoing_null;[AN] type:ScriptTask,name:message,UID:ScriptTask_22,scriptFormat:null
+[NG] [AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_28;[ST] outgoing_null;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_16,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:setresponse,UID:ScriptTask_16,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_10
+[NG] [AN] type:ScriptTask,name:validaoffer,UID:ScriptTask_17,scriptFormat:null;[ST] outgoing_null;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_12
+[NG] [AN] type:ScriptTask,name:validaoffer,UID:ScriptTask_19,scriptFormat:null;[ST] outgoing_null;[AN] type:ServiceTask,name:executeordertask,UID:ServiceTask_22
+[NG] [AN] type:ScriptTask,name:message,UID:ScriptTask_2,scriptFormat:null;[ST] outgoing_null;[AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_45
+[NG] [AN] type:ScriptTask,name:message,UID:ScriptTask_8,scriptFormat:null;[ST] outgoing_null;[AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_8
+[NG] [AN] type:ScriptTask,name:message,UID:ScriptTask_12,scriptFormat:null;[ST] outgoing_null;[AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_2
+[NG] [AN] type:ScriptTask,name:message,UID:ScriptTask_18,scriptFormat:null;[ST] outgoing_null;[AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_7
+[NG] [AN] type:ScriptTask,name:message,UID:ScriptTask_22,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:message,UID:ScriptTask_28,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:message,UID:ScriptTask_31,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_SI;[AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_28
+[NG] [AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_16,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_SI;[AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_18
+[NG] [AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_23,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_SI;[AN] type:ServiceTask,name:kannelsendsmstask,UID:ServiceTask_30
+[NG] [AN] type:ExclusiveGateway,name:envio sm,UID:ExclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:ScriptTask,name:setresponse,UID:ScriptTask_42,scriptFormat:null

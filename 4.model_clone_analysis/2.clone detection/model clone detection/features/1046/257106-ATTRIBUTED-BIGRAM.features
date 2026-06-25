@@ -1,0 +1,18 @@
+[NG] [AN] type:UserTask,name:addedit form,UID:form;[ST] outgoing_;[AN] type:ServiceTask,name:saveobject,UID:save_object
+[NG] [AN] type:UserTask,name:deleteobject,UID:delete_object;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6
+[NG] [AN] type:ServiceTask,name:saveobject,UID:save_object;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6;[ST] outgoing_save_then_list;[AN] type:UserTask,name:listobject,UID:list_objects
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6;[ST] outgoing_save_then_add ;[AN] type:UserTask,name:addedit form,UID:form
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6;[ST] outgoing_fin_to_delete;[AN] type:UserTask,name:confirmdeletion,UID:confirm_deletion
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6;[ST] outgoing_fin_to_show;[AN] type:UserTask,name:showobject,UID:show_object
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:selectlist,UID:select_list
+[NG] [AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:objectname,UID:object_name
+[NG] [AN] type:UserTask,name:listobject,UID:list_objects;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6
+[NG] [AN] type:UserTask,name:showobject,UID:show_object;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6
+[NG] [AN] type:ServiceTask,name:init,UID:init;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:init,UID:init
+[NG] [AN] type:ExclusiveGateway,name:-,UID:CONFIRM_XOR,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_confirmed_to_delete;[AN] type:UserTask,name:deleteobject,UID:delete_object
+[NG] [AN] type:ExclusiveGateway,name:-,UID:CONFIRM_XOR,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_cancelled_to_finish;[AN] type:ExclusiveGateway,name:-,UID:FINISH_XOR,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:6
+[NG] [AN] type:UserTask,name:confirmdeletion,UID:confirm_deletion;[ST] outgoing_confirmation_step;[AN] type:ExclusiveGateway,name:-,UID:CONFIRM_XOR,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:selectlist,UID:select_list;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1wfyei6
+[NG] [AN] type:ServiceTask,name:objectname,UID:object_name;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1wfyei6

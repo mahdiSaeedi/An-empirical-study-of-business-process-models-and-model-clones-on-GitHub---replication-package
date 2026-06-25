@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create loan request,UID:createLoanRequest
+[NG] [AN] type:ServiceTask,name:create loan request,UID:createLoanRequest;[ST] outgoing_null;[AN] type:UserTask,name:approve request,UID:approveTask
+[NG] [AN] type:UserTask,name:approve request,UID:approveTask;[ST] outgoing_null;[AN] type:ServiceTask,name:store decision,UID:approveOrDissaprove
+[NG] [AN] type:ServiceTask,name:store decision,UID:approveOrDissaprove;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway approval,UID:exclusiveGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway approval,UID:exclusiveGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway approval,UID:exclusiveGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:send rejection letter,UID:sendRejectionLetter
+[NG] [AN] type:UserTask,name:send rejection letter,UID:sendRejectionLetter;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theOtherEnd

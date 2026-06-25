@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway elegir lider,UID:gateway-elegir-lider,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway elegir lider,UID:gateway-elegir-lider,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare age deck,UID:prepare-age-deck,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:gateway elegir lider,UID:gateway-elegir-lider,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_leaders | thrones;[AN] type:CallActivity,name:play leader,UID:play-a-leader
+[NG] [AN] type:ServiceTask,name:change card hand,UID:change-cards-in-hand;[ST] outgoing_null;[AN] type:CallActivity,name:choose card play,UID:choose-a-card
+[NG] [AN] type:ExclusiveGateway,name:gateway siguiente turno,UID:gateway-siguiente-turno,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:gateway siguiente turno,UID:gateway-siguiente-turno,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_There are cards left;[AN] type:ServiceTask,name:change card hand,UID:change-cards-in-hand
+[NG] [AN] type:ScriptTask,name:prepare age deck,UID:prepare-age-deck,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:distribute age card,UID:distribute-age-cards
+[NG] [AN] type:CallActivity,name:choose card play,UID:choose-a-card;[ST] outgoing_null;[AN] type:ServiceTask,name:play card,UID:play-a-card
+[NG] [AN] type:CallActivity,name:choose card play,UID:choose-a-card;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:play card,UID:play-a-card;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway siguiente turno,UID:gateway-siguiente-turno,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:play leader,UID:play-a-leader;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare age deck,UID:prepare-age-deck,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:play leader,UID:play-a-leader;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:distribute age card,UID:distribute-age-cards;[ST] outgoing_null;[AN] type:CallActivity,name:choose card play,UID:choose-a-card

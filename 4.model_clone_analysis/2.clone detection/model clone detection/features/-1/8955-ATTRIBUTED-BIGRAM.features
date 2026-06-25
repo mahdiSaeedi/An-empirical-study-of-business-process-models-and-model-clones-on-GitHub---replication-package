@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:place order,UID:usertask1
+[NG] [AN] type:UserTask,name:place order,UID:usertask1;[ST] outgoing_;[AN] type:ServiceTask,name:check total,UID:servicetask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:UserTask,name:process common order,UID:usertask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:UserTask,name:process uncommon order,UID:usertask4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:UserTask,name:process premium order,UID:usertask7
+[NG] [AN] type:ServiceTask,name:check total,UID:servicetask1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:process common order,UID:usertask2;[ST] outgoing_;[AN] type:UserTask,name:receive order,UID:usertask3
+[NG] [AN] type:UserTask,name:receive order,UID:usertask3;[ST] outgoing_;[AN] type:UserTask,name:confirm order,UID:usertask9
+[NG] [AN] type:UserTask,name:process uncommon order,UID:usertask4;[ST] outgoing_;[AN] type:UserTask,name:approve order,UID:usertask5
+[NG] [AN] type:UserTask,name:approve order,UID:usertask5;[ST] outgoing_;[AN] type:UserTask,name:receive order,UID:usertask3
+[NG] [AN] type:UserTask,name:approve order,UID:usertask6;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:process premium order,UID:usertask7;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:approve order,UID:usertask6
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:approve order,UID:usertask8
+[NG] [AN] type:UserTask,name:approve order,UID:usertask8;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:receive order,UID:usertask3
+[NG] [AN] type:UserTask,name:confirm order,UID:usertask9;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1

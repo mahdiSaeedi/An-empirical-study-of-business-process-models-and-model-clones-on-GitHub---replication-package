@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:check weather ok,UID:Task_1s8mubi
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04dvawl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_City doesn't exists;[AN] type:ServiceTask,name:create city,UID:CreateCity
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04dvawl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_City exists  ;[AN] type:EndEvent,name:end,UID:EndEvent_01fbnex
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0scd3s6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_City not create;[AN] type:ServiceTask,name:print city error,UID:PrintCityError
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0scd3s6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_01fbnex
+[NG] [AN] type:ServiceTask,name:print city error,UID:PrintCityError;[ST] outgoing_null;[AN] type:EndEvent,name:end error,UID:EndEvent_15vg3sg
+[NG] [AN] type:ServiceTask,name:check city exist,UID:CheckCity;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04dvawl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:create city,UID:CreateCity;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0scd3s6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:check weather ok,UID:Task_1s8mubi;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0909lq5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:check weather ok,UID:Task_1s8mubi;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0909lq5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_If Weather is Ok;[AN] type:ServiceTask,name:check city exist,UID:CheckCity
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0909lq5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_If Weather is Bad;[AN] type:ServiceTask,name:print complaint weather,UID:ServiceTask_0i47vqo
+[NG] [AN] type:ServiceTask,name:print complaint weather,UID:ServiceTask_0i47vqo;[ST] outgoing_null;[AN] type:EndEvent,name:process end,UID:EndEvent_1k471d6

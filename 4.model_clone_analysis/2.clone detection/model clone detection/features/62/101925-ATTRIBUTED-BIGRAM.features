@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_0zj7nxj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_0zj7nxj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:read file,UID:ScriptTask_1l0dtgl,scriptFormat:groovy
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_0zj7nxj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:get cpu temperature,UID:ScriptTask_036v4tu,scriptFormat:groovy
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_0qfkwf4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_0ezcaoo
+[NG] [AN] type:ScriptTask,name:read file,UID:ScriptTask_1l0dtgl,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:send use mqtt,UID:ScriptTask_0m1vvit,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:read file,UID:ScriptTask_1l0dtgl,scriptFormat:groovy;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:fileline,UID:DataObjectReference_bt_list
+[NG] [AN] type:ScriptTask,name:get cpu temperature,UID:ScriptTask_036v4tu,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:send use http,UID:ScriptTask_0om39cd,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:get cpu temperature,UID:ScriptTask_036v4tu,scriptFormat:groovy;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:cputemperature,UID:DataObjectReference_cpu_temp
+[NG] [AN] type:ScriptTask,name:send use mqtt,UID:ScriptTask_0m1vvit,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_0qfkwf4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:send use mqtt,UID:ScriptTask_0m1vvit,scriptFormat:groovy;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:fileline,UID:DataObjectReference_bt_list
+[NG] [AN] type:ScriptTask,name:send use http,UID:ScriptTask_0om39cd,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_0qfkwf4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:send use http,UID:ScriptTask_0om39cd,scriptFormat:groovy;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:cputemperature,UID:DataObjectReference_cpu_temp

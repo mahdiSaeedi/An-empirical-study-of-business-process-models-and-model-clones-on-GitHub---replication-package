@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start dispatcher,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:IntermediateThrowEvent,name:kpistart customer order,UID:IntermediateThrowEvent_1
+[NG] [AN] type:ScriptTask,name:lookup process,UID:ServiceTask_1,containingSubprocess:dispatcher,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:call process,UID:CallActivity_2,containingSubprocess:dispatcher
+[NG] [AN] type:CallActivity,name:call process,UID:CallActivity_2,containingSubprocess:dispatcher;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2,containingSubprocess:dispatcher
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_2,containingSubprocess:dispatcher,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:lookup process,UID:ServiceTask_1,containingSubprocess:dispatcher,scriptFormat:groovy
+[NG] [AN] type:SubProcess,name:dispatcher,UID:SubProcess_1,triggeredByEvent:false;[ST] outgoing_;[AN] type:ScriptTask,name:notify order complete,UID:ScriptTask_2,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:parse order,UID:ScriptTask_1,scriptFormat:groovy;[ST] outgoing_;[AN] type:SubProcess,name:dispatcher,UID:SubProcess_1,triggeredByEvent:false
+[NG] [AN] type:ScriptTask,name:notify order complete,UID:ScriptTask_2,scriptFormat:groovy;[ST] outgoing_;[AN] type:IntermediateThrowEvent,name:kpiend customer order,UID:IntermediateThrowEvent_2
+[NG] [AN] type:IntermediateThrowEvent,name:kpistart customer order,UID:IntermediateThrowEvent_1;[ST] outgoing_;[AN] type:ScriptTask,name:parse order,UID:ScriptTask_1,scriptFormat:groovy
+[NG] [AN] type:IntermediateThrowEvent,name:kpiend customer order,UID:IntermediateThrowEvent_2;[ST] outgoing_;[AN] type:IntermediateThrowEvent,name:micustomer order complete,UID:IntermediateThrowEvent_3
+[NG] [AN] type:IntermediateThrowEvent,name:micustomer order complete,UID:IntermediateThrowEvent_3;[ST] outgoing_;[AN] type:EndEvent,name:end process,UID:EndEvent_1

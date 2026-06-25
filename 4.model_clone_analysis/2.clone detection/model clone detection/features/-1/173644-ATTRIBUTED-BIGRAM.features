@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:submit,UID:submitted_state,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:receive request,UID:received_state
+[NG] [AN] type:ExclusiveGateway,name:manager approve,UID:manager_approval_gate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:evaluate request,UID:approved_state
+[NG] [AN] type:ExclusiveGateway,name:manager approve,UID:manager_approval_gate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:reject request,UID:reject_request_pending_notification
+[NG] [AN] type:ExclusiveGateway,name:technically feasible,UID:technically_feasible_gate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:cancel request,UID:cancel_request_pending_notification
+[NG] [AN] type:ExclusiveGateway,name:technically feasible,UID:technically_feasible_gate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:complete request,UID:in_progress_state
+[NG] [AN] type:UserTask,name:reject request,UID:reject_request_pending_notification;[ST] outgoing_null;[AN] type:UserTask,name:notify user reject,UID:notify_user_rejected
+[NG] [AN] type:UserTask,name:evaluate request,UID:approved_state;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:technically feasible,UID:technically_feasible_gate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:cancel request,UID:cancel_request_pending_notification;[ST] outgoing_null;[AN] type:UserTask,name:notify user cancel,UID:notify_user_cancelled
+[NG] [AN] type:UserTask,name:complete request,UID:in_progress_state;[ST] outgoing_null;[AN] type:UserTask,name:notify user complete,UID:notify_user_completed
+[NG] [AN] type:UserTask,name:receive request,UID:received_state;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:manager approve,UID:manager_approval_gate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:notify user complete,UID:notify_user_completed;[ST] outgoing_null;[AN] type:EndEvent,name:complete,UID:completed_state
+[NG] [AN] type:UserTask,name:notify user cancel,UID:notify_user_cancelled;[ST] outgoing_null;[AN] type:EndEvent,name:cancel,UID:cancelled_state
+[NG] [AN] type:UserTask,name:notify user reject,UID:notify_user_rejected;[ST] outgoing_null;[AN] type:EndEvent,name:reject,UID:rejected_state

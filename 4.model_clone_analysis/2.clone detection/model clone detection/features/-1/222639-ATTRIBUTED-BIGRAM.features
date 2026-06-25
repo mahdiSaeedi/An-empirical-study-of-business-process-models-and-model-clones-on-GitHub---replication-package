@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:zahlungszeitraum festlegen,UID:Task_0m27lsc
+[NG] [AN] type:UserTask,name:zahlungszeitraum festlegen,UID:Task_0m27lsc;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0dwt31p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:zahlungsstatus,UID:Task_17vfqtq;[ST] outgoing_null;[AN] type:UserTask,name:student nach bewerberid checken,UID:Task_1yux0sl
+[NG] [AN] type:UserTask,name:student nach bewerberid checken,UID:Task_1yux0sl;[ST] outgoing_null;[AN] type:ServiceTask,name:persist change,UID:Task_0pcvjvi
+[NG] [AN] type:ServiceTask,name:persist change,UID:Task_0pcvjvi;[ST] outgoing_null;[AN] type:SendTask,name:send event prozessinstanzen,UID:Task_0erwmme
+[NG] [AN] type:SendTask,name:send event prozessinstanzen,UID:Task_0erwmme;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1rh643x,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_1izt42t,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:zahlungsstatus,UID:Task_17vfqtq
+[NG] [AN] type:SendTask,name:send twitter remdinder,UID:Task_00w6t9g;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1rh643x,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1rh643x,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1y5smv6
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_1u5mz0n,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:send twitter remdinder,UID:Task_00w6t9g
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0dwt31p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_1izt42t,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0dwt31p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_1u5mz0n,parellelMultiple:false,eventDefinition:timereventdefinitionimpl

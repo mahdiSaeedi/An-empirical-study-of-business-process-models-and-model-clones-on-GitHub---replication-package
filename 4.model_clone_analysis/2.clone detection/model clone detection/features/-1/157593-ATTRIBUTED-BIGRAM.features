@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_start_to_pickup_request;[AN] type:ReceiveTask,name:pickup request,UID:pickup_request,instantiate:false
+[NG] [AN] type:ReceiveTask,name:pickup request,UID:pickup_request,instantiate:false;[ST] outgoing_pickup_request_to_check_fleet_availability;[AN] type:ServiceTask,name:check fleet availability,UID:check_fleet_availability
+[NG] [AN] type:ServiceTask,name:check fleet availability,UID:check_fleet_availability;[ST] outgoing_check_fleet_availability_to_xor;[AN] type:ExclusiveGateway,name:-,UID:xor,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_xor_to_send_car;[AN] type:ServiceTask,name:send car,UID:send_car
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_xor_to_pickup_request;[AN] type:ReceiveTask,name:pickup request,UID:pickup_request,instantiate:false
+[NG] [AN] type:ServiceTask,name:send car,UID:send_car;[ST] outgoing_send_car_to_car_pickup;[AN] type:ReceiveTask,name:car pickup,UID:car_pickup,instantiate:false
+[NG] [AN] type:ReceiveTask,name:car pickup,UID:car_pickup,instantiate:false;[ST] outgoing_car_pickup_to_car_drop_off;[AN] type:ReceiveTask,name:car drop,UID:car_drop_off,instantiate:false
+[NG] [AN] type:ReceiveTask,name:car drop,UID:car_drop_off,instantiate:false;[ST] outgoing_car_drop_off_to_relocate_to_charge_point;[AN] type:ServiceTask,name:relocate charge point,UID:relocate_to_charge_point
+[NG] [AN] type:ServiceTask,name:relocate charge point,UID:relocate_to_charge_point;[ST] outgoing_relocate_to_charge_point_to_end;[AN] type:EndEvent,name:-,UID:end

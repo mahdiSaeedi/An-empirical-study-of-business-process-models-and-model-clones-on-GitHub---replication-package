@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:processing subledger datum general ledger,UID:_2
+[NG] [AN] type:UserTask,name:processing subledger datum general ledger,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:recipient,UID:_3
+[NG] [AN] type:UserTask,name:recipient,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:recipient,UID:_4
+[NG] [AN] type:UserTask,name:recipient,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:adjustment require,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:originator,UID:_6;[ST] outgoing_null;[AN] type:UserTask,name:originator,UID:_7
+[NG] [AN] type:UserTask,name:originator,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:originator,UID:_8
+[NG] [AN] type:UserTask,name:originator,UID:_8;[ST] outgoing_null;[AN] type:UserTask,name:processing manual journal entry,UID:_9
+[NG] [AN] type:UserTask,name:processing manual journal entry,UID:_9;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_10
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_10;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_11
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:post error,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:general accounting manager,UID:_18,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_14;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_15
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_16;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:adjustment require,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:originator,UID:_6
+[NG] [AN] type:ExclusiveGateway,name:adjustment require,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_16
+[NG] [AN] type:ExclusiveGateway,name:post error,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_13
+[NG] [AN] type:ExclusiveGateway,name:post error,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:general accounting manager,UID:_18,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:general accounting manager,UID:_18,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_17

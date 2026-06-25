@@ -1,0 +1,33 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check auth author,UID:Activity_1v1g8gv
+[NG] [AN] type:UserTask,name:book datum input,UID:Activity_0s40u3p;[ST] outgoing_null;[AN] type:ServiceTask,name:save book datum,UID:Activity_058jxzc
+[NG] [AN] type:SendTask,name:send new book notification editor,UID:Activity_0egfuut;[ST] outgoing_null;[AN] type:UserTask,name:head editor review synopsis,UID:Activity_0f2bva1
+[NG] [AN] type:ServiceTask,name:save book datum,UID:Activity_058jxzc;[ST] outgoing_null;[AN] type:SendTask,name:send new book notification editor,UID:Activity_0egfuut
+[NG] [AN] type:UserTask,name:head editor review synopsis,UID:Activity_0f2bva1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0zgjxz1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0zgjxz1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not approved;[AN] type:UserTask,name:head editor explanation input,UID:Activity_0ts2dx0
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0zgjxz1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:SendTask,name:send transcript notification author,UID:Activity_0odox1r
+[NG] [AN] type:UserTask,name:head editor explanation input,UID:Activity_0ts2dx0;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1dmpta5,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1dmpta5,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:notify writer rejection,UID:Activity_1w0j4yo
+[NG] [AN] type:SendTask,name:notify writer rejection,UID:Activity_1w0j4yo;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1rvrejg
+[NG] [AN] type:ServiceTask,name:check auth author,UID:Activity_1v1g8gv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0qarvtk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0qarvtk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_author not ok;[AN] type:EndEvent,name:-,UID:Event_1jo5hjq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0qarvtk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_author ok;[AN] type:UserTask,name:book datum input,UID:Activity_0s40u3p
+[NG] [AN] type:SendTask,name:send transcript notification author,UID:Activity_0odox1r;[ST] outgoing_null;[AN] type:UserTask,name:upload transcript author,UID:Activity_1493bxu,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:upload transcript author,UID:Activity_1493bxu,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:process transcript,UID:Activity_01u4e94
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_0j4uvdw,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1dmpta5,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:process transcript,UID:Activity_01u4e94;[ST] outgoing_null;[AN] type:UserTask,name:approve transcript head editor,UID:Activity_0ci6i85
+[NG] [AN] type:UserTask,name:approve transcript head editor,UID:Activity_0ci6i85;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_17rxkzi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_17rxkzi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not approved;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1dmpta5,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_17rxkzi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:ServiceTask,name:prepare beta reader list,UID:Activity_0e5gtjn
+[NG] [AN] type:ServiceTask,name:prepare beta reader list,UID:Activity_0e5gtjn;[ST] outgoing_null;[AN] type:UserTask,name:choose beta reader head editor,UID:Activity_0wyd2b5
+[NG] [AN] type:UserTask,name:choose beta reader head editor,UID:Activity_0wyd2b5;[ST] outgoing_null;[AN] type:ServiceTask,name:process beta reader,UID:Activity_19p0uyf
+[NG] [AN] type:ServiceTask,name:process beta reader,UID:Activity_19p0uyf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0vbfgg4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0vbfgg4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_use beta readers;[AN] type:UserTask,name:review beta reader,UID:Activity_0wl9g0s
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0vbfgg4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no beta reader;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1c0wgif,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:review beta reader,UID:Activity_0wl9g0s;[ST] outgoing_null;[AN] type:SendTask,name:send comment author,UID:Activity_0wyje6h
+[NG] [AN] type:SendTask,name:send comment author,UID:Activity_0wyje6h;[ST] outgoing_null;[AN] type:UserTask,name:reupload transcript,UID:Activity_14l2sg1
+[NG] [AN] type:UserTask,name:reupload transcript,UID:Activity_14l2sg1;[ST] outgoing_null;[AN] type:ServiceTask,name:save new transcript,UID:Activity_0stq0ko
+[NG] [AN] type:ServiceTask,name:save new transcript,UID:Activity_0stq0ko;[ST] outgoing_null;[AN] type:UserTask,name:approve head editor,UID:Activity_0wq5yai
+[NG] [AN] type:UserTask,name:approve head editor,UID:Activity_0wq5yai;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1c0wgif,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1c0wgif,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1qdx2lh
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1c0wgif,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:approve book,UID:Activity_1er1ysi
+[NG] [AN] type:ServiceTask,name:approve book,UID:Activity_1er1ysi;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0rxzh4w

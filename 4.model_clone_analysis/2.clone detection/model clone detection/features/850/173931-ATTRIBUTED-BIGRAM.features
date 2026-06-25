@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:check stock day,UID:Event_0oq3nv9,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check inventory,UID:Activity_1g96geu
+[NG] [AN] type:ExclusiveGateway,name:shortfall,UID:Gateway_1xiy9dc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:SendTask,name:send notification branch mgr,UID:Activity_0vy4ln2
+[NG] [AN] type:ExclusiveGateway,name:shortfall,UID:Gateway_1xiy9dc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:-,UID:Event_1lb09y4
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_0w02gcw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:SendTask,name:send request content provider,UID:Activity_1gkpqg8
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_0w02gcw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:-,UID:Event_1f7nyt8
+[NG] [AN] type:SendTask,name:send notification branch mgr,UID:Activity_0vy4ln2;[ST] outgoing_null;[AN] type:UserTask,name:approve stock replenish,UID:Activity_0h73ivp
+[NG] [AN] type:UserTask,name:approve stock replenish,UID:Activity_0h73ivp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:Gateway_0w02gcw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:send request content provider,UID:Activity_1gkpqg8;[ST] outgoing_null;[AN] type:EndEvent,name:stock replenish,UID:Event_0nh9sup
+[NG] [AN] type:ServiceTask,name:check inventory,UID:Activity_1g96geu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shortfall,UID:Gateway_1xiy9dc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:check pm inventory day sff,UID:Event_0fod3qe,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check inventory,UID:Activity_1slh4di
+[NG] [AN] type:BusinessRuleTask,name:determine eligible email group,UID:Activity_0xke4zs;[ST] outgoing_null;[AN] type:ServiceTask,name:get employee datum,UID:Activity_1g0ds33
+[NG] [AN] type:SendTask,name:notify inventory available,UID:Activity_0xpyqxg;[ST] outgoing_null;[AN] type:UserTask,name:order inventory item,UID:Activity_1pkovvi
+[NG] [AN] type:UserTask,name:order inventory item,UID:Activity_1pkovvi;[ST] outgoing_null;[AN] type:EndEvent,name:sff order material campaign,UID:Event_1isx21q
+[NG] [AN] type:ServiceTask,name:get employee datum,UID:Activity_1g0ds33;[ST] outgoing_null;[AN] type:SendTask,name:notify inventory available,UID:Activity_0xpyqxg
+[NG] [AN] type:ServiceTask,name:get employee datum,UID:Activity_1g0ds33;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:entitlement system,UID:DataStoreReference_1sxs65u
+[NG] [AN] type:ServiceTask,name:check inventory,UID:Activity_1slh4di;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:determine eligible email group,UID:Activity_0xke4zs
+[NG] [AN] type:StartEvent,name:request receive approve pm order,UID:Event_046tt9j,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:approve order,UID:Activity_0glbmub,boundaryEventName:one day,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1aezeaw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:update local inventory,UID:Activity_1vkes0j
+[NG] [AN] type:ExclusiveGateway,name:action take,UID:Gateway_1sq476n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1aezeaw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:action take,UID:Gateway_1sq476n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reassigned;[AN] type:UserTask,name:approve order,UID:Activity_0glbmub,boundaryEventName:one day,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:approve order,UID:Activity_0glbmub,boundaryEventName:one day,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1aezeaw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:update local inventory,UID:Activity_1vkes0j;[ST] outgoing_null;[AN] type:EndEvent,name:request resolve,UID:Event_1wmtze7
+[NG] [AN] type:SendTask,name:remind approver,UID:Activity_0lxw473;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1hudlwu
+[NG] [AN] type:UserTask,name:escalate sr approver,UID:Activity_1j5t0zx;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:action take,UID:Gateway_1sq476n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:one day,UID:Event_0sgxl10,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:SendTask,name:remind approver,UID:Activity_0lxw473
+[NG] [AN] type:BoundaryEvent,name:three day,UID:Event_1kc4lxy,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:escalate sr approver,UID:Activity_1j5t0zx

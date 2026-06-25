@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:app submit,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:app submit,UID:servicetask1;[ST] outgoing_null;[AN] type:ServiceTask,name:riskegine relend check,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:riskegine relend check,UID:servicetask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Exception 卡件;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_True 复借审核通过;[AN] type:ServiceTask,name:credit investigation,UID:servicetask3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_False拒绝;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:credit investigation,UID:servicetask3;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait datum ready signal,UID:receivetask1,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait datum ready signal,UID:receivetask1,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:riskengine,UID:servicetask4
+[NG] [AN] type:ServiceTask,name:riskengine,UID:servicetask4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_规则1不通过;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_通过;[AN] type:ServiceTask,name:credit investigation,UID:servicetask5
+[NG] [AN] type:ServiceTask,name:credit investigation,UID:servicetask5;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait datum ready signal,UID:receivetask2,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait datum ready signal,UID:receivetask2,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:riskengine rule,UID:servicetask6
+[NG] [AN] type:ServiceTask,name:riskengine rule,UID:servicetask6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_多个规则递归流程;[AN] type:ServiceTask,name:credit investigation,UID:servicetask5
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_资质不符，拒绝;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_通过;[AN] type:ServiceTask,name:quota check,UID:servicetask10
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_拒绝;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_接受;[AN] type:ServiceTask,name:bid,UID:servicetask8
+[NG] [AN] type:ServiceTask,name:bid,UID:servicetask8;[ST] outgoing_null;[AN] type:ServiceTask,name:match,UID:servicetask9
+[NG] [AN] type:ServiceTask,name:match,UID:servicetask9;[ST] outgoing_null;[AN] type:ServiceTask,name:payment,UID:servicetask12
+[NG] [AN] type:ServiceTask,name:quota check,UID:servicetask10;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_额度不足明日再来;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_有额度;[AN] type:UserTask,name:confirm contract,UID:usertask2
+[NG] [AN] type:ServiceTask,name:payment,UID:servicetask12;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:UserTask,name:confirm contract,UID:usertask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

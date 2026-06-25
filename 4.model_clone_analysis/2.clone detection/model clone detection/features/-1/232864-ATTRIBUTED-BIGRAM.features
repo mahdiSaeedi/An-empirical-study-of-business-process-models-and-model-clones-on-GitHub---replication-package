@@ -1,0 +1,15 @@
+[NG] [AN] type:BusinessRuleTask,name:bulk discount task,UID:_6DBD1DC6-F25A-4777-B40F-8599187ECB12;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:credit risk mr dt,UID:_9616F280-DC9D-4348-92DD-06E1A3A601C6
+[NG] [AN] type:BusinessRuleTask,name:bulk discount task,UID:_6DBD1DC6-F25A-4777-B40F-8599187ECB12;[ST] dataInputAssociations;[AN] type:Property,name:order
+[NG] [AN] type:BusinessRuleTask,name:bulk discount task,UID:_6DBD1DC6-F25A-4777-B40F-8599187ECB12;[ST] dataInputAssociations;[AN] type:Property,name:eval
+[NG] [AN] type:BusinessRuleTask,name:approval mr dt,UID:_A4AF0661-693D-4B8A-BEEB-0DB803138C19;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_11D104F7-0198-476C-B3C5-87D5681AE9E1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:approval mr dt,UID:_A4AF0661-693D-4B8A-BEEB-0DB803138C19;[ST] dataInputAssociations;[AN] type:Property,name:order
+[NG] [AN] type:BusinessRuleTask,name:approval mr dt,UID:_A4AF0661-693D-4B8A-BEEB-0DB803138C19;[ST] dataInputAssociations;[AN] type:Property,name:customer
+[NG] [AN] type:BusinessRuleTask,name:approval mr dt,UID:_A4AF0661-693D-4B8A-BEEB-0DB803138C19;[ST] dataInputAssociations;[AN] type:Property,name:eval
+[NG] [AN] type:UserTask,name:customer evaluation task,UID:_7AEA19EC-0E94-4006-9527-4632A930E461;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:bulk discount task,UID:_6DBD1DC6-F25A-4777-B40F-8599187ECB12
+[NG] [AN] type:BusinessRuleTask,name:credit risk mr dt,UID:_9616F280-DC9D-4348-92DD-06E1A3A601C6;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:approval mr dt,UID:_A4AF0661-693D-4B8A-BEEB-0DB803138C19
+[NG] [AN] type:BusinessRuleTask,name:credit risk mr dt,UID:_9616F280-DC9D-4348-92DD-06E1A3A601C6;[ST] dataInputAssociations;[AN] type:Property,name:customer
+[NG] [AN] type:BusinessRuleTask,name:credit risk mr dt,UID:_9616F280-DC9D-4348-92DD-06E1A3A601C6;[ST] dataInputAssociations;[AN] type:Property,name:eval
+[NG] [AN] type:UserTask,name:final approval,UID:_2E3DC56F-962F-499B-93FD-4127BBE0E1BB;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_2D5E4780-B4B0-4836-AAFC-04CBAC1699BC
+[NG] [AN] type:StartEvent,name:-,UID:_628AAC17-1E12-4CD5-8547-B58978307175,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:customer evaluation task,UID:_7AEA19EC-0E94-4006-9527-4632A930E461
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_11D104F7-0198-476C-B3C5-87D5681AE9E1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:final approval,UID:_2E3DC56F-962F-499B-93FD-4127BBE0E1BB
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_11D104F7-0198-476C-B3C5-87D5681AE9E1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_81DCA68D-6F95-47E4-B87D-9DC162A78AE7

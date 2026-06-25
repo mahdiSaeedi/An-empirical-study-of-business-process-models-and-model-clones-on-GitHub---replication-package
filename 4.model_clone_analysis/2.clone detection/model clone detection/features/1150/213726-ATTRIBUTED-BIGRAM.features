@@ -1,0 +1,34 @@
+[NG] [AN] type:StartEvent,name:startevent,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit,UID:_3
+[NG] [AN] type:UserTask,name:submit,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:workshop director approve,UID:_4
+[NG] [AN] type:UserTask,name:workshop director approve,UID:_4;[ST] outgoing_reject;[AN] type:UserTask,name:submit,UID:_3
+[NG] [AN] type:UserTask,name:workshop director approve,UID:_4;[ST] outgoing_pass;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_32,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:quota estimate,UID:_7;[ST] outgoing_reject;[AN] type:UserTask,name:workshop director approve,UID:_4
+[NG] [AN] type:UserTask,name:quota estimate,UID:_7;[ST] outgoing_pass;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_20,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:project manager audit,UID:_9;[ST] outgoing_reject;[AN] type:UserTask,name:workshop director approve,UID:_4
+[NG] [AN] type:UserTask,name:project manager audit,UID:_9;[ST] outgoing_pass;[AN] type:UserTask,name:business division director approve,UID:_12
+[NG] [AN] type:UserTask,name:business division director approve,UID:_12;[ST] outgoing_reject;[AN] type:UserTask,name:project manager audit,UID:_9
+[NG] [AN] type:UserTask,name:business division director approve,UID:_12;[ST] outgoing_pass;[AN] type:UserTask,name:safety assess,UID:_14
+[NG] [AN] type:UserTask,name:safety assess,UID:_14;[ST] outgoing_reject;[AN] type:UserTask,name:business division director approve,UID:_12
+[NG] [AN] type:UserTask,name:safety assess,UID:_14;[ST] outgoing_pass;[AN] type:UserTask,name:quality assess,UID:_15
+[NG] [AN] type:UserTask,name:quality assess,UID:_15;[ST] outgoing_reject;[AN] type:UserTask,name:safety assess,UID:_14
+[NG] [AN] type:UserTask,name:quality assess,UID:_15;[ST] outgoing_pass;[AN] type:UserTask,name:commercial center settlement,UID:_24
+[NG] [AN] type:UserTask,name:commercial center settlement,UID:_24;[ST] outgoing_pass;[AN] type:UserTask,name:commercial center director approve,UID:_25
+[NG] [AN] type:UserTask,name:commercial center settlement,UID:_24;[ST] outgoing_reject;[AN] type:UserTask,name:quality assess,UID:_15
+[NG] [AN] type:UserTask,name:commercial center director approve,UID:_25;[ST] outgoing_reject;[AN] type:UserTask,name:commercial center settlement,UID:_24
+[NG] [AN] type:UserTask,name:commercial center director approve,UID:_25;[ST] outgoing_pass;[AN] type:UserTask,name:workshop settlement,UID:_39
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_32,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_isQuota;[AN] type:UserTask,name:quota estimate,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_32,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_notQuota;[AN] type:UserTask,name:project manager audit,UID:_9
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_20,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_notOutwork;[AN] type:EndEvent,name:endevent,UID:_30
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_20,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_isOutwork;[AN] type:UserTask,name:project manager audit,UID:_9
+[NG] [AN] type:UserTask,name:workshop settlement,UID:_39;[ST] outgoing_pass;[AN] type:UserTask,name:workshop settlement approve,UID:_40
+[NG] [AN] type:UserTask,name:workshop settlement,UID:_39;[ST] outgoing_reject;[AN] type:UserTask,name:commercial center director approve,UID:_25
+[NG] [AN] type:UserTask,name:workshop settlement approve,UID:_40;[ST] outgoing_pass;[AN] type:UserTask,name:hr audit,UID:_41
+[NG] [AN] type:UserTask,name:workshop settlement approve,UID:_40;[ST] outgoing_reject;[AN] type:UserTask,name:workshop settlement,UID:_39
+[NG] [AN] type:UserTask,name:hr audit,UID:_41;[ST] outgoing_reject;[AN] type:UserTask,name:workshop settlement approve,UID:_40
+[NG] [AN] type:UserTask,name:hr audit,UID:_41;[ST] outgoing_pass;[AN] type:UserTask,name:hr reaudit,UID:_52
+[NG] [AN] type:UserTask,name:hr director approve,UID:_42;[ST] outgoing_pass;[AN] type:UserTask,name:vice manager approve,UID:_19
+[NG] [AN] type:UserTask,name:hr director approve,UID:_42;[ST] outgoing_reject;[AN] type:UserTask,name:hr reaudit,UID:_52
+[NG] [AN] type:UserTask,name:vice manager approve,UID:_19;[ST] outgoing_pass;[AN] type:EndEvent,name:endevent,UID:_30
+[NG] [AN] type:UserTask,name:vice manager approve,UID:_19;[ST] outgoing_reject;[AN] type:UserTask,name:hr director approve,UID:_42
+[NG] [AN] type:UserTask,name:hr reaudit,UID:_52;[ST] outgoing_pass;[AN] type:UserTask,name:hr director approve,UID:_42
+[NG] [AN] type:UserTask,name:hr reaudit,UID:_52;[ST] outgoing_reject;[AN] type:UserTask,name:hr audit,UID:_41

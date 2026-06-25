@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:create,UID:CreateOrderEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:order accept,UID:ExclusiveGateway_0y0pm7w,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:order accept,UID:ExclusiveGateway_0y0pm7w,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:accept,UID:AcceptTask
+[NG] [AN] type:ExclusiveGateway,name:order accept,UID:ExclusiveGateway_0y0pm7w,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:reject,UID:RejectTask
+[NG] [AN] type:Task,name:accept,UID:AcceptTask;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare order,UID:PrepareOrderServiceTask
+[NG] [AN] type:Task,name:reject,UID:RejectTask;[ST] outgoing_null;[AN] type:EndEvent,name:terminate,UID:EndEvent_1dvwr9j
+[NG] [AN] type:Task,name:deliver,UID:DeliverUserTask;[ST] outgoing_null;[AN] type:EndEvent,name:complete,UID:EndEvent_1bgn3sq
+[NG] [AN] type:ServiceTask,name:prepare order,UID:PrepareOrderServiceTask;[ST] outgoing_null;[AN] type:Task,name:deliver,UID:DeliverUserTask

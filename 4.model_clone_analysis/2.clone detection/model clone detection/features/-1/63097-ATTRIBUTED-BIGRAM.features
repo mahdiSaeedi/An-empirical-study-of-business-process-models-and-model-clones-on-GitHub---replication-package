@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:-,UID:managerAudit,boundaryEventName:,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:-,UID:managerAudit,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_;[AN] type:UserTask,name:-,UID:seniorManagerAudit
+[NG] [AN] type:UserTask,name:-,UID:managerAudit,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_驳回;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:-,UID:seniorManagerAudit;[ST] outgoing_;[AN] type:UserTask,name:-,UID:directorAudit
+[NG] [AN] type:UserTask,name:-,UID:seniorManagerAudit;[ST] outgoing_驳回;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:-,UID:directorAudit;[ST] outgoing_;[AN] type:UserTask,name:-,UID:financeManagerAudit
+[NG] [AN] type:UserTask,name:-,UID:directorAudit;[ST] outgoing_驳回;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:-,UID:financeManagerAudit;[ST] outgoing_驳回;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:BoundaryEvent,name:-,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_;[AN] type:ServiceTask,name:service task,UID:servicetask1

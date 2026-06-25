@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:retrieve selection rule,UID:_5
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_is S3 SOAP route;[AN] type:Task,name:amazon message signer,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_is S3 API route;[AN] type:Task,name:amazon api adapter,UID:_8
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_2,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:retrieve selection rule,UID:_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:retrieve selection rule,UID:_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:retrieve selection rule,UID:_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:amazon message signer,UID:_7;[ST] outgoing_null;[AN] type:Task,name:amazon service -lrb- reqresp staple proxy -rrb-,UID:_9
+[NG] [AN] type:Task,name:amazon message signer,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:amazon api adapter,UID:_8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:amazon api adapter,UID:_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:amazon service -lrb- reqresp staple proxy -rrb-,UID:_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:amazon service -lrb- reqresp staple proxy -rrb-,UID:_9;[ST] dataInputAssociations;[AN] type:Property,name:-

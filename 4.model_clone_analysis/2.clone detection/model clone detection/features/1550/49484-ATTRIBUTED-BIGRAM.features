@@ -1,0 +1,44 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:init parameter,UID:_17,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:init parameter,UID:_17,scriptFormat:null;[ST] outgoing_null;[AN] type:Task,name:addprocessidtopaymentpointtask,UID:_2
+[NG] [AN] type:Task,name:addprocessidtopaymentpointtask,UID:_2;[ST] outgoing_null;[AN] type:Task,name:getcashboxestask,UID:_3
+[NG] [AN] type:Task,name:addprocessidtopaymentpointtask,UID:_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:addprocessidtopaymentpointtask,UID:_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:getcashboxestask,UID:_3;[ST] outgoing_null;[AN] type:ParallelGateway,name:execute parallel task,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:getcashboxestask,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:getcashboxestask,UID:_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:getcashboxestask,UID:_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:execute parallel task,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:call child process,UID:_5,triggeredByEvent:false
+[NG] [AN] type:ParallelGateway,name:execute parallel task,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_6,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:startsubprocess,UID:_5-1,containingSubprocess:call child process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:startdemonprocessinstancetask,UID:_5-2,containingSubprocess:call child process
+[NG] [AN] type:Task,name:startdemonprocessinstancetask,UID:_5-2,containingSubprocess:call child process;[ST] outgoing_null;[AN] type:EndEvent,name:endsubprocess,UID:_5-3,containingSubprocess:call child process
+[NG] [AN] type:Task,name:startdemonprocessinstancetask,UID:_5-2,containingSubprocess:call child process;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:Task,name:startdemonprocessinstancetask,UID:_5-2,containingSubprocess:call child process;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:startdemonprocessinstancetask,UID:_5-2,containingSubprocess:call child process;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:startdemonprocessinstancetask,UID:_5-2,containingSubprocess:call child process;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:startdemonprocessinstancetask,UID:_5-2,containingSubprocess:call child process;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SubProcess,name:call child process,UID:_5,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:converge,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SubProcess,name:call child process,UID:_5,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:join,UID:_6,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:entry event script,UID:_18,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:entry event script,UID:_18,scriptFormat:null;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:event,UID:_7,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:event,UID:_7,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:exit event script,UID:_19,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:exit event script,UID:_19,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:payment point trading day split,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:payment point trading day split,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:close,UID:_9,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:payment point trading day split,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:approve,UID:_10,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:payment point trading day split,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:cancel,UID:_11,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:close,UID:_9,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_12,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:approve,UID:_10,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_12,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:cancel,UID:_11,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_12,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:join,UID:_12,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:split,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ParallelGateway,name:converge,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:-,UID:_21
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_6,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:-,UID:_21;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_6,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:-,UID:_21;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_21;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_21;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:converge,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:set process status,UID:_15,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:set process status,UID:_15,scriptFormat:null;[ST] outgoing_null;[AN] type:Task,name:-,UID:_22
+[NG] [AN] type:Task,name:-,UID:_22;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_31,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:-,UID:_22;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_22;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_22;[ST] dataOutputAssociations;[AN] type:Property,name:-

@@ -1,0 +1,12 @@
+[NG] [AN] type:ServiceTask,name:setup admin access,UID:setupAdminAccess;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:dump console output,UID:dumpConsoleOutput;[ST] outgoing_null;[AN] type:ServiceTask,name:setup admin access,UID:setupAdminAccess
+[NG] [AN] type:ServiceTask,name:install software package,UID:installSoftwarePackages;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:download file,UID:downloadFiles;[ST] outgoing_null;[AN] type:ServiceTask,name:install repository,UID:installRepositories
+[NG] [AN] type:ServiceTask,name:install repository,UID:installRepositories;[ST] outgoing_null;[AN] type:ServiceTask,name:install software package,UID:installSoftwarePackages
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check ssh port open,UID:checkSshPortIsOpen
+[NG] [AN] type:ServiceTask,name:check ssh port open,UID:checkSshPortIsOpen;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:ServiceTask,name:dump console output,UID:dumpConsoleOutput
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:IntermediateCatchEvent,name:timercatchevent,UID:timerintermediatecatchevent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:timercatchevent,UID:timerintermediatecatchevent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:check ssh port open,UID:checkSshPortIsOpen
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ServiceTask,name:download file,UID:downloadFiles
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:EndEvent,name:end,UID:endevent1

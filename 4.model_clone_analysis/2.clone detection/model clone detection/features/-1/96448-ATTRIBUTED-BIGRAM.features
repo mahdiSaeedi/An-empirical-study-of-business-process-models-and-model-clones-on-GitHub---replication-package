@@ -1,0 +1,6 @@
+[NG] [AN] type:ServiceTask,name:ldap,UID:Ldap;[ST] outgoing_;[AN] type:UserTask,name:verify,UID:UserTask_4
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:ldap,UID:Ldap
+[NG] [AN] type:UserTask,name:verifytask,UID:UserTask_3;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:UserTask,name:approve,UID:approveTask1;[ST] outgoing_;[AN] type:UserTask,name:-,UID:approveTask2
+[NG] [AN] type:UserTask,name:-,UID:approveTask2;[ST] outgoing_;[AN] type:UserTask,name:verifytask,UID:UserTask_3
+[NG] [AN] type:UserTask,name:verify,UID:UserTask_4;[ST] outgoing_;[AN] type:UserTask,name:approve,UID:approveTask1

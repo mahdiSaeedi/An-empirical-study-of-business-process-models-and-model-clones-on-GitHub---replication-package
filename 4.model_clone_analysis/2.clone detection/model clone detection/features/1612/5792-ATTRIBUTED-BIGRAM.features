@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:start deployment,UID:startEvent_deploy,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:specify artifact,UID:userTask_specifyITArtifacts
+[NG] [AN] type:ServiceTask,name:perform deployment,UID:serviceTask_performDeployment;[ST] outgoing_null;[AN] type:ServiceTask,name:analyze deployment statistics -lrb- idempotent -rrb-,UID:serviceTask_analyzeDeployment
+[NG] [AN] type:ServiceTask,name:log deployment,UID:serviceTask_logDeployment;[ST] outgoing_null;[AN] type:SendTask,name:notify user,UID:serviceTask_notifyUser
+[NG] [AN] type:UserTask,name:specify artifact,UID:userTask_specifyITArtifacts;[ST] outgoing_null;[AN] type:ServiceTask,name:perform deployment,UID:serviceTask_performDeployment
+[NG] [AN] type:ServiceTask,name:analyze deployment statistics -lrb- idempotent -rrb-,UID:serviceTask_analyzeDeployment;[ST] outgoing_null;[AN] type:ServiceTask,name:log deployment,UID:serviceTask_logDeployment
+[NG] [AN] type:SendTask,name:notify user,UID:serviceTask_notifyUser;[ST] outgoing_null;[AN] type:EndEvent,name:end deployment,UID:endEvent_deploy

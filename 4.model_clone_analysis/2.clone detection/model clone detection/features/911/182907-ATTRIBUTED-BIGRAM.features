@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:question,UID:StartEvent_1,lane:student,process:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:ask question,UID:UserTask_1,lane:student,process:null
+[NG] [AN] type:UserTask,name:approve answer,UID:UserTask_3,lane:student,process:null;[ST] outgoing_;[AN] type:ExclusiveGateway,name:answer,UID:ExclusiveGateway_1,lane:student,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:answer,UID:ExclusiveGateway_1,lane:student,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:thank,UID:UserTask_4,lane:student,process:null
+[NG] [AN] type:ExclusiveGateway,name:answer,UID:ExclusiveGateway_1,lane:student,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:ask,UID:UserTask_5,lane:student,process:null
+[NG] [AN] type:UserTask,name:thank,UID:UserTask_4,lane:student,process:null;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:EndEvent_1,lane:student,process:null
+[NG] [AN] type:UserTask,name:ask,UID:UserTask_5,lane:student,process:null;[ST] outgoing_;[AN] type:EndEvent,name:repeat,UID:EndEvent_2,lane:student,process:null
+[NG] [AN] type:UserTask,name:answer question,UID:UserTask_2,lane:professor,process:null;[ST] outgoing_;[AN] type:ServiceTask,name:persist datum,UID:ServiceTask_2,lane:professor,process:null
+[NG] [AN] type:ServiceTask,name:persist datum,UID:ServiceTask_2,lane:professor,process:null;[ST] outgoing_;[AN] type:UserTask,name:approve answer,UID:UserTask_3,lane:student,process:null
+[NG] [AN] type:UserTask,name:ask question,UID:UserTask_1,lane:student,process:null;[ST] outgoing_;[AN] type:UserTask,name:answer question,UID:UserTask_2,lane:professor,process:null

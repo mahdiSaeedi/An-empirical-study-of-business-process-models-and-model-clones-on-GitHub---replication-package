@@ -1,0 +1,19 @@
+[NG] [AN] type:CallActivity,name:goods,UID:_13;[ST] outgoing_null;[AN] type:CallActivity,name:-,UID:_40
+[NG] [AN] type:CallActivity,name:goods,UID:_13;[ST] outgoing_null;[AN] type:CallActivity,name:-,UID:_9
+[NG] [AN] type:CallActivity,name:goods,UID:_13;[ST] outgoing_null;[AN] type:CallActivity,name:-,UID:_29
+[NG] [AN] type:StartEvent,name:user,UID:_5,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:activity,UID:_6
+[NG] [AN] type:StartEvent,name:user,UID:_5,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:handle illegal,UID:_35
+[NG] [AN] type:CallActivity,name:activity,UID:_6;[ST] outgoing_null;[AN] type:CallActivity,name:goods,UID:_13
+[NG] [AN] type:CallActivity,name:-,UID:_9;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:cbc-pay,UID:_17
+[NG] [AN] type:BusinessRuleTask,name:cbc-pay,UID:_17;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:order,UID:_49
+[NG] [AN] type:BusinessRuleTask,name:cbc-pay,UID:_17;[ST] outgoing_null;[AN] type:CallActivity,name:save-record,UID:_52
+[NG] [AN] type:BusinessRuleTask,name:wechat-pay,UID:_18;[ST] outgoing_null;[AN] type:CallActivity,name:send-coupon,UID:_22
+[NG] [AN] type:BusinessRuleTask,name:wechat-pay,UID:_18;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:order,UID:_49
+[NG] [AN] type:CallActivity,name:-,UID:_29;[ST] outgoing_null;[AN] type:CallActivity,name:use-mycoupon,UID:_33
+[NG] [AN] type:CallActivity,name:use-mycoupon,UID:_33;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:wechat-pay,UID:_18
+[NG] [AN] type:CallActivity,name:-,UID:_40;[ST] outgoing_null;[AN] type:SubProcess,name:query-buy-power,UID:_44,triggeredByEvent:false
+[NG] [AN] type:InclusiveGateway,name:has-power,UID:_19,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:cbc-pay,UID:_17
+[NG] [AN] type:ExclusiveGateway,name:no-power,UID:_20,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:CallActivity,name:handle illegal,UID:_35
+[NG] [AN] type:CallActivity,name:handle illegal,UID:_35;[ST] outgoing_First  Used Cbc Pay;[AN] type:CallActivity,name:activity,UID:_6
+[NG] [AN] type:SubProcess,name:query-buy-power,UID:_44,triggeredByEvent:false;[ST] outgoing_null;[AN] type:InclusiveGateway,name:has-power,UID:_19,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1
+[NG] [AN] type:SubProcess,name:query-buy-power,UID:_44,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:no-power,UID:_20,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1

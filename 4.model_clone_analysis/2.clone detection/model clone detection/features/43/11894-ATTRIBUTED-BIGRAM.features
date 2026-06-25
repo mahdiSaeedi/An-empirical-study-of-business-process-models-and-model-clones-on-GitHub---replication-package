@@ -1,0 +1,8 @@
+[NG] [AN] type:ServiceTask,name:automatic check,UID:Task_Check;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1otrbj9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:review document,UID:Task_Review;[ST] outgoing_null;[AN] type:UserTask,name:approve document,UID:Task_Approve
+[NG] [AN] type:UserTask,name:approve document,UID:Task_Approve;[ST] outgoing_null;[AN] type:ServiceTask,name:publish document,UID:Task_Publish
+[NG] [AN] type:ServiceTask,name:publish document,UID:Task_Publish;[ST] outgoing_null;[AN] type:SendTask,name:send notification,UID:Task_1jk27vk
+[NG] [AN] type:StartEvent,name:new document find,UID:StartEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:automatic check,UID:Task_Check
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1otrbj9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OK;[AN] type:UserTask,name:review document,UID:Task_Review
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1otrbj9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not OK;[AN] type:EndEvent,name:document publish,UID:EndEvent_NOT_OK
+[NG] [AN] type:SendTask,name:send notification,UID:Task_1jk27vk;[ST] outgoing_null;[AN] type:EndEvent,name:document publish,UID:EndEvent_OK

@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_to Script Task;[AN] type:ScriptTask,name:credit check,UID:creditCheck,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:credit check,UID:creditCheck,scriptFormat:groovy;[ST] outgoing_to Service Task;[AN] type:ServiceTask,name:create application,UID:createApplication
+[NG] [AN] type:ServiceTask,name:create application,UID:createApplication;[ST] outgoing_to User Task;[AN] type:UserTask,name:evaluate loan request,UID:usertask1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:evaluate loan request,UID:usertask1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_to Exclusive Gateway;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:loan evaluation manager,UID:usertask2;[ST] outgoing_to Exclusive Gateway;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_to User Task;[AN] type:UserTask,name:loan evaluation manager,UID:usertask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Not Approved;[AN] type:ServiceTask,name:send mail,UID:sendMail
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:UserTask,name:process request,UID:usertask3
+[NG] [AN] type:ServiceTask,name:send mail,UID:sendMail;[ST] outgoing_to User Task;[AN] type:UserTask,name:close request,UID:usertask4
+[NG] [AN] type:UserTask,name:process request,UID:usertask3;[ST] outgoing_to End;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:close request,UID:usertask4;[ST] outgoing_to End;[AN] type:EndEvent,name:end,UID:endevent1

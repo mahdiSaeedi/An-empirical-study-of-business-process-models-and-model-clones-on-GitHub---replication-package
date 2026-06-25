@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:requestdatafromtopic,UID:RequestDataFromTopic
+[NG] [AN] type:UserTask,name:askexpert,UID:AskExpert;[ST] outgoing_null;[AN] type:ServiceTask,name:savedata,UID:SaveData
+[NG] [AN] type:ServiceTask,name:savedata,UID:SaveData;[ST] outgoing_null;[AN] type:ServiceTask,name:sendnotification,UID:SendNotification
+[NG] [AN] type:ServiceTask,name:requestdatafromtopic,UID:RequestDataFromTopic;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:dataready,UID:dataReady,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:sendnotification,UID:SendNotification;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1uugkz5
+[NG] [AN] type:ServiceTask,name:validatedata,UID:ValidateData;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1fr622p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:dataready,UID:dataReady,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:validatedata,UID:ValidateData
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1fr622p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Data valid;[AN] type:ServiceTask,name:notifyuser,UID:NotifyUser
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1fr622p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Data not valid;[AN] type:ServiceTask,name:dbcleanup,UID:Task_02zqb7c
+[NG] [AN] type:ServiceTask,name:notifyuser,UID:NotifyUser;[ST] outgoing_null;[AN] type:UserTask,name:askexpert,UID:AskExpert
+[NG] [AN] type:ServiceTask,name:dbcleanup,UID:Task_02zqb7c;[ST] outgoing_null;[AN] type:ServiceTask,name:sendnotification,UID:SendNotification

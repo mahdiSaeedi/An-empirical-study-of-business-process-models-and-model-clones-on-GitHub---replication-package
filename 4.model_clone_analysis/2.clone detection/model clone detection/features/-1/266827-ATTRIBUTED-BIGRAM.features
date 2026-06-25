@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:start1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:donation form,UID:Donation
+[NG] [AN] type:UserTask,name:donation form,UID:Donation;[ST] outgoing_null;[AN] type:UserTask,name:approve form,UID:Approve
+[NG] [AN] type:UserTask,name:approve form,UID:Approve;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:second form,UID:Second;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Pass;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:ServiceTask,name:mail task,UID:mailtask1
+[NG] [AN] type:ServiceTask,name:mail task,UID:mailtask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Pass;[AN] type:ServiceTask,name:service task,UID:servicetask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:ServiceTask,name:mail task,UID:mailtask1
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_>=1000;[AN] type:UserTask,name:second form,UID:Second
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_<1000;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:StartEvent,name:message start,UID:loginmessagestart,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:say hello,UID:scripttask1,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:say hello,UID:scripttask1,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent4

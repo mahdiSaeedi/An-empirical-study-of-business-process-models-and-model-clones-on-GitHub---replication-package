@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:collect cv,UID:Task_06zuspw
+[NG] [AN] type:Task,name:collect cv,UID:Task_06zuspw;[ST] outgoing_;[AN] type:Task,name:rate cv,UID:Task_0etps83
+[NG] [AN] type:Task,name:rate cv,UID:Task_0etps83;[ST] outgoing_;[AN] type:Task,name:call candidate,UID:Task_0pflcg0
+[NG] [AN] type:ExclusiveGateway,name:next step,UID:ExclusiveGateway_1oqh8bn,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:establish interview date,UID:Task_1xszhtk
+[NG] [AN] type:ExclusiveGateway,name:next step,UID:ExclusiveGateway_1oqh8bn,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:send information,UID:Task_0dm2cbq
+[NG] [AN] type:Task,name:establish interview date,UID:Task_1xszhtk;[ST] outgoing_;[AN] type:Task,name:assign interviewer,UID:Task_01zu15q
+[NG] [AN] type:Task,name:send information,UID:Task_0dm2cbq;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_0x48qlr
+[NG] [AN] type:Task,name:call candidate,UID:Task_0pflcg0;[ST] outgoing_;[AN] type:SubProcess,name:background check,UID:SubProcess_0zyja93,triggeredByEvent:false
+[NG] [AN] type:Task,name:assign interviewer,UID:Task_01zu15q;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_0x48qlr
+[NG] [AN] type:SubProcess,name:background check,UID:SubProcess_0zyja93,triggeredByEvent:false;[ST] outgoing_;[AN] type:ExclusiveGateway,name:next step,UID:ExclusiveGateway_1oqh8bn,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2

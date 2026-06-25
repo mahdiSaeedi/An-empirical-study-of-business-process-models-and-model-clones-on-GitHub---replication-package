@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:camunda start,UID:Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:initialize process,UID:InitVars
+[NG] [AN] type:CallActivity,name:create issue,UID:Task_17r3mbx;[ST] outgoing_null;[AN] type:ScriptTask,name:update status open,UID:TaskStatusOpen,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:create issue,UID:Task_17r3mbx;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:issue identification,UID:Task_0kp5gpt;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reject,UID:IsRejected,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:issue identification,UID:Task_0kp5gpt;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:issue diagnosis -lrb- cmmn -rrb-,UID:Task_10ecttp;[ST] outgoing_null;[AN] type:ScriptTask,name:update status solve,UID:TicketStatusDiagnosis,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:issue resolution,UID:Task_0or3bif;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_001pyil
+[NG] [AN] type:CallActivity,name:issue resolution,UID:Task_0or3bif;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:initialize process,UID:InitVars;[ST] outgoing_null;[AN] type:ScriptTask,name:update status new,UID:TaskStatusNew,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:update status new,UID:TaskStatusNew,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:create issue,UID:Task_17r3mbx
+[NG] [AN] type:ScriptTask,name:update status open,UID:TaskStatusOpen,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:issue identification,UID:Task_0kp5gpt
+[NG] [AN] type:ScriptTask,name:update status underinvestigation,UID:TicketStatusInvestigation,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:issue diagnosis -lrb- cmmn -rrb-,UID:Task_10ecttp
+[NG] [AN] type:ScriptTask,name:update status solve,UID:TicketStatusDiagnosis,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:issue resolution,UID:Task_0or3bif
+[NG] [AN] type:ExclusiveGateway,name:reject,UID:IsRejected,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:update status underinvestigation,UID:TicketStatusInvestigation,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:reject,UID:IsRejected,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:issue resolution,UID:Task_0or3bif

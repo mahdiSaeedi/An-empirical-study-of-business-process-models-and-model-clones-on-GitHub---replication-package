@@ -1,0 +1,21 @@
+[NG] [AN] type:Task,name:describe datum source,UID:_10;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:-,UID:_9
+[NG] [AN] type:Task,name:describe datum source,UID:_10;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_19
+[NG] [AN] type:SendTask,name:send metadata,UID:_16;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:-,UID:_19
+[NG] [AN] type:ReceiveTask,name:receive certificate,UID:_3,instantiate:false;[ST] outgoing_null;[AN] type:Task,name:install ds certificate connector,UID:_25
+[NG] [AN] type:Task,name:install ds certificate connector,UID:_25;[ST] outgoing_null;[AN] type:Task,name:run maintain id connector,UID:_34
+[NG] [AN] type:Task,name:install id connector,UID:_29;[ST] outgoing_null;[AN] type:Task,name:install ds certificate connector,UID:_25
+[NG] [AN] type:Task,name:install id connector,UID:_29;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:-,UID:_19
+[NG] [AN] type:StartEvent,name:start,UID:_6,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:describe datum source,UID:_10
+[NG] [AN] type:ReceiveTask,name:receive ds metadata,UID:_22,instantiate:false;[ST] outgoing_null;[AN] type:Task,name:create ds certificate,UID:_4
+[NG] [AN] type:ReceiveTask,name:receive ds metadata,UID:_22,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:_14
+[NG] [AN] type:Task,name:create ds certificate,UID:_4;[ST] outgoing_null;[AN] type:SendTask,name:send ds certificate,UID:_8
+[NG] [AN] type:Task,name:create ds certificate,UID:_4;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:_14
+[NG] [AN] type:Task,name:provide search interface datum app,UID:_37,lane:app store,process:null;[ST] outgoing_null;[AN] type:Task,name:search datum app,UID:_41,lane:providerconsumer,process:null
+[NG] [AN] type:Task,name:provide search interface datum app,UID:_37,lane:app store,process:null;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:-,UID:_38
+[NG] [AN] type:Task,name:offer contract detail datum app,UID:_54,lane:app store,process:null;[ST] outgoing_null;[AN] type:Task,name:agree contract,UID:_56,lane:providerconsumer,process:null
+[NG] [AN] type:Task,name:search datum app,UID:_41,lane:providerconsumer,process:null;[ST] outgoing_null;[AN] type:Task,name:request datum app,UID:_52,lane:providerconsumer,process:null
+[NG] [AN] type:Task,name:request datum app,UID:_52,lane:providerconsumer,process:null;[ST] outgoing_null;[AN] type:Task,name:offer contract detail datum app,UID:_54,lane:app store,process:null
+[NG] [AN] type:Task,name:agree contract,UID:_56,lane:providerconsumer,process:null;[ST] outgoing_null;[AN] type:Task,name:provide software,UID:_74,lane:app store,process:null
+[NG] [AN] type:ReceiveTask,name:verify request,UID:_48,lane:certification body,process:null,instantiate:false;[ST] outgoing_null;[AN] type:Task,name:perform certification,UID:_62,lane:certification body,process:null
+[NG] [AN] type:Task,name:perform certification,UID:_62,lane:certification body,process:null;[ST] outgoing_null;[AN] type:Task,name:approve,UID:_63,lane:certification body,process:null
+[NG] [AN] type:Task,name:receive app certificate,UID:_66,lane:app developer,process:null;[ST] outgoing_null;[AN] type:Task,name:publish datum app app store,UID:_60,lane:app developer,process:null

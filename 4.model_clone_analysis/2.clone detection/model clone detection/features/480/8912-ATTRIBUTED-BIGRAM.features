@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:approve order,UID:Task_0zs8ai5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:SubProcess,name:batch activity,UID:SubProcess_1jvlipe,triggeredByEvent:false
+[NG] [AN] type:Task,name:approve order,UID:Task_0zs8ai5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0re0ph1,containingSubprocess:batch activity,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:pack order,UID:Task_0me73xw,containingSubprocess:batch activity
+[NG] [AN] type:Task,name:pack order,UID:Task_0me73xw,containingSubprocess:batch activity;[ST] outgoing_null;[AN] type:Task,name:send order,UID:Task_1nt4ran,containingSubprocess:batch activity
+[NG] [AN] type:Task,name:send order,UID:Task_1nt4ran,containingSubprocess:batch activity;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_16y5md6,containingSubprocess:batch activity
+[NG] [AN] type:SubProcess,name:batch activity,UID:SubProcess_1jvlipe,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:archive order,UID:Task_0ox3m1q
+[NG] [AN] type:Task,name:archive order,UID:Task_0ox3m1q;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2

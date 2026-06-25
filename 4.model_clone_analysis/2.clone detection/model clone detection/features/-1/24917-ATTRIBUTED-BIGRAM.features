@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:customer attribute enter,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:select xml json,UID:Task_1vjuj1c
+[NG] [AN] type:UserTask,name:select xml json,UID:Task_1vjuj1c;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:dataformat,UID:ExclusiveGateway_06znf1b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:dataformat,UID:ExclusiveGateway_06znf1b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Xml;[AN] type:ServiceTask,name:create customer xml,UID:Task_03zh96w
+[NG] [AN] type:ExclusiveGateway,name:dataformat,UID:ExclusiveGateway_06znf1b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Json;[AN] type:ServiceTask,name:create customer json,UID:Task_1x6a2xs
+[NG] [AN] type:ServiceTask,name:create customer xml,UID:Task_03zh96w;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tj5ibz,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tj5ibz,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:log customer,UID:Task_1p179ep
+[NG] [AN] type:ServiceTask,name:create customer json,UID:Task_1x6a2xs;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tj5ibz,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:log customer,UID:Task_1p179ep;[ST] outgoing_null;[AN] type:EndEvent,name:customer convert,UID:EndEvent_1nrs79a

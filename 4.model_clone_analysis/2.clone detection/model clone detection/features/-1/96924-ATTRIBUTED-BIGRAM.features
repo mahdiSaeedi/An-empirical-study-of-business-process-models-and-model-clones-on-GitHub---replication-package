@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:order place,UID:StartEvent_OrderPlaced,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validate order service,UID:Task_ValidateOrder
+[NG] [AN] type:ServiceTask,name:validate order service,UID:Task_ValidateOrder;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive validate order,UID:Task_Recieve_ValidatedOrder,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive validate order,UID:Task_Recieve_ValidatedOrder,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:proceed shipment service,UID:Task_ShipmentOrder
+[NG] [AN] type:ServiceTask,name:proceed shipment service,UID:Task_ShipmentOrder;[ST] outgoing_null;[AN] type:ReceiveTask,name:recieve shipment order,UID:Task_Recieve_ShipmentOrder,instantiate:false
+[NG] [AN] type:ReceiveTask,name:recieve shipment order,UID:Task_Recieve_ShipmentOrder,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_15ci4ll,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_15ci4ll,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1a6kl13

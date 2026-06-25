@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:-,UID:Event_1hrnjum,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:recibir pedido,UID:Activity_0fyjuuw
+[NG] [AN] type:Task,name:recibir pedido,UID:Activity_0fyjuuw;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pedido valido,UID:Gateway_1psjnoi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:pedido valido,UID:Gateway_1psjnoi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:reparar yo enmendar pedido,UID:Activity_02ce8cf
+[NG] [AN] type:ExclusiveGateway,name:pedido valido,UID:Gateway_1psjnoi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:verificar stock,UID:Activity_1bh887u
+[NG] [AN] type:Task,name:reparar yo enmendar pedido,UID:Activity_02ce8cf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:continuar,UID:Gateway_1b1v13a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:continuar,UID:Gateway_1b1v13a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:recibir pedido,UID:Activity_0fyjuuw
+[NG] [AN] type:ExclusiveGateway,name:continuar,UID:Gateway_1b1v13a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:Event_19qp22t
+[NG] [AN] type:Task,name:verificar stock,UID:Activity_1bh887u;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:existe,UID:Gateway_17bk4iw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:verificar stock,UID:Activity_1bh887u;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_055bwxn
+[NG] [AN] type:ExclusiveGateway,name:existe,UID:Gateway_17bk4iw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_19qp22t
+[NG] [AN] type:ExclusiveGateway,name:existe,UID:Gateway_17bk4iw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:generar ticket,UID:Activity_0smizpf
+[NG] [AN] type:Task,name:generar ticket,UID:Activity_0smizpf;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_105urc4
+[NG] [AN] type:Task,name:actualizar stock,UID:Activity_1i3wpwg;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_055bwxn
+[NG] [AN] type:Task,name:comenzar pedido,UID:Activity_0t0t7m5;[ST] outgoing_null;[AN] type:Task,name:actualizar stock,UID:Activity_1i3wpwg
+[NG] [AN] type:Task,name:comenzar pedido,UID:Activity_0t0t7m5;[ST] outgoing_null;[AN] type:Task,name:empaquetar,UID:Activity_0md7abm
+[NG] [AN] type:Task,name:comenzar pedido,UID:Activity_0t0t7m5;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_105urc4
+[NG] [AN] type:Task,name:empaquetar,UID:Activity_0md7abm;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:tipo de entrega,UID:Gateway_01noq6p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:tipo de entrega,UID:Gateway_01noq6p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Entrega;[AN] type:Task,name:entregar,UID:Activity_0hrrpp5
+[NG] [AN] type:ExclusiveGateway,name:tipo de entrega,UID:Gateway_01noq6p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Delivery;[AN] type:Task,name:enviar courier,UID:Activity_0lu0n2n
+[NG] [AN] type:Task,name:entregar,UID:Activity_0hrrpp5;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1w6m6vq
+[NG] [AN] type:Task,name:enviar courier,UID:Activity_0lu0n2n;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1w6m6vq
+[NG] [AN] type:Task,name:aguardar pago,UID:Activity_07zwcqj;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pago exitoso,UID:Gateway_1e85wfq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:aguardar pago,UID:Activity_07zwcqj;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_105urc4
+[NG] [AN] type:ExclusiveGateway,name:pago exitoso,UID:Gateway_1e85wfq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:Event_0gzzlo5
+[NG] [AN] type:ExclusiveGateway,name:pago exitoso,UID:Gateway_1e85wfq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:preparar entrega,UID:Activity_1xnxd71
+[NG] [AN] type:Task,name:validar registro de venta,UID:Activity_1p0w0mk;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_105quzq

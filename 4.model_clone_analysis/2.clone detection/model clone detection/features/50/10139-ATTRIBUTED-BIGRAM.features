@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:select request target,UID:selectRequestTargets
+[NG] [AN] type:ServiceTask,name:select request target,UID:selectRequestTargets;[ST] outgoing_null;[AN] type:SendTask,name:send request dic,UID:sendRequestToDics
+[NG] [AN] type:SendTask,name:send request dic,UID:sendRequestToDics;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:Activity_1h2vwsh,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:ReceiveTask,name:receive query result dic,UID:Activity_15y7a7a,containingSubprocess:null,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:download measurereport,UID:Activity_09o61p4,containingSubprocess:null
+[NG] [AN] type:StartEvent,name:-,UID:Event_1tvmfdb,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive query result dic,UID:Activity_15y7a7a,containingSubprocess:null,instantiate:false
+[NG] [AN] type:ServiceTask,name:download measurereport,UID:Activity_09o61p4,containingSubprocess:null;[ST] outgoing_null;[AN] type:ServiceTask,name:aggregate query result,UID:Activity_103gahn,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:aggregate query result,UID:Activity_103gahn,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0i55mqk,containingSubprocess:null
+[NG] [AN] type:SubProcess,name:-,UID:Activity_1h2vwsh,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:store result,UID:storeResult
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_13wq5pb,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:success,UID:EndEvent
+[NG] [AN] type:ServiceTask,name:store result,UID:storeResult;[ST] outgoing_null;[AN] type:EndEvent,name:success,UID:EndEvent

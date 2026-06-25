@@ -1,0 +1,7 @@
+[NG] [AN] type:Task,name:get product info,UID:getProdInfo,containingSubprocess:null;[ST] outgoing_prodInfo;[AN] type:Task,name:merge,UID:merge,containingSubprocess:null
+[NG] [AN] type:StartEvent,name:-,UID:subStart,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_prodId;[AN] type:Task,name:get product info,UID:getProdInfo,containingSubprocess:null
+[NG] [AN] type:StartEvent,name:-,UID:subStart,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:get price,UID:getProdPrice,containingSubprocess:null
+[NG] [AN] type:Task,name:get price,UID:getProdPrice,containingSubprocess:null;[ST] outgoing_prodPrice;[AN] type:Task,name:merge,UID:merge,containingSubprocess:null
+[NG] [AN] type:Task,name:merge,UID:merge,containingSubprocess:null;[ST] outgoing_product;[AN] type:EndEvent,name:-,UID:subEnd,containingSubprocess:null
+[NG] [AN] type:SubProcess,name:-,UID:subflow,triggeredByEvent:false;[ST] outgoing_products;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_productIds;[AN] type:SubProcess,name:-,UID:subflow,triggeredByEvent:false

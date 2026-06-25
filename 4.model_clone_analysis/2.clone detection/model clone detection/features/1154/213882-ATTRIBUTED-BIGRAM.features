@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_Start;[AN] type:UserTask,name:createcase,UID:CreateCaseTask
+[NG] [AN] type:UserTask,name:createcase,UID:CreateCaseTask;[ST] outgoing_AllocateForDraft;[AN] type:UserTask,name:initialdraft,UID:InitialDraftTask
+[NG] [AN] type:UserTask,name:createcase,UID:CreateCaseTask;[ST] outgoing_null;[AN] type:ServiceTask,name:complete workflow,UID:CompleteWorkflowScript
+[NG] [AN] type:UserTask,name:createcase,UID:CreateCaseTask;[ST] outgoing_null;[AN] type:UserTask,name:response require,UID:NRR
+[NG] [AN] type:UserTask,name:initialdraft,UID:InitialDraftTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:draft gateway,UID:DraftGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:5
+[NG] [AN] type:ExclusiveGateway,name:draft gateway,UID:DraftGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:UserTask,name:approval,UID:Approval
+[NG] [AN] type:ExclusiveGateway,name:draft gateway,UID:DraftGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ServiceTask,name:complete workflow,UID:CompleteWorkflowScript
+[NG] [AN] type:ExclusiveGateway,name:draft gateway,UID:DraftGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:UserTask,name:draft defer,UID:DraftDeferTask
+[NG] [AN] type:ExclusiveGateway,name:draft gateway,UID:DraftGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:UserTask,name:response require,UID:NRR
+[NG] [AN] type:ExclusiveGateway,name:draft gateway,UID:DraftGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approval gateway,UID:ApprovalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:draft defer,UID:DraftDeferTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:draft gateway,UID:DraftGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:5
+[NG] [AN] type:UserTask,name:approval,UID:Approval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approval gateway,UID:ApprovalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:ApprovalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Return to Draft;[AN] type:ServiceTask,name:return,UID:ReturnToDraft
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:ApprovalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:dispatch,UID:DispatchTask
+[NG] [AN] type:UserTask,name:dispatch,UID:DispatchTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:dispatch gateway,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:dispatch gateway,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Return Dispatch To Draft;[AN] type:ServiceTask,name:return,UID:ReturnToDraft
+[NG] [AN] type:ExclusiveGateway,name:dispatch gateway,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:complete workflow,UID:CompleteWorkflowScript
+[NG] [AN] type:ServiceTask,name:complete workflow,UID:CompleteWorkflowScript;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:return,UID:ReturnToDraft;[ST] outgoing_null;[AN] type:UserTask,name:initialdraft,UID:InitialDraftTask
+[NG] [AN] type:UserTask,name:response require,UID:NRR;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:nrr gate way,UID:NRRGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:nrr gate way,UID:NRRGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:complete workflow,UID:CompleteWorkflowScript
+[NG] [AN] type:ExclusiveGateway,name:nrr gate way,UID:NRRGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:createcase,UID:CreateCaseTask
+[NG] [AN] type:ExclusiveGateway,name:nrr gate way,UID:NRRGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:return,UID:ReturnToDraft

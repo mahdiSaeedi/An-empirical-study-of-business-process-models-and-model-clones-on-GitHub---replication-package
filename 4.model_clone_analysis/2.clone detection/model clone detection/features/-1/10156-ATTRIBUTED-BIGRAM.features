@@ -1,0 +1,45 @@
+[NG] [AN] type:ServiceTask,name:unzip,UID:Task_049w7j6;[ST] outgoing_null;[AN] type:ServiceTask,name:xslt file,UID:Task_1hbhnut
+[NG] [AN] type:ServiceTask,name:get,UID:Task_1pwh6ea;[ST] outgoing_null;[AN] type:ServiceTask,name:unzip,UID:Task_049w7j6
+[NG] [AN] type:ServiceTask,name:list,UID:Task_04c2w9l;[ST] outgoing_null;[AN] type:ServiceTask,name:get,UID:Task_1pwh6ea
+[NG] [AN] type:ServiceTask,name:put,UID:Task_1k9ktll;[ST] outgoing_null;[AN] type:ServiceTask,name:list,UID:Task_04c2w9l
+[NG] [AN] type:ServiceTask,name:xslt file,UID:Task_1hbhnut;[ST] outgoing_null;[AN] type:ServiceTask,name:xslt inline,UID:Task_0hg5bxe
+[NG] [AN] type:ServiceTask,name:xslt inline,UID:Task_0hg5bxe;[ST] outgoing_null;[AN] type:ServiceTask,name:zip,UID:Task_0qajksg
+[NG] [AN] type:ServiceTask,name:zip,UID:Task_0qajksg;[ST] outgoing_null;[AN] type:ServiceTask,name:put,UID:Task_0fnfrqy
+[NG] [AN] type:ServiceTask,name:put,UID:Task_0fnfrqy;[ST] outgoing_null;[AN] type:ServiceTask,name:send email,UID:Task_15rppzx
+[NG] [AN] type:ServiceTask,name:send email,UID:Task_15rppzx;[ST] outgoing_null;[AN] type:ServiceTask,name:load exist,UID:Task_150say3
+[NG] [AN] type:ServiceTask,name:load exist,UID:Task_150say3;[ST] outgoing_null;[AN] type:ServiceTask,name:get xslt zip,UID:Task_0m4nx7q
+[NG] [AN] type:ServiceTask,name:get xslt zip,UID:Task_0m4nx7q;[ST] outgoing_null;[AN] type:ServiceTask,name:unzip xslt,UID:Task_06wi83w
+[NG] [AN] type:ServiceTask,name:unzip xslt,UID:Task_06wi83w;[ST] outgoing_null;[AN] type:ServiceTask,name:batch convert xml,UID:Task_1of9yep
+[NG] [AN] type:ServiceTask,name:batch convert xml,UID:Task_1of9yep;[ST] outgoing_null;[AN] type:ServiceTask,name:validate xml,UID:Task_03dbwqm
+[NG] [AN] type:ServiceTask,name:validate xml,UID:Task_03dbwqm;[ST] outgoing_null;[AN] type:ServiceTask,name:get html file,UID:Task_1ii8nqh
+[NG] [AN] type:ServiceTask,name:get html file,UID:Task_1ii8nqh;[ST] outgoing_null;[AN] type:ServiceTask,name:unzip html,UID:Task_0qhjvnp
+[NG] [AN] type:ServiceTask,name:unzip html,UID:Task_0qhjvnp;[ST] outgoing_null;[AN] type:ServiceTask,name:tidy html file,UID:Task_0zie3is
+[NG] [AN] type:ServiceTask,name:tidy html file,UID:Task_0zie3is;[ST] outgoing_null;[AN] type:ServiceTask,name:put,UID:ServiceTask_04z5pcx
+[NG] [AN] type:ServiceTask,name:make path,UID:Task_0smq08j;[ST] outgoing_null;[AN] type:ServiceTask,name:delete path,UID:Task_0wnekt9
+[NG] [AN] type:ServiceTask,name:move folder,UID:Task_0oo63zr;[ST] outgoing_null;[AN] type:ServiceTask,name:make path,UID:Task_0smq08j
+[NG] [AN] type:ServiceTask,name:delete path,UID:Task_0wnekt9;[ST] outgoing_null;[AN] type:ServiceTask,name:create schematron xslt,UID:Task_0cosis1
+[NG] [AN] type:ServiceTask,name:create schematron xslt,UID:Task_0cosis1;[ST] outgoing_null;[AN] type:ServiceTask,name:put diff file,UID:ServiceTask_0s3fd9v
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:url get,UID:Task_1k4ajla
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0y9ovrw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:check result,UID:Task_0g894iz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0y9ovrw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:url get,UID:ServiceTask_1sntbh3
+[NG] [AN] type:ServiceTask,name:url get,UID:ServiceTask_1sntbh3;[ST] outgoing_null;[AN] type:ServiceTask,name:put,UID:Task_1k9ktll
+[NG] [AN] type:ServiceTask,name:put,UID:ServiceTask_04z5pcx;[ST] outgoing_null;[AN] type:ServiceTask,name:get,UID:ServiceTask_1lb5q6j
+[NG] [AN] type:ServiceTask,name:get,UID:ServiceTask_1lb5q6j;[ST] outgoing_null;[AN] type:ServiceTask,name:url post,UID:Task_1g3b4uj
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0px7tsf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_poststatus = '200';[AN] type:ServiceTask,name:move folder,UID:Task_0oo63zr
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0px7tsf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:check result,UID:Task_1rs5273
+[NG] [AN] type:ServiceTask,name:url post,UID:Task_1g3b4uj;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0px7tsf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:url get,UID:Task_1k4ajla;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0y9ovrw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:put diff file,UID:ServiceTask_0s3fd9v;[ST] outgoing_null;[AN] type:ServiceTask,name:get,UID:ServiceTask_0gup9xg
+[NG] [AN] type:ServiceTask,name:diff xml,UID:Task_092ysub;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02nr46h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:put diff file,UID:ServiceTask_1atyet0;[ST] outgoing_null;[AN] type:ServiceTask,name:get,UID:ServiceTask_0xu3k0a
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02nr46h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:check result,UID:Task_0oh67ml
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02nr46h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_differ == true;[AN] type:ServiceTask,name:unzip result,UID:Task_1mr9wck
+[NG] [AN] type:ServiceTask,name:get,UID:ServiceTask_0gup9xg;[ST] outgoing_null;[AN] type:ServiceTask,name:put diff file,UID:ServiceTask_1atyet0
+[NG] [AN] type:ServiceTask,name:get,UID:ServiceTask_0xu3k0a;[ST] outgoing_null;[AN] type:ServiceTask,name:diff xml,UID:Task_092ysub
+[NG] [AN] type:ServiceTask,name:unzip result,UID:Task_1mr9wck;[ST] outgoing_null;[AN] type:ServiceTask,name:batch compare xml,UID:Task_00an17w
+[NG] [AN] type:ServiceTask,name:batch compare xml,UID:Task_00an17w;[ST] outgoing_null;[AN] type:ServiceTask,name:write result file,UID:Task_08ljexp
+[NG] [AN] type:ServiceTask,name:write result file,UID:Task_08ljexp;[ST] outgoing_null;[AN] type:ServiceTask,name:write xm file,UID:Task_0wrt5b2
+[NG] [AN] type:ServiceTask,name:write xm file,UID:Task_0wrt5b2;[ST] outgoing_null;[AN] type:ServiceTask,name:batch compare xml,UID:ServiceTask_14sggsb
+[NG] [AN] type:ServiceTask,name:batch compare xml,UID:ServiceTask_14sggsb;[ST] outgoing_null;[AN] type:ServiceTask,name:write result file,UID:ServiceTask_1lpyf7a
+[NG] [AN] type:ServiceTask,name:write result file,UID:ServiceTask_1lpyf7a;[ST] outgoing_null;[AN] type:ServiceTask,name:read result file,UID:Task_0kh9oz8
+[NG] [AN] type:ServiceTask,name:read result file,UID:Task_0kh9oz8;[ST] outgoing_null;[AN] type:UserTask,name:check result,UID:Task_116qhv6

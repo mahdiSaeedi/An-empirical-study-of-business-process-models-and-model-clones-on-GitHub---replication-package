@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:information request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:review information request,UID:UserTask_1
+[NG] [AN] type:UserTask,name:review information request,UID:UserTask_1;[ST] outgoing_;[AN] type:ServiceTask,name:send fax,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:send fax,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ReceiveTask,name:wait letter,UID:ReceiveTask_1,boundaryEventName:-lrb- demo -rrb- minute,boundaryEventType:timereventdefinitionimpl,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait letter,UID:ReceiveTask_1,boundaryEventName:-lrb- demo -rrb- minute,boundaryEventType:timereventdefinitionimpl,instantiate:false;[ST] outgoing_;[AN] type:UserTask,name:evaluate response,UID:UserTask_2
+[NG] [AN] type:UserTask,name:evaluate response,UID:UserTask_2;[ST] outgoing_;[AN] type:EndEvent,name:information provide,UID:EndEvent_1
+[NG] [AN] type:BoundaryEvent,name:-lrb- demo -rrb- minute,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:EndEvent,name:miss letter ingnore -lrb- demo -rrb-,UID:EndEvent_2

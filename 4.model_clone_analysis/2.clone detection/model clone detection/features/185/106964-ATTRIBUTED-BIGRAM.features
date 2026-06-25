@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:startevent,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter choice,UID:enter
+[NG] [AN] type:UserTask,name:enter choice,UID:enter;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:take train,UID:train,boundaryEventName:trainboundary,boundaryEventType:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:ITE2,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:trainboundary,UID:boundary,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:EW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:take flight,UID:flight,boundaryEventName:flightboundary,boundaryEventType:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:ITE1,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:flightboundary,UID:boundaryflight,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:EW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateThrowEvent,name:-,UID:ITE1,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:theEnd
+[NG] [AN] type:IntermediateThrowEvent,name:-,UID:ITE2,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:theEnd
+[NG] [AN] type:ParallelGateway,name:-,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:take train,UID:train,boundaryEventName:trainboundary,boundaryEventType:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:-,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:take flight,UID:flight,boundaryEventName:flightboundary,boundaryEventType:signaleventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:EW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:book ticket,UID:bookTicket
+[NG] [AN] type:UserTask,name:book ticket,UID:bookTicket;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:theEnd

@@ -1,0 +1,27 @@
+[NG] [AN] type:ScriptTask,name:updateaaivfmodule prep,UID:UpdateAAIVfModulePrep,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:invoke updateaaivfmodule,UID:InvokeUpdateAAIVfModule
+[NG] [AN] type:CallActivity,name:invoke updateaaivfmodule,UID:InvokeUpdateAAIVfModule;[ST] outgoing_;[AN] type:ScriptTask,name:sdncadapter prep,UID:SDNCAdapterPrep2,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:invoke updateaaivfmodule,UID:InvokeUpdateAAIVfModule;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:invoke prepareupdateaaivfmodule,UID:InvokePrepareUpdateAAIVfModule;[ST] outgoing_null;[AN] type:ScriptTask,name:vnfadapter prep,UID:VNFAdapterPrep,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:invoke prepareupdateaaivfmodule,UID:InvokePrepareUpdateAAIVfModule;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:invoke,UID:InvokeSDNCAdapterV1_2;[ST] outgoing_;[AN] type:ScriptTask,name:validate sdnc response,UID:validateSDNCResponse,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:invoke,UID:InvokeSDNCAdapterV1_2;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:vnfadapter prep,UID:VNFAdapterPrep,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:invoke,UID:InvokeVNFAdapterRestV1
+[NG] [AN] type:ScriptTask,name:sdncadapter prep,UID:SDNCAdapterPrep2,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:invoke,UID:InvokeSDNCAdapterV1_2
+[NG] [AN] type:CallActivity,name:invoke,UID:InvokeVNFAdapterRestV1;[ST] outgoing_null;[AN] type:ScriptTask,name:postprocess vnfadapter request,UID:PostProcessVNFAdapterRequest,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:invoke,UID:InvokeVNFAdapterRestV1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:invoke deleteaaivfmodule,UID:InvokeDeleteAAIVfModule;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_9
+[NG] [AN] type:CallActivity,name:invoke deleteaaivfmodule,UID:InvokeDeleteAAIVfModule;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:deleteaaivfmodule prep,UID:DeleteAAIVfModulePrep,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:invoke deleteaaivfmodule,UID:InvokeDeleteAAIVfModule
+[NG] [AN] type:ScriptTask,name:validate sdnc response,UID:validateSDNCResponse,scriptFormat:groovy;[ST] outgoing_;[AN] type:ScriptTask,name:deleteaaivfmodule prep,UID:DeleteAAIVfModulePrep,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:initialize variable,UID:InitializeVariables,scriptFormat:groovy;[ST] outgoing_;[AN] type:ScriptTask,name:prepareupdateaaivfmodule prep,UID:PrepareUpdateAAIVfModulePrep,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepareupdateaaivfmodule prep,UID:PrepareUpdateAAIVfModulePrep,scriptFormat:groovy;[ST] outgoing_;[AN] type:ScriptTask,name:query aai orchestration status,UID:Task_0h2lui6,scriptFormat:groovy
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:initialize variable,UID:InitializeVariables,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:delete network policy aai,UID:DeleteNetworkPoliciesFromAAI,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:need update vnf aai,UID:ExclusiveGateway_1drlnlk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:postprocess vnfadapter request,UID:PostProcessVNFAdapterRequest,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:delete network policy aai,UID:DeleteNetworkPoliciesFromAAI,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:need update vnf aai,UID:ExclusiveGateway_1drlnlk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ScriptTask,name:preprocess update aai generic vnf,UID:PreProcessUpdateAAIGenericVnf,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:need update vnf aai,UID:ExclusiveGateway_1drlnlk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0lsru7z,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0lsru7z,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:updateaaivfmodule prep,UID:UpdateAAIVfModulePrep,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess update aai generic vnf,UID:PreProcessUpdateAAIGenericVnf,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:update aai generic vnf,UID:UpdateAAIGenericVnfTask
+[NG] [AN] type:CallActivity,name:update aai generic vnf,UID:UpdateAAIGenericVnfTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0lsru7z,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:update aai generic vnf,UID:UpdateAAIGenericVnfTask;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:query aai orchestration status,UID:Task_0h2lui6,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:invoke prepareupdateaaivfmodule,UID:InvokePrepareUpdateAAIVfModule

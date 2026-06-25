@@ -1,0 +1,12 @@
+[NG] [AN] type:UserTask,name:changer statut de en attente ver en cour,UID:changer;[ST] outgoing_null;[AN] type:UserTask,name:changer statut ver fin traitement,UID:statutfin
+[NG] [AN] type:UserTask,name:changer statut ver fin traitement,UID:statutfin;[ST] outgoing_null;[AN] type:UserTask,name:fin traitement,UID:changerstatut
+[NG] [AN] type:ServiceTask,name:notifier lutilisateur,UID:notifierUtilisateur;[ST] outgoing_null;[AN] type:UserTask,name:rpondre au traitement,UID:repondre
+[NG] [AN] type:UserTask,name:rpondre au traitement,UID:repondre;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:satisfait,UID:satisfait,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:satisfait,UID:satisfait,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_non;[AN] type:UserTask,name:reouvrirticket,UID:reouvrirTicket
+[NG] [AN] type:ExclusiveGateway,name:satisfait,UID:satisfait,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_oui;[AN] type:UserTask,name:fermerticket,UID:fermerTicket
+[NG] [AN] type:UserTask,name:ajouterticket,UID:ajouterticket;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:assigner un ticket,UID:assigner
+[NG] [AN] type:UserTask,name:reouvrirticket,UID:reouvrirTicket;[ST] outgoing_null;[AN] type:UserTask,name:changer statut de en attente ver en cour,UID:changer
+[NG] [AN] type:StartEvent,name:-,UID:Event_03f8gf8,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:ajouterticket,UID:ajouterticket
+[NG] [AN] type:UserTask,name:fermerticket,UID:fermerTicket;[ST] outgoing_null;[AN] type:EndEvent,name:fin,UID:fin2
+[NG] [AN] type:UserTask,name:fin traitement,UID:changerstatut;[ST] outgoing_null;[AN] type:ServiceTask,name:notifier lutilisateur,UID:notifierUtilisateur
+[NG] [AN] type:BusinessRuleTask,name:assigner un ticket,UID:assigner;[ST] outgoing_null;[AN] type:UserTask,name:changer statut de en attente ver en cour,UID:changer

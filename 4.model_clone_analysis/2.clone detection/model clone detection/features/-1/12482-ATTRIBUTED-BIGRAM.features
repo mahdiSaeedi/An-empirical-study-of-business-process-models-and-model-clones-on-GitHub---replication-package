@@ -1,0 +1,9 @@
+[NG] [AN] type:ServiceTask,name:flag false,UID:FLAG_IS_FALSE;[ST] outgoing_null;[AN] type:EndEvent,name:end process,UID:END_PROCESS
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0629xb5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flag == true;[AN] type:ServiceTask,name:flag true,UID:FLAG_IS_TRUE
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0629xb5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:flag false,UID:FLAG_IS_FALSE
+[NG] [AN] type:IntermediateCatchEvent,name:sec,UID:timer_4sec,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0629xb5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:flag true,UID:FLAG_IS_TRUE;[ST] outgoing_null;[AN] type:EndEvent,name:end process,UID:END_PROCESS
+[NG] [AN] type:ServiceTask,name:logdelegate,UID:SUBPROCESS_LOG_DELEGATE,containingSubprocess:set flag subprocess;[ST] outgoing_null;[AN] type:EndEvent,name:end subprocess,UID:END_SUBPROCESS,containingSubprocess:set flag subprocess
+[NG] [AN] type:StartEvent,name:set flag true,UID:START_SUBPROCESS,containingSubprocess:set flag subprocess,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:false;[ST] outgoing_null;[AN] type:ServiceTask,name:logdelegate,UID:SUBPROCESS_LOG_DELEGATE,containingSubprocess:set flag subprocess
+[NG] [AN] type:ServiceTask,name:startflagsetter,UID:StartFlagSetter;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:sec,UID:timer_4sec,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:StartEvent,name:start process sec,UID:START_PROCESS,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:startflagsetter,UID:StartFlagSetter

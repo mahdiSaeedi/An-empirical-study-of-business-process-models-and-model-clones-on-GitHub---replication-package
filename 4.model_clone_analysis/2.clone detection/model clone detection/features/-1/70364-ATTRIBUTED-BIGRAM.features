@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:source customersource,UID:StartEvent_0vydxoe,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:registercustomer registercustomer,UID:Activity_1mpd08v
+[NG] [AN] type:Task,name:registercustomer registercustomer,UID:Activity_1mpd08v;[ST] outgoing_null;[AN] type:Task,name:issueorder issueorder,UID:Activity_03dkc8d
+[NG] [AN] type:Task,name:issueorder issueorder,UID:Activity_03dkc8d;[ST] outgoing_null;[AN] type:EndEvent,name:sink customersink,UID:Event_0xzkhkz
+[NG] [AN] type:StartEvent,name:source trucksource,UID:Event_01h1v97,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:registertruck registertruck,UID:Activity_1g7r8wl
+[NG] [AN] type:Task,name:registertruck registertruck,UID:Activity_1g7r8wl;[ST] outgoing_null;[AN] type:Task,name:startshift sunrise,UID:Activity_069ijxi
+[NG] [AN] type:Task,name:startshift sunrise,UID:Activity_069ijxi;[ST] outgoing_null;[AN] type:Task,name:starttour startnewtour,UID:Activity_0cua5bd
+[NG] [AN] type:Task,name:starttour startnewtour,UID:Activity_0cua5bd;[ST] outgoing_null;[AN] type:Task,name:drivetodepot drivetodepot,UID:Activity_1s26pxp
+[NG] [AN] type:ExclusiveGateway,name:tourdonegateway toursleft,UID:Gateway_0bgv5jg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:sink trucksink,UID:Event_1wrvbqn
+[NG] [AN] type:ExclusiveGateway,name:tourdonegateway toursleft,UID:Gateway_0bgv5jg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:starttour startnewtour,UID:Activity_0cua5bd
+[NG] [AN] type:Task,name:drivetodepot drivetodepot,UID:Activity_1s26pxp;[ST] outgoing_null;[AN] type:Task,name:load loadtruck,UID:Activity_1jrt8ox
+[NG] [AN] type:Task,name:load loadtruck,UID:Activity_1jrt8ox;[ST] outgoing_null;[AN] type:Task,name:drivetocustomer drivetocustomer,UID:Activity_13jgyk5
+[NG] [AN] type:Task,name:drivetocustomer drivetocustomer,UID:Activity_13jgyk5;[ST] outgoing_null;[AN] type:Task,name:unload deliverorder,UID:Activity_08fj9l1
+[NG] [AN] type:Task,name:unload deliverorder,UID:Activity_08fj9l1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:orderdeliveredgateway tourfinish,UID:Gateway_0ij0mdq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:orderdeliveredgateway tourfinish,UID:Gateway_0ij0mdq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:tourdonegateway toursleft,UID:Gateway_0bgv5jg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:orderdeliveredgateway tourfinish,UID:Gateway_0ij0mdq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:drivetocustomer drivetocustomer,UID:Activity_13jgyk5
+[NG] [AN] type:StartEvent,name:source depotsource,UID:Event_1b9k28u,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:registerdepot registerdepot,UID:Activity_10bjb8d
+[NG] [AN] type:Task,name:registerdepot registerdepot,UID:Activity_10bjb8d;[ST] outgoing_null;[AN] type:EndEvent,name:sink depotsink,UID:Event_15jytpu

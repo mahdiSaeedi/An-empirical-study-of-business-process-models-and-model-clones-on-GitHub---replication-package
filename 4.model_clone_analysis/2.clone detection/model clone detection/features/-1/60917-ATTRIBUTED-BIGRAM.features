@@ -1,0 +1,10 @@
+[NG] [AN] type:ServiceTask,name:check phone number available,UID:checkPhoneNumberIsAvailable;[ST] outgoing_null;[AN] type:ServiceTask,name:save personal register temp,UID:savePersonalRegisterTemp
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check phone number available,UID:checkPhoneNumberIsAvailable
+[NG] [AN] type:ServiceTask,name:save personal register temp,UID:savePersonalRegisterTemp;[ST] outgoing_null;[AN] type:ServiceTask,name:otpservice,UID:otpService
+[NG] [AN] type:ServiceTask,name:smsservice,UID:sMSService;[ST] outgoing_null;[AN] type:UserTask,name:submit otp,UID:submitOTP
+[NG] [AN] type:UserTask,name:submit otp,UID:submitOTP;[ST] outgoing_null;[AN] type:ServiceTask,name:verify otp,UID:verifyOTP
+[NG] [AN] type:ServiceTask,name:verify otp,UID:verifyOTP;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid otp,UID:validOTP,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid otp,UID:validOTP,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OTP invalid;[AN] type:UserTask,name:submit otp,UID:submitOTP
+[NG] [AN] type:ExclusiveGateway,name:valid otp,UID:validOTP,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_otp valid;[AN] type:ServiceTask,name:create customer,UID:createCustomer
+[NG] [AN] type:ServiceTask,name:create customer,UID:createCustomer;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:otpservice,UID:otpService;[ST] outgoing_null;[AN] type:ServiceTask,name:smsservice,UID:sMSService

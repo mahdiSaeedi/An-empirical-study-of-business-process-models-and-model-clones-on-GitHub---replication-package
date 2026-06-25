@@ -1,0 +1,12 @@
+[NG] [AN] type:UserTask,name:perform additional editing,UID:UserTask_04p0vo8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10e1yn8,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:special request,UID:ExclusiveGateway_0z3vrv3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:perform additional editing,UID:UserTask_04p0vo8
+[NG] [AN] type:ExclusiveGateway,name:special request,UID:ExclusiveGateway_0z3vrv3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10e1yn8,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:process order,UID:ServiceTask_10citsq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:special request,UID:ExclusiveGateway_0z3vrv3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_1o905sl,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:process order,UID:ServiceTask_10citsq
+[NG] [AN] type:UserTask,name:prepare picture,UID:UserTask_0bo6zdx;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_1o905sl,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:UserTask,name:handle photoshoot,UID:UserTask_1j2asv8;[ST] outgoing_null;[AN] type:UserTask,name:prepare picture,UID:UserTask_0bo6zdx
+[NG] [AN] type:ServiceTask,name:process request,UID:ServiceTask_09j3ex5;[ST] outgoing_null;[AN] type:UserTask,name:handle photoshoot,UID:UserTask_1j2asv8
+[NG] [AN] type:StartEvent,name:receive book,UID:StartEvent_0yc1fbs,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:process request,UID:ServiceTask_09j3ex5
+[NG] [AN] type:UserTask,name:prepare package,UID:UserTask_16bdm6o;[ST] outgoing_null;[AN] type:UserTask,name:mark order deliver,UID:UserTask_0yrx0o0
+[NG] [AN] type:UserTask,name:mark order deliver,UID:UserTask_0yrx0o0;[ST] outgoing_null;[AN] type:EndEvent,name:order deliver,UID:EndEvent_0v54s06
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10e1yn8,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:prepare package,UID:UserTask_16bdm6o

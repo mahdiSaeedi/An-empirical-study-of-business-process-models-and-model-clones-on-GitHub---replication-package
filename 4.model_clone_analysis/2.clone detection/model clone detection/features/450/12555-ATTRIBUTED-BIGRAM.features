@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:_2,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start,UID:_2-1,containingSubprocess:-,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:validate input datum,UID:_2-2,containingSubprocess:-,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:validate input datum,UID:_2-2,containingSubprocess:-,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_2-3,containingSubprocess:-,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_2-3,containingSubprocess:-,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Has Errors;[AN] type:EndEvent,name:-,UID:_2-4,containingSubprocess:-,eventDefinition:escalationeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_2-3,containingSubprocess:-,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Errors;[AN] type:EndEvent,name:end,UID:_2-5,containingSubprocess:-
+[NG] [AN] type:SubProcess,name:-,UID:_2,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ScriptTask,name:job,UID:_3,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:job,UID:_3,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_5,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:inform error,UID:_6,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:inform error,UID:_6,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_7,eventDefinition:terminateeventdefinitionimpl

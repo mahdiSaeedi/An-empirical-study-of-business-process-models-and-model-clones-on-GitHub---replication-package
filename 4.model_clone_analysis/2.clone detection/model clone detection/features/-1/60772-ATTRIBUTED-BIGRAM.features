@@ -1,0 +1,6 @@
+[NG] [AN] type:Task,name:cancel aankoop,UID:Task_1bpxbmx;[ST] outgoing_null;[AN] type:EndEvent,name:aankoop cancel,UID:EndEvent_0qzc7dr
+[NG] [AN] type:ExclusiveGateway,name:product voorraad,UID:ExclusiveGateway_0da4b3c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Ja;[AN] type:Task,name:stuur product door naar leverancier,UID:Task_1nnhltp
+[NG] [AN] type:ExclusiveGateway,name:product voorraad,UID:ExclusiveGateway_0da4b3c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Nee;[AN] type:Task,name:cancel aankoop,UID:Task_1bpxbmx
+[NG] [AN] type:Task,name:maak product klaar voor lever,UID:Task_1hmt4x2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:product voorraad,UID:ExclusiveGateway_0da4b3c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:klant opent webshop,UID:StartEvent_1uh8h5d,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:aankoop product,UID:Task_1pqxhes
+[NG] [AN] type:Task,name:lever product,UID:Task_1eg4r6x;[ST] outgoing_null;[AN] type:EndEvent,name:product geleverd,UID:EndEvent_1ryjlt4

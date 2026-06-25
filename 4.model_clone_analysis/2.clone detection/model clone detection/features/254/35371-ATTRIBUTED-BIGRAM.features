@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:check credit,UID:checkCredit,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:check credit,UID:checkCredit,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:create application,UID:createApplication
+[NG] [AN] type:ServiceTask,name:create application,UID:createApplication;[ST] outgoing_null;[AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateWay,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateWay,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:notify user success,UID:mailSuccess
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateWay,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:notify user failure,UID:mailFailure
+[NG] [AN] type:BoundaryEvent,name:timer,UID:escalationTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:loan evaluation manager,UID:evaluateLoanByManager
+[NG] [AN] type:ServiceTask,name:notify user success,UID:mailSuccess;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:notify user failure,UID:mailFailure;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:loan evaluation manager,UID:evaluateLoanByManager;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateWay,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2

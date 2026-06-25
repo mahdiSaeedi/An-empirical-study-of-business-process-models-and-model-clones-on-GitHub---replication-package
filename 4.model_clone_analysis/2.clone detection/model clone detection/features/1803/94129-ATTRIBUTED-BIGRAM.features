@@ -1,0 +1,33 @@
+[NG] [AN] type:ReceiveTask,name:orderrequest,UID:_3,instantiate:false;[ST] outgoing_null;[AN] type:InclusiveGateway,name:ready,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:InclusiveGateway,name:ready,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:checkorderstatus,UID:_13
+[NG] [AN] type:InclusiveGateway,name:ready,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:ready,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:SendTask,name:notifycustomer,UID:_15
+[NG] [AN] type:SendTask,name:orderrejection,UID:_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_55,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:procurepart,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:part available,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:checkorderstatus,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:checkorderstatus,UID:_13;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_8
+[NG] [AN] type:SendTask,name:notifycustomer,UID:_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_30,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:assembyproduct,UID:_18;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:_49,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:assembyproduct,UID:_18;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_69
+[NG] [AN] type:ExclusiveGateway,name:part available,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:assembyproduct,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:part available,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:procurepart,UID:_12
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:orderrequest,UID:_3,instantiate:false
+[NG] [AN] type:Task,name:deliverproduct,UID:_25;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_43,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:deliverproduct,UID:_25
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:fullrefund,UID:_39
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:applydiscount,UID:_41
+[NG] [AN] type:SendTask,name:periodicupdate,UID:_32;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_34,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:deliverynotification,UID:_37;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_55,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:fullrefund,UID:_39;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_43,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:applydiscount,UID:_41;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_43,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_43,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:_49,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:update customer info,UID:_47;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_60
+[NG] [AN] type:Task,name:update customer info,UID:_47;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_74
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_55,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:_49,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_52,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:deliverynotification,UID:_37
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_52,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:orderrejection,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_30,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:periodicupdate,UID:_32
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_34,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_30,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_34,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_52,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:_49,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:update customer info,UID:_47

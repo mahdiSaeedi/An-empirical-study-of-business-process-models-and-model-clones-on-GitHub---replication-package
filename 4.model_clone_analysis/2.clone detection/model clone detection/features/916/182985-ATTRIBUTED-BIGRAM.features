@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:costumer atm,UID:StartEvent_1mr88b0,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:costumer choose option,UID:Gateway_0ajfhoq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:costumer choose option,UID:Gateway_0ajfhoq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:withdraw cash,UID:Activity_0vvjkz7
+[NG] [AN] type:ExclusiveGateway,name:costumer choose option,UID:Gateway_0ajfhoq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:deposit cash,UID:Activity_02d6y9a
+[NG] [AN] type:Task,name:withdraw cash,UID:Activity_0vvjkz7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0250o1a,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:deposit cash,UID:Activity_02d6y9a;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0250o1a,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:choose cash amount,UID:Activity_02na1cw;[ST] outgoing_null;[AN] type:Task,name:insert card,UID:Activity_116ie2e
+[NG] [AN] type:Task,name:insert card,UID:Activity_116ie2e;[ST] outgoing_null;[AN] type:Task,name:write pin,UID:Activity_15ymlot
+[NG] [AN] type:Task,name:write pin,UID:Activity_15ymlot;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check credentials,UID:Gateway_138h66j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0250o1a,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:choose cash amount,UID:Activity_02na1cw
+[NG] [AN] type:ExclusiveGateway,name:check credentials,UID:Gateway_138h66j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_all true;[AN] type:Task,name:action authorize,UID:Activity_1jn1ywv
+[NG] [AN] type:ExclusiveGateway,name:check credentials,UID:Gateway_138h66j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_something wrong;[AN] type:Task,name:card withdraw,UID:Activity_0rx1fl8
+[NG] [AN] type:Task,name:action authorize,UID:Activity_1jn1ywv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:costumer choose option,UID:Gateway_0v8n1xx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:card withdraw,UID:Activity_0rx1fl8;[ST] outgoing_null;[AN] type:EndEvent,name:job deny,UID:Event_1sq4sdj
+[NG] [AN] type:ExclusiveGateway,name:costumer choose option,UID:Gateway_0v8n1xx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:cash withdraw,UID:Activity_1il9xun
+[NG] [AN] type:ExclusiveGateway,name:costumer choose option,UID:Gateway_0v8n1xx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:cash deposit,UID:Activity_0yufzx3
+[NG] [AN] type:Task,name:cash withdraw,UID:Activity_1il9xun;[ST] outgoing_null;[AN] type:EndEvent,name:job,UID:Event_0lt7gwc
+[NG] [AN] type:Task,name:cash deposit,UID:Activity_0yufzx3;[ST] outgoing_null;[AN] type:EndEvent,name:job,UID:Event_0lt7gwc

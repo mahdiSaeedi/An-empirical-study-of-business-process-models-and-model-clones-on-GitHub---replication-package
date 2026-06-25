@@ -1,0 +1,66 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:instruct customer change wireless channel set instruct customer connect verify connection status device,UID:Task_1
+[NG] [AN] type:UserTask,name:instruct customer change wireless channel set instruct customer connect verify connection status device,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Connection Status is On;[AN] type:UserTask,name:ask customer able surf non-ctl site,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Connection Status is Off;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:ask customer able surf non-ctl site,UID:Task_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:instruct customer configure encryption wep instruct customer connect verify connection status device,UID:Task_3
+[NG] [AN] type:UserTask,name:instruct customer configure encryption wep instruct customer connect verify connection status device,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Connection Status is On;[AN] type:UserTask,name:ask customer able surf non-ctl site,UID:Task_4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Connection Status is Off;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:ask customer able surf non-ctl site,UID:Task_4;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:ticket node,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:UserTask,name:instruct customer configure encryption security instruct customer connect verify connection status device,UID:Task_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:instruct customer configure encryption security instruct customer connect verify connection status device,UID:Task_5
+[NG] [AN] type:ScriptTask,name:ticket node,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Connection Status is Off;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Connection Status is On;[AN] type:UserTask,name:ask customer able surf non-ctl site,UID:Task_7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:advise customer submit rma modem rma process use wireless security mode warn customer security secure,UID:Task_8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:instruct customer configure encryption back wep instruct customer connect verify connection status device,UID:Task_6
+[NG] [AN] type:UserTask,name:ask customer able surf non-ctl site,UID:Task_7;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:instruct customer configure encryption back wep instruct customer connect verify connection status device,UID:Task_6;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:advise customer submit rma modem rma process use wireless security mode warn customer security secure,UID:Task_8;[ST] outgoing_;[AN] type:CallActivity,name:rma,UID:CallActivity_1
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:rma,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Connection Status is On;[AN] type:UserTask,name:ask customer able surf non-ctl site,UID:Task_9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Connection Status is Off;[AN] type:ScriptTask,name:instruct customer configure,UID:ScriptTask_2,scriptFormat:null
+[NG] [AN] type:UserTask,name:ask customer able surf non-ctl site,UID:Task_9;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:instruct customer configure,UID:ScriptTask_2,scriptFormat:null;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:ticket node,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:ticket node,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_5
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_6
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wireless educate customer subprocess,UID:CallActivity_2;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_4
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:wirelesstroubleshoot subprocess,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-

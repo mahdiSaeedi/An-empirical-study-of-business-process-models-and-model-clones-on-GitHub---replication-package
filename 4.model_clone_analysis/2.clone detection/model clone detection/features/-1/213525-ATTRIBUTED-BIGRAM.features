@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:build authservice,UID:Activity_1gbwj7e
+[NG] [AN] type:Task,name:build authservice,UID:Activity_1gbwj7e;[ST] outgoing_null;[AN] type:Task,name:unit test -lrb- none -rrb-,UID:Activity_1kzlyba
+[NG] [AN] type:Task,name:unit test -lrb- none -rrb-,UID:Activity_1kzlyba;[ST] outgoing_null;[AN] type:Task,name:create authservice image push,UID:Activity_1jj48c6
+[NG] [AN] type:Task,name:create authservice image push,UID:Activity_1jj48c6;[ST] outgoing_null;[AN] type:Task,name:run integration test,UID:Activity_0h45efc
+[NG] [AN] type:Task,name:run integration test,UID:Activity_0h45efc;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:ready merge development,UID:Event_0w1lw0o
+[NG] [AN] type:Task,name:create non-named env base release tag run subset,UID:Activity_0whu5za;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pass,UID:Gateway_0u1p0eh,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateThrowEvent,name:ready merge development,UID:Event_0w1lw0o;[ST] outgoing_null;[AN] type:Task,name:merge development,UID:Activity_0403hq0
+[NG] [AN] type:Task,name:upgrade sysint environment,UID:Activity_0isbec2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0qn5qpl
+[NG] [AN] type:ExclusiveGateway,name:pass,UID:Gateway_0u1p0eh,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:IntermediateThrowEvent,name:ready merge master,UID:Event_0v0ppo1
+[NG] [AN] type:ExclusiveGateway,name:pass,UID:Gateway_0u1p0eh,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:release stop,UID:Event_0app32f
+[NG] [AN] type:IntermediateThrowEvent,name:ready merge acceptance,UID:Event_00jxjps;[ST] outgoing_null;[AN] type:Task,name:create release candidate,UID:Activity_06toaon
+[NG] [AN] type:Task,name:merge development,UID:Activity_0403hq0;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:ready merge acceptance,UID:Event_00jxjps
+[NG] [AN] type:Task,name:push release nexus,UID:Activity_1tuvgbr;[ST] outgoing_null;[AN] type:InclusiveGateway,name:either,UID:Gateway_0ecatbe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:create uat env run smoke test,UID:Activity_05ckjmu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pass,UID:Gateway_0u1p0eh,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:create release candidate,UID:Activity_06toaon;[ST] outgoing_null;[AN] type:Task,name:create non-named env base release tag run subset,UID:Activity_0whu5za
+[NG] [AN] type:Task,name:create release candidate,UID:Activity_06toaon;[ST] outgoing_null;[AN] type:Task,name:create uat env run smoke test,UID:Activity_05ckjmu
+[NG] [AN] type:InclusiveGateway,name:either,UID:Gateway_0ecatbe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:upgrade sysint environment,UID:Activity_0isbec2
+[NG] [AN] type:InclusiveGateway,name:either,UID:Gateway_0ecatbe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:EndEvent,name:give authsvc ifs-pa,UID:Event_0u1b1x3
+[NG] [AN] type:InclusiveGateway,name:either,UID:Gateway_0ecatbe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:upgrade prod environment,UID:Activity_0yn7ixv
+[NG] [AN] type:Task,name:run assurance need prod,UID:Activity_1x1l9da;[ST] outgoing_null;[AN] type:EndEvent,name:ready prod,UID:Event_1c1hc21
+[NG] [AN] type:IntermediateThrowEvent,name:ready merge master,UID:Event_0v0ppo1;[ST] outgoing_null;[AN] type:Task,name:push release nexus,UID:Activity_1tuvgbr
+[NG] [AN] type:Task,name:upgrade prod environment,UID:Activity_0yn7ixv;[ST] outgoing_null;[AN] type:Task,name:run assurance need prod,UID:Activity_1x1l9da

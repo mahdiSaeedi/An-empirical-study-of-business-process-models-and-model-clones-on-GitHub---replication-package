@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:default,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:set initial counter value,UID:set-initial-counter
+[NG] [AN] type:UserTask,name:set initial counter value,UID:set-initial-counter;[ST] outgoing_null;[AN] type:ServiceTask,name:validate counter,UID:validate-counter,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:display counter,UID:display-counter
+[NG] [AN] type:ExclusiveGateway,name:-,UID:check-counter,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:check-counter,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Counter is 0;[AN] type:UserTask,name:display result,UID:display-results
+[NG] [AN] type:ServiceTask,name:validate counter,UID:validate-counter,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:display result,UID:display-results;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end-success
+[NG] [AN] type:UserTask,name:display error,UID:display-error;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end-error
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_0f67g7t,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:display error,UID:display-error
+[NG] [AN] type:UserTask,name:display counter,UID:display-counter;[ST] outgoing_null;[AN] type:ScriptTask,name:decrement counter,UID:decrement-counter,scriptFormat:
+[NG] [AN] type:ScriptTask,name:decrement counter,UID:decrement-counter,scriptFormat:;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:check-counter,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

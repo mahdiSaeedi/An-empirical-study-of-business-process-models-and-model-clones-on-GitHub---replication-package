@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:first,UID:first
+[NG] [AN] type:UserTask,name:first,UID:first;[ST] outgoing_null;[AN] type:SubProcess,name:sub process,UID:subprocess1,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:second,UID:second;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:subfirst,UID:subfirst,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:UserTask,name:subsecond,UID:subsecond,containingSubprocess:sub process
+[NG] [AN] type:UserTask,name:subsecond,UID:subsecond,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:EndEvent,name:subend,UID:endevent2,containingSubprocess:sub process
+[NG] [AN] type:StartEvent,name:substart,UID:startevent2,containingSubprocess:sub process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:subfirst,UID:subfirst,containingSubprocess:sub process
+[NG] [AN] type:SubProcess,name:sub process,UID:subprocess1,triggeredByEvent:false;[ST] outgoing_null;[AN] type:UserTask,name:second,UID:second

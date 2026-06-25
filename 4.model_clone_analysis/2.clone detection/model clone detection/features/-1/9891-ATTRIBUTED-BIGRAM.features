@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:process start,UID:StartEventProcessStarted,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:notify seller,UID:Task_0fq2g09
+[NG] [AN] type:SendTask,name:notify seller,UID:Task_0fq2g09;[ST] outgoing_null;[AN] type:SendTask,name:ship product request,UID:Task_03bb95t
+[NG] [AN] type:ServiceTask,name:deliver payment seller,UID:Task_02wgcdb;[ST] outgoing_null;[AN] type:EndEvent,name:process end,UID:EndEvent_1og7at9
+[NG] [AN] type:IntermediateCatchEvent,name:wait timeout,UID:IntermediateThrowEvent_11yl081,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:check product status,UID:Task_06fgsie
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19b82qj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Product shipped;[AN] type:ServiceTask,name:deliver payment seller,UID:Task_02wgcdb
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19b82qj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Product not shipped;[AN] type:EndEvent,name:process error,UID:EndEvent_0di5pk9
+[NG] [AN] type:ServiceTask,name:check product status,UID:Task_06fgsie;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19b82qj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:ship product request,UID:Task_03bb95t;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait timeout,UID:IntermediateThrowEvent_11yl081,parellelMultiple:false,eventDefinition:timereventdefinitionimpl

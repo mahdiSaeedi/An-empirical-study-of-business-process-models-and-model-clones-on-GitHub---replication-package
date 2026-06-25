@@ -1,0 +1,14 @@
+[NG] [AN] type:Task,name:registration examination,UID:Activity_1c8m98k;[ST] outgoing_null;[AN] type:Task,name:write recommendation,UID:Activity_15h5tl4
+[NG] [AN] type:StartEvent,name:customer claim receive,UID:Event_04ww2tn,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:registration examination,UID:Activity_1c8m98k
+[NG] [AN] type:Task,name:write recommendation,UID:Activity_15h5tl4;[ST] outgoing_null;[AN] type:Task,name:check recommendation,UID:Activity_1vji4pn
+[NG] [AN] type:Task,name:write recommendation,UID:Activity_15h5tl4;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:recommendation,UID:DataObjectReference_15zhp4w
+[NG] [AN] type:Task,name:check recommendation,UID:Activity_1vji4pn;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_02synde,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check recommendation,UID:Activity_1vji4pn;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:recommendation -lsb- check -rsb-,UID:DataObjectReference_1nqug56
+[NG] [AN] type:Task,name:check recommendation,UID:Activity_1vji4pn;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:recommendation,UID:DataObjectReference_15zhp4w
+[NG] [AN] type:Task,name:mark ok,UID:Activity_0ygxxzp;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:recommendation -lsb- check -rsb-,UID:DataObjectReference_1nqug56
+[NG] [AN] type:Task,name:mark ok,UID:Activity_0ygxxzp;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:recommendation -lsb- marked -rsb-,UID:DataObjectReference_02xysli
+[NG] [AN] type:Task,name:mark ok,UID:Activity_1m1lqcp;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0700mqe
+[NG] [AN] type:Task,name:mark ok,UID:Activity_1m1lqcp;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:recommendation -lsb- check -rsb-,UID:DataObjectReference_1nqug56
+[NG] [AN] type:Task,name:mark ok,UID:Activity_1m1lqcp;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:recommendation -lsb- marked -rsb-,UID:DataObjectReference_02xysli
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_02synde,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_claim ok;[AN] type:Task,name:mark ok,UID:Activity_0ygxxzp
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_02synde,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_claim not ok;[AN] type:Task,name:mark ok,UID:Activity_1m1lqcp

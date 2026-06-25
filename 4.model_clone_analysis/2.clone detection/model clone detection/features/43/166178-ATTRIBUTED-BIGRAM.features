@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:Event_16inlk9,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess request,UID:Activity_1hyt0pb,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess request,UID:Activity_1hyt0pb,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:init resource operation status,UID:Activity_1ydx2rx,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send sync response,UID:Activity_1usi32q,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:whether network type,UID:Gateway_15a04ct,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:whether network type,UID:Gateway_15a04ct,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is CN ?;[AN] type:CallActivity,name:call cnallocatenssus,UID:CallDoAllocateCoreNSSI
+[NG] [AN] type:ExclusiveGateway,name:whether network type,UID:Gateway_15a04ct,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is TN ?;[AN] type:CallActivity,name:call tnallocatenssus,UID:CallDoAllocateTransportNSSI
+[NG] [AN] type:ExclusiveGateway,name:whether network type,UID:Gateway_15a04ct,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is AN ?;[AN] type:CallActivity,name:call anallocatenssi,UID:CallDoAllocateAccessNSSI
+[NG] [AN] type:ServiceTask,name:update resource operation status,UID:Activity_0qlstj2;[ST] outgoing_null;[AN] type:ScriptTask,name:send sync response,UID:Activity_1usi32q,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call anallocatenssi,UID:CallDoAllocateAccessNSSI;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_18u424w
+[NG] [AN] type:CallActivity,name:call anallocatenssi,UID:CallDoAllocateAccessNSSI;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:init resource operation status,UID:Activity_1ydx2rx,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:update resource operation status,UID:Activity_0qlstj2
+[NG] [AN] type:CallActivity,name:call cnallocatenssus,UID:CallDoAllocateCoreNSSI;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_18u424w
+[NG] [AN] type:CallActivity,name:call cnallocatenssus,UID:CallDoAllocateCoreNSSI;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:call tnallocatenssus,UID:CallDoAllocateTransportNSSI;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_18u424w
+[NG] [AN] type:CallActivity,name:call tnallocatenssus,UID:CallDoAllocateTransportNSSI;[ST] calledElementRef;[AN] type:CallableElement,name:-

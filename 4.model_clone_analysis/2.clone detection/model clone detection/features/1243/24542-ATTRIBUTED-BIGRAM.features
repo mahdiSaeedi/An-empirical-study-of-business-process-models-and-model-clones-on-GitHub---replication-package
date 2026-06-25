@@ -1,0 +1,7 @@
+[NG] [AN] type:SendTask,name:request document,UID:SendTask_RequestDocument;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait answer,UID:ReceiveTask_WaitForDocument,boundaryEventName:daily,boundaryEventType:timereventdefinitionimpl,instantiate:false
+[NG] [AN] type:SendTask,name:send reminder email,UID:SendTask_SendReminderEmail;[ST] outgoing_;[AN] type:EndEvent,name:email send,UID:EndEvent_ReminderSent
+[NG] [AN] type:UserTask,name:call customer,UID:UserTask_CallCustomer;[ST] outgoing_;[AN] type:EndEvent,name:answer receive,UID:EndEvent_TalkedToCustomer
+[NG] [AN] type:ReceiveTask,name:wait answer,UID:ReceiveTask_WaitForDocument,boundaryEventName:daily,boundaryEventType:timereventdefinitionimpl,instantiate:false;[ST] outgoing_;[AN] type:EndEvent,name:document receive,UID:EndEvent_GotDocument
+[NG] [AN] type:StartEvent,name:document request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:request document,UID:SendTask_RequestDocument
+[NG] [AN] type:BoundaryEvent,name:daily,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:SendTask,name:send reminder email,UID:SendTask_SendReminderEmail
+[NG] [AN] type:BoundaryEvent,name:week,UID:BoundaryEvent_2,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:call customer,UID:UserTask_CallCustomer

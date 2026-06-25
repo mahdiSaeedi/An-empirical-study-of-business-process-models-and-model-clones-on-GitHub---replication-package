@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:approve dept leader,UID:deptLeaderAudit
+[NG] [AN] type:UserTask,name:approve dept leader,UID:deptLeaderAudit;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_同意;[AN] type:UserTask,name:-,UID:hrAudit
+[NG] [AN] type:UserTask,name:-,UID:hrAudit;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_同意;[AN] type:UserTask,name:-,UID:reportBack
+[NG] [AN] type:UserTask,name:-,UID:reportBack;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_重新申请;[AN] type:UserTask,name:approve dept leader,UID:deptLeaderAudit
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_结束流程;[AN] type:EndEvent,name:end,UID:endevent1

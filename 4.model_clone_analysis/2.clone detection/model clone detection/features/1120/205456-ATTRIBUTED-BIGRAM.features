@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:update exposure,UID:_2
+[NG] [AN] type:CallActivity,name:update exposure,UID:_2;[ST] outgoing_null;[AN] type:Task,name:approvalchainsetup,UID:_10
+[NG] [AN] type:CallActivity,name:update exposure,UID:_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update exposure,UID:_2;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_3;[ST] outgoing_null;[AN] type:Task,name:validate request submitfordecision,UID:_4
+[NG] [AN] type:Task,name:save request,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate request submitfordecision,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:validate request submitfordecision,UID:_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set validationexception,UID:_7,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_9,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Validation Passed;[AN] type:EndEvent,name:end,UID:_6,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Validation Failed;[AN] type:ScriptTask,name:set validationexception,UID:_7,scriptFormat:null
+[NG] [AN] type:Task,name:approvalchainsetup,UID:_10;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_3
+[NG] [AN] type:Task,name:approvalchainsetup,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-

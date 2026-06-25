@@ -1,0 +1,39 @@
+[NG] [AN] type:StartEvent,name:startevent,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit,UID:_4
+[NG] [AN] type:UserTask,name:submit,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:project manager approve,UID:_5
+[NG] [AN] type:UserTask,name:project manager approve,UID:_5;[ST] outgoing_pass;[AN] type:UserTask,name:outsource chief receipt,UID:_6
+[NG] [AN] type:UserTask,name:project manager approve,UID:_5;[ST] outgoing_reject;[AN] type:UserTask,name:submit,UID:_4
+[NG] [AN] type:UserTask,name:outsource chief receipt,UID:_6;[ST] outgoing_pass;[AN] type:UserTask,name:bidding,UID:_7
+[NG] [AN] type:UserTask,name:outsource chief receipt,UID:_6;[ST] outgoing_reject;[AN] type:UserTask,name:submit,UID:_4
+[NG] [AN] type:UserTask,name:bidding,UID:_7;[ST] outgoing_reject;[AN] type:UserTask,name:outsource chief receipt,UID:_6
+[NG] [AN] type:UserTask,name:bidding,UID:_7;[ST] outgoing_pass;[AN] type:UserTask,name:salesman audit,UID:_8
+[NG] [AN] type:UserTask,name:salesman audit,UID:_8;[ST] outgoing_reject;[AN] type:UserTask,name:bidding,UID:_7
+[NG] [AN] type:UserTask,name:salesman audit,UID:_8;[ST] outgoing_pass;[AN] type:UserTask,name:contract handle,UID:_9
+[NG] [AN] type:UserTask,name:salesman audit,UID:_8;[ST] outgoing_finish;[AN] type:EndEvent,name:endevent,UID:_3
+[NG] [AN] type:UserTask,name:contract handle,UID:_9;[ST] outgoing_reject;[AN] type:UserTask,name:salesman audit,UID:_8
+[NG] [AN] type:UserTask,name:contract handle,UID:_9;[ST] outgoing_pass;[AN] type:UserTask,name:outsource chief audit,UID:_10
+[NG] [AN] type:UserTask,name:outsource chief audit,UID:_10;[ST] outgoing_reject;[AN] type:UserTask,name:contract handle,UID:_9
+[NG] [AN] type:UserTask,name:outsource chief audit,UID:_10;[ST] outgoing_pass;[AN] type:UserTask,name:business division director approve,UID:_11
+[NG] [AN] type:UserTask,name:business division director approve,UID:_11;[ST] outgoing_reject;[AN] type:UserTask,name:contract handle,UID:_9
+[NG] [AN] type:UserTask,name:business division director approve,UID:_11;[ST] outgoing_pass;[AN] type:UserTask,name:manufacture,UID:_47
+[NG] [AN] type:UserTask,name:inspect chief handle,UID:_12;[ST] outgoing_pass;[AN] type:UserTask,name:inspect,UID:_13
+[NG] [AN] type:UserTask,name:inspect chief handle,UID:_12;[ST] outgoing_reject;[AN] type:UserTask,name:manufacture,UID:_47
+[NG] [AN] type:UserTask,name:inspect,UID:_13;[ST] outgoing_pass;[AN] type:UserTask,name:settlement,UID:_16
+[NG] [AN] type:UserTask,name:inspect,UID:_13;[ST] outgoing_reject;[AN] type:UserTask,name:inspect chief handle,UID:_12
+[NG] [AN] type:UserTask,name:professional manager confirm,UID:_14;[ST] outgoing_pass;[AN] type:UserTask,name:inspect chief handle,UID:_12
+[NG] [AN] type:UserTask,name:professional manager confirm,UID:_14;[ST] outgoing_reject;[AN] type:UserTask,name:manufacture,UID:_47
+[NG] [AN] type:UserTask,name:settlement,UID:_16;[ST] outgoing_pass;[AN] type:UserTask,name:settlement approve,UID:_17
+[NG] [AN] type:UserTask,name:settlement,UID:_16;[ST] outgoing_reject;[AN] type:UserTask,name:inspect,UID:_13
+[NG] [AN] type:UserTask,name:settlement approve,UID:_17;[ST] outgoing_reject;[AN] type:UserTask,name:settlement,UID:_16
+[NG] [AN] type:UserTask,name:settlement approve,UID:_17;[ST] outgoing_pass;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_40,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:salesman reaudit,UID:_18;[ST] outgoing_reject;[AN] type:UserTask,name:settlement approve,UID:_17
+[NG] [AN] type:UserTask,name:salesman reaudit,UID:_18;[ST] outgoing_pass;[AN] type:UserTask,name:professional manager assess,UID:_54
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_15,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_isOvertime;[AN] type:UserTask,name:professional manager confirm,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_15,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_notOvertime;[AN] type:UserTask,name:inspect chief handle,UID:_12
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_40,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_isSaleReaudit;[AN] type:UserTask,name:salesman reaudit,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_40,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_notSaleReaudit;[AN] type:UserTask,name:professional manager assess,UID:_54
+[NG] [AN] type:UserTask,name:manufacture,UID:_47;[ST] outgoing_reject;[AN] type:UserTask,name:business division director approve,UID:_11
+[NG] [AN] type:UserTask,name:manufacture,UID:_47;[ST] outgoing_pass;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_15,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:professional manager assess,UID:_54;[ST] outgoing_reject;[AN] type:UserTask,name:salesman reaudit,UID:_18
+[NG] [AN] type:UserTask,name:professional manager assess,UID:_54;[ST] outgoing_pass;[AN] type:UserTask,name:project manager assess,UID:_48
+[NG] [AN] type:UserTask,name:project manager assess,UID:_48;[ST] outgoing_reject;[AN] type:UserTask,name:professional manager assess,UID:_54
+[NG] [AN] type:UserTask,name:project manager assess,UID:_48;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:_3

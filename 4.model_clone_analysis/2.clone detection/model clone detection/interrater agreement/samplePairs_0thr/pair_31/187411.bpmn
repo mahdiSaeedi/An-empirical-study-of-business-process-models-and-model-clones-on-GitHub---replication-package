@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_16xbbgc" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.3.0">
+  <bpmn:collaboration id="End_Sub">
+    <bpmn:participant id="Sub1Participant" name="Sub 1" processRef="sub_1" />
+  </bpmn:collaboration>
+  <bpmn:process id="sub_1" isExecutable="true">
+    <bpmn:startEvent id="StartedStartEvent" name="Started">
+      <bpmn:extensionElements>
+        <camunda:properties>
+          <camunda:property name="simGeneratePayload" value="foo=${g.uniformBooleanByProbability(0.78)}" />
+        </camunda:properties>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>Flow_0uogp40</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:exclusiveGateway id="FooGateway" name="Foo?">
+      <bpmn:extensionElements>
+        <camunda:executionListener event="start">
+          <camunda:script scriptFormat="javascript">print("foo= " + foo)</camunda:script>
+        </camunda:executionListener>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0wzz3z3</bpmn:incoming>
+      <bpmn:outgoing>TrueSequenceFlow</bpmn:outgoing>
+      <bpmn:outgoing>FalseSequenceFlow</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateThrowEvent id="EscalateEvent" name="Escalate">
+      <bpmn:incoming>FalseSequenceFlow</bpmn:incoming>
+      <bpmn:outgoing>Flow_0r1oix7</bpmn:outgoing>
+      <bpmn:escalationEventDefinition id="EscalationEventDefinition_1iypp6w" escalationRef="Escalation_062cnhz" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:exclusiveGateway id="Gateway_0qn1yg6">
+      <bpmn:incoming>Flow_1o5480h</bpmn:incoming>
+      <bpmn:incoming>Flow_0r1oix7</bpmn:incoming>
+      <bpmn:outgoing>Flow_0zsvix8</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="FinishedEndEvent" name="Finished">
+      <bpmn:incoming>Flow_0umtwh2</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:subProcess id="ExceptionHandlingSub1SubProcess" name="Exception Handling Sub 1" triggeredByEvent="true">
+      <bpmn:startEvent id="EscalationReceivedStartEvent" name="Escalation received" isInterrupting="false">
+        <bpmn:outgoing>Flow_1tqg5vx</bpmn:outgoing>
+        <bpmn:escalationEventDefinition id="EscalationEventDefinition_18zs1m5" escalationRef="Escalation_062cnhz" />
+      </bpmn:startEvent>
+      <bpmn:userTask id="DoStep4Task" name="Do Step 4">
+        <bpmn:extensionElements>
+          <camunda:properties>
+            <camunda:property name="simClaimUser" value="demo" />
+            <camunda:property name="simNextClaim" value="${g.nowPlusMinutes(g.uniformInt(15,120))}" />
+            <camunda:property name="simNextComplete" value="${g.nowPlusHours(g.uniformInt(3,36))}" />
+          </camunda:properties>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_1tqg5vx</bpmn:incoming>
+        <bpmn:outgoing>Flow_0othx70</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:endEvent id="Event_1hsha7t">
+        <bpmn:incoming>Flow_1pdbjyn</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:intermediateCatchEvent id="MessageReceivedEvent" name="Message received">
+        <bpmn:extensionElements>
+          <camunda:properties>
+            <camunda:property name="simFireNext" value="${g.nowPlusSeconds(g.uniformInt(1,5))}" />
+          </camunda:properties>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0othx70</bpmn:incoming>
+        <bpmn:outgoing>Flow_0xy922u</bpmn:outgoing>
+        <bpmn:messageEventDefinition id="MessageEventDefinition_0iwgkfn" messageRef="Message_17wxxgm" />
+      </bpmn:intermediateCatchEvent>
+      <bpmn:userTask id="DoStep5Task" name="Do Step 5">
+        <bpmn:extensionElements>
+          <camunda:properties>
+            <camunda:property name="simClaimUser" value="demo" />
+            <camunda:property name="simNextClaim" value="${g.nowPlusMinutes(g.uniformInt(1,10))}" />
+            <camunda:property name="simNextComplete" value="${g.nowPlusMinutes(g.uniformInt(15,120))}" />
+          </camunda:properties>
+        </bpmn:extensionElements>
+        <bpmn:incoming>Flow_0xy922u</bpmn:incoming>
+        <bpmn:outgoing>Flow_1pdbjyn</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:sequenceFlow id="Flow_1tqg5vx" sourceRef="EscalationReceivedStartEvent" targetRef="DoStep4Task" />
+      <bpmn:sequenceFlow id="Flow_0othx70" sourceRef="DoStep4Task" targetRef="MessageReceivedEvent" />
+      <bpmn:sequenceFlow id="Flow_0xy922u" sourceRef="MessageReceivedEvent" targetRef="DoStep5Task" />
+      <bpmn:sequenceFlow id="Flow_1pdbjyn" sourceRef="DoStep5Task" targetRef="Event_1hsha7t" />
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="Flow_0uogp40" sourceRef="StartedStartEvent" targetRef="DoStep1Task" />
+    <bpmn:sequenceFlow id="Flow_0wzz3z3" sourceRef="DoStep1Task" targetRef="FooGateway" />
+    <bpmn:sequenceFlow id="TrueSequenceFlow" name="true" sourceRef="FooGateway" targetRef="DoStep2Task">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${foo == true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="FalseSequenceFlow" name="false" sourceRef="FooGateway" targetRef="EscalateEvent">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${foo == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_1o5480h" sourceRef="DoStep2Task" targetRef="Gateway_0qn1yg6" />
+    <bpmn:sequenceFlow id="Flow_0zsvix8" sourceRef="Gateway_0qn1yg6" targetRef="DoStep3Task" />
+    <bpmn:sequenceFlow id="Flow_0r1oix7" sourceRef="EscalateEvent" targetRef="Gateway_0qn1yg6" />
+    <bpmn:sequenceFlow id="Flow_0umtwh2" sourceRef="DoStep3Task" targetRef="FinishedEndEvent" />
+    <bpmn:serviceTask id="DoStep1Task" name="Do Step 1" camunda:asyncAfter="true" camunda:delegateExpression="${doWork}">
+      <bpmn:incoming>Flow_0uogp40</bpmn:incoming>
+      <bpmn:outgoing>Flow_0wzz3z3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="DoStep2Task" name="Do Step 2" camunda:delegateExpression="${doWork}">
+      <bpmn:incoming>TrueSequenceFlow</bpmn:incoming>
+      <bpmn:outgoing>Flow_1o5480h</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="DoStep3Task" name="Do Step 3" camunda:delegateExpression="${doWork}">
+      <bpmn:incoming>Flow_0zsvix8</bpmn:incoming>
+      <bpmn:outgoing>Flow_0umtwh2</bpmn:outgoing>
+    </bpmn:serviceTask>
+  </bpmn:process>
+  <bpmn:escalation id="Escalation_062cnhz" name="Escalation" escalationCode="escalation" />
+  <bpmn:message id="Message_17wxxgm" name="message" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="End_Sub">
+      <bpmndi:BPMNShape id="Participant_0cfjcar_di" bpmnElement="Sub1Participant" isHorizontal="true">
+        <dc:Bounds x="129" y="79" width="1050" height="540" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0umtwh2_di" bpmnElement="Flow_0umtwh2">
+        <di:waypoint x="899" y="139" />
+        <di:waypoint x="961" y="139" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0r1oix7_di" bpmnElement="Flow_0r1oix7">
+        <di:waypoint x="597" y="259" />
+        <di:waypoint x="719" y="259" />
+        <di:waypoint x="719" y="164" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0zsvix8_di" bpmnElement="Flow_0zsvix8">
+        <di:waypoint x="744" y="139" />
+        <di:waypoint x="799" y="139" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1o5480h_di" bpmnElement="Flow_1o5480h">
+        <di:waypoint x="629" y="139" />
+        <di:waypoint x="694" y="139" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1ap5sgw_di" bpmnElement="FalseSequenceFlow">
+        <di:waypoint x="449" y="164" />
+        <di:waypoint x="449" y="259" />
+        <di:waypoint x="561" y="259" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="452" y="209" width="24" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0crfiql_di" bpmnElement="TrueSequenceFlow">
+        <di:waypoint x="474" y="139" />
+        <di:waypoint x="529" y="139" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="492" y="121" width="19" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0wzz3z3_di" bpmnElement="Flow_0wzz3z3">
+        <di:waypoint x="369" y="139" />
+        <di:waypoint x="424" y="139" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0uogp40_di" bpmnElement="Flow_0uogp40">
+        <di:waypoint x="217" y="139" />
+        <di:waypoint x="269" y="139" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_1y48tln_di" bpmnElement="StartedStartEvent">
+        <dc:Bounds x="181" y="121" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="181" y="164" width="36" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_1msxfk6_di" bpmnElement="FooGateway" isMarkerVisible="true">
+        <dc:Bounds x="424" y="114" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="436" y="84" width="26" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1ozcwko_di" bpmnElement="EscalateEvent">
+        <dc:Bounds x="561" y="241" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="558" y="284" width="43" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0qn1yg6_di" bpmnElement="Gateway_0qn1yg6" isMarkerVisible="true">
+        <dc:Bounds x="694" y="114" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1nwpswv_di" bpmnElement="FinishedEndEvent">
+        <dc:Bounds x="961" y="121" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="958" y="164" width="42" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_05toyyx_di" bpmnElement="ExceptionHandlingSub1SubProcess" isExpanded="true">
+        <dc:Bounds x="329" y="389" width="540" height="210" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1pdbjyn_di" bpmnElement="Flow_1pdbjyn">
+        <di:waypoint x="759" y="489" />
+        <di:waypoint x="791" y="489" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0xy922u_di" bpmnElement="Flow_0xy922u">
+        <di:waypoint x="627" y="489" />
+        <di:waypoint x="659" y="489" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0othx70_di" bpmnElement="Flow_0othx70">
+        <di:waypoint x="559" y="489" />
+        <di:waypoint x="591" y="489" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1tqg5vx_di" bpmnElement="Flow_1tqg5vx">
+        <di:waypoint x="405" y="489" />
+        <di:waypoint x="459" y="489" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_10yexqi_di" bpmnElement="EscalationReceivedStartEvent">
+        <dc:Bounds x="369" y="471" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="362" y="514" width="51" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0aoerta_di" bpmnElement="DoStep4Task">
+        <dc:Bounds x="459" y="449" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1hsha7t_di" bpmnElement="Event_1hsha7t">
+        <dc:Bounds x="791" y="471" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0lmlbxd_di" bpmnElement="MessageReceivedEvent">
+        <dc:Bounds x="591" y="471" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="564" y="514" width="90" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_1jb1st6_di" bpmnElement="DoStep5Task">
+        <dc:Bounds x="659" y="449" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0rye1h6_di" bpmnElement="DoStep1Task">
+        <dc:Bounds x="269" y="99" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_14n1bje_di" bpmnElement="DoStep2Task">
+        <dc:Bounds x="529" y="99" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0v8xkwc_di" bpmnElement="DoStep3Task">
+        <dc:Bounds x="799" y="99" width="100" height="80" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

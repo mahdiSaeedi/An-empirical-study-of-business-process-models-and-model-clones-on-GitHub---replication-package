@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:send reset password email,UID:sendResetPasswordEmailTask
+[NG] [AN] type:ServiceTask,name:send reset password email,UID:sendResetPasswordEmailTask;[ST] outgoing_null;[AN] type:UserTask,name:password reset pend,UID:resetPasswordTask,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:password reset pend,UID:resetPasswordTask,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:perform reset password,UID:performResetPassword
+[NG] [AN] type:BoundaryEvent,name:-,UID:endProcessTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:expired
+[NG] [AN] type:ServiceTask,name:perform reset password,UID:performResetPassword;[ST] outgoing_null;[AN] type:ServiceTask,name:send reset password confirmation email,UID:sendResetPasswordConfirmationEmailTask
+[NG] [AN] type:ServiceTask,name:send reset password confirmation email,UID:sendResetPasswordConfirmationEmailTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

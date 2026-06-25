@@ -1,0 +1,44 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:bewerbung erstellen,UID:UserTask_1
+[NG] [AN] type:UserTask,name:bewerbung erstellen,UID:UserTask_1;[ST] outgoing_;[AN] type:SendTask,name:bewerbung versenden,UID:SendTask_1
+[NG] [AN] type:ReceiveTask,name:ablehnbescheid erhalten,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_2,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:vertrag unterschreiben,UID:Task_12
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:SendTask,name:rechnung bezahlen,UID:SendTask_4
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:stornofrist,UID:IntermediateCatchEvent_5,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:vertrag unterschreiben,UID:Task_12;[ST] outgoing_;[AN] type:SendTask,name:vertragsunterlagen versenden,UID:SendTask_3
+[NG] [AN] type:SendTask,name:vertragsunterlagen versenden,UID:SendTask_3;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:rechnung bezahlen,UID:SendTask_4;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:UserTask,name:bewerber vorerfassen,UID:Task_1
+[NG] [AN] type:UserTask,name:bewerber vorerfassen,UID:Task_1;[ST] outgoing_;[AN] type:ScriptTask,name:zul export,UID:Task_2,scriptFormat:null
+[NG] [AN] type:UserTask,name:bewerber vorerfassen,UID:Task_1;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:crm,UID:DS_CRM
+[NG] [AN] type:ScriptTask,name:zul export,UID:Task_2,scriptFormat:null;[ST] outgoing_;[AN] type:Task,name:bewerber erfassung,UID:Task_3
+[NG] [AN] type:ScriptTask,name:zul export,UID:Task_2,scriptFormat:null;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:crm,UID:DS_CRM
+[NG] [AN] type:ScriptTask,name:zul export,UID:Task_2,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:zul,UID:DS_ZUL
+[NG] [AN] type:Task,name:bewerber erfassung,UID:Task_3;[ST] outgoing_;[AN] type:Task,name:zb prfen,UID:Task_4
+[NG] [AN] type:Task,name:bewerber erfassung,UID:Task_3;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:zul,UID:DS_ZUL
+[NG] [AN] type:Task,name:zb prfen,UID:Task_4;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_keine ZB;[AN] type:SendTask,name:ablehnbescheid versenden,UID:Task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:ablehnbescheid versenden,UID:Task_5;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:rechnung erstellen,UID:Task_8
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:annahmebescheid erstellen,UID:Task_7
+[NG] [AN] type:Task,name:annahmebescheid erstellen,UID:Task_7;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:rechnung erstellen,UID:Task_8;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:SendTask,name:vertragsunterlagen versenden,UID:Task_9
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:zahlungsziel,UID:IntermediateCatchEvent_4,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_3,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:IntermediateCatchEvent,name:zahlungsziel,UID:IntermediateCatchEvent_4,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_;[AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_6,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_Rechnung gezahlt && Vertragsunterlagen vorhanden;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_Rechnung nicht gezahlt;[AN] type:Task,name:mahnverfahren,UID:Task_18
+[NG] [AN] type:Task,name:datenimport,UID:Task_14;[ST] outgoing_;[AN] type:Task,name:bewerber - kunde,UID:Task_15
+[NG] [AN] type:Task,name:datenimport,UID:Task_14;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:zul,UID:_DataStoreReference_6
+[NG] [AN] type:Task,name:datenimport,UID:Task_14;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:crm,UID:_DataStoreReference_5
+[NG] [AN] type:Task,name:bewerber - kunde,UID:Task_15;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_6,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:bewerber - kunde,UID:Task_15;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:crm,UID:_DataStoreReference_5
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:datenimport,UID:Task_14
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:zul - stu,UID:Task_16
+[NG] [AN] type:Task,name:zul - stu,UID:Task_16;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_6,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:zul - stu,UID:Task_16;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:zul,UID:_DataStoreReference_6
+[NG] [AN] type:Task,name:zul - stu,UID:Task_16;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:stu,UID:_DataStoreReference_7
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_6,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3

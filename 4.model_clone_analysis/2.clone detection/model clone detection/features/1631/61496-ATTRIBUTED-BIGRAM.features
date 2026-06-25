@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:start schoolyear,UID:Event_1i25xit,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:book two course,UID:Activity_1o62jux,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:book two course,UID:Activity_1o62jux,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:course book,UID:Event_1cwdq9u
+[NG] [AN] type:StartEvent,name:one month school start,UID:Event_1d352t4,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:make course description,UID:Activity_112uyou
+[NG] [AN] type:Task,name:make course description,UID:Activity_112uyou;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send description,UID:Event_00yy4rd,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:send description,UID:Event_00yy4rd,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:one week school start,UID:Event_06ry152,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:one week school start,UID:Event_06ry152,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:list receive,UID:Event_03wdffv,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:list receive,UID:Event_03wdffv,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_15bnlex,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check priority,UID:Activity_1e7enx5;[ST] outgoing_null;[AN] type:Task,name:create list,UID:Activity_099hmu0
+[NG] [AN] type:Task,name:register,UID:Activity_1aycc7l;[ST] outgoing_null;[AN] type:EndEvent,name:student register,UID:Event_0dq4rnj
+[NG] [AN] type:Task,name:create list,UID:Activity_099hmu0;[ST] outgoing_null;[AN] type:EndEvent,name:send list,UID:Event_1st11tp,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_15bnlex,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_too many registrations;[AN] type:Task,name:check priority,UID:Activity_1e7enx5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_15bnlex,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:register,UID:Activity_1aycc7l
+[NG] [AN] type:Task,name:collect description,UID:Activity_0f99oie;[ST] outgoing_null;[AN] type:Task,name:enter system -lrb- cb -rrb-,UID:Activity_077pwsq
+[NG] [AN] type:Task,name:enter system -lrb- cb -rrb-,UID:Activity_077pwsq;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send student list,UID:Event_0s56p29,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:assign student,UID:Activity_1lecx6w;[ST] outgoing_null;[AN] type:Task,name:reebook student,UID:Activity_1pp89qa
+[NG] [AN] type:Task,name:reebook student,UID:Activity_1pp89qa;[ST] outgoing_null;[AN] type:EndEvent,name:student rebook,UID:Event_01xhgcq
+[NG] [AN] type:IntermediateCatchEvent,name:list receive,UID:Event_1sguiu5,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:assign student,UID:Activity_1lecx6w
+[NG] [AN] type:IntermediateThrowEvent,name:send student list,UID:Event_0s56p29,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:list receive,UID:Event_1sguiu5,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:description receive,UID:Event_0y88mcy,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:collect description,UID:Activity_0f99oie

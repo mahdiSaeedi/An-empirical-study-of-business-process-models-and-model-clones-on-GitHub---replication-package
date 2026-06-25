@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:create inspection request,UID:CreateIR
+[NG] [AN] type:UserTask,name:create inspection request,UID:CreateIR;[ST] outgoing_null;[AN] type:UserTask,name:verify inspection request contractorpm,UID:VerifyIRByContractorPM
+[NG] [AN] type:UserTask,name:verify inspection request contractorpm,UID:VerifyIRByContractorPM;[ST] outgoing_null;[AN] type:UserTask,name:verify inspection request consultant engineer,UID:VerifyIRByConsultantEngineer
+[NG] [AN] type:UserTask,name:verify inspection request consultant engineer,UID:VerifyIRByConsultantEngineer;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:verify inspection request consultant pm,UID:VerifyIRByConsultantPM
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:verify inspection request contractorpm,UID:VerifyIRByContractorPM
+[NG] [AN] type:UserTask,name:verify inspection request consultant pm,UID:VerifyIRByConsultantPM;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:approveEnd

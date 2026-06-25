@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:sub process,UID:subprocess1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,containingSubprocess:sub process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:call camel route,UID:callCamel,containingSubprocess:sub process
+[NG] [AN] type:ServiceTask,name:call camel route,UID:callCamel,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:ServiceTask,name:never call,UID:shouldNeverBeCalled,containingSubprocess:sub process
+[NG] [AN] type:ServiceTask,name:never call,UID:shouldNeverBeCalled,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3,containingSubprocess:sub process
+[NG] [AN] type:SubProcess,name:sub process,UID:subprocess1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:timeouthandler,UID:timeoutHandler
+[NG] [AN] type:ServiceTask,name:timeouthandler,UID:timeoutHandler;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent4

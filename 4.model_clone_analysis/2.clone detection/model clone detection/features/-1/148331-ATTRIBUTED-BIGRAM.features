@@ -1,0 +1,11 @@
+[NG] [AN] type:Task,name:extract product size,UID:Task_1av5oi4;[ST] outgoing_null;[AN] type:Task,name:search available space,UID:Task_1mo547n
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1f6rdzo,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:extract product size,UID:Task_1av5oi4
+[NG] [AN] type:Task,name:search available space,UID:Task_1mo547n;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:space require available,UID:ExclusiveGateway_1hzc6xf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:space require available,UID:ExclusiveGateway_1hzc6xf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:reservation space,UID:Task_11jhmla
+[NG] [AN] type:ExclusiveGateway,name:space require available,UID:ExclusiveGateway_1hzc6xf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:put hold storage,UID:Task_0uk4jd3
+[NG] [AN] type:Task,name:reservation space,UID:Task_11jhmla;[ST] outgoing_null;[AN] type:Task,name:location record,UID:Task_0j9otq9
+[NG] [AN] type:IntermediateCatchEvent,name:wait liberation space,UID:IntermediateThrowEvent_1y6jmjz,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:reservation space,UID:Task_11jhmla
+[NG] [AN] type:Task,name:put hold storage,UID:Task_0uk4jd3;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait liberation space,UID:IntermediateThrowEvent_1y6jmjz,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:location record,UID:Task_0j9otq9;[ST] outgoing_null;[AN] type:Task,name:move goods,UID:Task_1mcmu4y
+[NG] [AN] type:Task,name:move goods,UID:Task_1mcmu4y;[ST] outgoing_null;[AN] type:Task,name:update record,UID:Task_0vv9ae7
+[NG] [AN] type:Task,name:update record,UID:Task_0vv9ae7;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1igd32i

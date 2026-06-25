@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:process input,UID:Task_Process_Input
+[NG] [AN] type:ServiceTask,name:process input,UID:Task_Process_Input;[ST] outgoing_null;[AN] type:UserTask,name:user start request,UID:User_Task_Requester
+[NG] [AN] type:UserTask,name:immediate head approval,UID:User_Task_Immediate_Head_approval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejected;[AN] type:ServiceTask,name:notification comment rejection,UID:Task_Rejection
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:ServiceTask,name:check user ht,UID:Task_Check_User_Type
+[NG] [AN] type:UserTask,name:head training approval,UID:User_Task_Head_Of_Training;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:check user ht,UID:Task_Check_User_Type;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:approve notification,UID:Task_Approved
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:head training approval,UID:User_Task_Head_Of_Training
+[NG] [AN] type:ServiceTask,name:approve notification,UID:Task_Approved;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:ServiceTask,name:check seat available,UID:Task_chek_seats_avaiable
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejected;[AN] type:ServiceTask,name:reject,UID:Task_Rejection_1
+[NG] [AN] type:ServiceTask,name:notification comment rejection,UID:Task_Rejection;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:ServiceTask,name:reject,UID:Task_Rejection_1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1hvqlax
+[NG] [AN] type:UserTask,name:user start request,UID:User_Task_Requester;[ST] outgoing_null;[AN] type:UserTask,name:immediate head approval,UID:User_Task_Immediate_Head_approval
+[NG] [AN] type:ServiceTask,name:check seat available,UID:Task_chek_seats_avaiable;[ST] outgoing_null;[AN] type:ReceiveTask,name:status seat,UID:ReceiveTask_WaitForSeatsAvailability,instantiate:false
+[NG] [AN] type:ReceiveTask,name:status seat,UID:ReceiveTask_WaitForSeatsAvailability,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0byfxot,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0byfxot,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved_seates;[AN] type:ServiceTask,name:approve notification,UID:Task_Approved
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0byfxot,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejected_seats;[AN] type:ServiceTask,name:reject,UID:Task_Rejection_1

@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:precheckdelegate,UID:Task_0svfxgy
+[NG] [AN] type:ExclusiveGateway,name:prechecksuccess,UID:ExclusiveGateway_0ytrduy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1tluksu
+[NG] [AN] type:ExclusiveGateway,name:prechecksuccess,UID:ExclusiveGateway_0ytrduy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:backup,UID:Task_065iimf
+[NG] [AN] type:ServiceTask,name:precheckdelegate,UID:Task_0svfxgy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:prechecksuccess,UID:ExclusiveGateway_0ytrduy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:postcheck,UID:Task_1rni1oz;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:postchecksuccessful,UID:ExclusiveGateway_104olnd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:postchecksuccessful,UID:ExclusiveGateway_104olnd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:rollback,UID:Task_0p0b5xd
+[NG] [AN] type:ExclusiveGateway,name:postchecksuccessful,UID:ExclusiveGateway_104olnd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:deletebackup,UID:Task_072eb2e
+[NG] [AN] type:ServiceTask,name:backup,UID:Task_065iimf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:backupsuccessful,UID:ExclusiveGateway_0r3ghrv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:rollback,UID:Task_0p0b5xd;[ST] outgoing_null;[AN] type:ServiceTask,name:deletebackup,UID:Task_072eb2e
+[NG] [AN] type:ServiceTask,name:putdelegate,UID:Task_1yh1xol;[ST] outgoing_null;[AN] type:ServiceTask,name:unlock,UID:Task_17f142u
+[NG] [AN] type:ServiceTask,name:unlock,UID:Task_17f142u;[ST] outgoing_null;[AN] type:ServiceTask,name:postcheck,UID:Task_1rni1oz
+[NG] [AN] type:ExclusiveGateway,name:backupsuccessful,UID:ExclusiveGateway_0r3ghrv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:ServiceTask,name:lock,UID:ServiceTask_0fw8env
+[NG] [AN] type:ExclusiveGateway,name:backupsuccessful,UID:ExclusiveGateway_0r3ghrv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not success;[AN] type:ServiceTask,name:deletebackup,UID:Task_072eb2e
+[NG] [AN] type:ServiceTask,name:deletebackup,UID:Task_072eb2e;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1tluksu
+[NG] [AN] type:ServiceTask,name:lock,UID:ServiceTask_0fw8env;[ST] outgoing_null;[AN] type:ServiceTask,name:putdelegate,UID:Task_1yh1xol

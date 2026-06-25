@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:compare need,UID:compare-need-have-script,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare double resource,UID:prepare-double-resources,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:evaluate combination,UID:evaluate-options-script,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:compare need,UID:compare-need-have-script,scriptFormat:groovy;[ST] outgoing_Cannot build;[AN] type:ScriptTask,name:prepare double resource,UID:prepare-double-resources,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:compare need,UID:compare-need-have-script,scriptFormat:groovy;[ST] outgoing_Can build;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ScriptTask,name:evaluate combination,UID:evaluate-options-script,scriptFormat:groovy;[ST] outgoing_Cannot build;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:do-you-have-coins,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:evaluate combination,UID:evaluate-options-script,scriptFormat:groovy;[ST] outgoing_Can build;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:do-you-have-coins,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Has coins;[AN] type:ScriptTask,name:prepare buy,UID:prepare-buy-variables,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:do-you-have-coins,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Hasn't coins;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:get buy option,UID:check-can-buy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ScriptTask,name:prepare buy,UID:prepare-buy-variables,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:get buy option,UID:check-can-buy

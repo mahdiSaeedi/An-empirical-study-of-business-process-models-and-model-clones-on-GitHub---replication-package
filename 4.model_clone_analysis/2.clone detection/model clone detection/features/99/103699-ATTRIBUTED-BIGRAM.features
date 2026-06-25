@@ -1,0 +1,34 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:process start,UID:_29
+[NG] [AN] type:UserTask,name:border balance,UID:_36;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - complete,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:admission test,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:border balance,UID:_36
+[NG] [AN] type:CallActivity,name:admission test,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:admission test,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:admission test,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:admission test,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:admission test,UID:_7;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway - admission test check,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_with_AT;[AN] type:Task,name:intivation,UID:_31
+[NG] [AN] type:ExclusiveGateway,name:gateway - admission test check,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_without_AT;[AN] type:Task,name:accept without,UID:_30
+[NG] [AN] type:ExclusiveGateway,name:gateway - complete,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - document check,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:registration,UID:_10;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_6,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:registration,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:registration,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:registration,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:registration,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:registration,UID:_10;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:need doc request,UID:_40;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - document check complete,UID:_41,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:need doc request,UID:_40;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:need doc request,UID:_40;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:need doc request,UID:_40;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:need doc request,UID:_40;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway - document check complete,UID:_41,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:CallActivity,name:decision,UID:_14
+[NG] [AN] type:CallActivity,name:decision,UID:_14;[ST] outgoing_null;[AN] type:CallActivity,name:registration,UID:_10
+[NG] [AN] type:CallActivity,name:decision,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:decision,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:decision,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:decision,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:decision,UID:_14;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway - document check,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_docs_needed;[AN] type:CallActivity,name:need doc request,UID:_40
+[NG] [AN] type:ExclusiveGateway,name:gateway - document check,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_docs_ok;[AN] type:ExclusiveGateway,name:gateway - document check complete,UID:_41,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:process start,UID:_29;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - admission test check,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:intivation,UID:_31;[ST] outgoing_null;[AN] type:CallActivity,name:admission test,UID:_7
+[NG] [AN] type:Task,name:accept without,UID:_30;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - complete,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

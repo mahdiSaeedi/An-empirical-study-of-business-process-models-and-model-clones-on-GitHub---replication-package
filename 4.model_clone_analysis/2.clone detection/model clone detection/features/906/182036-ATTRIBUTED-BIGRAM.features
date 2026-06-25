@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create order,UID:createOrder
+[NG] [AN] type:UserTask,name:initial,UID:orderInit;[ST] outgoing_Place Order;[AN] type:UserTask,name:pend,UID:orderPending
+[NG] [AN] type:UserTask,name:pend,UID:orderPending;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:work,UID:workingOrder;[ST] outgoing_null;[AN] type:ServiceTask,name:check fill order,UID:validateFillOrder
+[NG] [AN] type:UserTask,name:pend cancel,UID:PendingCancel;[ST] outgoing_Reject Cancel;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no-Auto release;[AN] type:UserTask,name:initial,UID:orderInit
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Auto Release;[AN] type:ServiceTask,name:mail counterparty,UID:mailtoCounterParty
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Accept/Ack;[AN] type:UserTask,name:work,UID:workingOrder
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Request Cancel;[AN] type:UserTask,name:pend cancel,UID:PendingCancel
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Reject;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Partial Fill;[AN] type:UserTask,name:partially fill,UID:PartiallyFilled
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Fill;[AN] type:UserTask,name:fill,UID:FilledOrder
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_to Pending Cancel;[AN] type:UserTask,name:pend cancel,UID:PendingCancel
+[NG] [AN] type:UserTask,name:fill,UID:FilledOrder;[ST] outgoing_Unfill;[AN] type:UserTask,name:work,UID:workingOrder
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_to Pending;[AN] type:UserTask,name:pend,UID:orderPending
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_to Working Order;[AN] type:UserTask,name:work,UID:workingOrder
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Cancel Accepted;[AN] type:UserTask,name:initial,UID:orderInit
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_to Partially Filled;[AN] type:UserTask,name:partially fill,UID:PartiallyFilled
+[NG] [AN] type:ServiceTask,name:create order,UID:createOrder;[ST] outgoing_null;[AN] type:ServiceTask,name:auto release,UID:validateAutoRelease
+[NG] [AN] type:ServiceTask,name:auto release,UID:validateAutoRelease;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:mail counterparty,UID:mailtoCounterParty;[ST] outgoing_to Pending;[AN] type:UserTask,name:pend,UID:orderPending
+[NG] [AN] type:ServiceTask,name:check fill order,UID:validateFillOrder;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3

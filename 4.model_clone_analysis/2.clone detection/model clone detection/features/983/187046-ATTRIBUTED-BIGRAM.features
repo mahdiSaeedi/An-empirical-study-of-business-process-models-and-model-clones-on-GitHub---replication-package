@@ -1,0 +1,12 @@
+[NG] [AN] type:ExclusiveGateway,name:order approve,UID:ExclusiveGateway_1tbjq0d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:reopen order,UID:Task_1qycigi
+[NG] [AN] type:ExclusiveGateway,name:order approve,UID:ExclusiveGateway_1tbjq0d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:forward order,UID:Task_0gfngi8
+[NG] [AN] type:ServiceTask,name:forward order,UID:Task_0gfngi8;[ST] outgoing_null;[AN] type:EndEvent,name:order accept,UID:EndEvent_1gvrd3s
+[NG] [AN] type:ServiceTask,name:forward order,UID:Task_0gfngi8;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:erp,UID:DataStoreReference_1j9o386
+[NG] [AN] type:ServiceTask,name:reopen order,UID:Task_1qycigi;[ST] outgoing_null;[AN] type:SendTask,name:notify customer,UID:Task_1qgxur0
+[NG] [AN] type:SendTask,name:notify customer,UID:Task_1qgxur0;[ST] outgoing_null;[AN] type:EndEvent,name:order reopen,UID:EndEvent_1c57rtn
+[NG] [AN] type:UserTask,name:approve order,UID:Task_117ilnv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:order approve,UID:ExclusiveGateway_1tbjq0d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:order receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validate order,UID:Task_0pyjcdd
+[NG] [AN] type:ServiceTask,name:validate order,UID:Task_0pyjcdd;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:order valid,UID:ExclusiveGateway_0gmjolm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:order valid,UID:ExclusiveGateway_0gmjolm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:approve order,UID:Task_117ilnv
+[NG] [AN] type:ExclusiveGateway,name:order valid,UID:ExclusiveGateway_0gmjolm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:SendTask,name:notify customer,UID:Task_0rwqonc
+[NG] [AN] type:SendTask,name:notify customer,UID:Task_0rwqonc;[ST] outgoing_null;[AN] type:EndEvent,name:order reject,UID:EndEvent_11tx6sl

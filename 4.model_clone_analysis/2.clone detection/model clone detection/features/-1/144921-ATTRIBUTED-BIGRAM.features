@@ -1,0 +1,24 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0ff7fe8,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:make new book,UID:Task_1etnwsh
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_029yzub,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:register place time,UID:Task_1bjmsid
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0ctxq4m,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:choose car,UID:Task_0p77yrw
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0pnajib,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accept offer,UID:ExclusiveGateway_1gfudzb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:accept offer,UID:ExclusiveGateway_1gfudzb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:start registration,UID:Task_07z1shs
+[NG] [AN] type:ExclusiveGateway,name:accept offer,UID:ExclusiveGateway_1gfudzb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_1xqurhp
+[NG] [AN] type:StartEvent,name:recieve invoice,UID:StartEvent_1cntkmb,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_156rhtk
+[NG] [AN] type:SendTask,name:return available place,UID:Task_14cl7rv;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:database,UID:DataStoreReference_11ypwwe
+[NG] [AN] type:SendTask,name:return available place,UID:Task_14cl7rv;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:database,UID:DataStoreReference_11ypwwe
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0fl3c4p,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:return available place,UID:Task_14cl7rv
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0cm3z2e,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:return available car,UID:Task_1j8yc6m
+[NG] [AN] type:SendTask,name:return available car,UID:Task_1j8yc6m;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:database,UID:DataStoreReference_171r2uj
+[NG] [AN] type:SendTask,name:return available car,UID:Task_1j8yc6m;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:database,UID:DataStoreReference_171r2uj
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_17omcv4,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:user log,UID:ExclusiveGateway_0lnoigo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:user log,UID:ExclusiveGateway_0lnoigo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:SendTask,name:offer membership,UID:Task_136fbyf
+[NG] [AN] type:ExclusiveGateway,name:user log,UID:ExclusiveGateway_0lnoigo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:create book,UID:Task_1o6v38k
+[NG] [AN] type:ServiceTask,name:create book,UID:Task_1o6v38k;[ST] outgoing_null;[AN] type:ServiceTask,name:create invoice,UID:Task_0dgvcc4
+[NG] [AN] type:ServiceTask,name:create book,UID:Task_1o6v38k;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:database,UID:DataStoreReference_1hjwspi
+[NG] [AN] type:ServiceTask,name:create invoice,UID:Task_0dgvcc4;[ST] outgoing_null;[AN] type:SendTask,name:return invoice,UID:Task_1p4ygau
+[NG] [AN] type:ServiceTask,name:create invoice,UID:Task_0dgvcc4;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:database,UID:DataStoreReference_1hjwspi
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0yy6znl,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:register user,UID:Task_0chaktj
+[NG] [AN] type:UserTask,name:register user,UID:Task_0chaktj;[ST] outgoing_null;[AN] type:ServiceTask,name:create user,UID:Task_1fdwsiu
+[NG] [AN] type:ServiceTask,name:create user,UID:Task_1fdwsiu;[ST] outgoing_null;[AN] type:SendTask,name:login,UID:Task_0tvfmej
+[NG] [AN] type:ServiceTask,name:create user,UID:Task_1fdwsiu;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_1icu6zu

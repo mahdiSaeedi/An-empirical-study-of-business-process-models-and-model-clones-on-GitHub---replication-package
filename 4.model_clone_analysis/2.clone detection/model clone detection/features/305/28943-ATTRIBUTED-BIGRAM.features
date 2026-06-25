@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create,UID:create
+[NG] [AN] type:ServiceTask,name:create,UID:create;[ST] outgoing_null;[AN] type:ScriptTask,name:activate,UID:activate,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:activate,UID:activate,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:UserTask,name:active,UID:active;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ServiceTask,name:update,UID:update
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ServiceTask,name:suspend,UID:suspend
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ServiceTask,name:generate token,UID:generateToken4PasswordReset
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ServiceTask,name:check token remove update password,UID:checkToken4ConfirmPasswordReset
+[NG] [AN] type:ServiceTask,name:update,UID:update;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:suspend,UID:suspend;[ST] outgoing_null;[AN] type:UserTask,name:suspend,UID:suspended
+[NG] [AN] type:UserTask,name:suspend,UID:suspended;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:reactivate,UID:reactivate
+[NG] [AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ServiceTask,name:reactivate,UID:reactivate;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:generate token,UID:generateToken4PasswordReset;[ST] outgoing_null;[AN] type:ServiceTask,name:notification,UID:notify4RequestPasswordReset
+[NG] [AN] type:ServiceTask,name:notification,UID:notify4RequestPasswordReset;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:check token remove update password,UID:checkToken4ConfirmPasswordReset;[ST] outgoing_null;[AN] type:ServiceTask,name:notification,UID:notify4ConfirmPasswordReset
+[NG] [AN] type:ServiceTask,name:notification,UID:notify4ConfirmPasswordReset;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:delete,UID:delete;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd

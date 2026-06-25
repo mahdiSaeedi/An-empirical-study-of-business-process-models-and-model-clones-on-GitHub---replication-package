@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:S1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:purchase approval,UID:usertask1
+[NG] [AN] type:UserTask,name:purchase approval,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:financial payment,UID:usertask2;[ST] outgoing_null;[AN] type:UserTask,name:place order,UID:usertask3
+[NG] [AN] type:UserTask,name:place order,UID:usertask3;[ST] outgoing_null;[AN] type:UserTask,name:ship,UID:usertask4
+[NG] [AN] type:UserTask,name:ship,UID:usertask4;[ST] outgoing_null;[AN] type:UserTask,name:pick,UID:usertask5
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_agree;[AN] type:UserTask,name:financial payment,UID:usertask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_refuse;[AN] type:EndEvent,name:-,UID:E1
+[NG] [AN] type:UserTask,name:pick,UID:usertask5;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:E2

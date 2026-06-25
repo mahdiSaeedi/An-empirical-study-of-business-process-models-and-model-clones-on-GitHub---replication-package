@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:PauseForManualTaskActivity_Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:update infra db status pendingmanualtask,UID:UpdateDbStatusToPendingManualTask
+[NG] [AN] type:UserTask,name:manual user task,UID:ManualUserTask,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:update infra db status inprogress,UID:UpdateDbStatusToInProgress
+[NG] [AN] type:ServiceTask,name:update infra db status pendingmanualtask,UID:UpdateDbStatusToPendingManualTask;[ST] outgoing_null;[AN] type:ServiceTask,name:create externalticket,UID:CreateExternalTicket
+[NG] [AN] type:ServiceTask,name:update infra db status inprogress,UID:UpdateDbStatusToInProgress;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:PauseForManualTaskActivity_End
+[NG] [AN] type:BoundaryEvent,name:timer,UID:ManualTaskTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:update infra db status timeout,UID:UpdateDBStatusToTimeout
+[NG] [AN] type:ServiceTask,name:create externalticket,UID:CreateExternalTicket;[ST] outgoing_null;[AN] type:UserTask,name:manual user task,UID:ManualUserTask,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:update infra db status timeout,UID:UpdateDBStatusToTimeout;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:ThrowTimeoutError,eventDefinition:erroreventdefinitionimpl

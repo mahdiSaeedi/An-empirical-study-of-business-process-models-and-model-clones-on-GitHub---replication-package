@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:book recieve,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:handle book,UID:Task_1x0mdfq
+[NG] [AN] type:ServiceTask,name:handle book,UID:Task_1x0mdfq;[ST] outgoing_null;[AN] type:UserTask,name:photoshoot,UID:Task_1fgmrvg
+[NG] [AN] type:UserTask,name:photoshoot,UID:Task_1fgmrvg;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:customer show,UID:ExclusiveGateway_0i6l50r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:customer show,UID:ExclusiveGateway_0i6l50r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:edit gallery,UID:Task_1bon808
+[NG] [AN] type:ExclusiveGateway,name:customer show,UID:ExclusiveGateway_0i6l50r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:send rejection notification,UID:Task_1j2vvo6
+[NG] [AN] type:UserTask,name:edit gallery,UID:Task_1bon808;[ST] outgoing_null;[AN] type:ServiceTask,name:send gallery ready notification,UID:Task_0icvsc6
+[NG] [AN] type:ServiceTask,name:send rejection notification,UID:Task_1j2vvo6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:location,UID:ExclusiveGateway_10jeoh4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:location,UID:ExclusiveGateway_10jeoh4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:receive payment,UID:Task_0ces63l
+[NG] [AN] type:ExclusiveGateway,name:location,UID:ExclusiveGateway_10jeoh4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:reject,UID:EndEvent_0sws0l4
+[NG] [AN] type:UserTask,name:receive payment,UID:Task_0ces63l;[ST] outgoing_null;[AN] type:EndEvent,name:payment receive,UID:EndEvent_0dapuw2
+[NG] [AN] type:UserTask,name:place order,UID:Task_0qceiet;[ST] outgoing_null;[AN] type:UserTask,name:prepare picture,UID:Task_0dkou7l
+[NG] [AN] type:UserTask,name:receive payment,UID:UserTask_0vja5vi;[ST] outgoing_null;[AN] type:UserTask,name:deliver photo,UID:Task_1miln2w
+[NG] [AN] type:UserTask,name:deliver photo,UID:Task_1miln2w;[ST] outgoing_null;[AN] type:EndEvent,name:photo send,UID:EndEvent_1dl53u4
+[NG] [AN] type:UserTask,name:prepare picture,UID:Task_0dkou7l;[ST] outgoing_null;[AN] type:UserTask,name:receive payment,UID:UserTask_0vja5vi
+[NG] [AN] type:ServiceTask,name:send gallery ready notification,UID:Task_0icvsc6;[ST] outgoing_null;[AN] type:UserTask,name:place order,UID:Task_0qceiet

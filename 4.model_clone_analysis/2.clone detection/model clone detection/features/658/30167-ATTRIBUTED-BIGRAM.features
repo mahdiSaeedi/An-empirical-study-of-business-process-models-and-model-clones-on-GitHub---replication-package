@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:startSubprocess,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:subprocess,UID:subProcessId,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:startServiceTask,containingSubprocess:subprocess,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:request,UID:userReqTaskId,containingSubprocess:subprocess
+[NG] [AN] type:ServiceTask,name:startprocess,UID:serviceTaskId,containingSubprocess:subprocess;[ST] outgoing_null;[AN] type:UserTask,name:approve,UID:userTaskId,containingSubprocess:subprocess
+[NG] [AN] type:UserTask,name:approve,UID:userTaskId,containingSubprocess:subprocess;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endSubProcId,containingSubprocess:subprocess
+[NG] [AN] type:UserTask,name:request,UID:userReqTaskId,containingSubprocess:subprocess;[ST] outgoing_null;[AN] type:ServiceTask,name:startprocess,UID:serviceTaskId,containingSubprocess:subprocess
+[NG] [AN] type:SubProcess,name:subprocess,UID:subProcessId,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exeGateId,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exeGateId,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endId
+[NG] [AN] type:BoundaryEvent,name:-,UID:signalEventId,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exeGateId,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:-,UID:startEventId,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:assign,UID:userAssignId
+[NG] [AN] type:UserTask,name:assign,UID:userAssignId;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEventId

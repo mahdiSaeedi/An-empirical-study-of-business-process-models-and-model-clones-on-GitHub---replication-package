@@ -1,0 +1,108 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:apply registration rule,UID:Task_1
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:isregrulespass
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:isencryptionsuccess
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:sqbpmconfiguration
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:ispersistencesuccess
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:isregrulespass
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:apply registration rule,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fail;[AN] type:Task,name:process registration failure,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:Task,name:encrypt key field,UID:Task_3
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:isregrulespass
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:isencryptionsuccess
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:sqbpmconfiguration
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:ispersistencesuccess
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:process registration failure,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:isregrulespass
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:isencryptionsuccess
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:sqbpmconfiguration
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:ispersistencesuccess
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:isencryptionsuccess
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:encrypt key field,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fail;[AN] type:Task,name:process encryption failure,UID:Task_4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:Task,name:persist user registration,UID:Task_5
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:isregrulespass
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:isencryptionsuccess
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:sqbpmconfiguration
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:ispersistencesuccess
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:process encryption failure,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:isregrulespass
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:isencryptionsuccess
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:sqbpmconfiguration
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:ispersistencesuccess
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:ispersistencesuccess
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:persist user registration,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fail;[AN] type:Task,name:process persistence failure,UID:Task_6
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:Task,name:process successful registration,UID:Task_7
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_4
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:isregrulespass
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:isencryptionsuccess
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:sqbpmconfiguration
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:ispersistencesuccess
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataOutputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:process persistence failure,UID:Task_6;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_5
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:isregrulespass
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:isencryptionsuccess
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:sqbpmconfiguration
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:ispersistencesuccess
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataOutputAssociations;[AN] type:Property,name:uservo
+[NG] [AN] type:Task,name:process successful registration,UID:Task_7;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep

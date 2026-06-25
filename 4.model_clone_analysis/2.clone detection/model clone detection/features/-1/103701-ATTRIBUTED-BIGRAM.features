@@ -1,0 +1,22 @@
+[NG] [AN] type:UserTask,name:register regular,UID:_34;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - regular action -lrb- regapp -rrb-,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:admission test result,UID:_35;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_2
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - invite regular,UID:_28,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway - backtrack,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_back;[AN] type:ScriptTask,name:set state,UID:_39,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway - backtrack,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_complete;[AN] type:ExclusiveGateway,name:gateway - test complete,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:set state,UID:_39,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - invite regular,UID:_28,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:register alternative,UID:_36;[ST] outgoing_null;[AN] type:CallActivity,name:alternative,UID:_22
+[NG] [AN] type:CallActivity,name:regular,UID:_21;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - backtrack,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:regular,UID:_21;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:regular,UID:_21;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:apology approval,UID:_23;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - apology regular request result,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:apology approval,UID:_23;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:apology approval,UID:_23;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:alternative,UID:_22;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - test complete,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:alternative,UID:_22;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:alternative,UID:_22;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway - regular action -lrb- regapp -rrb-,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_test;[AN] type:CallActivity,name:regular,UID:_21
+[NG] [AN] type:ExclusiveGateway,name:gateway - regular action -lrb- regapp -rrb-,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_apology;[AN] type:CallActivity,name:apology approval,UID:_23
+[NG] [AN] type:ExclusiveGateway,name:gateway - apology regular request result,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:UserTask,name:register alternative,UID:_36
+[NG] [AN] type:ExclusiveGateway,name:gateway - apology regular request result,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejected;[AN] type:ExclusiveGateway,name:gateway - invite regular,UID:_28,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway - test complete,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:admission test result,UID:_35
+[NG] [AN] type:ExclusiveGateway,name:gateway - invite regular,UID:_28,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:register regular,UID:_34

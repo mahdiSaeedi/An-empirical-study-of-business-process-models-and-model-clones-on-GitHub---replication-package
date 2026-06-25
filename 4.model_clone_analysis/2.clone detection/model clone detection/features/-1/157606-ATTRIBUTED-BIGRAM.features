@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:payment process start,UID:payment-process-starts,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:decide payment method,UID:decide-payment-method
+[NG] [AN] type:ServiceTask,name:decide payment method,UID:decide-payment-method;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1e3fg5o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1e3fg5o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Select Card Payment;[AN] type:ServiceTask,name:card payment,UID:card-payment
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1e3fg5o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Select Cash Payment;[AN] type:ServiceTask,name:cash payment,UID:cash-payment
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1pxf6fv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:celebrate successful payment,UID:celebrate
+[NG] [AN] type:UserTask,name:celebrate successful payment,UID:celebrate;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0hwthle
+[NG] [AN] type:ServiceTask,name:card payment,UID:card-payment;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1pxf6fv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:cash payment,UID:cash-payment;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1pxf6fv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

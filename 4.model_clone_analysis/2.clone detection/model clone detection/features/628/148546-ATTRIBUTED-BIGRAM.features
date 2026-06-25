@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:order approval,UID:usertask1
+[NG] [AN] type:UserTask,name:order approval,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:parallel gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:order processing,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:invoice process,UID:scripttask2,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:invoice process,UID:scripttask2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:payement task,UID:usertask3
+[NG] [AN] type:ScriptTask,name:mail insufficient stock,UID:scripttask4,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:parallel gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:payement task,UID:usertask3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:parallel gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:notification,UID:scripttask5,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:parallel gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Stock not available;[AN] type:ScriptTask,name:mail insufficient stock,UID:scripttask4,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:parallel gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Stock available;[AN] type:ScriptTask,name:order processing,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:parallel gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:notification,UID:scripttask5,scriptFormat:groovy

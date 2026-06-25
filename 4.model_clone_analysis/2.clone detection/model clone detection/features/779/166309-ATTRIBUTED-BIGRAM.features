@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess request,UID:Activity_0cd23fy,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess request,UID:Activity_0cd23fy,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:query job status,UID:Activity_1aivult
+[NG] [AN] type:ServiceTask,name:query job status,UID:Activity_1aivult;[ST] outgoing_null;[AN] type:ScriptTask,name:check job status,UID:Activity_16hyg49,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:check job status,UID:Activity_16hyg49,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:complete,UID:Gateway_1ruy0j9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:complete,UID:Gateway_1ruy0j9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ScriptTask,name:update jobstatus detail,UID:Activity_0rtwx97,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:complete,UID:Gateway_1ruy0j9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:IntermediateCatchEvent,name:timedelay,UID:Event_0dp6trf,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:update jobstatus detail,UID:Activity_0rtwx97,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:Event_0p00z2s
+[NG] [AN] type:IntermediateCatchEvent,name:timedelay,UID:Event_0dp6trf,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:query job status,UID:Activity_1aivult

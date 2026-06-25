@@ -1,0 +1,5 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:process name,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:process name,UID:servicetask1;[ST] outgoing_null;[AN] type:ServiceTask,name:process age,UID:servicetask2,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:process age,UID:servicetask2,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:StartEvent,name:error start,UID:errorstartevent1,containingSubprocess:event sub process,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:handle error,UID:servicetask3,containingSubprocess:event sub process
+[NG] [AN] type:ServiceTask,name:handle error,UID:servicetask3,containingSubprocess:event sub process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,containingSubprocess:event sub process

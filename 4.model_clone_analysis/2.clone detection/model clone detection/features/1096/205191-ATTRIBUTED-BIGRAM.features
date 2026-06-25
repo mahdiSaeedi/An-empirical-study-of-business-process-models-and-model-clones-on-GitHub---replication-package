@@ -1,0 +1,52 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_76,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:log error,UID:_70,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_45,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:commit point,UID:_71;[ST] outgoing_null;[AN] type:Task,name:maintain relationship,UID:_jbpm-unique-1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_64,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:set process,UID:_66,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:profile read,UID:_65;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_58,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:profile read,UID:_65;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set process,UID:_66,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_67,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Failure;[AN] type:EndEvent,name:end,UID:_69
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_67,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:Task,name:attain lock,UID:_74
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_76,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:read program,UID:_24
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_76,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:error,UID:_29,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:Task,name:commit point,UID:_72;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_60,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:commit point,UID:_73;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_58,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:attain lock,UID:_74;[ST] outgoing_null;[AN] type:Task,name:read program,UID:_30
+[NG] [AN] type:ScriptTask,name:clear profile,UID:_75,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_60,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:update program,UID:_23;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_71
+[NG] [AN] type:Task,name:update program,UID:_23;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:update program transcode,UID:_22,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:update program,UID:_23
+[NG] [AN] type:Task,name:read program,UID:_24;[ST] outgoing_null;[AN] type:Task,name:read related term,UID:_51
+[NG] [AN] type:IntermediateCatchEvent,name:error,UID:_29,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:log error,UID:_70,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:read program,UID:_30;[ST] outgoing_null;[AN] type:ScriptTask,name:update program transcode,UID:_22,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:transcode loop,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare transcode variable,UID:_38,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:query active transcode,UID:_35;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Transcode Complete;[AN] type:EndEvent,name:end,UID:_4,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More to Transcode;[AN] type:ExclusiveGateway,name:transcode loop,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:prepare transcode variable,UID:_38,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_63,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Transcode;[AN] type:Task,name:profile read,UID:_65
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Being Transcoded;[AN] type:ExclusiveGateway,name:gateway,UID:_37,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_37,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_64,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_44,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No More Transcodes;[AN] type:ExclusiveGateway,name:gateway,UID:_37,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_44,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More Transcodes;[AN] type:Task,name:transcode,UID:_49
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_58,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_57,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:read related term,UID:_51;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transcode loop,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:read related term,UID:_51;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:read related term,UID:_51;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_63,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Nothing to Do;[AN] type:ExclusiveGateway,name:gateway,UID:_64,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_63,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Content to Process;[AN] type:Task,name:query active transcode,UID:_35
+[NG] [AN] type:Task,name:transcode,UID:_49;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_67,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:transcode,UID:_49;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:transcode,UID:_49;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:transcode,UID:_49;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:transcode,UID:_49;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:transcode,UID:_49;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:read transcode profile,UID:_56;[ST] outgoing_null;[AN] type:Task,name:mark transcode,UID:_jbpm-unique-0
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_60,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_44,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_57,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No More;[AN] type:ScriptTask,name:clear profile,UID:_75,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_57,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More Transcoded Profiles;[AN] type:Task,name:read transcode profile,UID:_56
+[NG] [AN] type:Task,name:maintain relationship,UID:_jbpm-unique-1;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_72
+[NG] [AN] type:Task,name:maintain relationship,UID:_jbpm-unique-1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:maintain relationship,UID:_jbpm-unique-1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:mark transcode,UID:_jbpm-unique-0;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_73
+[NG] [AN] type:Task,name:mark transcode,UID:_jbpm-unique-0;[ST] dataInputAssociations;[AN] type:Property,name:-

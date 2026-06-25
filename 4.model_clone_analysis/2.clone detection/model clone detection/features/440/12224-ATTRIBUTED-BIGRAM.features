@@ -1,0 +1,15 @@
+[NG] [AN] type:ExclusiveGateway,name:amendment request provide,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:-,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:amendment request provide,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ReceiveTask,name:request ammendment,UID:_4,instantiate:false
+[NG] [AN] type:ReceiveTask,name:request ammendment,UID:_4,instantiate:false;[ST] outgoing_null;[AN] type:Task,name:discuss involve organization amendment,UID:_5
+[NG] [AN] type:Task,name:discuss involve organization amendment,UID:_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accept request,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:accept request,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:fill amendment template,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:accept request,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:-,UID:_16
+[NG] [AN] type:UserTask,name:fill amendment template,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:sign request,UID:_8
+[NG] [AN] type:UserTask,name:fill amendment template,UID:_7;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:amendment template -lsb- fill -rsb-,UID:_24
+[NG] [AN] type:UserTask,name:fill amendment template,UID:_7;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:amendment template -lsb- fill -rsb-,UID:_26
+[NG] [AN] type:UserTask,name:sign request,UID:_8;[ST] outgoing_null;[AN] type:SendTask,name:send amendment commision,UID:_9
+[NG] [AN] type:UserTask,name:sign request,UID:_8;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:amendment template -lsb- fill -rsb-,UID:_26
+[NG] [AN] type:UserTask,name:sign request,UID:_8;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:amendment template -lsb- sign -rsb-,UID:_27
+[NG] [AN] type:SendTask,name:send amendment commision,UID:_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_11
+[NG] [AN] type:StartEvent,name:-,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:amendment request provide,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2

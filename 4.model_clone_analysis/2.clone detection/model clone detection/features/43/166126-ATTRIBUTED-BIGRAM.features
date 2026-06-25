@@ -1,0 +1,21 @@
+[NG] [AN] type:StartEvent,name:-,UID:CreateVfModuleBB_Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:sdnc get -lrb- vnf -rrb-,UID:QueryVnf
+[NG] [AN] type:ServiceTask,name:sdnc get -lrb- vf module -rrb-,UID:QueryVfModule;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check helm,UID:CheckIfIsHelm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:prepare request,UID:CreateVfModule;[ST] outgoing_null;[AN] type:CallActivity,name:vnf adapter,UID:VnfAdapter
+[NG] [AN] type:ServiceTask,name:sdnc get -lrb- vnf -rrb-,UID:QueryVnf;[ST] outgoing_null;[AN] type:ServiceTask,name:sdnc get -lrb- vf module -rrb-,UID:QueryVfModule
+[NG] [AN] type:CallActivity,name:vnf adapter,UID:VnfAdapter;[ST] outgoing_null;[AN] type:ServiceTask,name:create cloud variable,UID:ServiceTask_01zrt6x
+[NG] [AN] type:CallActivity,name:vnf adapter,UID:VnfAdapter;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleStatus;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:CreateVfModuleBB_End
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleHeatStackId;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleStatus
+[NG] [AN] type:ServiceTask,name:aai create -lrb- network policy -rrb-,UID:CreateNetworkPolicies;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vnf -rrb-,UID:UpdateVnfIpv4OamAddress
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vnf -rrb-,UID:UpdateVnfIpv4OamAddress;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vnf -rrb-,UID:UpdateVnfManagementV6Address
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vnf -rrb-,UID:UpdateVnfManagementV6Address;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleContrailServiceInstanceFqdn
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleContrailServiceInstanceFqdn;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleHeatStackId
+[NG] [AN] type:ServiceTask,name:create cloud variable,UID:ServiceTask_01zrt6x;[ST] outgoing_null;[AN] type:ServiceTask,name:aai create -lrb- inventory -rrb-,UID:ServiceTask_00d84m7
+[NG] [AN] type:ServiceTask,name:aai create -lrb- inventory -rrb-,UID:ServiceTask_00d84m7;[ST] outgoing_null;[AN] type:ServiceTask,name:aai create -lrb- network policy -rrb-,UID:CreateNetworkPolicies
+[NG] [AN] type:ExclusiveGateway,name:check helm,UID:CheckIfIsHelm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes Helm;[AN] type:ServiceTask,name:cnf adapter,UID:CnfAdapter
+[NG] [AN] type:ExclusiveGateway,name:check helm,UID:CheckIfIsHelm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Helm;[AN] type:ServiceTask,name:prepare request,UID:CreateVfModule
+[NG] [AN] type:ServiceTask,name:cnf adapter,UID:CnfAdapter;[ST] outgoing_null;[AN] type:CallActivity,name:update cnf datum aai,UID:UpdateCnfAai
+[NG] [AN] type:StartEvent,name:-,UID:Event_1pengt4,containingSubprocess:inventory error handle,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:process error,UID:Activity_1p8hxyt,containingSubprocess:inventory error handle
+[NG] [AN] type:ServiceTask,name:process error,UID:Activity_1p8hxyt,containingSubprocess:inventory error handle;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_108oetk,containingSubprocess:inventory error handle
+[NG] [AN] type:CallActivity,name:update cnf datum aai,UID:UpdateCnfAai;[ST] outgoing_null;[AN] type:ServiceTask,name:aai create -lrb- network policy -rrb-,UID:CreateNetworkPolicies
+[NG] [AN] type:CallActivity,name:update cnf datum aai,UID:UpdateCnfAai;[ST] calledElementRef;[AN] type:CallableElement,name:-

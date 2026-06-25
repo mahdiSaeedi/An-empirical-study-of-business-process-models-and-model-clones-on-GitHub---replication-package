@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask4
+[NG] [AN] type:UserTask,name:-,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${decide == 'reject'};[AN] type:ServiceTask,name:-,UID:servicetask3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${decide == 'accept'};[AN] type:ServiceTask,name:-,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask4;[ST] outgoing_null;[AN] type:ScriptTask,name:set country,UID:scripttask1,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:set country,UID:scripttask1,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask1

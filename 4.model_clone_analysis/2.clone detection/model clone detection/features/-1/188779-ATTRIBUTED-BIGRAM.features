@@ -1,0 +1,16 @@
+[NG] [AN] type:ServiceTask,name:selectorderdata,UID:ACT18442727472493;[ST] outgoing_sf5;[AN] type:UserTask,name:soapproval,UID:ACT18442728231492
+[NG] [AN] type:ServiceTask,name:selectorderdata,UID:ACT18442727472493;[ST] dataInputAssociations;[AN] type:DataObject,name:injectedid,UID:injected_id,isCollection:false
+[NG] [AN] type:ServiceTask,name:selectorderdata,UID:ACT18442727472493;[ST] dataOutputAssociations;[AN] type:DataObject,name:selecteddata,UID:selectedData,isCollection:false
+[NG] [AN] type:UserTask,name:soapproval,UID:ACT18442728231492;[ST] outgoing_sf6;[AN] type:ExclusiveGateway,name:approvaldecision,UID:GTW18442730131486,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:soapproval,UID:ACT18442728231492;[ST] dataInputAssociations;[AN] type:DataObject,name:selecteddata,UID:selectedData,isCollection:false
+[NG] [AN] type:UserTask,name:soapproval,UID:ACT18442728231492;[ST] dataOutputAssociations;[AN] type:DataObject,name:approvaloutcome,UID:approvalOutcome,isCollection:false
+[NG] [AN] type:ServiceTask,name:updateapprovalstatus,UID:ACT18442731034375;[ST] outgoing_sf11;[AN] type:EndEvent,name:end,UID:EVT18437268383867,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:updateapprovalstatus,UID:ACT18442731034375;[ST] dataInputAssociations;[AN] type:DataObject,name:selecteddata,UID:selectedData,isCollection:false
+[NG] [AN] type:ServiceTask,name:updateapprovalstatus,UID:ACT18444562847647;[ST] outgoing_sf16;[AN] type:EndEvent,name:end,UID:EVT18437268383867,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:updateapprovalstatus,UID:ACT18444562847647;[ST] dataInputAssociations;[AN] type:DataObject,name:selecteddata,UID:selectedData,isCollection:false
+[NG] [AN] type:ServiceTask,name:copyheader,UID:ACT18452605802944;[ST] outgoing_sf61;[AN] type:ServiceTask,name:selectorderdata,UID:ACT18442727472493
+[NG] [AN] type:ServiceTask,name:copyheader,UID:ACT18452605802944;[ST] dataInputAssociations;[AN] type:DataObject,name:injectedid,UID:injected_id,isCollection:false
+[NG] [AN] type:StartEvent,name:start,UID:EVT18437268383886,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:false;[ST] outgoing_sf4;[AN] type:ServiceTask,name:copyheader,UID:ACT18452605802944
+[NG] [AN] type:ExclusiveGateway,name:approvaldecision,UID:GTW18442730131486,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_sf7;[AN] type:EndEvent,name:end,UID:EVT18437268383867,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:approvaldecision,UID:GTW18442730131486,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_sf9;[AN] type:ServiceTask,name:updateapprovalstatus,UID:ACT18442731034375
+[NG] [AN] type:ExclusiveGateway,name:approvaldecision,UID:GTW18442730131486,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_sf13;[AN] type:ServiceTask,name:updateapprovalstatus,UID:ACT18444562847647

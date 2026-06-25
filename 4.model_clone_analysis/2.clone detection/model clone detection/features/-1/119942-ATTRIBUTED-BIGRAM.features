@@ -1,0 +1,21 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:order product,UID:utOrderProducts
+[NG] [AN] type:UserTask,name:order product,UID:utOrderProducts;[ST] outgoing_null;[AN] type:UserTask,name:check order,UID:usCheckOrder
+[NG] [AN] type:UserTask,name:check order,UID:usCheckOrder;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Not Enough Products;[AN] type:UserTask,name:advise customer,UID:utAdviseWithCustomerNotEnough
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Enough Products;[AN] type:UserTask,name:pay order,UID:utPayOrder
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Out Of Stock;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:advise customer,UID:utAdviseWithCustomerNotEnough;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:cancel order,UID:usertask4;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Ok;[AN] type:UserTask,name:pay order,UID:utPayOrder
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Ok;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:pay order,UID:utPayOrder;[ST] outgoing_null;[AN] type:CallActivity,name:check credit,UID:caCheckCredit
+[NG] [AN] type:CallActivity,name:check credit,UID:caCheckCredit;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Ok;[AN] type:ServiceTask,name:inform customer,UID:mtInformNotSucessfulPay
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Ok;[AN] type:UserTask,name:delivery product,UID:utDeliveryProducts
+[NG] [AN] type:UserTask,name:delivery product,UID:utDeliveryProducts;[ST] outgoing_null;[AN] type:UserTask,name:confirm order,UID:utConfirmOrder
+[NG] [AN] type:UserTask,name:confirm order,UID:utConfirmOrder;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:inform customer,UID:mtCancelOrder
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:cancel order,UID:usertask4
+[NG] [AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:inform customer,UID:mtCancelOrder;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:inform customer,UID:mtInformNotSucessfulPay;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

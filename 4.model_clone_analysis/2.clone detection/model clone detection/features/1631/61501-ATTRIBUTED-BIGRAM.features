@@ -1,0 +1,15 @@
+[NG] [AN] type:Task,name:rebook student cis,UID:task_0;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent_11
+[NG] [AN] type:Task,name:enter info cis,UID:task_1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:week start year,UID:timerIntermediateEvent_17,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:collect information,UID:task_3;[ST] outgoing_null;[AN] type:Task,name:enter info cis,UID:task_1
+[NG] [AN] type:Task,name:assign student,UID:task_4;[ST] outgoing_null;[AN] type:Task,name:rebook student cis,UID:task_0
+[NG] [AN] type:Task,name:receive course description,UID:task_6;[ST] outgoing_null;[AN] type:Task,name:collect information,UID:task_3
+[NG] [AN] type:StartEvent,name:receive nick student,UID:messageIntermediateCatchEvent_15,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:assign student,UID:task_4
+[NG] [AN] type:IntermediateCatchEvent,name:week start year,UID:timerIntermediateEvent_17,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:send list,UID:messageIntermediateThrowEvent_7,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:two month school year,UID:messageIntermediateCatchEvent_18,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:receive course description,UID:task_6
+[NG] [AN] type:Task,name:kick student,UID:task_2;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send kick student list,UID:messageIntermediateThrowEvent_13,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_10,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_too many students;[AN] type:Task,name:kick student,UID:task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_10,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_enough Students;[AN] type:EndEvent,name:-,UID:endEvent_14
+[NG] [AN] type:StartEvent,name:receive list,UID:messageStartEvent_16,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_10,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateThrowEvent,name:send course description,UID:messageIntermediateThrowEvent_9,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent_8
+[NG] [AN] type:IntermediateThrowEvent,name:send kick student list,UID:messageIntermediateThrowEvent_13,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent_14
+[NG] [AN] type:StartEvent,name:teacher offer course two month school year,UID:timerStartEvent_19,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send course description,UID:messageIntermediateThrowEvent_9,eventDefinition:messageeventdefinitionimpl

@@ -1,0 +1,47 @@
+[NG] [AN] type:Task,name:perf tool,UID:_34;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:hpc system - join gateway,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:perf tool,UID:_34;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:mpiomp config,UID:_35
+[NG] [AN] type:Task,name:mpiomp config,UID:_35;[ST] outgoing_null;[AN] type:Task,name:perf tool,UID:_34
+[NG] [AN] type:Task,name:mpiomp config,UID:_35;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:mpiomp config,UID:_35;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:application config,UID:_32-2-1,containingSubprocess:hpc system;[ST] outgoing_null;[AN] type:Task,name:create experiment,UID:_32-2-3,containingSubprocess:hpc system
+[NG] [AN] type:Task,name:application config,UID:_32-2-1,containingSubprocess:hpc system;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_32-2-2,containingSubprocess:hpc system,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:start config,UID:_32-2-10,containingSubprocess:hpc system,scriptFormat:null
+[NG] [AN] type:Task,name:create experiment,UID:_32-2-3,containingSubprocess:hpc system;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:configok,UID:_32-2-4,containingSubprocess:hpc system,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:create experiment,UID:_32-2-3,containingSubprocess:hpc system;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_32-2-3,containingSubprocess:hpc system;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_32-2-3,containingSubprocess:hpc system;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_32-2-3,containingSubprocess:hpc system;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_32-2-3,containingSubprocess:hpc system;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ExclusiveGateway,name:configok,UID:_32-2-4,containingSubprocess:hpc system,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_EndIter;[AN] type:EndEvent,name:enditer,UID:_32-2-5,containingSubprocess:hpc system
+[NG] [AN] type:ExclusiveGateway,name:configok,UID:_32-2-4,containingSubprocess:hpc system,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:study cancel,UID:_32-2-7,containingSubprocess:hpc system,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:configok,UID:_32-2-4,containingSubprocess:hpc system,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:start,UID:_32-2-8,containingSubprocess:hpc system,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:study cancel,UID:_32-2-7,containingSubprocess:hpc system,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:endall,UID:_32-2-6,containingSubprocess:hpc system,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:start,UID:_32-2-8,containingSubprocess:hpc system,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:SubProcess,name:submit monitor experiment,UID:_32-2-11,containingSubprocess:hpc system,triggeredByEvent:false
+[NG] [AN] type:ScriptTask,name:start config,UID:_32-2-10,containingSubprocess:hpc system,scriptFormat:null;[ST] outgoing_null;[AN] type:Task,name:application config,UID:_32-2-1,containingSubprocess:hpc system
+[NG] [AN] type:StartEvent,name:start,UID:_32-2-11-1,containingSubprocess:submit monitor experiment,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:create system manager,UID:_32-2-11-2,containingSubprocess:submit monitor experiment
+[NG] [AN] type:Task,name:create system manager,UID:_32-2-11-2,containingSubprocess:submit monitor experiment;[ST] outgoing_null;[AN] type:SubProcess,name:prepare run experiment,UID:_32-2-11-3,containingSubprocess:submit monitor experiment,triggeredByEvent:false
+[NG] [AN] type:Task,name:create system manager,UID:_32-2-11-2,containingSubprocess:submit monitor experiment;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:Task,name:create system manager,UID:_32-2-11-2,containingSubprocess:submit monitor experiment;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create system manager,UID:_32-2-11-2,containingSubprocess:submit monitor experiment;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_32-2-11-3-2-2,containingSubprocess:prepare run experiment;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_32-2-11-3-2-4,containingSubprocess:prepare run experiment
+[NG] [AN] type:Task,name:run experiment,UID:_32-2-11-3-2-2,containingSubprocess:prepare run experiment;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_32-2-11-3-2-2,containingSubprocess:prepare run experiment;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_32-2-11-3-2-3,containingSubprocess:prepare run experiment,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:make,UID:_32-2-11-3-2-5,containingSubprocess:prepare run experiment
+[NG] [AN] type:Task,name:make,UID:_32-2-11-3-2-5,containingSubprocess:prepare run experiment;[ST] outgoing_null;[AN] type:Task,name:run experiment,UID:_32-2-11-3-2-2,containingSubprocess:prepare run experiment
+[NG] [AN] type:Task,name:make,UID:_32-2-11-3-2-5,containingSubprocess:prepare run experiment;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:make,UID:_32-2-11-3-2-5,containingSubprocess:prepare run experiment;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SubProcess,name:prepare run experiment,UID:_32-2-11-3,containingSubprocess:submit monitor experiment,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:wait experiment,UID:_32-2-11-8,containingSubprocess:submit monitor experiment
+[NG] [AN] type:SubProcess,name:prepare run experiment,UID:_32-2-11-3,containingSubprocess:submit monitor experiment,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_32-2-11-8,containingSubprocess:submit monitor experiment;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_32-2-11-6,containingSubprocess:submit monitor experiment
+[NG] [AN] type:Task,name:wait experiment,UID:_32-2-11-8,containingSubprocess:submit monitor experiment;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_32-2-11-8,containingSubprocess:submit monitor experiment;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SubProcess,name:submit monitor experiment,UID:_32-2-11,containingSubprocess:hpc system,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_32-2-12,containingSubprocess:hpc system
+[NG] [AN] type:SubProcess,name:hpc system,UID:_32,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:report,UID:_38
+[NG] [AN] type:SubProcess,name:hpc system,UID:_32,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:report,UID:_38;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_33,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:target hpc system,UID:_23;[ST] outgoing_null;[AN] type:Task,name:add hpc system,UID:_37
+[NG] [AN] type:Task,name:add hpc system,UID:_37;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:hpc system - split gateway,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:hpc system - split gateway,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:SubProcess,name:hpc system,UID:_32,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:hpc system - split gateway,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:hpc system - join gateway,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:hpc system - join gateway,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:target hpc system,UID:_23

@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:report fire,UID:Task_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:report fire,UID:Task_1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:collect information,UID:Task_2
+[NG] [AN] type:Task,name:collect information,UID:Task_2;[ST] outgoing_null;[AN] type:Task,name:take tactical decision,UID:Task_3
+[NG] [AN] type:Task,name:take tactical decision,UID:Task_3;[ST] outgoing_null;[AN] type:SubProcess,name:transmit order,UID:SubProcess_1,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:transmit order,UID:SubProcess_1,triggeredByEvent:false;[ST] outgoing_null;[AN] type:SubProcess,name:collect post-operation information,UID:SubProcess_2,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:collect post-operation information,UID:SubProcess_2,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:designate objective,UID:Task_4
+[NG] [AN] type:Task,name:designate objective,UID:Task_4;[ST] outgoing_null;[AN] type:Task,name:confirm visual result,UID:Task_5
+[NG] [AN] type:Task,name:confirm visual result,UID:Task_5;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_3
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_4,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:spray fire retardant,UID:SubProcess_3,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:spray fire retardant,UID:SubProcess_3,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:aerial observation,UID:Task_6
+[NG] [AN] type:Task,name:aerial observation,UID:Task_6;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_4

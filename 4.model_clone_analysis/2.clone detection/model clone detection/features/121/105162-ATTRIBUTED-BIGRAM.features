@@ -1,0 +1,21 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:external process - evaluate supplier performance,UID:_2
+[NG] [AN] type:UserTask,name:external process - evaluate supplier performance,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_3
+[NG] [AN] type:UserTask,name:quality manager,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_4
+[NG] [AN] type:UserTask,name:quality manager,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_5
+[NG] [AN] type:UserTask,name:quality manager,UID:_5;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_6
+[NG] [AN] type:UserTask,name:quality manager,UID:_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:item need add delete,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:external process - request engineering change,UID:_8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quality manager,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:quality manager,UID:_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quality datum require update,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:quality manager,UID:_11;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_12
+[NG] [AN] type:UserTask,name:quality manager,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quality manager,UID:_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:quality manager,UID:_13;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_14
+[NG] [AN] type:UserTask,name:purchase manager,UID:_14;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_15
+[NG] [AN] type:UserTask,name:purchase manager,UID:_15;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_16
+[NG] [AN] type:UserTask,name:purchase manager,UID:_16;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_17
+[NG] [AN] type:UserTask,name:purchase manager,UID:_17;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:item need add delete,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:external process - request engineering change,UID:_8
+[NG] [AN] type:ExclusiveGateway,name:item need add delete,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quality manager,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:quality datum require update,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_11
+[NG] [AN] type:ExclusiveGateway,name:quality datum require update,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quality manager,UID:_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:quality manager,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_9
+[NG] [AN] type:ExclusiveGateway,name:quality manager,UID:_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_13

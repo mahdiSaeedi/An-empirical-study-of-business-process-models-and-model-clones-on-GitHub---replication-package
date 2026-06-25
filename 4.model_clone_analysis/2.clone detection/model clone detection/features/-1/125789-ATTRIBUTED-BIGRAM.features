@@ -1,0 +1,13 @@
+[NG] [AN] type:ScriptTask,name:hello,UID:_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:UserTask,name:write,UID:_jbpm-unique-34
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:hello,UID:_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:UserTask,name:write,UID:_jbpm-unique-34;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_lessthan1;[AN] type:UserTask,name:lessday,UID:_jbpm-unique-37
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_morethan1;[AN] type:UserTask,name:moreday,UID:_jbpm-unique-38
+[NG] [AN] type:UserTask,name:lessday,UID:_jbpm-unique-37;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-45,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:moreday,UID:_jbpm-unique-38;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-39,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-39,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rightreason;[AN] type:UserTask,name:rightreason,UID:_jbpm-unique-43
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-39,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_wrongreason;[AN] type:UserTask,name:wrongreason,UID:_jbpm-unique-44
+[NG] [AN] type:UserTask,name:rightreason,UID:_jbpm-unique-43;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-45,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:wrongreason,UID:_jbpm-unique-44;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-45,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-45,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:script,UID:_jbpm-unique-48,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:script,UID:_jbpm-unique-48,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_jbpm-unique-35,eventDefinition:terminateeventdefinitionimpl

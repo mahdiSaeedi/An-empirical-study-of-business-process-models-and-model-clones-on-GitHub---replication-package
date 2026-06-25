@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:_250F0BBA-4062-4BAA-99E0-5F0E261BD24C,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:initialize,UID:_31,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:initialize,UID:_31,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:rule,UID:_30
+[NG] [AN] type:BusinessRuleTask,name:rule,UID:_30;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:checkcustomer,UID:_34,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:checkcustomer,UID:_34,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_loaded;[AN] type:ScriptTask,name:rich customer,UID:_32,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:checkcustomer,UID:_34,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_broke;[AN] type:ScriptTask,name:poor customer,UID:_37,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:rich customer,UID:_32,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end rich,UID:_33,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:poor customer,UID:_37,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end poor,UID:_36,eventDefinition:terminateeventdefinitionimpl

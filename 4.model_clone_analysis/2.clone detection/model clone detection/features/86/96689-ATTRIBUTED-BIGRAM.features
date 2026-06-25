@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_2
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:open new ticket,UID:Task_1
+[NG] [AN] type:Task,name:open new ticket,UID:Task_1;[ST] outgoing_null;[AN] type:Task,name:processing ticket,UID:Task_2
+[NG] [AN] type:Task,name:processing ticket,UID:Task_2;[ST] outgoing_null;[AN] type:Task,name:solve ticket,UID:Task_3
+[NG] [AN] type:Task,name:solve ticket,UID:Task_3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_3
+[NG] [AN] type:Task,name:solve ticket,UID:Task_5;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:close,UID:IntermediateCatchEvent_1,parellelMultiple:false
+[NG] [AN] type:Task,name:open new ticket,UID:Task_7;[ST] outgoing_null;[AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:Task,name:processing ticket,UID:Task_12;[ST] outgoing_null;[AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_5,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:open new ticket,UID:Task_7
+[NG] [AN] type:IntermediateCatchEvent,name:close,UID:IntermediateCatchEvent_1,parellelMultiple:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_4
+[NG] [AN] type:IntermediateCatchEvent,name:reopen,UID:IntermediateCatchEvent_2,parellelMultiple:false;[ST] outgoing_null;[AN] type:Task,name:open new ticket,UID:Task_7
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:reopen,UID:IntermediateCatchEvent_2,parellelMultiple:false
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:solve,UID:IntermediateCatchEvent_3,parellelMultiple:false
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:accept,UID:IntermediateCatchEvent_4,parellelMultiple:false
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:close,UID:IntermediateCatchEvent_1,parellelMultiple:false
+[NG] [AN] type:IntermediateCatchEvent,name:solve,UID:IntermediateCatchEvent_3,parellelMultiple:false;[ST] outgoing_null;[AN] type:Task,name:solve ticket,UID:Task_5
+[NG] [AN] type:IntermediateCatchEvent,name:accept,UID:IntermediateCatchEvent_4,parellelMultiple:false;[ST] outgoing_null;[AN] type:Task,name:processing ticket,UID:Task_12

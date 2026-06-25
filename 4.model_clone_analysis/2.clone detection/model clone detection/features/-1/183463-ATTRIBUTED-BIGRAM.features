@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:active directory provision initiate,UID:activeDirectoryProvisionInitiated,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:extract ldap entry,UID:extract
+[NG] [AN] type:ServiceTask,name:extract ldap entry,UID:extract;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01zcrzw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:unstage ldap entry active directory,UID:unstage;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0n5ucbh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01zcrzw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:unstage ldap entry active directory,UID:unstage
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01zcrzw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Error while extracting;[AN] type:UserTask,name:review failure,UID:reviewFailure
+[NG] [AN] type:ServiceTask,name:drop extract,UID:drop;[ST] outgoing_null;[AN] type:EndEvent,name:complete,UID:EndEvent_0718vr8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0n5ucbh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Error while unstaging;[AN] type:UserTask,name:review failure,UID:reviewFailure
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0n5ucbh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:drop extract,UID:drop
+[NG] [AN] type:UserTask,name:review failure,UID:reviewFailure;[ST] outgoing_null;[AN] type:ServiceTask,name:drop extract,UID:drop

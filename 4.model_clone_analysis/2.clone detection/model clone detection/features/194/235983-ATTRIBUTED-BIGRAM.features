@@ -1,0 +1,48 @@
+[NG] [AN] type:StartEvent,name:start timer,UID:StartEvent_4,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:content modifier,UID:CallActivity_1
+[NG] [AN] type:CallActivity,name:content modifier,UID:CallActivity_1;[ST] outgoing_null;[AN] type:CallActivity,name:-,UID:CallActivity_2
+[NG] [AN] type:CallActivity,name:buildeequery,UID:CallActivity_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_3;[ST] outgoing_null;[AN] type:CallActivity,name:-,UID:CallActivity_9
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_2;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_23
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_2;[ST] outgoing_null;[AN] type:CallActivity,name:content modifier soap envelope,UID:CallActivity_3
+[NG] [AN] type:CallActivity,name:content modifier soap envelope,UID:CallActivity_3;[ST] outgoing_null;[AN] type:CallActivity,name:logsendtosap,UID:CallActivity_5
+[NG] [AN] type:CallActivity,name:logsendtosap,UID:CallActivity_5;[ST] outgoing_null;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_1;[ST] outgoing_null;[AN] type:CallActivity,name:logreturnfromsap,UID:CallActivity_18
+[NG] [AN] type:CallActivity,name:logreturnfromsap,UID:CallActivity_18;[ST] outgoing_null;[AN] type:CallActivity,name:-,UID:CallActivity_19
+[NG] [AN] type:CallActivity,name:-,UID:CallActivity_19;[ST] outgoing_null;[AN] type:CallActivity,name:buildeequery,UID:CallActivity_7
+[NG] [AN] type:CallActivity,name:xmltojob,UID:CallActivity_20;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_UpsertJob;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_2
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_TESTMODE;[AN] type:CallActivity,name:xmltocomp,UID:CallActivity_6
+[NG] [AN] type:CallActivity,name:xmltocomp,UID:CallActivity_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_5;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_28
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_UpsertComp;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_5
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_TESTMODE;[AN] type:CallActivity,name:xmltobasicpay,UID:CallActivity_4
+[NG] [AN] type:CallActivity,name:xmltobasicpay,UID:CallActivity_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_UpsertBasicPay;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_4
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_TESTMODE;[AN] type:CallActivity,name:xmltopremium,UID:CallActivity_11
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_4;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_29
+[NG] [AN] type:CallActivity,name:xmltopremium,UID:CallActivity_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_TESTMODE;[AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_UpsertPremium;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_7
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_7;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_30
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_EEnotFound;[AN] type:EndEvent,name:end event,UID:EndEvent_2
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_UpdateEEs;[AN] type:CallActivity,name:xmltojob,UID:CallActivity_20
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_23;[ST] outgoing_null;[AN] type:CallActivity,name:xmltocomp,UID:CallActivity_6
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_28;[ST] outgoing_null;[AN] type:CallActivity,name:xmltobasicpay,UID:CallActivity_4
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_29;[ST] outgoing_null;[AN] type:CallActivity,name:xmltopremium,UID:CallActivity_11
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_30;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_15
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_test;[AN] type:EndEvent,name:end event,UID:EndEvent_6
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_noPremium;[AN] type:CallActivity,name:process call,UID:CallActivity_15
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_15;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_17
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no ee found;[AN] type:EndEvent,name:end event,UID:EndEvent_4
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_3
+[NG] [AN] type:CallActivity,name:script,UID:CallActivity_8;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:script,UID:CallActivity_8
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_6,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:script,UID:CallActivity_12
+[NG] [AN] type:CallActivity,name:script,UID:CallActivity_12;[ST] outgoing_null;[AN] type:CallActivity,name:script,UID:CallActivity_10
+[NG] [AN] type:CallActivity,name:content modifier,UID:CallActivity_13;[ST] outgoing_null;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_6
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_6;[ST] outgoing_null;[AN] type:CallActivity,name:script,UID:CallActivity_24
+[NG] [AN] type:CallActivity,name:script,UID:CallActivity_24;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_3
+[NG] [AN] type:CallActivity,name:script,UID:CallActivity_10;[ST] outgoing_null;[AN] type:CallActivity,name:content modifier,UID:CallActivity_13
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:script,UID:CallActivity_14
+[NG] [AN] type:CallActivity,name:script,UID:CallActivity_14;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_7

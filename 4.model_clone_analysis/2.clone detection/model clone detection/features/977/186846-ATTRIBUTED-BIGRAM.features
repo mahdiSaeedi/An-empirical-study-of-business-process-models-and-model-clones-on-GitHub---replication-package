@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:startuseronboard,UID:startUserOnboarding,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:onboardingstart,UID:OnBoardingStart
+[NG] [AN] type:UserTask,name:projectapproval,UID:ProjectApproval;[ST] outgoing_null;[AN] type:UserTask,name:financeapproval,UID:FinanceApproval
+[NG] [AN] type:UserTask,name:projectapproval,UID:ProjectApproval;[ST] outgoing_null;[AN] type:ServiceTask,name:projectapprove,UID:ProjectApproved
+[NG] [AN] type:UserTask,name:projectapproval,UID:ProjectApproval;[ST] outgoing_null;[AN] type:ServiceTask,name:projectreject,UID:ProjectRejMail
+[NG] [AN] type:ServiceTask,name:githubaccessserv,UID:GitHubAccessServ;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:sonaraccessserv,UID:SonarAccessServ;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:artifactoryaccessserv,UID:ArtifactoryAccessServ;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:jenkinsaccessserv,UID:JenkinsAccessServ;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:projectreject,UID:ProjectRejMail;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:financeapproval,UID:FinanceApproval;[ST] outgoing_null;[AN] type:ServiceTask,name:financeapprove,UID:FinanceAppedMail
+[NG] [AN] type:ServiceTask,name:onboard,UID:OnboardedMail;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:financeapprove,UID:FinanceAppedMail;[ST] outgoing_null;[AN] type:ServiceTask,name:projectapprove,UID:ProjectApproved
+[NG] [AN] type:ServiceTask,name:projectapprove,UID:ProjectApproved;[ST] outgoing_null;[AN] type:InclusiveGateway,name:parallel gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:approvaldecision,UID:ApprovalDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_GoForApproval;[AN] type:UserTask,name:projectapproval,UID:ProjectApproval
+[NG] [AN] type:ExclusiveGateway,name:approvaldecision,UID:ApprovalDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NoApproval;[AN] type:InclusiveGateway,name:parallel gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4
+[NG] [AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:onboard,UID:OnboardedMail
+[NG] [AN] type:InclusiveGateway,name:parallel gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:githubaccessserv,UID:GitHubAccessServ
+[NG] [AN] type:InclusiveGateway,name:parallel gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:sonaraccessserv,UID:SonarAccessServ
+[NG] [AN] type:InclusiveGateway,name:parallel gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:artifactoryaccessserv,UID:ArtifactoryAccessServ
+[NG] [AN] type:InclusiveGateway,name:parallel gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:jenkinsaccessserv,UID:JenkinsAccessServ
+[NG] [AN] type:ServiceTask,name:onboardingstart,UID:OnBoardingStart;[ST] outgoing_null;[AN] type:ServiceTask,name:rallyuserassociation,UID:RallyUserAssociation
+[NG] [AN] type:ServiceTask,name:rallyuserassociation,UID:RallyUserAssociation;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approvaldecision,UID:ApprovalDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

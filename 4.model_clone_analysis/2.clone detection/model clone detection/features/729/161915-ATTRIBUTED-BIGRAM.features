@@ -1,0 +1,42 @@
+[NG] [AN] type:UserTask,name:initiate quote,UID:ACT12827908675786;[ST] outgoing_sf13042800795245;[AN] type:UserTask,name:director approval,UID:ACT13042796209135
+[NG] [AN] type:UserTask,name:initiate quote,UID:ACT12827908675786;[ST] dataInputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:UserTask,name:initiate quote,UID:ACT12827908675786;[ST] dataOutputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:UserTask,name:initiate quote,UID:ACT12827908675786;[ST] dataOutputAssociations;[AN] type:DataObject,name:initiateduser,UID:initiateduser,isCollection:false
+[NG] [AN] type:UserTask,name:director approval,UID:ACT13042796209135;[ST] outgoing_sf1305125792323;[AN] type:ExclusiveGateway,name:approve,UID:GTW13053564147051,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:director approval,UID:ACT13042796209135;[ST] dataInputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:UserTask,name:director approval,UID:ACT13042796209135;[ST] dataOutputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:UserTask,name:director approval,UID:ACT13042796209135;[ST] dataOutputAssociations;[AN] type:DataObject,name:directoroutcome,UID:directorOutcome,isCollection:false
+[NG] [AN] type:UserTask,name:approval,UID:ACT13051143756974;[ST] outgoing_sf13051381995765;[AN] type:ExclusiveGateway,name:approve,UID:GTW1305357166362,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approval,UID:ACT13051143756974;[ST] dataInputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:UserTask,name:approval,UID:ACT13051143756974;[ST] dataOutputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:UserTask,name:approval,UID:ACT13051143756974;[ST] dataOutputAssociations;[AN] type:DataObject,name:vpoutcome,UID:vPOutcome,isCollection:false
+[NG] [AN] type:UserTask,name:initiate contract,UID:ACT13051357637759;[ST] outgoing_sf1305139531723;[AN] type:UserTask,name:review contract,UID:ACT13051390871947
+[NG] [AN] type:UserTask,name:initiate contract,UID:ACT13051357637759;[ST] dataInputAssociations;[AN] type:DataObject,name:contract,UID:contract,isCollection:false
+[NG] [AN] type:UserTask,name:review contract,UID:ACT13051390871947;[ST] outgoing_sf13051421502553;[AN] type:ExclusiveGateway,name:approve,UID:GTW13060035911889,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:review contract,UID:ACT13051390871947;[ST] dataInputAssociations;[AN] type:DataObject,name:contract,UID:contract,isCollection:false
+[NG] [AN] type:UserTask,name:review contract,UID:ACT13051390871947;[ST] dataInputAssociations;[AN] type:DataObject,name:initiateduser,UID:initiateduser,isCollection:false
+[NG] [AN] type:UserTask,name:review contract,UID:ACT13051390871947;[ST] dataOutputAssociations;[AN] type:DataObject,name:contract,UID:contract,isCollection:false
+[NG] [AN] type:UserTask,name:review contract,UID:ACT13051390871947;[ST] dataOutputAssociations;[AN] type:DataObject,name:reviewoutcome,UID:reviewOutcome,isCollection:false
+[NG] [AN] type:UserTask,name:sign document,UID:ACT13051415248578;[ST] outgoing_sf13051423432084;[AN] type:EndEvent,name:-,UID:EVT13042192453151
+[NG] [AN] type:UserTask,name:sign document,UID:ACT13051415248578;[ST] dataInputAssociations;[AN] type:DataObject,name:contract,UID:contract,isCollection:false
+[NG] [AN] type:ServiceTask,name:get quoteno,UID:ACT13051425085676;[ST] outgoing_sf13051428506412;[AN] type:ScriptTask,name:user copy,UID:ACT13062614818873,scriptFormat:null
+[NG] [AN] type:ServiceTask,name:get quoteno,UID:ACT13051425085676;[ST] dataOutputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:ScriptTask,name:quote contract,UID:ACT13060070388484,scriptFormat:null;[ST] outgoing_sf13060088970517;[AN] type:UserTask,name:initiate contract,UID:ACT13051357637759
+[NG] [AN] type:ScriptTask,name:quote contract,UID:ACT13060070388484,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataObject,name:contract,UID:contract,isCollection:false
+[NG] [AN] type:ScriptTask,name:user copy,UID:ACT13062614818873,scriptFormat:null;[ST] outgoing_sf13062624428365;[AN] type:UserTask,name:initiate quote,UID:ACT12827908675786
+[NG] [AN] type:ScriptTask,name:user copy,UID:ACT13062614818873,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataObject,name:director,UID:directors,isCollection:false
+[NG] [AN] type:ScriptTask,name:user copy,UID:ACT13062614818873,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:ServiceTask,name:insert txn,UID:ACT13114136805635;[ST] outgoing_sf1311416950428;[AN] type:UserTask,name:approval,UID:ACT13051143756974
+[NG] [AN] type:ServiceTask,name:insert txn,UID:ACT13114136805635;[ST] dataInputAssociations;[AN] type:DataObject,name:quote,UID:quote,isCollection:false
+[NG] [AN] type:ServiceTask,name:rejection notification,UID:ACT13156990060273;[ST] outgoing_sf13157102769361;[AN] type:EndEvent,name:end,UID:EVT13053566670936
+[NG] [AN] type:ServiceTask,name:rejection notification,UID:ACT13157105417716;[ST] outgoing_sf13157113131511;[AN] type:EndEvent,name:end,UID:EVT13053574663495
+[NG] [AN] type:StartEvent,name:start,UID:EVT12827908675645,parellelMultiple:false,isInterrupting:false;[ST] outgoing_sf12827908675755;[AN] type:ServiceTask,name:get quoteno,UID:ACT13051425085676
+[NG] [AN] type:StartEvent,name:start,UID:EVT1311311810333,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:false;[ST] outgoing_sf13113124437444;[AN] type:UserTask,name:director approval,UID:ACT13042796209135
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW13053564147051,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13053565536362;[AN] type:ExclusiveGateway,name:check restart,UID:GTW1316322006225,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW13053564147051,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13053567791281;[AN] type:ServiceTask,name:rejection notification,UID:ACT13156990060273
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW1305357166362,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13053572854247;[AN] type:ScriptTask,name:quote contract,UID:ACT13060070388484,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW1305357166362,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf1305357594719;[AN] type:ServiceTask,name:rejection notification,UID:ACT13157105417716
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW13060035911889,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf1306003727920;[AN] type:UserTask,name:sign document,UID:ACT13051415248578
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW13060035911889,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13060038774698;[AN] type:UserTask,name:initiate contract,UID:ACT13051357637759
+[NG] [AN] type:ExclusiveGateway,name:check restart,UID:GTW1316322006225,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13163222587664;[AN] type:ServiceTask,name:insert txn,UID:ACT13114136805635
+[NG] [AN] type:ExclusiveGateway,name:check restart,UID:GTW1316322006225,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13163228146922;[AN] type:UserTask,name:approval,UID:ACT13051143756974

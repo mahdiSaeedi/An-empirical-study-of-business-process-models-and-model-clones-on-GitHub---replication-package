@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:external process - add customer,UID:_2
+[NG] [AN] type:UserTask,name:external process - add customer,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:external process - change customer datum,UID:_3
+[NG] [AN] type:UserTask,name:external process - change customer datum,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:external process - customer service hold,UID:_4
+[NG] [AN] type:UserTask,name:external process - customer service hold,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:external process - enter change credit memo,UID:_5
+[NG] [AN] type:UserTask,name:external process - enter change credit memo,UID:_5;[ST] outgoing_null;[AN] type:UserTask,name:external process - submit sale order documentation,UID:_6
+[NG] [AN] type:UserTask,name:external process - submit sale order documentation,UID:_6;[ST] outgoing_null;[AN] type:UserTask,name:customer service representative,UID:_7
+[NG] [AN] type:UserTask,name:customer service representative,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:customer service representative,UID:_8
+[NG] [AN] type:UserTask,name:customer service representative,UID:_8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:customer service representative,UID:_10;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:customer service representative,UID:_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:customer service representative,UID:_11;[ST] outgoing_null;[AN] type:UserTask,name:customer service representative,UID:_12
+[NG] [AN] type:UserTask,name:customer service representative,UID:_12;[ST] outgoing_null;[AN] type:UserTask,name:customer service representative,UID:_13
+[NG] [AN] type:UserTask,name:customer service representative,UID:_13;[ST] outgoing_null;[AN] type:UserTask,name:add,UID:_14
+[NG] [AN] type:UserTask,name:add,UID:_14;[ST] outgoing_null;[AN] type:UserTask,name:change customer,UID:_15
+[NG] [AN] type:UserTask,name:change customer,UID:_15;[ST] outgoing_null;[AN] type:UserTask,name:credit memo,UID:_16
+[NG] [AN] type:UserTask,name:credit memo,UID:_16;[ST] outgoing_null;[AN] type:UserTask,name:customer service - hold,UID:_17
+[NG] [AN] type:UserTask,name:customer service - hold,UID:_17;[ST] outgoing_null;[AN] type:UserTask,name:external process - submit sale order documentation,UID:_18
+[NG] [AN] type:UserTask,name:external process - submit sale order documentation,UID:_18;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_19
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:customer service representative,UID:_10
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:customer service representative,UID:_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:customer service representative,UID:_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:customer service representative,UID:_11

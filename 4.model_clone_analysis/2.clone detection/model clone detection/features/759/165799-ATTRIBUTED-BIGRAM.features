@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:process start,UID:StartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:verify payment,UID:ServiceTask_Logger
+[NG] [AN] type:ExclusiveGateway,name:payment approve,UID:ExclusiveGateway_1t3kwq3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:notify seller,UID:Task_0z3q7i8
+[NG] [AN] type:ExclusiveGateway,name:payment approve,UID:ExclusiveGateway_1t3kwq3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:print payment,UID:Task_1mnwc9i
+[NG] [AN] type:ServiceTask,name:print payment,UID:Task_1mnwc9i;[ST] outgoing_null;[AN] type:ManualTask,name:notify seller approve,UID:Task_13968lg
+[NG] [AN] type:ManualTask,name:notify seller approve,UID:Task_13968lg;[ST] outgoing_null;[AN] type:EndEvent,name:end process,UID:EndEvent_1del2gy
+[NG] [AN] type:ManualTask,name:notify user,UID:Task_1l5eu9j;[ST] outgoing_null;[AN] type:EndEvent,name:end process,UID:EndEvent_1e8fj3j
+[NG] [AN] type:UserTask,name:notify seller,UID:Task_0z3q7i8;[ST] outgoing_null;[AN] type:ManualTask,name:notify user,UID:Task_1l5eu9j
+[NG] [AN] type:ManualTask,name:verify payment,UID:ServiceTask_Logger;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:payment approve,UID:ExclusiveGateway_1t3kwq3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

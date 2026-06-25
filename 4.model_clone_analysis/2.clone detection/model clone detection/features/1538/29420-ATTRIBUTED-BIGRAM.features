@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait see gp,UID:Initial_patient_GP_Visit,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:assess patient,UID:patient_assessment;[ST] outgoing_null;[AN] type:Task,name:send test request,UID:test_request
+[NG] [AN] type:Task,name:send test request,UID:test_request;[ST] outgoing_null;[AN] type:Task,name:check specimen match test request,UID:Specimen_check
+[NG] [AN] type:Task,name:check specimen match test request,UID:Specimen_check;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:specimenreadyfortest,UID:specimen_ready_for_test,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:prepare specimen perform test -lrb- -rrb-,UID:lab_test;[ST] outgoing_null;[AN] type:Task,name:generate test report authorise release,UID:test_report
+[NG] [AN] type:Task,name:generate test report authorise release,UID:test_report;[ST] outgoing_null;[AN] type:Task,name:send test report,UID:send_report
+[NG] [AN] type:Task,name:send test report,UID:send_report;[ST] outgoing_null;[AN] type:Task,name:receiive test report,UID:receive_report
+[NG] [AN] type:Task,name:receiive test report,UID:receive_report;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:gpchecksreport,UID:GP_checks_report,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:inform patient,UID:inform_patient;[ST] outgoing_null;[AN] type:EndEvent,name:finish,UID:Finish
+[NG] [AN] type:IntermediateCatchEvent,name:specimenreadyfortest,UID:specimen_ready_for_test,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:prepare specimen perform test -lrb- -rrb-,UID:lab_test
+[NG] [AN] type:IntermediateCatchEvent,name:wait see gp,UID:Initial_patient_GP_Visit,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:assess patient,UID:patient_assessment
+[NG] [AN] type:IntermediateCatchEvent,name:gpchecksreport,UID:GP_checks_report,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:inform patient,UID:inform_patient

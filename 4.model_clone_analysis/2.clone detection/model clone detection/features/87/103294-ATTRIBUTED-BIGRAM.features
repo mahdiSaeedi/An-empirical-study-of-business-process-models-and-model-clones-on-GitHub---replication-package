@@ -1,0 +1,10 @@
+[NG] [AN] type:Task,name:credit,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:credit,UID:Task_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_New;[AN] type:Task,name:loan evaluation,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Existing;[AN] type:ScriptTask,name:auto approve,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:updatestatus,UID:Task_4
+[NG] [AN] type:Task,name:updatestatus,UID:Task_4;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:Task,name:updatestatus,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:updatestatus,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:auto approve,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:loan evaluation,UID:Task_2;[ST] outgoing_;[AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

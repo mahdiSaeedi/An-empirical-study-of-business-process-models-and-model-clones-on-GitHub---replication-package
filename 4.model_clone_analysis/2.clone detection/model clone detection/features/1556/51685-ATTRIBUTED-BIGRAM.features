@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:whatweb scan,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:whatweb scan,UID:servicetask1;[ST] outgoing_null;[AN] type:ServiceTask,name:parse xml,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:parse xml,UID:servicetask2;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:comparar vulnerabilidade cm,UID:servicetask3;[ST] outgoing_null;[AN] type:ServiceTask,name:wpscan,UID:servicetask5
+[NG] [AN] type:ServiceTask,name:comparar vulnerabilidade servidor,UID:servicetask4;[ST] outgoing_null;[AN] type:ServiceTask,name:wpscan,UID:servicetask5
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:comparar vulnerabilidade servidor,UID:servicetask4
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:comparar vulnerabilidade cm,UID:servicetask3
+[NG] [AN] type:ServiceTask,name:wpscan,UID:servicetask5;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

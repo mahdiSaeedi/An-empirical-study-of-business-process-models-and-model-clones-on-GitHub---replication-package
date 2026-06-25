@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:check upload game,UID:_2,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:check upload game,UID:_2,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_bad;[AN] type:ScriptTask,name:send email bad upload,UID:_4,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ok;[AN] type:ScriptTask,name:check customer,UID:_6,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:send email bad upload,UID:_4,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_15,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:check customer,UID:_6,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_VIP;[AN] type:ExclusiveGateway,name:publish,UID:_13,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_regular;[AN] type:ScriptTask,name:check upload state,UID:_16,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:publish game,UID:_8,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:send email publish,UID:_9,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:send email publish,UID:_9,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_5,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:manually analyze game,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:manually analyze game,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ok;[AN] type:ExclusiveGateway,name:publish,UID:_13,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reject;[AN] type:ExclusiveGateway,name:reject,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:publish,UID:_13,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:publish game,UID:_8,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:send email rejection,UID:_14,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_18,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_manual;[AN] type:UserTask,name:manually analyze game,UID:_11
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_ok;[AN] type:ExclusiveGateway,name:publish,UID:_13,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_reject;[AN] type:ScriptTask,name:set reason,UID:_20,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:check upload state,UID:_16,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:reject,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:send email rejection,UID:_14,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:set reason,UID:_20,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reject,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

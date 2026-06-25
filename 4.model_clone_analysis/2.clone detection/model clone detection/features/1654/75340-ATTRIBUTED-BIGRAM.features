@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:check message type,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Other;[AN] type:ScriptTask,name:error,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Internet;[AN] type:Task,name:call incognito,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Mail;[AN] type:Task,name:call motion,UID:Task_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Digital TV;[AN] type:Task,name:call conax,UID:Task_5
+[NG] [AN] type:ScriptTask,name:check message type,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ScriptTask,name:error,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:ServiceTask,name:send result,UID:ServiceTask_3;[ST] outgoing_;[AN] type:EndEvent,name:endprocess,UID:EndEvent_1
+[NG] [AN] type:ServiceTask,name:send result,UID:ServiceTask_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:call incognito,UID:Task_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:call motion,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ServiceTask,name:send result,UID:ServiceTask_3
+[NG] [AN] type:Task,name:call conax,UID:Task_5;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2

@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:approve supply item,UID:UserTask_1
+[NG] [AN] type:UserTask,name:approve supply item,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:approve,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:reject,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:approve,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:notify item approval,UID:Task_1
+[NG] [AN] type:ScriptTask,name:reject,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:reject,UID:EndEvent_2
+[NG] [AN] type:Task,name:notify item approval,UID:Task_1;[ST] outgoing_null;[AN] type:EndEvent,name:approve,UID:EndEvent_1

@@ -1,0 +1,68 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:ask customer wireless device affect,UID:Task_1
+[NG] [AN] type:UserTask,name:ask customer wireless device affect,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Wireless Device;[AN] type:UserTask,name:non-nba support flow resolve customer issue regular means,UID:Task_12
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_All Devices/HardWiredDevice;[AN] type:Task,name:check gpon,UID:Task_2
+[NG] [AN] type:Task,name:check gpon,UID:Task_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check gpon,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:check line assia monitor,UID:Task_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check line assia monitor,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check line assia monitor,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:check line assia monitor,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:CallActivity,name:assia monitor,UID:CallActivity_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:check assia dispatch recommendation message,UID:Task_4
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:assia monitor,UID:CallActivity_2;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:check assia dispatch recommendation message,UID:Task_4;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check assia dispatch recommendation message,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:check assia dispatch recommendation message,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:check line stability assia,UID:Task_6
+[NG] [AN] type:Task,name:check line stability assia,UID:Task_6;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:check line stability assia,UID:Task_6;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Very Unstable;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Unstable;[AN] type:Task,name:check line optimize last day,UID:Task_7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Stable/Very Stable;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check line optimize last day,UID:Task_7;[ST] outgoing_;[AN] type:ScriptTask,name:date logic,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:check line optimize last day,UID:Task_7;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:check line optimize last day,UID:Task_7;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:date logic,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:run real time profile optimization,UID:Task_8
+[NG] [AN] type:UserTask,name:run real time profile optimization,UID:Task_8;[ST] outgoing_;[AN] type:Task,name:check line stability assia,UID:Task_9
+[NG] [AN] type:Task,name:check line stability assia,UID:Task_9;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check line stability assia,UID:Task_9;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Stable or Very Stable;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Unstable or Very Unstable;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:ask customer date intermittent issue,UID:Task_10
+[NG] [AN] type:UserTask,name:ask customer date intermittent issue,UID:Task_10;[ST] outgoing_;[AN] type:UserTask,name:determine tech dispatch need base assia history analysis,UID:Task_11
+[NG] [AN] type:UserTask,name:determine tech dispatch need base assia history analysis,UID:Task_11;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:dispatch tech,UID:Task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3
+[NG] [AN] type:UserTask,name:dispatch tech,UID:Task_5;[ST] outgoing_;[AN] type:ScriptTask,name:set ticket node,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:set ticket node,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_4
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_5
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:intermittentcompatible,UID:CallActivity_3;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:todo wireless integration,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:UserTask,name:non-nba support flow resolve customer issue regular means,UID:Task_12;[ST] outgoing_;[AN] type:ScriptTask,name:todo wireless integration,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava

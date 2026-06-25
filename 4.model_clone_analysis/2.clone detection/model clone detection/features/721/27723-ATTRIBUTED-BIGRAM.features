@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:audit require,UID:StartEventProcessStarted,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter candidate detail,UID:Task_EnterCandidateDetails
+[NG] [AN] type:UserTask,name:enter candidate detail,UID:Task_EnterCandidateDetails;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:assign user,UID:Task_0q6qsn7
+[NG] [AN] type:BusinessRuleTask,name:assign user,UID:Task_0q6qsn7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:match user,UID:ExclusiveGateway_1244vx1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:enter application detail,UID:Task_EnterApplicationDetails;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:calculate fraud score,UID:Task_0zeut6n
+[NG] [AN] type:ExclusiveGateway,name:match user,UID:ExclusiveGateway_1244vx1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:select manual user,UID:Task_Select_Manual_User
+[NG] [AN] type:ExclusiveGateway,name:match user,UID:ExclusiveGateway_1244vx1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:enter application detail,UID:Task_EnterApplicationDetails
+[NG] [AN] type:BusinessRuleTask,name:calculate fraud score,UID:Task_0zeut6n;[ST] outgoing_null;[AN] type:UserTask,name:decide fraud check,UID:Task_DecideOnFurtherFraudCheck
+[NG] [AN] type:UserTask,name:decide fraud check,UID:Task_DecideOnFurtherFraudCheck;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:applicaiton check fraud,UID:ExclusiveGateway_0rzzhok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:applicaiton check fraud,UID:ExclusiveGateway_0rzzhok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:fraud detect,UID:EndEvent_0ucevpt
+[NG] [AN] type:ExclusiveGateway,name:applicaiton check fraud,UID:ExclusiveGateway_0rzzhok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:CallActivity,name:run audit process,UID:Task_0vu5yqs
+[NG] [AN] type:UserTask,name:select manual user,UID:Task_Select_Manual_User;[ST] outgoing_null;[AN] type:UserTask,name:enter application detail,UID:Task_EnterApplicationDetails
+[NG] [AN] type:CallActivity,name:run audit process,UID:Task_0vu5yqs;[ST] outgoing_null;[AN] type:EndEvent,name:process end,UID:EndEventProcessEnded
+[NG] [AN] type:CallActivity,name:run audit process,UID:Task_0vu5yqs;[ST] calledElementRef;[AN] type:CallableElement,name:-

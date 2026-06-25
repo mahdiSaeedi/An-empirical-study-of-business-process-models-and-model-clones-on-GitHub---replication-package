@@ -1,0 +1,8 @@
+[NG] [AN] type:ServiceTask,name:check payment,UID:Activity_0n010pk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0q5yrcu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0q5yrcu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_paymentSuccess = true;[AN] type:ServiceTask,name:book scooter,UID:Activity_1i967a1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0q5yrcu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_paymentSuccess = false;[AN] type:ServiceTask,name:send rejection notification,UID:Activity_08mrhrc
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_17jl819,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:process-end,UID:Event_0uogfi6
+[NG] [AN] type:ServiceTask,name:book scooter,UID:Activity_1i967a1;[ST] outgoing_null;[AN] type:ServiceTask,name:send success notification,UID:Activity_0vsi309
+[NG] [AN] type:ServiceTask,name:send success notification,UID:Activity_0vsi309;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_17jl819,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:send rejection notification,UID:Activity_08mrhrc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_17jl819,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:booking-request recieve,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check payment,UID:Activity_0n010pk

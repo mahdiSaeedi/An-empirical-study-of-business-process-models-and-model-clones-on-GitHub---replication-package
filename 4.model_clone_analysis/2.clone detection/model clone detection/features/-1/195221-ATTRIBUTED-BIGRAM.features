@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:initiate complaint request,UID:usertask1
+[NG] [AN] type:UserTask,name:initiate complaint request,UID:usertask1;[ST] outgoing_null;[AN] type:UserTask,name:solve complaint request,UID:usertask2
+[NG] [AN] type:UserTask,name:solve complaint request,UID:usertask2;[ST] outgoing_null;[AN] type:UserTask,name:verify solution,UID:usertask3
+[NG] [AN] type:UserTask,name:verify solution,UID:usertask3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:solutionok,UID:solutionOk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:solutionok,UID:solutionOk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:docomplaintfix,UID:servicetask1
+[NG] [AN] type:ExclusiveGateway,name:solutionok,UID:solutionOk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:solve complaint request,UID:usertask2
+[NG] [AN] type:ServiceTask,name:docomplaintfix,UID:servicetask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:receive order status update,UID:Event_12q1a2m,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter item sku,UID:Activity_1aohmi5
+[NG] [AN] type:ServiceTask,name:add pick list information system,UID:Activity_1tvhflg;[ST] outgoing_null;[AN] type:ServiceTask,name:get pick list,UID:Activity_07exkkm
+[NG] [AN] type:ServiceTask,name:add pick list information system,UID:Activity_1tvhflg;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_1193phi
+[NG] [AN] type:ServiceTask,name:get pick list,UID:Activity_07exkkm;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0d2st7z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:get pick list,UID:Activity_07exkkm;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_1193phi
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0d2st7z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:pick pack product,UID:Activity_0jbftu9
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0d2st7z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1242y0a
+[NG] [AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1242y0a;[ST] outgoing_null;[AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_02k0y1h
+[NG] [AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1242y0a;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_1193phi
+[NG] [AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_02k0y1h;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0w4dzu9,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_02k0y1h;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_1193phi
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0w4dzu9,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:Event_0xkt1vg,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_0xkt1vg,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:inform shipping company,UID:Event_1ivzust,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:pick pack product,UID:Activity_0jbftu9;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0w4dzu9,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:pick pack product,UID:Activity_0jbftu9;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:pick list,UID:Flow_0tnoqcq
+[NG] [AN] type:UserTask,name:enter item sku,UID:Activity_1aohmi5;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:create pick list,UID:Activity_0m90dte
+[NG] [AN] type:BusinessRuleTask,name:create pick list,UID:Activity_0m90dte;[ST] outgoing_null;[AN] type:ServiceTask,name:add pick list information system,UID:Activity_1tvhflg
+[NG] [AN] type:BusinessRuleTask,name:create pick list,UID:Activity_0m90dte;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:pick list,UID:Flow_0tnoqcq
+[NG] [AN] type:IntermediateThrowEvent,name:inform shipping company,UID:Event_1ivzust,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ManualTask,name:handover order shipping comany,UID:Activity_1wdkgji
+[NG] [AN] type:ManualTask,name:handover order shipping comany,UID:Activity_1wdkgji;[ST] outgoing_null;[AN] type:EndEvent,name:send shipping confirmation customer,UID:Event_06ll3o8,eventDefinition:messageeventdefinitionimpl

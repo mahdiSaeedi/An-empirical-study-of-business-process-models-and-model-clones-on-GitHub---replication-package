@@ -1,0 +1,499 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1sfdrax" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="2.0.3">
+  <bpmn:collaboration id="Collaboration_14zzahf">
+    <bpmn:participant id="Participant_0qmgzvm" name="Clinic" processRef="clinicProcess" />
+    <bpmn:participant id="Participant_0cf3a38" name="Krankenkasse" processRef="ProcessCarrier" />
+    <bpmn:messageFlow id="MessageFlow_1hpkxv7" sourceRef="Task_1ophyjb" targetRef="StartEvent_159w2ji" />
+    <bpmn:messageFlow id="MessageFlow_0zwwlqn" sourceRef="Task_0gn2byc" targetRef="IntermediateThrowEvent_0ttzfm9" />
+  </bpmn:collaboration>
+  <bpmn:process id="clinicProcess" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_1d1ekfz">
+      <bpmn:lane id="Lane_0ebzwrl" name="Case Management">
+        <bpmn:flowNodeRef>StartEvent_0sgo1jw</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TaskGatherData</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>IntermediateThrowEvent_0ttzfm9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_1ophyjb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_16zhtau</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TaskReleasePatient</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_0czum4m</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>GwCatch</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_08k2dx9</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>IntermediateCatchEvent_0nt72oa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>IntermediateThrowEvent_1a8y8m7</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_1h3w75a</bpmn:flowNodeRef>
+        <bpmn:childLaneSet id="LaneSet_0ru7u3g" />
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1aoo0di" name="Patient">
+        <bpmn:flowNodeRef>TaskChooseMeal</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1mt7hud" name="Therapist">
+        <bpmn:flowNodeRef>TaskChooseStation</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcess_0yyiiqz</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>BoundaryEvent_0dqt2sy</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>BoundaryEvent_1m0rxwn</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>SubProcessApp</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_0sgo1jw" name="MSG_ADMISSION">
+      <bpmn:outgoing>SequenceFlow_0q6e8vd</bpmn:outgoing>
+      <bpmn:messageEventDefinition messageRef="Message_12rezt6" />
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_0q6e8vd" sourceRef="StartEvent_0sgo1jw" targetRef="TaskGatherData" />
+    <bpmn:userTask id="TaskGatherData" name="GatherData">
+      <bpmn:incoming>SequenceFlow_0q6e8vd</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1y91vmt</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="SequenceFlow_1y91vmt" sourceRef="TaskGatherData" targetRef="Task_1ophyjb" />
+    <bpmn:sequenceFlow id="SequenceFlow_1m2en1h" sourceRef="Task_1ophyjb" targetRef="IntermediateThrowEvent_0ttzfm9" />
+    <bpmn:sequenceFlow id="SequenceFlow_0smkggt" sourceRef="TaskReleasePatient" targetRef="EndEvent_1h3w75a" />
+    <bpmn:sequenceFlow id="SequenceFlow_14pv5i7" sourceRef="IntermediateThrowEvent_0ttzfm9" targetRef="ExclusiveGateway_16zhtau" />
+    <bpmn:sequenceFlow id="SequenceFlow_1ptwkdh" sourceRef="ExclusiveGateway_16zhtau" targetRef="ExclusiveGateway_0czum4m">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${costTakenOver == false}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_1j32gc5" name="taken over" sourceRef="ExclusiveGateway_16zhtau" targetRef="TaskChooseMeal" />
+    <bpmn:intermediateCatchEvent id="IntermediateThrowEvent_0ttzfm9" name="MSG_REQ_PROCESSED">
+      <bpmn:incoming>SequenceFlow_1m2en1h</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_14pv5i7</bpmn:outgoing>
+      <bpmn:messageEventDefinition messageRef="Message_1ynad28" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sendTask id="Task_1ophyjb" name="Request take over" camunda:class="org.camunda.bpm.unittest.delegate.psychatry.RequestTakeOverDelegate">
+      <bpmn:incoming>SequenceFlow_1y91vmt</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1m2en1h</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_16zhtau" default="SequenceFlow_1j32gc5">
+      <bpmn:incoming>SequenceFlow_14pv5i7</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1ptwkdh</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_1j32gc5</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_08skfei" sourceRef="ExclusiveGateway_0czum4m" targetRef="TaskReleasePatient" />
+    <bpmn:userTask id="TaskChooseMeal" name="Choose Meal">
+      <bpmn:incoming>SequenceFlow_1j32gc5</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0srrk76</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0piked9</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0piked9" sourceRef="TaskChooseMeal" targetRef="ExclusiveGateway_08k2dx9" />
+    <bpmn:userTask id="TaskChooseStation" name="Choose station">
+      <bpmn:incoming>SequenceFlow_01k5v7n</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0srrk76</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0srrk76" sourceRef="TaskChooseStation" targetRef="TaskChooseMeal" />
+    <bpmn:sequenceFlow id="SequenceFlow_1oksti2" sourceRef="GwCatch" targetRef="IntermediateThrowEvent_1a8y8m7" />
+    <bpmn:userTask id="TaskReleasePatient" name="Release patient">
+      <bpmn:incoming>SequenceFlow_08skfei</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0virm5t</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0smkggt</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_0czum4m">
+      <bpmn:incoming>SequenceFlow_1ptwkdh</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_1tk1ewo</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_08skfei</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:intermediateCatchEvent id="IntermediateCatchEvent_0nt72oa" name="MSG_RULE_BREAK">
+      <bpmn:incoming>SequenceFlow_1a11bom</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1tk1ewo</bpmn:outgoing>
+      <bpmn:messageEventDefinition messageRef="Message_0jj7gqm" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:eventBasedGateway id="GwCatch">
+      <bpmn:incoming>SequenceFlow_15i16ce</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1a11bom</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_1oksti2</bpmn:outgoing>
+    </bpmn:eventBasedGateway>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_08k2dx9">
+      <bpmn:incoming>SequenceFlow_0piked9</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0dz9b8m</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_15i16ce</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_1a11bom" sourceRef="GwCatch" targetRef="IntermediateCatchEvent_0nt72oa" />
+    <bpmn:sequenceFlow id="SequenceFlow_1tk1ewo" sourceRef="IntermediateCatchEvent_0nt72oa" targetRef="ExclusiveGateway_0czum4m" />
+    <bpmn:sequenceFlow id="SequenceFlow_15i16ce" sourceRef="ExclusiveGateway_08k2dx9" targetRef="GwCatch" />
+    <bpmn:intermediateCatchEvent id="IntermediateThrowEvent_1a8y8m7" name="MSG_SEE_THERAPIST">
+      <bpmn:incoming>SequenceFlow_1oksti2</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1v8r3so</bpmn:outgoing>
+      <bpmn:messageEventDefinition messageRef="Message_05n2urh" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:subProcess id="SubProcess_0yyiiqz">
+      <bpmn:incoming>SequenceFlow_1v8r3so</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0virm5t</bpmn:outgoing>
+      <bpmn:userTask id="TaskEvaluatePatient" name="Evaluate patient">
+        <bpmn:incoming>SequenceFlow_13blpnk</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_07i1gl7</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:exclusiveGateway id="ExclusiveGateway_1xlicta" default="SequenceFlow_0shdz41">
+        <bpmn:incoming>SequenceFlow_07i1gl7</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_0shdz41</bpmn:outgoing>
+        <bpmn:outgoing>SequenceFlow_0htvldf</bpmn:outgoing>
+        <bpmn:outgoing>SequenceFlow_1osjxp0</bpmn:outgoing>
+      </bpmn:exclusiveGateway>
+      <bpmn:sequenceFlow id="SequenceFlow_13blpnk" sourceRef="StartEvent_01exfsq" targetRef="TaskEvaluatePatient" />
+      <bpmn:sequenceFlow id="SequenceFlow_07i1gl7" sourceRef="TaskEvaluatePatient" targetRef="ExclusiveGateway_1xlicta" />
+      <bpmn:sequenceFlow id="SequenceFlow_0shdz41" sourceRef="ExclusiveGateway_1xlicta" targetRef="EndEvent_1mh6qss" />
+      <bpmn:startEvent id="StartEvent_01exfsq" name="MSG_EVALUATE_PATIENT">
+        <bpmn:outgoing>SequenceFlow_13blpnk</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:endEvent id="EndEvent_1mh6qss">
+        <bpmn:incoming>SequenceFlow_0shdz41</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="SequenceFlow_0htvldf" sourceRef="ExclusiveGateway_1xlicta" targetRef="EndEvent_02z73zy">
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${sessionOutcome == "FURTHER_THERAPY"}</bpmn:conditionExpression>
+      </bpmn:sequenceFlow>
+      <bpmn:sequenceFlow id="SequenceFlow_1osjxp0" sourceRef="ExclusiveGateway_1xlicta" targetRef="EndEvent_019jvta">
+        <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${sessionOutcome == "CHANGE_STATION"}</bpmn:conditionExpression>
+      </bpmn:sequenceFlow>
+      <bpmn:endEvent id="EndEvent_02z73zy" name="ERR_FURTHER_THERAPY">
+        <bpmn:incoming>SequenceFlow_0htvldf</bpmn:incoming>
+        <bpmn:errorEventDefinition errorRef="Error_13ah4ef" />
+      </bpmn:endEvent>
+      <bpmn:endEvent id="EndEvent_019jvta" name="ERR_CHANGE_STATION">
+        <bpmn:incoming>SequenceFlow_1osjxp0</bpmn:incoming>
+        <bpmn:errorEventDefinition errorRef="Error_1sj8vo6" />
+      </bpmn:endEvent>
+    </bpmn:subProcess>
+    <bpmn:sequenceFlow id="SequenceFlow_1v8r3so" sourceRef="IntermediateThrowEvent_1a8y8m7" targetRef="SubProcess_0yyiiqz" />
+    <bpmn:sequenceFlow id="SequenceFlow_0virm5t" sourceRef="SubProcess_0yyiiqz" targetRef="TaskReleasePatient" />
+    <bpmn:sequenceFlow id="SequenceFlow_01k5v7n" sourceRef="BoundaryEvent_0dqt2sy" targetRef="TaskChooseStation" />
+    <bpmn:sequenceFlow id="SequenceFlow_0dz9b8m" sourceRef="BoundaryEvent_1m0rxwn" targetRef="ExclusiveGateway_08k2dx9" />
+    <bpmn:boundaryEvent id="BoundaryEvent_0dqt2sy" name="ERR_CHANGE_STATION" attachedToRef="SubProcess_0yyiiqz">
+      <bpmn:outgoing>SequenceFlow_01k5v7n</bpmn:outgoing>
+      <bpmn:errorEventDefinition errorRef="Error_1sj8vo6" />
+    </bpmn:boundaryEvent>
+    <bpmn:boundaryEvent id="BoundaryEvent_1m0rxwn" name="ERR_FURTHER_THERAPY" attachedToRef="SubProcess_0yyiiqz">
+      <bpmn:outgoing>SequenceFlow_0dz9b8m</bpmn:outgoing>
+      <bpmn:errorEventDefinition errorRef="Error_13ah4ef" />
+    </bpmn:boundaryEvent>
+    <bpmn:subProcess id="SubProcessApp" triggeredByEvent="true">
+      <bpmn:endEvent id="EndEvent_0ryf2jf">
+        <bpmn:incoming>SequenceFlow_185v36o</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="SequenceFlow_185v36o" sourceRef="TaskCallApp" targetRef="EndEvent_0ryf2jf" />
+      <bpmn:sequenceFlow id="SequenceFlow_0dkr0nw" sourceRef="StartEvent_0894ue4" targetRef="TaskCallApp" />
+      <bpmn:userTask id="TaskCallApp" name="Call APP">
+        <bpmn:incoming>SequenceFlow_0dkr0nw</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_185v36o</bpmn:outgoing>
+      </bpmn:userTask>
+      <bpmn:startEvent id="StartEvent_0894ue4" name="ERR_THERAPY_DONE">
+        <bpmn:outgoing>SequenceFlow_0dkr0nw</bpmn:outgoing>
+        <bpmn:errorEventDefinition errorRef="Error_1n1c29e" />
+      </bpmn:startEvent>
+    </bpmn:subProcess>
+    <bpmn:endEvent id="EndEvent_1h3w75a" name="ERR_THERAPY_DONE">
+      <bpmn:incoming>SequenceFlow_0smkggt</bpmn:incoming>
+      <bpmn:errorEventDefinition errorRef="Error_1n1c29e" />
+    </bpmn:endEvent>
+  </bpmn:process>
+  <bpmn:message id="Message_12rezt6" name="MSG_ADMISSION" />
+  <bpmn:process id="ProcessCarrier" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_159w2ji" name="MSG_TO_REQ">
+      <bpmn:outgoing>SequenceFlow_01e1zh5</bpmn:outgoing>
+      <bpmn:messageEventDefinition messageRef="Message_0y0ulu0" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="TaskReviewData" name="Review data">
+      <bpmn:incoming>SequenceFlow_01e1zh5</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0amih1b</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sendTask id="Task_0gn2byc" name="Answer take over" camunda:class="org.camunda.bpm.unittest.delegate.psychatry.AnswerTakeOverDelegate">
+      <bpmn:incoming>SequenceFlow_0amih1b</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1y94xqw</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="EndEvent_1d8dbz0">
+      <bpmn:incoming>SequenceFlow_1y94xqw</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_1y94xqw" sourceRef="Task_0gn2byc" targetRef="EndEvent_1d8dbz0" />
+    <bpmn:sequenceFlow id="SequenceFlow_0amih1b" sourceRef="TaskReviewData" targetRef="Task_0gn2byc" />
+    <bpmn:sequenceFlow id="SequenceFlow_01e1zh5" sourceRef="StartEvent_159w2ji" targetRef="TaskReviewData" />
+  </bpmn:process>
+  <bpmn:message id="Message_0y0ulu0" name="MSG_TO_REQ" />
+  <bpmn:message id="Message_1ynad28" name="MSG_REQ_PROCESSED" />
+  <bpmn:message id="Message_0jj7gqm" name="MSG_RULE_BREAK" />
+  <bpmn:message id="Message_18iknv5" name="MSG_CONDITION_CHANGE" />
+  <bpmn:message id="Message_0id4706" name="MSG_EVALUATE_PATIENT" />
+  <bpmn:message id="Message_05n2urh" name="MSG_SEE_THERAPIST" />
+  <bpmn:error id="Error_13ah4ef" name="ERR_FURTHER_THERAPY" errorCode="ERR_FURTHER_THERAPY" />
+  <bpmn:error id="Error_1sj8vo6" name="ERR_CHANGE_STATION" errorCode="ERR_CHANGE_STATION" />
+  <bpmn:message id="Message_1roq9tm" name="MSG_THERAPY_DONE" />
+  <bpmn:error id="Error_1n1c29e" name="ERR_THERAPY_DONE" errorCode="ERR_THERAPY_DONE" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_14zzahf">
+      <bpmndi:BPMNShape id="Participant_0qmgzvm_di" bpmnElement="Participant_0qmgzvm">
+        <dc:Bounds x="158" y="30" width="1466" height="1037" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_0apf0pg_di" bpmnElement="StartEvent_0sgo1jw">
+        <dc:Bounds x="253" y="75" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="228" y="118" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0ebzwrl_di" bpmnElement="Lane_0ebzwrl">
+        <dc:Bounds x="188" y="30" width="1436" height="278" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0q6e8vd_di" bpmnElement="SequenceFlow_0q6e8vd">
+        <di:waypoint x="289" y="93" />
+        <di:waypoint x="332" y="93" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_15amsny_di" bpmnElement="TaskGatherData">
+        <dc:Bounds x="332" y="53" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_0cf3a38_di" bpmnElement="Participant_0cf3a38">
+        <dc:Bounds x="158" y="1119" width="1468" height="205" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1y91vmt_di" bpmnElement="SequenceFlow_1y91vmt">
+        <di:waypoint x="432" y="93" />
+        <di:waypoint x="497" y="93" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_101w5qt_di" bpmnElement="StartEvent_159w2ji">
+        <dc:Bounds x="244" y="1198" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="224" y="1241" width="77" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1m2en1h_di" bpmnElement="SequenceFlow_1m2en1h">
+        <di:waypoint x="597" y="93" />
+        <di:waypoint x="648" y="93" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_12e77ez_di" bpmnElement="Task_1ophyjb">
+        <dc:Bounds x="497" y="53" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_1hpkxv7_di" bpmnElement="MessageFlow_1hpkxv7">
+        <di:waypoint x="547" y="133" />
+        <di:waypoint x="547" y="209" />
+        <di:waypoint x="262" y="209" />
+        <di:waypoint x="262" y="1198" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_01e1zh5_di" bpmnElement="SequenceFlow_01e1zh5">
+        <di:waypoint x="280" y="1216" />
+        <di:waypoint x="330" y="1216" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_1d8dbz0_di" bpmnElement="EndEvent_1d8dbz0">
+        <dc:Bounds x="810" y="1198" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0amih1b_di" bpmnElement="SequenceFlow_0amih1b">
+        <di:waypoint x="430" y="1216" />
+        <di:waypoint x="616" y="1216" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_1uqsxcg_di" bpmnElement="TaskReviewData">
+        <dc:Bounds x="330" y="1176" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_1of5d41_di" bpmnElement="IntermediateThrowEvent_0ttzfm9">
+        <dc:Bounds x="648" y="75" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="623" y="38" width="86" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendTask_199kh0a_di" bpmnElement="Task_0gn2byc">
+        <dc:Bounds x="616" y="1176" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1y94xqw_di" bpmnElement="SequenceFlow_1y94xqw">
+        <di:waypoint x="716" y="1216" />
+        <di:waypoint x="810" y="1216" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_01zz7gs_di" bpmnElement="TaskChooseMeal">
+        <dc:Bounds x="736" y="415" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_0zwwlqn_di" bpmnElement="MessageFlow_0zwwlqn">
+        <di:waypoint x="666" y="1176" />
+        <di:waypoint x="666" y="111" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0smkggt_di" bpmnElement="SequenceFlow_0smkggt">
+        <di:waypoint x="1488" y="93" />
+        <di:waypoint x="1536" y="93" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_05osthp_di" bpmnElement="TaskReleasePatient">
+        <dc:Bounds x="1388" y="53" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_14pv5i7_di" bpmnElement="SequenceFlow_14pv5i7">
+        <di:waypoint x="684" y="93" />
+        <di:waypoint x="761" y="93" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1ptwkdh_di" bpmnElement="SequenceFlow_1ptwkdh">
+        <di:waypoint x="811" y="93" />
+        <di:waypoint x="1294" y="93" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1j32gc5_di" bpmnElement="SequenceFlow_1j32gc5">
+        <di:waypoint x="786" y="118" />
+        <di:waypoint x="786" y="415" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="775" y="151" width="52" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_13r7dbn_di" bpmnElement="ExclusiveGateway_16zhtau" isMarkerVisible="true">
+        <dc:Bounds x="761" y="68" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EventBasedGateway_0gthxjp_di" bpmnElement="GwCatch">
+        <dc:Bounds x="1138" y="143" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_0nt72oa_di" bpmnElement="IntermediateCatchEvent_0nt72oa">
+        <dc:Bounds x="1227" y="150" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1204" y="193" width="83" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1a11bom_di" bpmnElement="SequenceFlow_1a11bom">
+        <di:waypoint x="1188" y="168" />
+        <di:waypoint x="1227" y="168" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0czum4m_di" bpmnElement="ExclusiveGateway_0czum4m" isMarkerVisible="true">
+        <dc:Bounds x="1294" y="68" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_08skfei_di" bpmnElement="SequenceFlow_08skfei">
+        <di:waypoint x="1344" y="93" />
+        <di:waypoint x="1388" y="93" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1tk1ewo_di" bpmnElement="SequenceFlow_1tk1ewo">
+        <di:waypoint x="1263" y="168" />
+        <di:waypoint x="1319" y="168" />
+        <di:waypoint x="1319" y="118" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_08k2dx9_di" bpmnElement="ExclusiveGateway_08k2dx9" isMarkerVisible="true">
+        <dc:Bounds x="1025" y="143" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_15i16ce_di" bpmnElement="SequenceFlow_15i16ce">
+        <di:waypoint x="1075" y="168" />
+        <di:waypoint x="1138" y="168" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Lane_1aoo0di_di" bpmnElement="Lane_1aoo0di">
+        <dc:Bounds x="188" y="308" width="1436" height="277" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0piked9_di" bpmnElement="SequenceFlow_0piked9">
+        <di:waypoint x="836" y="455" />
+        <di:waypoint x="896" y="455" />
+        <di:waypoint x="896" y="168" />
+        <di:waypoint x="1025" y="168" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Lane_1mt7hud_di" bpmnElement="Lane_1mt7hud">
+        <dc:Bounds x="188" y="585" width="1436" height="482" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_13blpnk_di" bpmnElement="SequenceFlow_13blpnk">
+        <di:waypoint x="1138" y="856" />
+        <di:waypoint x="1138" y="751" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_07i1gl7_di" bpmnElement="SequenceFlow_07i1gl7">
+        <di:waypoint x="1188" y="711" />
+        <di:waypoint x="1250" y="711" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_1ldoh3j_di" bpmnElement="TaskEvaluatePatient">
+        <dc:Bounds x="1088" y="671" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_030fueb_di" bpmnElement="TaskChooseStation">
+        <dc:Bounds x="736" y="674" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0srrk76_di" bpmnElement="SequenceFlow_0srrk76">
+        <di:waypoint x="786" y="674" />
+        <di:waypoint x="786" y="495" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_0cvqqt9_di" bpmnElement="IntermediateThrowEvent_1a8y8m7">
+        <dc:Bounds x="1145" y="226" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1053" y="230" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1oksti2_di" bpmnElement="SequenceFlow_1oksti2">
+        <di:waypoint x="1163" y="193" />
+        <di:waypoint x="1163" y="226" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1xlicta_di" bpmnElement="ExclusiveGateway_1xlicta" isMarkerVisible="true">
+        <dc:Bounds x="1250" y="686" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0shdz41_di" bpmnElement="SequenceFlow_0shdz41">
+        <di:waypoint x="1300" y="711" />
+        <di:waypoint x="1403" y="711" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SubProcess_0473ywf_di" bpmnElement="SubProcess_0yyiiqz" isExpanded="true">
+        <dc:Bounds x="924" y="611" width="606" height="398" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_07txej4_di" bpmnElement="StartEvent_01exfsq">
+        <dc:Bounds x="1120" y="856" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1095" y="899" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_12lt7ff_di" bpmnElement="EndEvent_1mh6qss">
+        <dc:Bounds x="1403" y="693" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1453" y="734" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0htvldf_di" bpmnElement="SequenceFlow_0htvldf">
+        <di:waypoint x="1275" y="736" />
+        <di:waypoint x="1275" y="821" />
+        <di:waypoint x="1403" y="821" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1osjxp0_di" bpmnElement="SequenceFlow_1osjxp0">
+        <di:waypoint x="1275" y="736" />
+        <di:waypoint x="1275" y="931" />
+        <di:waypoint x="1403" y="931" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_133p0xa_di" bpmnElement="EndEvent_02z73zy">
+        <dc:Bounds x="1403" y="803" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1380" y="846" width="83" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0t54f2x_di" bpmnElement="EndEvent_019jvta">
+        <dc:Bounds x="1403" y="913" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1376" y="956" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1v8r3so_di" bpmnElement="SequenceFlow_1v8r3so">
+        <di:waypoint x="1163" y="262" />
+        <di:waypoint x="1163" y="437" />
+        <di:waypoint x="1227" y="437" />
+        <di:waypoint x="1227" y="611" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0virm5t_di" bpmnElement="SequenceFlow_0virm5t">
+        <di:waypoint x="1348" y="611" />
+        <di:waypoint x="1438" y="462" />
+        <di:waypoint x="1438" y="133" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_01k5v7n_di" bpmnElement="SequenceFlow_01k5v7n">
+        <di:waypoint x="906" y="714" />
+        <di:waypoint x="836" y="714" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0dz9b8m_di" bpmnElement="SequenceFlow_0dz9b8m">
+        <di:waypoint x="992" y="593" />
+        <di:waypoint x="992" y="168" />
+        <di:waypoint x="1025" y="168" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="BoundaryEvent_0wbjfny_di" bpmnElement="BoundaryEvent_0dqt2sy">
+        <dc:Bounds x="906" y="696" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="879" y="739" width="90" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_06rh4oh_di" bpmnElement="BoundaryEvent_1m0rxwn">
+        <dc:Bounds x="974" y="593" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="951" y="636" width="83" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_0gtxsx6_di" bpmnElement="SubProcessApp" isExpanded="true">
+        <dc:Bounds x="285" y="738" width="353" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0ryf2jf_di" bpmnElement="EndEvent_0ryf2jf">
+        <dc:Bounds x="553" y="780" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_162hhea_di" bpmnElement="TaskCallApp">
+        <dc:Bounds x="403" y="758" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_185v36o_di" bpmnElement="SequenceFlow_185v36o">
+        <di:waypoint x="503" y="798" />
+        <di:waypoint x="553" y="798" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0dkr0nw_di" bpmnElement="SequenceFlow_0dkr0nw">
+        <di:waypoint x="353" y="798" />
+        <di:waypoint x="403" y="798" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1uwchxc_di" bpmnElement="StartEvent_0894ue4">
+        <dc:Bounds x="317" y="780" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="294" y="823" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0yrpm2n_di" bpmnElement="EndEvent_1h3w75a">
+        <dc:Bounds x="1536" y="75" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1513" y="118" width="82" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

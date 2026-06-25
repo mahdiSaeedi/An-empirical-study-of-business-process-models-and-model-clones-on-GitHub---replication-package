@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:sing loop,UID:singLoop,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:singStart,containingSubprocess:sing loop,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:sing task,UID:sing,containingSubprocess:sing loop
+[NG] [AN] type:ServiceTask,name:sing task,UID:sing,containingSubprocess:sing loop;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:singEnd,containingSubprocess:sing loop
+[NG] [AN] type:SubProcess,name:sing loop,UID:singLoop,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:calprice,UID:calPrice
+[NG] [AN] type:ServiceTask,name:calprice,UID:calPrice;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:payDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:payDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:original price,UID:originalPrice,scriptFormat:ql
+[NG] [AN] type:ExclusiveGateway,name:-,UID:payDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:promotion task,UID:promotionPrice,scriptFormat:ql
+[NG] [AN] type:ScriptTask,name:original price,UID:originalPrice,scriptFormat:ql;[ST] outgoing_null;[AN] type:ServiceTask,name:pay,UID:pay
+[NG] [AN] type:ScriptTask,name:promotion task,UID:promotionPrice,scriptFormat:ql;[ST] outgoing_null;[AN] type:ServiceTask,name:pay,UID:pay
+[NG] [AN] type:ServiceTask,name:pay,UID:pay;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

@@ -1,0 +1,13 @@
+[NG] [AN] type:ParallelGateway,name:-,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:Task,name:subtract -lrb- -rrb-,UID:_8
+[NG] [AN] type:ParallelGateway,name:-,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:Task,name:add -lrb- -rrb-,UID:_6
+[NG] [AN] type:ParallelGateway,name:-,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:Task,name:-,UID:_21
+[NG] [AN] type:ParallelGateway,name:-,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:Task,name:-,UID:_22
+[NG] [AN] type:StartEvent,name:execute -lrb- -rrb-,UID:_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:getprocessid,UID:_7
+[NG] [AN] type:Task,name:add -lrb- -rrb-,UID:_6;[ST] outgoing_null;[AN] type:ParallelGateway,name:waitforall,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:getprocessid,UID:_7;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:Task,name:subtract -lrb- -rrb-,UID:_8;[ST] outgoing_null;[AN] type:ParallelGateway,name:waitforall,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:waitforall,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:-,UID:_16
+[NG] [AN] type:Task,name:-,UID:_16;[ST] outgoing_null;[AN] type:Task,name:display -lrb- rx -rrb-,UID:_17
+[NG] [AN] type:Task,name:display -lrb- rx -rrb-,UID:_17;[ST] outgoing_null;[AN] type:EndEvent,name:wfresult,UID:_4
+[NG] [AN] type:Task,name:-,UID:_21;[ST] outgoing_null;[AN] type:ParallelGateway,name:waitforall,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:-,UID:_22;[ST] outgoing_null;[AN] type:ParallelGateway,name:waitforall,UID:_11,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1

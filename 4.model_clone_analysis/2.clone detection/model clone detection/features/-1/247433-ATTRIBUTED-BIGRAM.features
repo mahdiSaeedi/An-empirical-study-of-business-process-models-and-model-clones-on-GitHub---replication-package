@@ -1,0 +1,13 @@
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ls9ofg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Invalid;[AN] type:ServiceTask,name:return auth fail,UID:Task_03atu89
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ls9ofg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Valid;[AN] type:Task,name:get book detail,UID:Task_139nq1k
+[NG] [AN] type:ServiceTask,name:authenticate,UID:Task_0npbrag;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ls9ofg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:calculate refund,UID:Task_0wb4qby;[ST] outgoing_null;[AN] type:SendTask,name:send payment,UID:Task_1496e2l
+[NG] [AN] type:ServiceTask,name:return auth fail,UID:Task_03atu89;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1j8tl9d
+[NG] [AN] type:ServiceTask,name:update flight datum,UID:Task_1q66j94;[ST] outgoing_null;[AN] type:ServiceTask,name:send message success,UID:Task_02n882f
+[NG] [AN] type:ServiceTask,name:update flight datum,UID:Task_1q66j94;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:db,UID:DataStoreReference_1foz0yw
+[NG] [AN] type:ServiceTask,name:send message success,UID:Task_02n882f;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0kzd44b
+[NG] [AN] type:StartEvent,name:book information receive,UID:StartEventProcessStarted,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:authenticate,UID:Task_0npbrag
+[NG] [AN] type:Task,name:get book detail,UID:Task_139nq1k;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate refund,UID:Task_0wb4qby
+[NG] [AN] type:Task,name:get book detail,UID:Task_139nq1k;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:db,UID:DataStoreReference_1foz0yw
+[NG] [AN] type:IntermediateCatchEvent,name:payment confirm,UID:IntermediateThrowEvent_1pwt7ck,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:update flight datum,UID:Task_1q66j94
+[NG] [AN] type:SendTask,name:send payment,UID:Task_1496e2l;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:payment confirm,UID:IntermediateThrowEvent_1pwt7ck,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl

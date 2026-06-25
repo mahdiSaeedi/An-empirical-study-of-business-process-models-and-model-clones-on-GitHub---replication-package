@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:information liablity case via web formular receive,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:create new claim,UID:UserTask_1
+[NG] [AN] type:UserTask,name:check claim eligibility,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:check claim eligibility,UID:Task_1;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:claim,UID:DataObjectReference_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:SendTask,name:inform customer neglect claim,UID:SendTask_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:SendTask,name:transmit claim capitol,UID:Task_2
+[NG] [AN] type:SendTask,name:transmit claim capitol,UID:Task_2;[ST] outgoing_;[AN] type:ReceiveTask,name:capitol answer receive store db,UID:ReceiveTask_1,instantiate:false
+[NG] [AN] type:SendTask,name:inform customer insurance decision,UID:Task_4;[ST] outgoing_;[AN] type:EndEvent,name:claim close,UID:EndEvent_2
+[NG] [AN] type:ServiceTask,name:create new claim,UID:UserTask_1;[ST] outgoing_;[AN] type:UserTask,name:check claim eligibility,UID:Task_1
+[NG] [AN] type:ServiceTask,name:create new claim,UID:UserTask_1;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:claim,UID:DataObjectReference_1
+[NG] [AN] type:SendTask,name:inform customer neglect claim,UID:SendTask_1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:ReceiveTask,name:capitol answer receive store db,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_;[AN] type:ServiceTask,name:persist claim info database,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:persist claim info database,UID:ServiceTask_1;[ST] outgoing_;[AN] type:SendTask,name:inform customer insurance decision,UID:Task_4

@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:resourcelock -lrb- errornotifier,UID:resource.Lock
+[NG] [AN] type:ServiceTask,name:resourcelock -lrb- errornotifier,UID:resource.Lock;[ST] outgoing_null;[AN] type:ServiceTask,name:environmentget,UID:environment.Get
+[NG] [AN] type:ServiceTask,name:telegram -lrb- message telegramchannel -rrb-,UID:telegramSend,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:ok,UID:ResultOK
+[NG] [AN] type:BoundaryEvent,name:error,UID:telegram-error,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:error,UID:ErrorNotifier-error
+[NG] [AN] type:ScriptTask,name:message errordata,UID:formatMessage,scriptFormat:groovy;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:telegram channel -lrb- env -rrb-,UID:telegramChannel
+[NG] [AN] type:ServiceTask,name:environmentget,UID:environment.Get;[ST] outgoing_null;[AN] type:ScriptTask,name:message errordata,UID:formatMessage,scriptFormat:groovy
+[NG] [AN] type:BusinessRuleTask,name:telegram channel -lrb- env -rrb-,UID:telegramChannel;[ST] outgoing_null;[AN] type:ServiceTask,name:telegram -lrb- message telegramchannel -rrb-,UID:telegramSend,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl

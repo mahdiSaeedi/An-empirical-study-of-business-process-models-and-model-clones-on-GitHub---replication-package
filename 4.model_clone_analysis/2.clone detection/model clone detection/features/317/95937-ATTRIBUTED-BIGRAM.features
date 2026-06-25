@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:script task -lrb- groovy -rrb-,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:-lsb-,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:-lsb-,UID:usertask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:temporary usertask uploadfile timer,UID:usertask10,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask7
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask4;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:scripttask4,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask6;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:scripttask4,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Перевірку не пройдено;[AN] type:ServiceTask,name:-,UID:servicetask6
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask7;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:-lsb-,UID:usertask1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:-lsb-,UID:usertask2
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask11;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:scripttask5,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask12;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:scripttask5,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Перевірка ОК;[AN] type:ServiceTask,name:-,UID:servicetask11
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Перевірку не пройдено;[AN] type:ServiceTask,name:-,UID:servicetask12
+[NG] [AN] type:ScriptTask,name:script task -lrb- groovy -rrb-,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:script task -lrb- javascript -rrb-,UID:scripttask2,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:script task -lrb- javascript -rrb-,UID:scripttask2,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:temporary usertask uploadfile timer,UID:usertask10,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:script task -lrb- javascript -rrb-,UID:scripttask3,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask3
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:script task -lrb- javascript -rrb-,UID:scripttask3,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:-,UID:scripttask4,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:-,UID:scripttask5,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BoundaryEvent,name:timer,UID:escalationTimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask7

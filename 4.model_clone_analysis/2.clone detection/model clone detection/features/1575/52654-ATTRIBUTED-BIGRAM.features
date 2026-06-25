@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:message start,UID:messagestartevent1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:display,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:display,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:send subrequest via camel,UID:sendViaCamel
+[NG] [AN] type:ScriptTask,name:-,UID:scripttask2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ReceiveTask,name:receive notif,UID:receiveNotif,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,instantiate:false;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:scripttask2,scriptFormat:groovy
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ScriptTask,name:timeout,UID:scripttask3,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:timeout,UID:scripttask3,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:send subrequest via camel,UID:sendViaCamel;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive notif,UID:receiveNotif,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,instantiate:false

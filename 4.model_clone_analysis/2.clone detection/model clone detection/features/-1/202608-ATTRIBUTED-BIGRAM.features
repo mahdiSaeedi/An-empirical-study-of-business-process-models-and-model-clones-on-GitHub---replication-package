@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:input,UID:_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:input,UID:_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:UserTask,name:write leave request,UID:_4
+[NG] [AN] type:UserTask,name:write leave request,UID:_4;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:hr review,UID:_6
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:manager review,UID:_7
+[NG] [AN] type:UserTask,name:hr review,UID:_6;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:hr review,UID:_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:manager review,UID:_7;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:manager review,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:output,UID:_9,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:output,UID:_9,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_2,eventDefinition:terminateeventdefinitionimpl

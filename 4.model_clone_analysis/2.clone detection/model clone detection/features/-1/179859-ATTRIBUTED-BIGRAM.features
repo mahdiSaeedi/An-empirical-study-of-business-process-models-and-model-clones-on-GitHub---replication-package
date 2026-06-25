@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:app start,UID:appStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:poll notification,UID:schedulePollNotifications
+[NG] [AN] type:StartEvent,name:app start,UID:appStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:read input,UID:readInput
+[NG] [AN] type:ServiceTask,name:read input,UID:readInput;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:inputErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:parse command,UID:parseCommand;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:parseCommandErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:execute command,UID:executeCommand;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:execCommandErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:inputErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:parse command,UID:parseCommand
+[NG] [AN] type:ExclusiveGateway,name:-,UID:inputErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:app end,UID:appEnd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:parseCommandErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:execute command,UID:executeCommand
+[NG] [AN] type:ExclusiveGateway,name:-,UID:parseCommandErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:read input,UID:readInput
+[NG] [AN] type:ExclusiveGateway,name:-,UID:execCommandErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:app end,UID:appEnd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:execCommandErrorCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:read input,UID:readInput

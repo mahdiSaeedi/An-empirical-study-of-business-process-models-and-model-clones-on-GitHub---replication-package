@@ -1,0 +1,13 @@
+[NG] [AN] type:Task,name:retriever file particular premise,UID:Activity_1u0c50t;[ST] outgoing_null;[AN] type:Task,name:check request acceptable filing,UID:Activity_1lh7gmr
+[NG] [AN] type:Task,name:retriever file particular premise,UID:Activity_1u0c50t;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:database,UID:DataStoreReference_0j9e659
+[NG] [AN] type:Task,name:retriever file particular premise,UID:Activity_1u0c50t;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:file,UID:DataObjectReference_0jcslrz
+[NG] [AN] type:Task,name:check request acceptable filing,UID:Activity_1lh7gmr;[ST] outgoing_null;[AN] type:Task,name:check request compliant descripition premise,UID:Activity_1bpupx5
+[NG] [AN] type:Task,name:check request acceptable filing,UID:Activity_1lh7gmr;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:file,UID:DataObjectReference_0jcslrz
+[NG] [AN] type:Task,name:check request compliant descripition premise,UID:Activity_1bpupx5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0dwrfe1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check request compliant descripition premise,UID:Activity_1bpupx5;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:file,UID:DataObjectReference_0jcslrz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0dwrfe1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fees not yet paid;[AN] type:Task,name:produce fee notice,UID:Activity_10us4bg
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0dwrfe1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fees already paid;[AN] type:Task,name:allocate tearity date,UID:Activity_1n9jypz
+[NG] [AN] type:Task,name:produce fee notice,UID:Activity_10us4bg;[ST] outgoing_null;[AN] type:Task,name:wait teassarry document,UID:Activity_05xqbwq
+[NG] [AN] type:Task,name:allocate tearity date,UID:Activity_1n9jypz;[ST] outgoing_null;[AN] type:EndEvent,name:hearing date allocate,UID:Event_0x1rq09
+[NG] [AN] type:Task,name:wait teassarry document,UID:Activity_05xqbwq;[ST] outgoing_null;[AN] type:Task,name:retriever file particular premise,UID:Activity_1u0c50t
+[NG] [AN] type:StartEvent,name:request receive,UID:Event_02x3l7k,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:retriever file particular premise,UID:Activity_1u0c50t

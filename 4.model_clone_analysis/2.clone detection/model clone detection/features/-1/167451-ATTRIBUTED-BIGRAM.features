@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:event-start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:compute automate metadata,UID:task-automated-metadata
+[NG] [AN] type:ServiceTask,name:ingest,UID:task-ingest;[ST] outgoing_null;[AN] type:ServiceTask,name:publish,UID:Task_0b5thn3
+[NG] [AN] type:UserTask,name:review,UID:task-review;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:metadata accept,UID:gateway-review-result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:metadata accept,UID:gateway-review-result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:EndEvent_0am4gfn
+[NG] [AN] type:ExclusiveGateway,name:metadata accept,UID:gateway-review-result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:IntermediateCatchEvent,name:provider accept metadata,UID:event-accept,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:provider accept metadata,UID:event-accept,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0zmlvlo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0zmlvlo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06nstt7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0zmlvlo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:EndEvent_0am4gfn
+[NG] [AN] type:ServiceTask,name:publish,UID:Task_0b5thn3;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0rfddlv
+[NG] [AN] type:ServiceTask,name:compute automate metadata,UID:task-automated-metadata;[ST] outgoing_null;[AN] type:UserTask,name:review,UID:task-review
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06nstt7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:ingest,UID:task-ingest
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06nstt7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:publish,UID:Task_0b5thn3

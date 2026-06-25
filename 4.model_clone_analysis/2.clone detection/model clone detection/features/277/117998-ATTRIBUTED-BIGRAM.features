@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:customer enter,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:approve customer,UID:UserTask_1
+[NG] [AN] type:UserTask,name:approve customer,UID:UserTask_1;[ST] outgoing_;[AN] type:ServiceTask,name:validate customer,UID:Task_0n2pfas
+[NG] [AN] type:ExclusiveGateway,name:customer age,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_> 21;[AN] type:UserTask,name:-,UID:UserTask_2
+[NG] [AN] type:ExclusiveGateway,name:customer age,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_< 21;[AN] type:UserTask,name:-,UID:UserTask_3
+[NG] [AN] type:UserTask,name:-,UID:UserTask_3;[ST] outgoing_;[AN] type:EndEvent,name:young customer vaildate,UID:EndEvent_3
+[NG] [AN] type:UserTask,name:-,UID:UserTask_2;[ST] outgoing_;[AN] type:EndEvent,name:old customer validate,UID:EndEvent_2
+[NG] [AN] type:ServiceTask,name:validate customer,UID:Task_0n2pfas;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:customer age,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

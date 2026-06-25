@@ -1,0 +1,28 @@
+[NG] [AN] type:ExclusiveGateway,name:xorjoin prepare document,UID:2038105753,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:prepare document,UID:1567705314
+[NG] [AN] type:ParallelGateway,name:andsplit schedule status review,UID:1432569632,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:review account status,UID:452121674
+[NG] [AN] type:ParallelGateway,name:andsplit schedule status review,UID:1432569632,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:confirm customer identifier,UID:637241618
+[NG] [AN] type:Task,name:analyze customer relation,UID:2122049087;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorjoin identify customer account selection,UID:1800976873,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:start,UID:257608605,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:get customer coordinate,UID:1636050357
+[NG] [AN] type:Task,name:confirm customer identifier,UID:637241618;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:1129944640,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:build customer profile,UID:1483298597;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorjoin identify customer account selection,UID:1800976873,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:open banking account,UID:503642634;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:1194893830
+[NG] [AN] type:Task,name:get customer coordinate,UID:1636050357;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorsplit get customer coordinate,UID:1325056130,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:xorjoin identify customer account selection,UID:1800976873,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:identify customer account selection,UID:2082781203
+[NG] [AN] type:Task,name:check deposit,UID:1632413663;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorsplit check deposit,UID:227755469,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:propose account open,UID:1725165248;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:1129944640,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:register deposit,UID:1412794598;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorjoin prepare document,UID:2038105753,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:prepare document,UID:1567705314;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:633240419,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:schedule status review,UID:1523553211;[ST] outgoing_;[AN] type:ParallelGateway,name:andsplit schedule status review,UID:1432569632,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:record customer information,UID:1825738663;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:1129944640,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:identify customer account selection,UID:2082781203;[ST] outgoing_;[AN] type:Task,name:select account type,UID:416841088
+[NG] [AN] type:Task,name:review account status,UID:452121674;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:1129944640,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:select account type,UID:416841088;[ST] outgoing_;[AN] type:Task,name:check deposit,UID:1632413663
+[NG] [AN] type:ExclusiveGateway,name:xorsplit get customer coordinate,UID:1325056130,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:build customer profile,UID:1483298597
+[NG] [AN] type:ExclusiveGateway,name:xorsplit get customer coordinate,UID:1325056130,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:retrieve customer information,UID:1337192014
+[NG] [AN] type:ParallelGateway,name:-,UID:1129944640,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:open banking account,UID:503642634
+[NG] [AN] type:Task,name:retrieve customer information,UID:1337192014;[ST] outgoing_;[AN] type:Task,name:analyze customer relation,UID:2122049087
+[NG] [AN] type:ParallelGateway,name:-,UID:633240419,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:Task,name:propose account open,UID:1725165248
+[NG] [AN] type:ParallelGateway,name:-,UID:633240419,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:Task,name:schedule status review,UID:1523553211
+[NG] [AN] type:ParallelGateway,name:-,UID:633240419,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:Task,name:record customer information,UID:1825738663
+[NG] [AN] type:ExclusiveGateway,name:xorsplit check deposit,UID:227755469,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:xorjoin prepare document,UID:2038105753,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:xorsplit check deposit,UID:227755469,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:register deposit,UID:1412794598

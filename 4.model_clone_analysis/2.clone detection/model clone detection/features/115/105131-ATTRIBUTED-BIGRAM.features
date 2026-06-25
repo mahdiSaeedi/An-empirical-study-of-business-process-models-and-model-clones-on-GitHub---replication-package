@@ -1,0 +1,41 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:request material service,UID:_2
+[NG] [AN] type:UserTask,name:request material service,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:material requirement plan,UID:_3
+[NG] [AN] type:UserTask,name:material requirement plan,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_4
+[NG] [AN] type:UserTask,name:buyer,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:plan production material service order,UID:_31,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:buyer,UID:_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:supplier selection require,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:buyer,UID:_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase request partially cover exist purchase order,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:select supplier,UID:_8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:buyer,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:buyer,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exist purchase order change cover purchase request,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:buyer,UID:_13;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_14
+[NG] [AN] type:UserTask,name:buyer,UID:_14;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_33,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:buyer,UID:_16;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_17
+[NG] [AN] type:UserTask,name:buyer,UID:_17;[ST] outgoing_null;[AN] type:UserTask,name:change purchase,UID:_30
+[NG] [AN] type:UserTask,name:buyer,UID:_18;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_19
+[NG] [AN] type:UserTask,name:buyer,UID:_19;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:buyer,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:buyer,UID:_20;[ST] outgoing_null;[AN] type:UserTask,name:change purchase,UID:_25
+[NG] [AN] type:UserTask,name:buyer,UID:_21;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_22
+[NG] [AN] type:UserTask,name:purchase manager,UID:_22;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase manager,UID:_36,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:purchase manager,UID:_23;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_24
+[NG] [AN] type:UserTask,name:purchase manager,UID:_24;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase order require change,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:change purchase,UID:_25;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_21
+[NG] [AN] type:UserTask,name:buyer,UID:_27;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase manager,UID:_36,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:buyer,UID:_28;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_29
+[NG] [AN] type:UserTask,name:buyer,UID:_29;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_33,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:change purchase,UID:_30;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_33,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:supplier selection require,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:buyer,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:supplier selection require,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:select supplier,UID:_8
+[NG] [AN] type:ExclusiveGateway,name:purchase request partially cover exist purchase order,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase request cover purchase order agreement,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:purchase request partially cover exist purchase order,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_11
+[NG] [AN] type:ExclusiveGateway,name:purchase request cover purchase order agreement,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_16
+[NG] [AN] type:ExclusiveGateway,name:purchase request cover purchase order agreement,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:buyer,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exist purchase order change cover purchase request,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_13
+[NG] [AN] type:ExclusiveGateway,name:exist purchase order change cover purchase request,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:buyer,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:purchase order require change,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_27
+[NG] [AN] type:ExclusiveGateway,name:purchase order require change,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_28
+[NG] [AN] type:ExclusiveGateway,name:plan production material service order,UID:_31,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_5
+[NG] [AN] type:ExclusiveGateway,name:plan production material service order,UID:_31,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:buyer,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:buyer,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_33,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_15
+[NG] [AN] type:ExclusiveGateway,name:buyer,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:buyer,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_20
+[NG] [AN] type:ExclusiveGateway,name:purchase manager,UID:_36,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_23

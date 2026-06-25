@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:citizenship desire,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:fill citizenship fom,UID:citizenship-form
+[NG] [AN] type:ExclusiveGateway,name:candidate eligible,UID:ExclusiveGateway_0ihsafj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:prepare acceptance letter,UID:prepare-acceptance-letter
+[NG] [AN] type:ExclusiveGateway,name:candidate eligible,UID:ExclusiveGateway_0ihsafj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:prepare rejection letter,UID:prepare-rejection-letter
+[NG] [AN] type:UserTask,name:fill citizenship fom,UID:citizenship-form;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check application,UID:checkApplication
+[NG] [AN] type:BusinessRuleTask,name:check application,UID:checkApplication;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:candidate eligible,UID:ExclusiveGateway_0ihsafj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:prepare acceptance letter,UID:prepare-acceptance-letter;[ST] outgoing_null;[AN] type:SendTask,name:send acceptance letter,UID:send-acceptance-letter
+[NG] [AN] type:SendTask,name:send acceptance letter,UID:send-acceptance-letter;[ST] outgoing_null;[AN] type:EndEvent,name:application accept,UID:EndEvent_0bgyfp4
+[NG] [AN] type:ServiceTask,name:prepare rejection letter,UID:prepare-rejection-letter;[ST] outgoing_null;[AN] type:SendTask,name:send rejection letter,UID:send-rejection-letter
+[NG] [AN] type:SendTask,name:send rejection letter,UID:send-rejection-letter;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:EndEvent_16l55oq

@@ -1,0 +1,8 @@
+[NG] [AN] type:Task,name:check file exist atxt,UID:_8,lane:docker container,process:null;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:_28,lane:docker container,process:null,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:touch file atxt,UID:_9;[ST] outgoing_null;[AN] type:Task,name:check file exist atxt,UID:_8,lane:docker container,process:null
+[NG] [AN] type:Task,name:touch file atxt,UID:_9;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_12
+[NG] [AN] type:Task,name:touch file btxt,UID:_4,containingSubprocess:sub-process;[ST] outgoing_null;[AN] type:Task,name:check file exist btxt,UID:_6,containingSubprocess:sub-process
+[NG] [AN] type:SubProcess,name:sub-process,UID:_19,lane:docker container,process:null,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:_28,lane:docker container,process:null,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:touch file atxt,UID:_9
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:sub-process,UID:_19,lane:docker container,process:null,triggeredByEvent:false
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:_28,lane:docker container,process:null,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_12

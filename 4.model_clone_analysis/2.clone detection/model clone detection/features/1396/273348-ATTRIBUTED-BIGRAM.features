@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:-,UID:processStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:gettemp,UID:_BB8B447A-2ED2-4D36-BF4D-3CB67AA0204E
+[NG] [AN] type:Task,name:gettemp,UID:_BB8B447A-2ED2-4D36-BF4D-3CB67AA0204E;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_F3441F6C-415D-4BEC-9925-076ECB47318B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:Task,name:gettemp,UID:_BB8B447A-2ED2-4D36-BF4D-3CB67AA0204E;[ST] dataOutputAssociations;[AN] type:DataObject,name:temp,UID:temp,isCollection:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_F3441F6C-415D-4BEC-9925-076ECB47318B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_temp > 20.0 && temp <= 40.0;[AN] type:Task,name:blink,UID:_3EB88E87-AFCA-458A-AE86-FCD53C36465C
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_F3441F6C-415D-4BEC-9925-076ECB47318B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_temp > 0 && temp <= 20.0;[AN] type:Task,name:getaccely,UID:_924C01B6-97AE-446C-A13A-BA60F36D8091
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_F3441F6C-415D-4BEC-9925-076ECB47318B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_default;[AN] type:Task,name:logdouble,UID:_32751EFD-4CA2-41CB-89C3-44AD5232B0D3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_F3441F6C-415D-4BEC-9925-076ECB47318B,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_temp>40.0;[AN] type:Task,name:getaccelx,UID:_DBFF2EAF-7C86-4744-95F1-761F51B065E1
+[NG] [AN] type:Task,name:getaccelx,UID:_DBFF2EAF-7C86-4744-95F1-761F51B065E1;[ST] outgoing_null;[AN] type:Task,name:logdouble,UID:_7EA491A8-D589-482E-A73F-1D6BE19DA162
+[NG] [AN] type:Task,name:getaccelx,UID:_DBFF2EAF-7C86-4744-95F1-761F51B065E1;[ST] dataOutputAssociations;[AN] type:DataObject,name:accelx,UID:accelX,isCollection:false
+[NG] [AN] type:Task,name:blink,UID:_3EB88E87-AFCA-458A-AE86-FCD53C36465C;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_80F3CFC0-CB9D-4CD8-AF0D-5171311DA033,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:getaccely,UID:_924C01B6-97AE-446C-A13A-BA60F36D8091;[ST] outgoing_null;[AN] type:Task,name:logdouble,UID:_4132FBC8-412D-4241-BBF8-8A40ED4CB4EB
+[NG] [AN] type:Task,name:getaccely,UID:_924C01B6-97AE-446C-A13A-BA60F36D8091;[ST] dataOutputAssociations;[AN] type:DataObject,name:accely,UID:accelY,isCollection:false
+[NG] [AN] type:Task,name:logdouble,UID:_32751EFD-4CA2-41CB-89C3-44AD5232B0D3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_80F3CFC0-CB9D-4CD8-AF0D-5171311DA033,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:logdouble,UID:_32751EFD-4CA2-41CB-89C3-44AD5232B0D3;[ST] dataInputAssociations;[AN] type:DataObject,name:temp,UID:temp,isCollection:false
+[NG] [AN] type:Task,name:logdouble,UID:_4132FBC8-412D-4241-BBF8-8A40ED4CB4EB;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_80F3CFC0-CB9D-4CD8-AF0D-5171311DA033,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:logdouble,UID:_4132FBC8-412D-4241-BBF8-8A40ED4CB4EB;[ST] dataInputAssociations;[AN] type:DataObject,name:accely,UID:accelY,isCollection:false
+[NG] [AN] type:Task,name:logdouble,UID:_7EA491A8-D589-482E-A73F-1D6BE19DA162;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_80F3CFC0-CB9D-4CD8-AF0D-5171311DA033,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:logdouble,UID:_7EA491A8-D589-482E-A73F-1D6BE19DA162;[ST] dataInputAssociations;[AN] type:DataObject,name:accelx,UID:accelX,isCollection:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_80F3CFC0-CB9D-4CD8-AF0D-5171311DA033,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:getaccelz,UID:_7B9D479E-7EE0-44D0-8B2A-9198F5D6A39D
+[NG] [AN] type:Task,name:getaccelz,UID:_7B9D479E-7EE0-44D0-8B2A-9198F5D6A39D;[ST] outgoing_null;[AN] type:Task,name:logdouble,UID:_526FD041-7AB6-4521-817E-6D4C838B8536
+[NG] [AN] type:Task,name:getaccelz,UID:_7B9D479E-7EE0-44D0-8B2A-9198F5D6A39D;[ST] dataOutputAssociations;[AN] type:DataObject,name:accelz,UID:accelZ,isCollection:false
+[NG] [AN] type:Task,name:logdouble,UID:_526FD041-7AB6-4521-817E-6D4C838B8536;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_DE492859-B7F8-4CE9-9E62-69D0E1833CCB
+[NG] [AN] type:Task,name:logdouble,UID:_526FD041-7AB6-4521-817E-6D4C838B8536;[ST] dataInputAssociations;[AN] type:DataObject,name:accelz,UID:accelZ,isCollection:false

@@ -1,0 +1,21 @@
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive book request,UID:_3,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive book request,UID:_3,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:get book status,UID:_6
+[NG] [AN] type:ServiceTask,name:get book status,UID:_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_12,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:get book status,UID:_6;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:-,UID:_53
+[NG] [AN] type:ServiceTask,name:get book status,UID:_6;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:-,UID:_41
+[NG] [AN] type:IntermediateCatchEvent,name:two week,UID:_7,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:get book status,UID:_6
+[NG] [AN] type:SendTask,name:hold reply,UID:_8;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:two week,UID:_7,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_12,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:loan reply,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_12,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:checkout book,UID:_16
+[NG] [AN] type:SendTask,name:loan reply,UID:_14;[ST] outgoing_null;[AN] type:EventBasedGateway,name:event gateway,UID:_18,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:UserTask,name:checkout book,UID:_16;[ST] outgoing_null;[AN] type:SendTask,name:checkout reply,UID:_32
+[NG] [AN] type:UserTask,name:checkout book,UID:_16;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_41
+[NG] [AN] type:EventBasedGateway,name:event gateway,UID:_18,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:hold book,UID:_20,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:EventBasedGateway,name:event gateway,UID:_18,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:decline hold,UID:_22,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:EventBasedGateway,name:event gateway,UID:_18,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:one week,UID:_24,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:hold book,UID:_20,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:request hold,UID:_29
+[NG] [AN] type:IntermediateCatchEvent,name:decline hold,UID:_22,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:cancel request,UID:_26
+[NG] [AN] type:IntermediateCatchEvent,name:one week,UID:_24,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:cancel request,UID:_26
+[NG] [AN] type:SendTask,name:cancel request,UID:_26;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_34
+[NG] [AN] type:ServiceTask,name:request hold,UID:_29;[ST] outgoing_null;[AN] type:SendTask,name:hold reply,UID:_8
+[NG] [AN] type:SendTask,name:checkout reply,UID:_32;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_34

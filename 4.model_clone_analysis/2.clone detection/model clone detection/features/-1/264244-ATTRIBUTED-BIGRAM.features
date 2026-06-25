@@ -1,0 +1,14 @@
+[NG] [AN] type:UserTask,name:process top,UID:processTOPS;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:approve top,UID:reviewTOPS;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:isapprove,UID:isApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:init top,UID:initTOPS;[ST] outgoing_null;[AN] type:UserTask,name:approve top,UID:reviewTOPS
+[NG] [AN] type:ServiceTask,name:postprocess top,UID:postprocessingTOPS;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:StartEvent,name:alfresco start,UID:alfrescoStartevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:init top,UID:initTOPS
+[NG] [AN] type:ExclusiveGateway,name:isapprove,UID:isApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:isapprove,UID:isApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:additional review,UID:additionalReview
+[NG] [AN] type:ExclusiveGateway,name:isapprove,UID:isApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:postprocessrejection,UID:postProcessRejection
+[NG] [AN] type:UserTask,name:additional review,UID:additionalReview;[ST] outgoing_null;[AN] type:UserTask,name:approve top,UID:reviewTOPS
+[NG] [AN] type:ServiceTask,name:postprocessrejection,UID:postProcessRejection;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:process top select user,UID:ProcessTOPSSelectedUser;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:process top select user,UID:ProcessTOPSSelectedUser
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:process top,UID:processTOPS
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:postprocess top,UID:postprocessingTOPS

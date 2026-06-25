@@ -1,0 +1,35 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_2
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_3
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_4
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_5
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_5;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_6
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_6;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_7
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_8
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:physical count match book quantity,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_10;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk,UID:_11
+[NG] [AN] type:UserTask,name:stockroom clerk,UID:_11;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_12
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_12;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_13
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:recount book quantity agree,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:additional recount require,UID:_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_17;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_18
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_18;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_30,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_19;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:cycle count entry correct,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_21;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_30,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_22;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:variance report,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_24;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_31,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_25;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_26
+[NG] [AN] type:UserTask,name:stockroom supervisor,UID:_26;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_27
+[NG] [AN] type:ExclusiveGateway,name:physical count match book quantity,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:physical count match book quantity,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_29,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:recount book quantity agree,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_15
+[NG] [AN] type:ExclusiveGateway,name:recount book quantity agree,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_29,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:additional recount require,UID:_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:additional recount require,UID:_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_29,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:cycle count entry correct,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_21
+[NG] [AN] type:ExclusiveGateway,name:cycle count entry correct,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_22
+[NG] [AN] type:ExclusiveGateway,name:variance report,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_24
+[NG] [AN] type:ExclusiveGateway,name:variance report,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_31,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_10
+[NG] [AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_29,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_17
+[NG] [AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_30,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_19
+[NG] [AN] type:ExclusiveGateway,name:stockroom supervisor,UID:_31,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:stockroom supervisor,UID:_25

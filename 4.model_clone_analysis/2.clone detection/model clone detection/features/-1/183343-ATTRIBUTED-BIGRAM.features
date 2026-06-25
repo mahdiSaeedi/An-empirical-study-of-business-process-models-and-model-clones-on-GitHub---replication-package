@@ -1,0 +1,33 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:create meta-experiment,UID:_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:create meta-experiment,UID:_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:activate mpi analysis,UID:_10,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:target hpc system,UID:_5;[ST] outgoing_null;[AN] type:Task,name:mpiomp config,UID:_20
+[NG] [AN] type:Task,name:target hpc system,UID:_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:analysis step - split gw,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_HWC;[AN] type:Task,name:get papi counter,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:analysis step - split gw,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_MPI;[AN] type:ScriptTask,name:select periscope,UID:_15,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:get papi counter,UID:_7;[ST] outgoing_null;[AN] type:ScriptTask,name:select counter measure,UID:_14,scriptFormat:null
+[NG] [AN] type:Task,name:get papi counter,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:analysis step - join gw,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:CallActivity,name:run experiment sub-process,UID:_17
+[NG] [AN] type:ScriptTask,name:activate mpi analysis,UID:_10,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:target hpc system,UID:_5
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_11,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:analysis step - split gw,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:activate single-node analysis,UID:_12,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_11,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Start HWC;[AN] type:ScriptTask,name:activate single-node analysis,UID:_12,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_End;[AN] type:UserTask,name:result exploration,UID:_26
+[NG] [AN] type:ScriptTask,name:select counter measure,UID:_14,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:select score-p,UID:_16,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:select periscope,UID:_15,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:select mpi strategy psc,UID:_19,scriptFormat:null
+[NG] [AN] type:CallActivity,name:run experiment sub-process,UID:_17;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:run experiment sub-process,UID:_17;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:run experiment sub-process,UID:_17;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:run experiment sub-process,UID:_17;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:run experiment sub-process,UID:_17;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:run experiment sub-process,UID:_17;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:select score-p,UID:_16,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare score-p hwc config,UID:_18,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:select mpi strategy psc,UID:_19,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:set extra env variable,UID:_21,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:prepare score-p hwc config,UID:_18,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:analysis step - join gw,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:set extra env variable,UID:_21,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:analysis step - join gw,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:mpiomp config,UID:_20;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:application - join gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:application config,UID:_23;[ST] outgoing_null;[AN] type:Task,name:add application,UID:_24
+[NG] [AN] type:ExclusiveGateway,name:application - join gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:application config,UID:_23
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:gateway,UID:_11,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:application - join gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:add application,UID:_24;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:result exploration,UID:_26;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4,eventDefinition:terminateeventdefinitionimpl

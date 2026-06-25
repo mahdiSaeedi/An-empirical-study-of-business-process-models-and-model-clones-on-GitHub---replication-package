@@ -1,0 +1,40 @@
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_68,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:error handle,UID:_66,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:error handle,UID:_66,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:start,UID:_154,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_188,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:generate protect key,UID:_157;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_168,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:generate protect key,UID:_157;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:generate protect key,UID:_157;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run command,UID:_158;[ST] outgoing_null;[AN] type:Task,name:create file,UID:_163
+[NG] [AN] type:Task,name:run command,UID:_158;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:control register content,UID:_159;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_160
+[NG] [AN] type:Task,name:control register content,UID:_159;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_170,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_173,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:read entity,UID:_169;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_170,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_168,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:run command,UID:_158
+[NG] [AN] type:Task,name:run subtitle,UID:_174;[ST] outgoing_null;[AN] type:Task,name:copy subtitle origin,UID:_184
+[NG] [AN] type:Task,name:run subtitle,UID:_174;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_173,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Subtitles;[AN] type:Task,name:control register content,UID:_159
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_173,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Has Subtitles;[AN] type:ScriptTask,name:get subtitlesubcontent,UID:_172,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:get subtitlesubcontent,UID:_172,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:run subtitle,UID:_174
+[NG] [AN] type:Task,name:create file,UID:_163;[ST] outgoing_null;[AN] type:Task,name:qt file info task,UID:_165
+[NG] [AN] type:Task,name:delete file,UID:_162;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_155,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:copy protect storage,UID:_161;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_164
+[NG] [AN] type:Task,name:commit point,UID:_160;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_167,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_167,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Generate Keys;[AN] type:Task,name:generate protect key,UID:_157
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_167,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Protection;[AN] type:ExclusiveGateway,name:gateway,UID:_168,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:setup variable,UID:_166,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:read entity,UID:_169
+[NG] [AN] type:Task,name:qt file info task,UID:_165;[ST] outgoing_null;[AN] type:Task,name:copy protect storage,UID:_161
+[NG] [AN] type:Task,name:commit point,UID:_164;[ST] outgoing_null;[AN] type:Task,name:delete file,UID:_162
+[NG] [AN] type:Task,name:ftp put task,UID:_186;[ST] outgoing_null;[AN] type:Task,name:file delete task,UID:_187
+[NG] [AN] type:Task,name:file delete task,UID:_187;[ST] outgoing_null;[AN] type:Task,name:qt file info task,UID:_176
+[NG] [AN] type:Task,name:copy subtitle origin,UID:_184;[ST] outgoing_null;[AN] type:Task,name:delete origin,UID:_185
+[NG] [AN] type:Task,name:delete origin,UID:_185;[ST] outgoing_null;[AN] type:Task,name:ftp put task,UID:_186
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_188,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_68,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_188,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:setup variable,UID:_166,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:copy subtitle,UID:_178;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_180
+[NG] [AN] type:Task,name:update subtitle,UID:_179;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_181
+[NG] [AN] type:Task,name:update subtitle,UID:_179;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:qt file info task,UID:_176;[ST] outgoing_null;[AN] type:Task,name:copy subtitle,UID:_178
+[NG] [AN] type:Task,name:qt file delete task,UID:_183;[ST] outgoing_null;[AN] type:Task,name:update subtitle,UID:_179
+[NG] [AN] type:Task,name:commit point,UID:_180;[ST] outgoing_null;[AN] type:Task,name:qt file delete task,UID:_183
+[NG] [AN] type:Task,name:commit point,UID:_181;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_170,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error camel task,UID:errorCamelTask,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:error camel task,UID:errorCamelTask,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:script task,UID:scripttask1,scriptFormat:javascript
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:exception path,UID:exceptionPath
+[NG] [AN] type:ServiceTask,name:happypath,UID:happyPath;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:exception path,UID:exceptionPath;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ScriptTask,name:script task,UID:scripttask1,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ServiceTask,name:happypath,UID:happyPath

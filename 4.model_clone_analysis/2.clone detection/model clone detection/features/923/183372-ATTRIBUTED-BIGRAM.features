@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:issue find,UID:StartEvent_1,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:search issue,UID:Task_1m03ms1
+[NG] [AN] type:Task,name:open new issue,UID:Task_0hd9yqq;[ST] outgoing_null;[AN] type:Task,name:describe issue,UID:Task_1oniq4h
+[NG] [AN] type:Task,name:search issue,UID:Task_1m03ms1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:similar issue exist,UID:ExclusiveGateway_0nidb1q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:similar issue exist,UID:ExclusiveGateway_0nidb1q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:open new issue,UID:Task_0hd9yqq
+[NG] [AN] type:ExclusiveGateway,name:similar issue exist,UID:ExclusiveGateway_0nidb1q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:EndEvent,name:issue create,UID:EndEvent_1sevhtw
+[NG] [AN] type:Task,name:describe issue,UID:Task_1oniq4h;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:project member,UID:ExclusiveGateway_1m96zp6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:project member,UID:ExclusiveGateway_1m96zp6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:add label,UID:Task_0bpozan
+[NG] [AN] type:ExclusiveGateway,name:project member,UID:ExclusiveGateway_1m96zp6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:create issue,UID:Task_0zo1eq1
+[NG] [AN] type:Task,name:add label,UID:Task_0bpozan;[ST] outgoing_null;[AN] type:Task,name:add issue milestone,UID:Task_0qkycnl
+[NG] [AN] type:Task,name:add issue milestone,UID:Task_0qkycnl;[ST] outgoing_null;[AN] type:Task,name:assign issue project member,UID:Task_1h1gl5i
+[NG] [AN] type:Task,name:assign issue project member,UID:Task_1h1gl5i;[ST] outgoing_null;[AN] type:Task,name:create issue,UID:Task_0zo1eq1
+[NG] [AN] type:Task,name:create issue,UID:Task_0zo1eq1;[ST] outgoing_null;[AN] type:EndEvent,name:issue create,UID:EndEvent_1sevhtw

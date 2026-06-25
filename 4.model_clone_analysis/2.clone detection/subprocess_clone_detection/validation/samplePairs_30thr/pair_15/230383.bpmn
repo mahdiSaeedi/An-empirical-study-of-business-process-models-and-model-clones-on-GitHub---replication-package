@@ -1,0 +1,1360 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:signavio="http://www.signavio.com" id="sid-20f92d1e-6e2c-4bce-8547-c663f2228563" targetNamespace="http://www.signavio.com" expressionLanguage="http://www.w3.org/TR/XPath" exporter="Camunda Modeler" exporterVersion="1.8.0" xsi:schemaLocation="http://www.omg.org/spec/BPMN/20100524/MODEL http://www.omg.org/spec/BPMN/2.0/20100501/BPMN20.xsd">
+  <message id="sid-8BAABD30-E768-44C0-9870-4F069F105F6B" name="Further&#10;specification" />
+  <message id="sid-56ACAAF0-9856-40A1-80EF-710B7A96C538" name="Current artwork" />
+  <message id="sid-F2CA6166-25AA-4EED-8DD6-BECAC7CB30BC" name="Payment" />
+  <message id="sid-D72258B5-EC3A-4B6F-B154-B9D5083B04D6" name="Suggested &#10;modification" />
+  <message id="sid-A09152B6-19F9-498E-8605-2A9161FAD93B" name="Modified &#10;artwork" />
+  <message id="sid-A73555A2-B0C1-42E1-A3E2-F191FC79B238" name="Final service" />
+  <message id="sid-B7DF4CBE-C6B7-43E6-AE60-F1098DFDC19F" name="Bill" />
+  <message id="sid-4F05BD87-3E7C-41F2-84C1-991B203503FA" name="request for &#10;additional information" />
+  <message id="sid-3FD9D6E9-F0CC-4921-8E58-26FE416DD80D" name="Current atwork" />
+  <message id="sid-944832D3-49F8-43C0-A53B-65C89A00497D" name="Feedback" />
+  <message id="sid-F26F6B2A-3A63-41E5-91B0-C61DEAFAB603" name="Information about &#10;order rejection" />
+  <message id="sid-0A2A5912-4CEE-4644-9956-7A14D02EE164" name="Request for &#10;bill modification" />
+  <message id="sid-5E55A6BD-C4A3-42EE-9391-EBE2D1995241" name="Request for &#10;additional information" />
+  <message id="sid-0FDA1C23-87EC-4463-89E3-721DF1101012" name="Design requirements" />
+  <message id="sid-095DE1CA-BD90-472C-BEFE-E880A98FA3D4" name="requirements and &#10;pre-agreement conditions" />
+  <message id="sid-F7439973-ED8F-49A5-8B1B-D2F10DAB7352" name="Contract &#10;conditions" />
+  <message id="sid-DDB810FF-7254-4D7A-9CA4-F299543DB68F" name="Answer" />
+  <message id="sid-069054EF-07AF-46DB-956C-44441C766B2E" name="Implementation &#10;acceptance/rejection" />
+  <message id="sid-B014CFC9-B9AF-44C7-A4D5-6ED231F51C3C" name="Contract approval" />
+  <message id="sid-9FCE478A-EE5A-4E70-8F7D-82CE28818A95" name="requirements" />
+  <message id="sid-ED88AD12-5AE9-40C1-9A1E-3C6DA6587894" name="Additional &#10;information" />
+  <message id="sid-c7ce1e7f-927f-4cf0-a11a-08c9ce0dccf1" name="Request about &#10;information necessity" />
+  <message id="sid-0430c02e-3a5c-41f3-a5ec-295237f6fdd0" name="requirements and &#10;pre-agreement &#10;conditions" />
+  <message id="sid-C3D3B84E-6F4E-4D0C-841F-4F0D5F425294" name="Pre-agreement &#10;conditions" />
+  <error id="sid-4ecfcb4c-d4e8-4587-bf13-74be46cb8a1c" />
+  <collaboration id="iss">
+    <extensionElements>
+      <signavio:signavioDiagramMetaData metaKey="revisionid" metaValue="1b6d66f6ffbc4bf890ac6732688dc654" />
+    </extensionElements>
+    <participant id="iss_service" name="ISS" processRef="iss_process">
+      <extensionElements>
+        <signavio:signavioMetaData metaKey="bgcolor" metaValue="#ffffff" />
+        <signavio:signavioMetaData metaKey="bordercolor" metaValue="#000000" />
+      </extensionElements>
+    </participant>
+  </collaboration>
+  <process id="iss_process" name="ISS" processType="None" isClosed="false" isExecutable="true">
+    <extensionElements />
+    <laneSet id="sid-f560ac21-af4b-4335-8f54-ed18e8800444">
+      <lane id="lane_operations" name="Operations">
+        <extensionElements>
+          <signavio:signavioMetaData metaKey="bgcolor" metaValue="" />
+          <signavio:signavioMetaData metaKey="bordercolor" metaValue="#C0C0C0" />
+        </extensionElements>
+        <flowNodeRef>Task_1schrya</flowNodeRef>
+      </lane>
+      <lane id="lane_finance" name="Finance">
+        <extensionElements>
+          <signavio:signavioMetaData metaKey="bgcolor" metaValue="" />
+          <signavio:signavioMetaData metaKey="bordercolor" metaValue="#C0C0C0" />
+        </extensionElements>
+        <flowNodeRef>Task_162torx</flowNodeRef>
+        <flowNodeRef>SubProcess_0gh6g4o</flowNodeRef>
+        <flowNodeRef>Task_0749mgy</flowNodeRef>
+        <flowNodeRef>EndEvent_13difbs</flowNodeRef>
+      </lane>
+      <lane id="lane_key_account_manager" name="Key Account Manager">
+        <extensionElements>
+          <signavio:signavioMetaData metaKey="bgcolor" metaValue="" />
+          <signavio:signavioMetaData metaKey="bordercolor" metaValue="#C0C0C0" />
+        </extensionElements>
+        <flowNodeRef>SubProcess_1</flowNodeRef>
+        <flowNodeRef>BoundaryEvent_0lx3goz</flowNodeRef>
+        <flowNodeRef>Task_16poq59</flowNodeRef>
+        <flowNodeRef>EndEvent_0hpu07s</flowNodeRef>
+        <flowNodeRef>SubProcess_00hs55r</flowNodeRef>
+        <flowNodeRef>ExclusiveGateway_0fzs183</flowNodeRef>
+        <flowNodeRef>EndEvent_0ztmh3y</flowNodeRef>
+        <flowNodeRef>ExclusiveGateway_1c042uj</flowNodeRef>
+        <flowNodeRef>SubProcess_1uqwk9b</flowNodeRef>
+        <flowNodeRef>IntermediateThrowEvent_1pdnaz1</flowNodeRef>
+        <flowNodeRef>SubProcess_0k6l9x3</flowNodeRef>
+        <flowNodeRef>IntermediateThrowEvent_0j1phk4</flowNodeRef>
+        <flowNodeRef>Task_1nhkng2</flowNodeRef>
+        <flowNodeRef>message_start_1</flowNodeRef>
+        <flowNodeRef>SubProcess_03ez1xd</flowNodeRef>
+        <flowNodeRef>ExclusiveGateway_0si8ztn</flowNodeRef>
+        <flowNodeRef>Task_0wavuuf</flowNodeRef>
+      </lane>
+      <lane id="lane_contract_mgmt" name="Contract Management">
+        <extensionElements>
+          <signavio:signavioMetaData metaKey="bgcolor" metaValue="" />
+          <signavio:signavioMetaData metaKey="bordercolor" metaValue="#C0C0C0" />
+        </extensionElements>
+        <flowNodeRef>ExclusiveGateway_05u7weh</flowNodeRef>
+        <flowNodeRef>EndEvent_0oqpsmh</flowNodeRef>
+        <flowNodeRef>Task_1ctl0tk</flowNodeRef>
+      </lane>
+    </laneSet>
+    <sequenceFlow id="SequenceFlow_1yzaq3s" sourceRef="BoundaryEvent_0lx3goz" targetRef="Task_16poq59" />
+    <sequenceFlow id="SequenceFlow_1fjz9rz" sourceRef="Task_16poq59" targetRef="EndEvent_0hpu07s" />
+    <subProcess id="SubProcess_1" name="Define Requirements">
+      <incoming>SequenceFlow_1ct31nw</incoming>
+      <outgoing>SequenceFlow_1wrdcll</outgoing>
+      <userTask id="UserTask_2" name="Analyse Requirements" camunda:formKey="embedded:app:forms/enter_requirements.html">
+        <incoming>SequenceFlow_0gxmzo1</incoming>
+        <outgoing>SequenceFlow_0eih6qw</outgoing>
+      </userTask>
+      <startEvent id="StartEvent_1nttrgg">
+        <outgoing>SequenceFlow_0gxmzo1</outgoing>
+      </startEvent>
+      <exclusiveGateway id="ExclusiveGateway_1movc9q" name="Order &#10;accepted?">
+        <incoming>SequenceFlow_0eih6qw</incoming>
+        <outgoing>SequenceFlow_02b86q5</outgoing>
+        <outgoing>SequenceFlow_0oe1q7f</outgoing>
+      </exclusiveGateway>
+      <sequenceFlow id="SequenceFlow_0eih6qw" sourceRef="UserTask_2" targetRef="ExclusiveGateway_1movc9q" />
+      <sequenceFlow id="SequenceFlow_02b86q5" name="No" sourceRef="ExclusiveGateway_1movc9q" targetRef="Task_1hdxkyy">
+        <conditionExpression xsi:type="tFormalExpression">${orderAccepted == false}</conditionExpression>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_0oe1q7f" name="Yes" sourceRef="ExclusiveGateway_1movc9q" targetRef="Task_1bwys1g">
+        <conditionExpression xsi:type="tFormalExpression">${orderAccepted == true}</conditionExpression>
+      </sequenceFlow>
+      <endEvent id="EndEvent_14zpok7">
+        <incoming>SequenceFlow_1u9vp2j</incoming>
+      </endEvent>
+      <userTask id="Task_1bwys1g" name="Negotiate pre-agreement conditions" camunda:formKey="embedded:app:forms/negotiateConditionsOnly.html">
+        <incoming>SequenceFlow_0oe1q7f</incoming>
+        <outgoing>SequenceFlow_1l7pynu</outgoing>
+      </userTask>
+      <userTask id="Task_1hdxkyy" name="Negotiate requirements and pre-agreement conditions" camunda:formKey="embedded:app:forms/negotiateRequirementsAndConditions.html">
+        <incoming>SequenceFlow_02b86q5</incoming>
+        <outgoing>SequenceFlow_11js7uu</outgoing>
+      </userTask>
+      <sequenceFlow id="SequenceFlow_11js7uu" sourceRef="Task_1hdxkyy" targetRef="ExclusiveGateway_18u94ua" />
+      <sequenceFlow id="SequenceFlow_1l7pynu" sourceRef="Task_1bwys1g" targetRef="ExclusiveGateway_0n6gn06" />
+      <exclusiveGateway id="ExclusiveGateway_18u94ua" name="Agreement reached?">
+        <incoming>SequenceFlow_11js7uu</incoming>
+        <outgoing>SequenceFlow_1f8p80t</outgoing>
+        <outgoing>SequenceFlow_09web0w</outgoing>
+      </exclusiveGateway>
+      <sequenceFlow id="SequenceFlow_1f8p80t" name="No" sourceRef="ExclusiveGateway_18u94ua" targetRef="EndEvent_1mrbj2w">
+        <conditionExpression xsi:type="tFormalExpression">${agreementReached == false}</conditionExpression>
+      </sequenceFlow>
+      <exclusiveGateway id="ExclusiveGateway_0n6gn06">
+        <incoming>SequenceFlow_1l7pynu</incoming>
+        <incoming>SequenceFlow_09web0w</incoming>
+        <outgoing>SequenceFlow_0phve0l</outgoing>
+      </exclusiveGateway>
+      <sequenceFlow id="SequenceFlow_0phve0l" sourceRef="ExclusiveGateway_0n6gn06" targetRef="Task_10hs4to" />
+      <sequenceFlow id="SequenceFlow_09web0w" name="Yes" sourceRef="ExclusiveGateway_18u94ua" targetRef="ExclusiveGateway_0n6gn06">
+        <conditionExpression xsi:type="tFormalExpression">${agreementReached == true}</conditionExpression>
+      </sequenceFlow>
+      <userTask id="Task_10hs4to" name="Classify requirements" camunda:formKey="embedded:app:forms/classifyRequirements.html">
+        <incoming>SequenceFlow_0phve0l</incoming>
+        <outgoing>SequenceFlow_1qxnqbb</outgoing>
+      </userTask>
+      <endEvent id="EndEvent_1mrbj2w" name="Project&#10;cancelled">
+        <incoming>SequenceFlow_1f8p80t</incoming>
+        <errorEventDefinition errorRef="Error_1djd702" />
+      </endEvent>
+      <sequenceFlow id="SequenceFlow_0gxmzo1" sourceRef="StartEvent_1nttrgg" targetRef="UserTask_2" />
+      <sendTask id="Task_0m4aufc" name="Send design requirements" camunda:class="org.wwu.wfm.group10.iss.event.message.SendDesignRequirementsMessageDelegate">
+        <incoming>SequenceFlow_1qxnqbb</incoming>
+        <outgoing>SequenceFlow_1u9vp2j</outgoing>
+      </sendTask>
+      <sequenceFlow id="SequenceFlow_1qxnqbb" sourceRef="Task_10hs4to" targetRef="Task_0m4aufc" />
+      <sequenceFlow id="SequenceFlow_1u9vp2j" sourceRef="Task_0m4aufc" targetRef="EndEvent_14zpok7" />
+      <textAnnotation id="TextAnnotation_16jifot">      <text>Google Drive</text>
+</textAnnotation>
+      <association id="Association_0e8krl1" sourceRef="Task_0m4aufc" targetRef="TextAnnotation_16jifot" />
+    </subProcess>
+    <sequenceFlow id="SequenceFlow_1wrdcll" sourceRef="SubProcess_1" targetRef="Task_1ctl0tk" />
+    <sequenceFlow id="SequenceFlow_0c2c798" sourceRef="Task_1ctl0tk" targetRef="ExclusiveGateway_05u7weh" />
+    <boundaryEvent id="BoundaryEvent_0lx3goz" attachedToRef="SubProcess_1">
+      <outgoing>SequenceFlow_1yzaq3s</outgoing>
+      <errorEventDefinition errorRef="Error_1djd702" />
+    </boundaryEvent>
+    <exclusiveGateway id="ExclusiveGateway_05u7weh" name="Are contract conditions &#10;acceptable?">
+      <incoming>SequenceFlow_0c2c798</incoming>
+      <outgoing>SequenceFlow_0v2a85h</outgoing>
+      <outgoing>SequenceFlow_0caci0d</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="SequenceFlow_0v2a85h" name="No" sourceRef="ExclusiveGateway_05u7weh" targetRef="EndEvent_0oqpsmh">
+      <conditionExpression xsi:type="tFormalExpression">${contractNegotiated == false}</conditionExpression>
+    </sequenceFlow>
+    <serviceTask id="Task_16poq59" name="Reject project" camunda:asyncBefore="true">
+      <extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="to">${email}</camunda:inputParameter>
+            <camunda:inputParameter name="subject">Consulting offer declined</camunda:inputParameter>
+            <camunda:inputParameter name="text">No offer for you</camunda:inputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>mail-send</camunda:connectorId>
+        </camunda:connector>
+      </extensionElements>
+      <incoming>SequenceFlow_1yzaq3s</incoming>
+      <outgoing>SequenceFlow_1fjz9rz</outgoing>
+    </serviceTask>
+    <endEvent id="EndEvent_0hpu07s">
+      <incoming>SequenceFlow_1fjz9rz</incoming>
+    </endEvent>
+    <sequenceFlow id="SequenceFlow_0caci0d" sourceRef="ExclusiveGateway_05u7weh" targetRef="SubProcess_00hs55r">
+      <conditionExpression xsi:type="tFormalExpression">${contractNegotiated == true}</conditionExpression>
+    </sequenceFlow>
+    <subProcess id="SubProcess_00hs55r" name="Check information requirements">
+      <incoming>SequenceFlow_0caci0d</incoming>
+      <outgoing>SequenceFlow_0f4758b</outgoing>
+      <startEvent id="StartEvent_0wzkdz8">
+        <outgoing>SequenceFlow_0u4qmvj</outgoing>
+      </startEvent>
+      <receiveTask id="Task_1hb1jo3" name="Additional information requested/&#10;needed" messageRef="Message_115qyiq">
+        <incoming>SequenceFlow_0u4qmvj</incoming>
+        <outgoing>SequenceFlow_0w9dbrl</outgoing>
+      </receiveTask>
+      <sequenceFlow id="SequenceFlow_0u4qmvj" sourceRef="StartEvent_0wzkdz8" targetRef="Task_1hb1jo3" />
+      <exclusiveGateway id="ExclusiveGateway_1jp97wq" name="Additional requirements &#10;requested by PinkBlob?">
+        <incoming>SequenceFlow_0w9dbrl</incoming>
+        <outgoing>SequenceFlow_1wy7a1r</outgoing>
+        <outgoing>SequenceFlow_1b36aie</outgoing>
+      </exclusiveGateway>
+      <sequenceFlow id="SequenceFlow_0w9dbrl" sourceRef="Task_1hb1jo3" targetRef="ExclusiveGateway_1jp97wq" />
+      <exclusiveGateway id="ExclusiveGateway_0wmbw6z">
+        <incoming>SequenceFlow_1wy7a1r</incoming>
+        <incoming>SequenceFlow_11bhf1z</incoming>
+        <outgoing>SequenceFlow_03h5qs1</outgoing>
+      </exclusiveGateway>
+      <sequenceFlow id="SequenceFlow_1wy7a1r" name="No" sourceRef="ExclusiveGateway_1jp97wq" targetRef="ExclusiveGateway_0wmbw6z">
+        <conditionExpression xsi:type="tFormalExpression">${informationRequired != true}</conditionExpression>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_1b36aie" name="Yes" sourceRef="ExclusiveGateway_1jp97wq" targetRef="Task_1swjtta">
+        <conditionExpression xsi:type="tFormalExpression">${informationRequired == true}</conditionExpression>
+      </sequenceFlow>
+      <boundaryEvent id="BoundaryEvent_11cpjd8" cancelActivity="false" attachedToRef="Task_1hb1jo3">
+        <timerEventDefinition>
+          <timeDuration xsi:type="tFormalExpression">P7D</timeDuration>
+        </timerEventDefinition>
+      </boundaryEvent>
+      <exclusiveGateway id="ExclusiveGateway_1cce43c" name="Customer input &#10;required?">
+        <incoming>SequenceFlow_0d3wm4n</incoming>
+        <outgoing>SequenceFlow_0j9fn0p</outgoing>
+        <outgoing>SequenceFlow_0forcmd</outgoing>
+      </exclusiveGateway>
+      <sequenceFlow id="SequenceFlow_0d3wm4n" sourceRef="Task_1swjtta" targetRef="ExclusiveGateway_1cce43c" />
+      <sequenceFlow id="SequenceFlow_0j9fn0p" name="No" sourceRef="ExclusiveGateway_1cce43c" targetRef="Task_0eq6uvh">
+        <conditionExpression xsi:type="tFormalExpression">${customerInputRequired == false}</conditionExpression>
+      </sequenceFlow>
+      <sequenceFlow id="SequenceFlow_0forcmd" name="Yes" sourceRef="ExclusiveGateway_1cce43c" targetRef="Task_0esdslu">
+        <conditionExpression xsi:type="tFormalExpression">${customerInputRequired == true}</conditionExpression>
+      </sequenceFlow>
+      <exclusiveGateway id="ExclusiveGateway_0x1el71">
+        <incoming>SequenceFlow_1ufyelc</incoming>
+        <incoming>SequenceFlow_1h2kc7e</incoming>
+        <outgoing>SequenceFlow_1sflkt5</outgoing>
+      </exclusiveGateway>
+      <sequenceFlow id="SequenceFlow_1ufyelc" sourceRef="Task_0eq6uvh" targetRef="ExclusiveGateway_0x1el71" />
+      <sequenceFlow id="SequenceFlow_1sflkt5" sourceRef="ExclusiveGateway_0x1el71" targetRef="Task_0c0740d" />
+      <sequenceFlow id="SequenceFlow_11bhf1z" sourceRef="Task_0c0740d" targetRef="ExclusiveGateway_0wmbw6z" />
+      <endEvent id="EndEvent_00hnyd0">
+        <incoming>SequenceFlow_03h5qs1</incoming>
+      </endEvent>
+      <sequenceFlow id="SequenceFlow_03h5qs1" sourceRef="ExclusiveGateway_0wmbw6z" targetRef="EndEvent_00hnyd0" />
+      <userTask id="Task_0eq6uvh" name="Enter Requirements" camunda:formKey="embedded:app:forms/enterAdditionalRequirements.html">
+        <incoming>SequenceFlow_0j9fn0p</incoming>
+        <outgoing>SequenceFlow_1ufyelc</outgoing>
+      </userTask>
+      <userTask id="Task_1swjtta" name="Analyze information" camunda:formKey="embedded:app:forms/analyzeInformation.html">
+        <incoming>SequenceFlow_1b36aie</incoming>
+        <outgoing>SequenceFlow_0d3wm4n</outgoing>
+      </userTask>
+      <sendTask id="Task_0c0740d" name="Send further specification" camunda:class="org.wwu.wfm.group10.iss.event.message.SendFurtherSpecificationMessageDelegate">
+        <incoming>SequenceFlow_1sflkt5</incoming>
+        <outgoing>SequenceFlow_11bhf1z</outgoing>
+      </sendTask>
+      <serviceTask id="Task_0esdslu" name="Ask for additional information">
+        <extensionElements>
+          <camunda:connector>
+            <camunda:inputOutput>
+              <camunda:inputParameter name="to">${email}</camunda:inputParameter>
+              <camunda:inputParameter name="subject">Additional Information needed</camunda:inputParameter>
+              <camunda:inputParameter name="text">Please open the following link, enter the following id and enter more information regarding your request.</camunda:inputParameter>
+            </camunda:inputOutput>
+            <camunda:connectorId>mail-send</camunda:connectorId>
+          </camunda:connector>
+        </extensionElements>
+        <incoming>SequenceFlow_0forcmd</incoming>
+        <outgoing>SequenceFlow_19xqbme</outgoing>
+      </serviceTask>
+      <sequenceFlow id="SequenceFlow_19xqbme" sourceRef="Task_0esdslu" targetRef="Task_05lzi6o" />
+      <receiveTask id="Task_05lzi6o" name="Additional information &#10;received" messageRef="Message_1dm6c8k">
+        <incoming>SequenceFlow_19xqbme</incoming>
+        <outgoing>SequenceFlow_1h2kc7e</outgoing>
+      </receiveTask>
+      <sequenceFlow id="SequenceFlow_1h2kc7e" sourceRef="Task_05lzi6o" targetRef="ExclusiveGateway_0x1el71" />
+    </subProcess>
+    <endEvent id="EndEvent_0oqpsmh" name="Project&#10;cancelled">
+      <incoming>SequenceFlow_0v2a85h</incoming>
+      <errorEventDefinition errorRef="Error_1djd702" />
+    </endEvent>
+    <sequenceFlow id="SequenceFlow_0f4758b" sourceRef="SubProcess_00hs55r" targetRef="IntermediateThrowEvent_1pdnaz1" />
+    <exclusiveGateway id="ExclusiveGateway_0fzs183" name="Offer accepted by PinkBlob?">
+      <incoming>SequenceFlow_1n45xja</incoming>
+      <outgoing>SequenceFlow_0g46ftb</outgoing>
+      <outgoing>SequenceFlow_16xqgxt</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="SequenceFlow_0g46ftb" name="No" sourceRef="ExclusiveGateway_0fzs183" targetRef="EndEvent_0ztmh3y">
+      <conditionExpression xsi:type="tFormalExpression">${implementationAccepted != true}</conditionExpression>
+    </sequenceFlow>
+    <endEvent id="EndEvent_0ztmh3y" name="Project &#10;cancelled">
+      <incoming>SequenceFlow_0g46ftb</incoming>
+      <errorEventDefinition errorRef="Error_1djd702" />
+    </endEvent>
+    <sequenceFlow id="SequenceFlow_16xqgxt" name="Yes" sourceRef="ExclusiveGateway_0fzs183" targetRef="SubProcess_0k6l9x3">
+      <conditionExpression xsi:type="tFormalExpression">${implementationAccepted == true}</conditionExpression>
+    </sequenceFlow>
+    <subProcess id="SubProcess_0k6l9x3" name="Sign contract">
+      <incoming>SequenceFlow_16xqgxt</incoming>
+      <outgoing>SequenceFlow_0fn2j2o</outgoing>
+      <startEvent id="StartEvent_14mp6tf">
+        <outgoing>SequenceFlow_1m8agaa</outgoing>
+      </startEvent>
+      <endEvent id="EndEvent_1do3cyx">
+        <incoming>SequenceFlow_08buo2y</incoming>
+      </endEvent>
+      <sequenceFlow id="SequenceFlow_1m8agaa" sourceRef="StartEvent_14mp6tf" targetRef="Task_10hwfxt" />
+      <sequenceFlow id="SequenceFlow_02hxajz" sourceRef="Task_05clhya" targetRef="Task_1yq3cg5" />
+      <sendTask id="Task_05clhya" name="Send contract approval to agency" camunda:class="org.wwu.wfm.group10.iss.event.message.SendContractApprovalMessageDelegate">
+        <incoming>SequenceFlow_1photad</incoming>
+        <outgoing>SequenceFlow_02hxajz</outgoing>
+      </sendTask>
+      <sequenceFlow id="SequenceFlow_1photad" sourceRef="Task_10hwfxt" targetRef="Task_05clhya" />
+      <sequenceFlow id="SequenceFlow_0k64j59" sourceRef="Task_1yq3cg5" targetRef="Task_15spav3" />
+      <userTask id="Task_10hwfxt" name="Sign contract with agency" camunda:formKey="embedded:app:forms/sign_contract.html">
+        <incoming>SequenceFlow_1m8agaa</incoming>
+        <outgoing>SequenceFlow_1photad</outgoing>
+      </userTask>
+      <userTask id="Task_1yq3cg5" name="Sign client contract" camunda:formKey="embedded:app:forms/sign_contract_client.html">
+        <incoming>SequenceFlow_02hxajz</incoming>
+        <outgoing>SequenceFlow_0k64j59</outgoing>
+      </userTask>
+      <sequenceFlow id="SequenceFlow_08buo2y" sourceRef="Task_15spav3" targetRef="EndEvent_1do3cyx" />
+      <sendTask id="Task_15spav3" name="Send signed contract to customer">
+        <extensionElements>
+          <camunda:connector>
+            <camunda:inputOutput>
+              <camunda:inputParameter name="to">${email}</camunda:inputParameter>
+              <camunda:inputParameter name="subject">Contract signed</camunda:inputParameter>
+              <camunda:inputParameter name="text">We start with the development and signed your contract: ${customerContract}</camunda:inputParameter>
+            </camunda:inputOutput>
+            <camunda:connectorId>mail-send</camunda:connectorId>
+          </camunda:connector>
+        </extensionElements>
+        <incoming>SequenceFlow_0k64j59</incoming>
+        <outgoing>SequenceFlow_08buo2y</outgoing>
+      </sendTask>
+    </subProcess>
+    <userTask id="Task_1schrya" name="Translate security  requirements" camunda:formKey="embedded:app:forms/translateSecurityRequirements.html">
+      <incoming>SequenceFlow_0fn2j2o</incoming>
+      <outgoing>SequenceFlow_0a1ttpu</outgoing>
+    </userTask>
+    <exclusiveGateway id="ExclusiveGateway_1c042uj">
+      <incoming>SequenceFlow_0a1ttpu</incoming>
+      <incoming>SequenceFlow_1b0ia8b</incoming>
+      <outgoing>SequenceFlow_0ojozmj</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="SequenceFlow_0a1ttpu" sourceRef="Task_1schrya" targetRef="ExclusiveGateway_1c042uj" />
+    <sequenceFlow id="SequenceFlow_0ojozmj" sourceRef="ExclusiveGateway_1c042uj" targetRef="IntermediateThrowEvent_0j1phk4" />
+    <sequenceFlow id="SequenceFlow_07xmv4t" sourceRef="SubProcess_03ez1xd" targetRef="Task_0wavuuf" />
+    <sequenceFlow id="SequenceFlow_1b0ia8b" name="Yes" sourceRef="ExclusiveGateway_0si8ztn" targetRef="ExclusiveGateway_1c042uj">
+      <conditionExpression xsi:type="tFormalExpression">${modificationsRequired == true}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_0i16qm2" sourceRef="Task_1nhkng2" targetRef="Task_162torx" />
+    <sendTask id="Task_162torx" name="Send bill to customer">
+      <extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="to">${email}</camunda:inputParameter>
+            <camunda:inputParameter name="subject">Bill: ISS</camunda:inputParameter>
+            <camunda:inputParameter name="text">Please pay your bill</camunda:inputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>mail-send</camunda:connectorId>
+        </camunda:connector>
+      </extensionElements>
+      <incoming>SequenceFlow_0i16qm2</incoming>
+      <outgoing>SequenceFlow_12c3zxh</outgoing>
+    </sendTask>
+    <sequenceFlow id="SequenceFlow_12c3zxh" sourceRef="Task_162torx" targetRef="Task_0749mgy" />
+    <subProcess id="SubProcess_1uqwk9b" name="Cancel contract" triggeredByEvent="true">
+      <startEvent id="StartEvent_0s5kmh4">
+        <outgoing>SequenceFlow_0ga0ajf</outgoing>
+        <errorEventDefinition errorRef="Error_1djd702" />
+      </startEvent>
+      <sequenceFlow id="SequenceFlow_0ga0ajf" sourceRef="StartEvent_0s5kmh4" targetRef="Task_1bnyrqu" />
+      <endEvent id="EndEvent_1o71b4e">
+        <incoming>SequenceFlow_1fwu6ez</incoming>
+      </endEvent>
+      <sequenceFlow id="SequenceFlow_1fwu6ez" sourceRef="Task_1bnyrqu" targetRef="EndEvent_1o71b4e" />
+      <serviceTask id="Task_1bnyrqu" name="Inform Client">
+        <extensionElements>
+          <camunda:connector>
+            <camunda:inputOutput>
+              <camunda:inputParameter name="subject">Project rejected</camunda:inputParameter>
+              <camunda:inputParameter name="to">${email}</camunda:inputParameter>
+              <camunda:inputParameter name="text">Sorry but we are not able to implement the project</camunda:inputParameter>
+            </camunda:inputOutput>
+            <camunda:connectorId>mail-send</camunda:connectorId>
+          </camunda:connector>
+        </extensionElements>
+        <incoming>SequenceFlow_0ga0ajf</incoming>
+        <outgoing>SequenceFlow_1fwu6ez</outgoing>
+      </serviceTask>
+    </subProcess>
+    <sequenceFlow id="SequenceFlow_1n45xja" sourceRef="IntermediateThrowEvent_1pdnaz1" targetRef="ExclusiveGateway_0fzs183" />
+    <intermediateCatchEvent id="IntermediateThrowEvent_1pdnaz1" name="Implementation response &#10;received">
+      <incoming>SequenceFlow_0f4758b</incoming>
+      <outgoing>SequenceFlow_1n45xja</outgoing>
+      <messageEventDefinition messageRef="Message_0ssrg5h" />
+    </intermediateCatchEvent>
+    <sequenceFlow id="SequenceFlow_017iuao" sourceRef="IntermediateThrowEvent_0j1phk4" targetRef="SubProcess_03ez1xd" />
+    <intermediateCatchEvent id="IntermediateThrowEvent_0j1phk4" name="Complete artwork &#10;received">
+      <incoming>SequenceFlow_0ojozmj</incoming>
+      <outgoing>SequenceFlow_017iuao</outgoing>
+      <messageEventDefinition messageRef="Message_0i028qg" />
+    </intermediateCatchEvent>
+    <sequenceFlow id="SequenceFlow_0fn2j2o" sourceRef="SubProcess_0k6l9x3" targetRef="Task_1schrya" />
+    <receiveTask id="Task_1ctl0tk" name="Receiving negotiated contract conditions&#10;" messageRef="Message_04ua5r8">
+      <incoming>SequenceFlow_1wrdcll</incoming>
+      <outgoing>SequenceFlow_0c2c798</outgoing>
+    </receiveTask>
+    <subProcess id="SubProcess_0gh6g4o" name="Conduct payment">
+      <incoming>SequenceFlow_10x3mxw</incoming>
+      <outgoing>SequenceFlow_05d84pn</outgoing>
+      <sendTask id="Task_0spc5sw" name="Send approval notification" camunda:class="org.wwu.wfm.group10.iss.event.message.SendApprovalProjectMessageDelegate">
+        <incoming>SequenceFlow_15d9p3m</incoming>
+        <outgoing>SequenceFlow_11l1ms8</outgoing>
+      </sendTask>
+      <serviceTask id="ServiceTask_2" name="Pay Bill" camunda:delegateExpression="${payBillForAgency}">
+        <incoming>SequenceFlow_1405prc</incoming>
+        <outgoing>SequenceFlow_1f65r3o</outgoing>
+      </serviceTask>
+      <startEvent id="StartEvent_0cmtkjd">
+        <outgoing>SequenceFlow_15d9p3m</outgoing>
+      </startEvent>
+      <sequenceFlow id="SequenceFlow_15d9p3m" sourceRef="StartEvent_0cmtkjd" targetRef="Task_0spc5sw" />
+      <sequenceFlow id="SequenceFlow_11l1ms8" sourceRef="Task_0spc5sw" targetRef="Task_1o1adac" />
+      <endEvent id="EndEvent_0prwj82">
+        <incoming>SequenceFlow_1f65r3o</incoming>
+      </endEvent>
+      <sequenceFlow id="SequenceFlow_1f65r3o" sourceRef="ServiceTask_2" targetRef="EndEvent_0prwj82" />
+      <sequenceFlow id="SequenceFlow_1405prc" sourceRef="Task_1o1adac" targetRef="ServiceTask_2" />
+      <receiveTask id="Task_1o1adac" name="Bill received" messageRef="Message_13f7359">
+        <incoming>SequenceFlow_11l1ms8</incoming>
+        <outgoing>SequenceFlow_1405prc</outgoing>
+      </receiveTask>
+      <textAnnotation id="TextAnnotation_0tmbom9">      <text>Payment System</text>
+</textAnnotation>
+    </subProcess>
+    <sequenceFlow id="SequenceFlow_10x3mxw" name="No" sourceRef="ExclusiveGateway_0si8ztn" targetRef="SubProcess_0gh6g4o">
+      <conditionExpression xsi:type="tFormalExpression">${modificationsRequired == false}</conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="SequenceFlow_05d84pn" sourceRef="SubProcess_0gh6g4o" targetRef="Task_1nhkng2" />
+    <sendTask id="Task_1nhkng2" name="Deliver final service">
+      <extensionElements>
+        <camunda:connector>
+          <camunda:inputOutput>
+            <camunda:inputParameter name="to">${email}</camunda:inputParameter>
+            <camunda:inputParameter name="subject">Final project result</camunda:inputParameter>
+            <camunda:inputParameter name="text">Your you can see your final result</camunda:inputParameter>
+          </camunda:inputOutput>
+          <camunda:connectorId>mail-send</camunda:connectorId>
+        </camunda:connector>
+      </extensionElements>
+      <incoming>SequenceFlow_05d84pn</incoming>
+      <outgoing>SequenceFlow_0i16qm2</outgoing>
+    </sendTask>
+    <sequenceFlow id="SequenceFlow_1ct31nw" sourceRef="message_start_1" targetRef="SubProcess_1" />
+    <startEvent id="message_start_1" name="Start Message">
+      <outgoing>SequenceFlow_1ct31nw</outgoing>
+      <messageEventDefinition messageRef="Message_0ppc56b" />
+    </startEvent>
+    <subProcess id="SubProcess_03ez1xd" name="Validate final work">
+      <incoming>SequenceFlow_017iuao</incoming>
+      <outgoing>SequenceFlow_07xmv4t</outgoing>
+      <startEvent id="StartEvent_1q70y4j">
+        <outgoing>SequenceFlow_1k5m0ps</outgoing>
+      </startEvent>
+      <endEvent id="EndEvent_1ptj5ax">
+        <incoming>SequenceFlow_18m1l7k</incoming>
+      </endEvent>
+      <sequenceFlow id="SequenceFlow_18m1l7k" sourceRef="Task_1jv9qwf" targetRef="EndEvent_1ptj5ax" />
+      <userTask id="Task_1jv9qwf" name="Analyze customer feedback" camunda:formKey="embedded:app:forms/analyzeCustomerFeedback.html">
+        <incoming>SequenceFlow_0xem9qu</incoming>
+        <outgoing>SequenceFlow_18m1l7k</outgoing>
+      </userTask>
+      <sequenceFlow id="SequenceFlow_1k5m0ps" sourceRef="StartEvent_1q70y4j" targetRef="ServiceTask_1ngqyly" />
+      <sequenceFlow id="SequenceFlow_1dpmf3j" sourceRef="ServiceTask_1ngqyly" targetRef="Task_0sekw9c" />
+      <sequenceFlow id="SequenceFlow_0xem9qu" sourceRef="Task_0sekw9c" targetRef="Task_1jv9qwf" />
+      <receiveTask id="Task_0sekw9c" name="Receive customer feedback for artwork" messageRef="Message_1yeg75e">
+        <incoming>SequenceFlow_1dpmf3j</incoming>
+        <outgoing>SequenceFlow_0xem9qu</outgoing>
+      </receiveTask>
+      <sendTask id="ServiceTask_1ngqyly" name="Send artwork to customer">
+        <extensionElements>
+          <camunda:connector>
+            <camunda:inputOutput>
+              <camunda:inputParameter name="to">${email}</camunda:inputParameter>
+              <camunda:inputParameter name="subject">Feedback for artwork</camunda:inputParameter>
+              <camunda:inputParameter name="text">Please open the link to the final artwork: ${linkToArtwork}</camunda:inputParameter>
+            </camunda:inputOutput>
+            <camunda:connectorId>mail-send</camunda:connectorId>
+          </camunda:connector>
+        </extensionElements>
+        <incoming>SequenceFlow_1k5m0ps</incoming>
+        <outgoing>SequenceFlow_1dpmf3j</outgoing>
+      </sendTask>
+    </subProcess>
+    <exclusiveGateway id="ExclusiveGateway_0si8ztn" name="Additional requirements &#10;requested?">
+      <incoming>SequenceFlow_1qqrtf8</incoming>
+      <outgoing>SequenceFlow_1b0ia8b</outgoing>
+      <outgoing>SequenceFlow_10x3mxw</outgoing>
+    </exclusiveGateway>
+    <sequenceFlow id="SequenceFlow_1qqrtf8" sourceRef="Task_0wavuuf" targetRef="ExclusiveGateway_0si8ztn" />
+    <sendTask id="Task_0wavuuf" name="Send suggested modification" camunda:class="org.wwu.wfm.group10.iss.event.message.SendModificationMessageDelegate">
+      <incoming>SequenceFlow_07xmv4t</incoming>
+      <outgoing>SequenceFlow_1qqrtf8</outgoing>
+    </sendTask>
+    <sequenceFlow id="SequenceFlow_0mz0gvx" sourceRef="Task_0749mgy" targetRef="EndEvent_13difbs" />
+    <receiveTask id="Task_0749mgy" name="Payment receive" messageRef="Message_0ffsrtv">
+      <incoming>SequenceFlow_12c3zxh</incoming>
+      <outgoing>SequenceFlow_0mz0gvx</outgoing>
+    </receiveTask>
+    <endEvent id="EndEvent_13difbs" name="Order finalized">
+      <incoming>SequenceFlow_0mz0gvx</incoming>
+    </endEvent>
+    <association id="Association_0opy5wz" sourceRef="ServiceTask_2" targetRef="TextAnnotation_0tmbom9" />
+  </process>
+  <message id="Message_0xus74o" />
+  <message id="Message_0ppc56b" name="instantiationMessage" />
+  <message id="Message_02hnw0y" />
+  <error id="Error_1djd702" name="error_end_process" errorCode="close" />
+  <message id="Message_04ua5r8" name="receiveContractConditionsMessage" />
+  <message id="Message_115qyiq" name="requestAdditionalInformationMessage" />
+  <message id="Message_1dm6c8k" name="receiveAdditionalInformationMessage" />
+  <message id="Message_0ssrg5h" name="implementationResponseMessage" />
+  <message id="Message_0i028qg" name="receiveCompleteArtwork" />
+  <message id="Message_1yeg75e" name="customerFeedbackArtwork" />
+  <message id="Message_13f7359" name="billReceivedMessage" />
+  <message id="Message_0qq1k85" />
+  <message id="Message_0ffsrtv" name="customerPaymentReceivedMessage" />
+  <bpmndi:BPMNDiagram id="sid-174f7cea-1cfc-434b-95c4-0ae0277a0827">
+    <bpmndi:BPMNPlane id="sid-896aad4e-330e-4d18-b9df-57d494edb1da" bpmnElement="iss">
+      <bpmndi:BPMNShape id="sid-EF8EE5FC-7EBA-4948-A1B6-2881A0111141_gui" bpmnElement="iss_service" isHorizontal="true">
+        <omgdc:Bounds x="202" y="812" width="6882" height="1399" />
+        <bpmndi:BPMNLabel labelStyle="sid-23a245aa-b137-42c9-abeb-9cf567fc5026">
+          <omgdc:Bounds x="207" y="1501.8571434020996" width="12" height="19.28571319580078" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sid-4BC89D45-4D19-4341-B93B-9500D8A0E61D_gui" bpmnElement="lane_operations" isHorizontal="true">
+        <omgdc:Bounds x="232" y="812" width="6852" height="189" />
+        <bpmndi:BPMNLabel labelStyle="sid-23a245aa-b137-42c9-abeb-9cf567fc5026">
+          <omgdc:Bounds x="237" y="876.7999992370605" width="12" height="59.400001525878906" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sid-6D442427-0662-4D36-B2BA-7157ECA365E2_gui" bpmnElement="lane_finance" isHorizontal="true">
+        <omgdc:Bounds x="232" y="1808" width="6852" height="403" />
+        <bpmndi:BPMNLabel labelStyle="sid-23a245aa-b137-42c9-abeb-9cf567fc5026">
+          <omgdc:Bounds x="237" y="1989.4428577423096" width="12" height="40.11428451538086" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sid-14E5C7DC-096E-4879-8F64-6B526FA1A08D_gui" bpmnElement="lane_key_account_manager" isHorizontal="true">
+        <omgdc:Bounds x="232" y="1001" width="6852" height="590" />
+        <bpmndi:BPMNLabel labelStyle="sid-23a245aa-b137-42c9-abeb-9cf567fc5026">
+          <omgdc:Bounds x="237" y="1237.3714294433594" width="12.000000000000028" height="117.25714111328125" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="sid-D37338E6-7B7C-45D5-AB7B-3DD5008AB682_gui" bpmnElement="lane_contract_mgmt" isHorizontal="true">
+        <omgdc:Bounds x="232" y="1591" width="6852" height="217" />
+        <bpmndi:BPMNLabel labelStyle="sid-23a245aa-b137-42c9-abeb-9cf567fc5026">
+          <omgdc:Bounds x="237" y="1639.7142868041992" width="12.000000000000028" height="119.57142639160156" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_0mh7um1_di" bpmnElement="ServiceTask_2">
+        <omgdc:Bounds x="5916" y="1985" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_15wxfl3_di" bpmnElement="message_start_1">
+        <omgdc:Bounds x="325" y="1321" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="308" y="1360" width="71" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_0drhhmn_di" bpmnElement="UserTask_2">
+        <omgdc:Bounds x="567" y="1395" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_1be3p2v_di" bpmnElement="SubProcess_1" isExpanded="true">
+        <omgdc:Bounds x="456" y="1142" width="1024" height="393" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1nttrgg_di" bpmnElement="StartEvent_1nttrgg">
+        <omgdc:Bounds x="476" y="1417" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="449" y="1456" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1movc9q_di" bpmnElement="ExclusiveGateway_1movc9q" isMarkerVisible="true">
+        <omgdc:Bounds x="726" y="1410" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="725" y="1463" width="51" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0eih6qw_di" bpmnElement="SequenceFlow_0eih6qw">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="667" y="1435" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="726" y="1435" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="651.5" y="1413.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_02b86q5_di" bpmnElement="SequenceFlow_02b86q5">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="751" y="1410" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="751" y="1232" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="842" y="1232" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="762" y="1344" width="15" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0oe1q7f_di" bpmnElement="SequenceFlow_0oe1q7f">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="776" y="1435" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="842" y="1435" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="785.2614279002593" y="1413" width="18" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_14zpok7_di" bpmnElement="EndEvent_14zpok7">
+        <omgdc:Bounds x="1386" y="1417" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1359" y="1456" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_1y5m8wj_di" bpmnElement="Task_1bwys1g">
+        <omgdc:Bounds x="842" y="1395" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_1qr2mgh_di" bpmnElement="Task_1hdxkyy">
+        <omgdc:Bounds x="842" y="1192" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_11js7uu_di" bpmnElement="SequenceFlow_11js7uu">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="942" y="1232" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1001" y="1232" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="926.5" y="1210.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1l7pynu_di" bpmnElement="SequenceFlow_1l7pynu">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="942" y="1435" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1001" y="1435" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="926.5" y="1413.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_18u94ua_di" bpmnElement="ExclusiveGateway_18u94ua" isMarkerVisible="true">
+        <omgdc:Bounds x="1001" y="1207" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="999" y="1177" width="54" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1f8p80t_di" bpmnElement="SequenceFlow_1f8p80t">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1051" y="1232" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1386" y="1232" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1211" y="1211" width="15" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0n6gn06_di" bpmnElement="ExclusiveGateway_0n6gn06" isMarkerVisible="true">
+        <omgdc:Bounds x="1001" y="1410" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="981" y="1463" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0phve0l_di" bpmnElement="SequenceFlow_0phve0l">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1051" y="1435" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1099" y="1435" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1030" y="1413.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_09web0w_di" bpmnElement="SequenceFlow_09web0w">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1026" y="1257" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1026" y="1410" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1032" y="1327" width="18" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_00of0ck_di" bpmnElement="Task_10hs4to">
+        <omgdc:Bounds x="1099" y="1395" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_13vretf_di" bpmnElement="EndEvent_1mrbj2w">
+        <omgdc:Bounds x="1386" y="1214" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1381" y="1253" width="47" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0hpu07s_di" bpmnElement="EndEvent_0hpu07s">
+        <omgdc:Bounds x="1688" y="1078" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1661" y="1117" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1yzaq3s_di" bpmnElement="SequenceFlow_1yzaq3s">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1292" y="1124" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1292" y="1095" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1524" y="1095" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1262" y="1103" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="BoundaryEvent_0jvzm9t_di" bpmnElement="BoundaryEvent_0lx3goz">
+        <omgdc:Bounds x="1274" y="1124" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1247" y="1163" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1fjz9rz_di" bpmnElement="SequenceFlow_1fjz9rz">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1624" y="1095" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1688" y="1096" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1611" y="1074" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_0hbe5aj_di" bpmnElement="Task_16poq59">
+        <omgdc:Bounds x="1524" y="1056" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ReceiveTask_1f97dgc_di" bpmnElement="Task_1ctl0tk">
+        <omgdc:Bounds x="1569" y="1666" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0gxmzo1_di" bpmnElement="SequenceFlow_0gxmzo1">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="512" y="1435" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="567" y="1435" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="539.5" y="1413.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1wrdcll_di" bpmnElement="SequenceFlow_1wrdcll">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1480" y="1339" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1524" y="1339" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1524" y="1706" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1567" y="1706" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1494" y="1516" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0c2c798_di" bpmnElement="SequenceFlow_0c2c798">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1669" y="1706" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1701" y="1706" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1640" y="1684.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_171dl7p_di" bpmnElement="Task_0m4aufc">
+        <omgdc:Bounds x="1246" y="1395" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1qxnqbb_di" bpmnElement="SequenceFlow_1qxnqbb">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1199" y="1435" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1246" y="1435" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1222.5" y="1413" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1u9vp2j_di" bpmnElement="SequenceFlow_1u9vp2j">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1346" y="1435" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1386" y="1435" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1366" y="1413" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_05u7weh_di" bpmnElement="ExclusiveGateway_05u7weh" isMarkerVisible="true">
+        <omgdc:Bounds x="1700.696629213483" y="1681" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1696" y="1734" width="60" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0z3xf7j_di" bpmnElement="EndEvent_0oqpsmh">
+        <omgdc:Bounds x="1796" y="1615" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1790" y="1653" width="47" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0v2a85h_di" bpmnElement="SequenceFlow_0v2a85h">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1726" y="1681" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1726" y="1633" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1796" y="1633" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1734" y="1650.5" width="15" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SubProcess_00hs55r_di" bpmnElement="SubProcess_00hs55r" isExpanded="true">
+        <omgdc:Bounds x="1977" y="1143" width="1144" height="409" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0caci0d_di" bpmnElement="SequenceFlow_0caci0d">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1751" y="1706" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1911" y="1706" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1911" y="1333" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1977" y="1333" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="1926" y="1513" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_0wzkdz8_di" bpmnElement="StartEvent_0wzkdz8">
+        <omgdc:Bounds x="2008.080310880829" y="1310.3665803108809" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2026.080310880829" y="1349.3665803108809" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ReceiveTask_1j0ctxq_di" bpmnElement="Task_1hb1jo3">
+        <omgdc:Bounds x="2108" y="1288" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0u4qmvj_di" bpmnElement="SequenceFlow_0u4qmvj">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2044" y="1328" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2108" y="1328" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2076" y="1306" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1jp97wq_di" bpmnElement="ExclusiveGateway_1jp97wq" isMarkerVisible="true">
+        <omgdc:Bounds x="2251.581841432225" y="1303" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2313" y="1303" width="65" height="50" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0w9dbrl_di" bpmnElement="SequenceFlow_0w9dbrl">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2208" y="1328" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2252" y="1328" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2230" y="1306" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0wmbw6z_di" bpmnElement="ExclusiveGateway_0wmbw6z" isMarkerVisible="true">
+        <omgdc:Bounds x="2928.581841432225" y="1181.6048593350383" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2953.581841432225" y="1234.6048593350383" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1wy7a1r_di" bpmnElement="SequenceFlow_1wy7a1r">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2277" y="1303" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2277" y="1207" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2929" y="1207" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2285" y="1248.735294117647" width="15" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1b36aie_di" bpmnElement="SequenceFlow_1b36aie">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2277" y="1353" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2277" y="1474" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2373" y="1474" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2283" y="1407" width="18" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="BoundaryEvent_1ujcfwd_di" bpmnElement="BoundaryEvent_11cpjd8">
+        <omgdc:Bounds x="2190" y="1270" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2208" y="1309" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1cce43c_di" bpmnElement="ExclusiveGateway_1cce43c" isMarkerVisible="true">
+        <omgdc:Bounds x="2519.1" y="1449" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2505" y="1502" width="78" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0d3wm4n_di" bpmnElement="SequenceFlow_0d3wm4n">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2473" y="1474" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2519" y="1474" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2496" y="1452.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0j9fn0p_di" bpmnElement="SequenceFlow_0j9fn0p">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2544" y="1449" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2544" y="1328" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2623" y="1328" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2552" y="1382" width="15" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0forcmd_di" bpmnElement="SequenceFlow_0forcmd">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2569" y="1474" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2623" y="1474" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2587.3417721518986" y="1453" width="18" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0x1el71_di" bpmnElement="ExclusiveGateway_0x1el71" isMarkerVisible="true">
+        <omgdc:Bounds x="2800.490196078431" y="1303" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2825.490196078431" y="1356" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1ufyelc_di" bpmnElement="SequenceFlow_1ufyelc">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2723" y="1328" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2800" y="1328" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2716.5" y="1306.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1sflkt5_di" bpmnElement="SequenceFlow_1sflkt5">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2850" y="1328" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2904" y="1328" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2877" y="1306.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_11bhf1z_di" bpmnElement="SequenceFlow_11bhf1z">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2954" y="1288" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2954" y="1231" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2969" y="1253" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_00hnyd0_di" bpmnElement="EndEvent_00hnyd0">
+        <omgdc:Bounds x="3032.753036437247" y="1189" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3050.753036437247" y="1228" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_03h5qs1_di" bpmnElement="SequenceFlow_03h5qs1">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2978" y="1207" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3033" y="1207" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3005.5" y="1185.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_18scke9_di" bpmnElement="Task_0eq6uvh">
+        <omgdc:Bounds x="2623" y="1288" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_11ku6ed_di" bpmnElement="Task_1swjtta">
+        <omgdc:Bounds x="2373" y="1434" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendTask_15v179y_di" bpmnElement="Task_0c0740d">
+        <omgdc:Bounds x="2904" y="1288" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0f4758b_di" bpmnElement="SequenceFlow_0f4758b">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3121" y="1348" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3310" y="1348" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3170.5" y="1326.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0fzs183_di" bpmnElement="ExclusiveGateway_0fzs183" isMarkerVisible="true">
+        <omgdc:Bounds x="3475.8268398268397" y="1323" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3532" y="1335" width="87" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0g46ftb_di" bpmnElement="SequenceFlow_0g46ftb">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3501" y="1323" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3501" y="1217" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3598" y="1217" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3509" y="1264" width="15" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_09oh7ao_di" bpmnElement="EndEvent_0ztmh3y">
+        <omgdc:Bounds x="3598" y="1199" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3593" y="1238" width="47" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_0k6l9x3_di" bpmnElement="SubProcess_0k6l9x3" isExpanded="true">
+        <omgdc:Bounds x="3669" y="1284" width="727" height="259" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_16xqgxt_di" bpmnElement="SequenceFlow_16xqgxt">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3501" y="1373" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3501" y="1414" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3669" y="1414" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3507" y="1387" width="18" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_14mp6tf_di" bpmnElement="StartEvent_14mp6tf">
+        <omgdc:Bounds x="3690" y="1395" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3663" y="1434" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1do3cyx_di" bpmnElement="EndEvent_1do3cyx">
+        <omgdc:Bounds x="4302" y="1395" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4275" y="1434" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1m8agaa_di" bpmnElement="SequenceFlow_1m8agaa">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3726" y="1413" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3754" y="1413" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3695" y="1391.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_02hxajz_di" bpmnElement="SequenceFlow_02hxajz">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3997" y="1413" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4036" y="1413" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3971.5" y="1391.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_0bb51td_di" bpmnElement="Task_05clhya">
+        <omgdc:Bounds x="3897" y="1373" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_1b409db_di" bpmnElement="Task_1schrya">
+        <omgdc:Bounds x="4493" y="882" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1c042uj_di" bpmnElement="ExclusiveGateway_1c042uj" isMarkerVisible="true">
+        <omgdc:Bounds x="4518" y="1236.4864864864865" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4543" y="1289.4864864864865" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0a1ttpu_di" bpmnElement="SequenceFlow_0a1ttpu">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4543" y="962" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4543" y="1236" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4558" y="1092" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0ojozmj_di" bpmnElement="SequenceFlow_0ojozmj">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4568" y="1261" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4628" y="1261" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4553" y="1239.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SubProcess_03ez1xd_di" bpmnElement="SubProcess_03ez1xd" isExpanded="true">
+        <omgdc:Bounds x="4698" y="1133" width="544" height="256" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1q70y4j_di" bpmnElement="StartEvent_1q70y4j">
+        <omgdc:Bounds x="4732" y="1246" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4705" y="1285" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1ptj5ax_di" bpmnElement="EndEvent_1ptj5ax">
+        <omgdc:Bounds x="5181" y="1246" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5154" y="1285" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_18m1l7k_di" bpmnElement="SequenceFlow_18m1l7k">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5152" y="1264" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5181" y="1264" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5121.5" y="1242.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_0si8ztn_di" bpmnElement="ExclusiveGateway_0si8ztn" isMarkerVisible="true">
+        <omgdc:Bounds x="5403" y="1236" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5395" y="1189" width="65" height="38" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_07xmv4t_di" bpmnElement="SequenceFlow_07xmv4t">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5242" y="1261" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5275" y="1261" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5213.5" y="1239.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1b0ia8b_di" bpmnElement="SequenceFlow_1b0ia8b">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5428" y="1286" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5428" y="1441" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4543" y="1441" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4543" y="1286" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4976.5" y="1419.5" width="18" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_01rw4ks_di" bpmnElement="Task_0wavuuf">
+        <omgdc:Bounds x="5275" y="1221" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_038hnuy_di" bpmnElement="Task_1jv9qwf">
+        <omgdc:Bounds x="5052" y="1224" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendTask_048xne6_di" bpmnElement="Task_0spc5sw">
+        <omgdc:Bounds x="5622" y="1985" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TextAnnotation_0tmbom9_di" bpmnElement="TextAnnotation_0tmbom9">
+        <omgdc:Bounds x="5916" y="1929" width="100" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_0opy5wz_di" bpmnElement="Association_0opy5wz">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5966" y="1985" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5966" y="1959" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0i16qm2_di" bpmnElement="SequenceFlow_0i16qm2">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6279" y="1499" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6312" y="1499" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6312" y="2025" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6363" y="2025" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6282" y="1755.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_13difbs_di" bpmnElement="EndEvent_13difbs">
+        <omgdc:Bounds x="6741" y="2008" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6723" y="2047" width="72" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendTask_00xl0cl_di" bpmnElement="Task_162torx">
+        <omgdc:Bounds x="6363" y="1985" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_12c3zxh_di" bpmnElement="SequenceFlow_12c3zxh">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6463" y="2025" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6550" y="2025" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6461.5" y="2003.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="TextAnnotation_16jifot_di" bpmnElement="TextAnnotation_16jifot">
+        <omgdc:Bounds x="1276.657710908114" y="1324.016120365395" width="100" height="30" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Association_0e8krl1_di" bpmnElement="Association_0e8krl1">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1309" y="1395" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="1322" y="1354" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SubProcess_1bb64p6_di" bpmnElement="SubProcess_1uqwk9b" isExpanded="true">
+        <omgdc:Bounds x="6011" y="1097" width="350" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_0s2n50b_di" bpmnElement="StartEvent_0s5kmh4">
+        <omgdc:Bounds x="6030" y="1189" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6047.4068965517245" y="1227.1775862068966" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0ga0ajf_di" bpmnElement="SequenceFlow_0ga0ajf">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6066" y="1207" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6142" y="1207" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6059" y="1185.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_1o71b4e_di" bpmnElement="EndEvent_1o71b4e">
+        <omgdc:Bounds x="6301.142421934502" y="1189" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6319.142421934502" y="1228" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1fwu6ez_di" bpmnElement="SequenceFlow_1fwu6ez">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6242" y="1207" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6301" y="1207" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6226.5" y="1185.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1photad_di" bpmnElement="SequenceFlow_1photad">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3854" y="1413" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3897" y="1413" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3875.5" y="1391.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0k64j59_di" bpmnElement="SequenceFlow_0k64j59">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4136" y="1413" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4173" y="1413" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4109.5" y="1391.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_18sjhm4_di" bpmnElement="Task_10hwfxt">
+        <omgdc:Bounds x="3754" y="1373" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_0eoru95_di" bpmnElement="Task_1yq3cg5">
+        <omgdc:Bounds x="4036" y="1373" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_0xjsndd_di" bpmnElement="Task_1bnyrqu">
+        <omgdc:Bounds x="6142" y="1167" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_029mdpm_di" bpmnElement="Task_0esdslu">
+        <omgdc:Bounds x="2623" y="1434" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_19xqbme_di" bpmnElement="SequenceFlow_19xqbme">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2723" y="1474" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2775" y="1474" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2749" y="1452.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ReceiveTask_0cxoojz_di" bpmnElement="Task_05lzi6o">
+        <omgdc:Bounds x="2775" y="1434" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1h2kc7e_di" bpmnElement="SequenceFlow_1h2kc7e">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2825" y="1434" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2825" y="1394" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2825" y="1394" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="2825" y="1353" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="2840" y="1387.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1n45xja_di" bpmnElement="SequenceFlow_1n45xja">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3346" y="1348" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="3476" y="1348" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3411" y="1326.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_0ybuf2i_di" bpmnElement="IntermediateThrowEvent_1pdnaz1">
+        <omgdc:Bounds x="3310" y="1330" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="3283" y="1369" width="90" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_08buo2y_di" bpmnElement="SequenceFlow_08buo2y">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4273" y="1413" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4302" y="1413" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4242.5" y="1391.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_017iuao_di" bpmnElement="SequenceFlow_017iuao">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4664" y="1261" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4698" y="1261" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4636" y="1239.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_12hodmv_di" bpmnElement="IntermediateThrowEvent_0j1phk4">
+        <omgdc:Bounds x="4628" y="1243" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4601" y="1282" width="90" height="25" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1k5m0ps_di" bpmnElement="SequenceFlow_1k5m0ps">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4768" y="1264" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4798" y="1264" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4738" y="1242.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1dpmf3j_di" bpmnElement="SequenceFlow_1dpmf3j">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4898" y="1264" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4929" y="1264" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4868.5" y="1242.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0xem9qu_di" bpmnElement="SequenceFlow_0xem9qu">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5029" y="1264" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5052" y="1264" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4995.5" y="1242.5" width="90" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ReceiveTask_1aqowin_di" bpmnElement="Task_0sekw9c">
+        <omgdc:Bounds x="4929" y="1224" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0fn2j2o_di" bpmnElement="SequenceFlow_0fn2j2o">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4396" y="1414" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4445" y="1414" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4445" y="922" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="4493" y="922" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="4460" y="1161" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SubProcess_0gh6g4o_di" bpmnElement="SubProcess_0gh6g4o" isExpanded="true">
+        <omgdc:Bounds x="5516" y="1901" width="601" height="218" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_10x3mxw_di" bpmnElement="SequenceFlow_10x3mxw">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5453" y="1261" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5474" y="1261" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5474" y="2011" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5516" y="2011" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5482" y="1630" width="15" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_0cmtkjd_di" bpmnElement="StartEvent_0cmtkjd">
+        <omgdc:Bounds x="5535.860510805501" y="2007.1414538310412" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5553.860510805501" y="2046.141453831041" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_15d9p3m_di" bpmnElement="SequenceFlow_15d9p3m">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5572" y="2025" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5622" y="2025" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5597" y="2003.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_11l1ms8_di" bpmnElement="SequenceFlow_11l1ms8">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5722" y="2025" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5764" y="2025" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5743" y="2003.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_0prwj82_di" bpmnElement="EndEvent_0prwj82">
+        <omgdc:Bounds x="6056.860510805501" y="2007" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6074.860510805501" y="2046" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1f65r3o_di" bpmnElement="SequenceFlow_1f65r3o">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6016" y="2025" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6057" y="2025" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6036.5" y="2003.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_05d84pn_di" bpmnElement="SequenceFlow_05d84pn">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6117" y="2011" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6148" y="2011" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6148" y="1499" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6179" y="1499" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6163" y="1748.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1405prc_di" bpmnElement="SequenceFlow_1405prc">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5864" y="2025" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5916" y="2025" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5890" y="2003.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ReceiveTask_1iiu757_di" bpmnElement="Task_1o1adac">
+        <omgdc:Bounds x="5764" y="1985" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendTask_1io3x18_di" bpmnElement="Task_1nhkng2">
+        <omgdc:Bounds x="6179" y="1459" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendTask_08oiopq_di" bpmnElement="ServiceTask_1ngqyly">
+        <omgdc:Bounds x="4798" y="1224" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1ct31nw_di" bpmnElement="SequenceFlow_1ct31nw">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="361" y="1339" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="409" y="1339" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="409" y="1339" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="456" y="1339" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="424" y="1332.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_152ltbg_di" bpmnElement="Task_15spav3">
+        <omgdc:Bounds x="4173" y="1373" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1qqrtf8_di" bpmnElement="SequenceFlow_1qqrtf8">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5375" y="1261" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="5403" y="1261" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="5389" y="1239.5" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0mz0gvx_di" bpmnElement="SequenceFlow_0mz0gvx">
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6650" y="2025" />
+        <omgdi:waypoint xsi:type="omgdc:Point" x="6741" y="2026" />
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds x="6695.5" y="2004" width="0" height="13" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ReceiveTask_09f1fkk_di" bpmnElement="Task_0749mgy">
+        <omgdc:Bounds x="6550" y="1986" width="100" height="80" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+    <bpmndi:BPMNLabelStyle id="sid-5c41a4a2-058d-4501-9db2-63d8c4cd959f">
+      <omgdc:Font name="Arial" size="11" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" />
+    </bpmndi:BPMNLabelStyle>
+    <bpmndi:BPMNLabelStyle id="sid-23a245aa-b137-42c9-abeb-9cf567fc5026">
+      <omgdc:Font name="Arial" size="12" isBold="false" isItalic="false" isUnderline="false" isStrikeThrough="false" />
+    </bpmndi:BPMNLabelStyle>
+  </bpmndi:BPMNDiagram>
+</definitions>

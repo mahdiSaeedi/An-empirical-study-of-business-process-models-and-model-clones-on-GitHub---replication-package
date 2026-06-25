@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="1.10.0">
+  <bpmn:error id="Error_1n1rfed" name="CreateError" errorCode="CreateError" />
+  <bpmn:message id="Message_14tkjld" name="askDevForRollback" />
+  <bpmn:collaboration id="BuildPipelinePrototype">
+    <bpmn:participant id="Participant_1r5cdsp" name="Prototype" processRef="TestBuildPipeline" />
+    <bpmn:participant id="Participant_13s15y7" name="Sys-Admin" processRef="ManualArtifacts" />
+    <bpmn:messageFlow id="MessageFlow_0hhl7g4" sourceRef="RequestArtifactsNotification" targetRef="StartEvent_1bbqpnl" />
+    <bpmn:messageFlow id="MessageFlow_11m29or" sourceRef="CloseExtraArtifactsNotification" targetRef="StartEvent_0rw2qwd" />
+  </bpmn:collaboration>
+  <bpmn:process id="TestBuildPipeline" isExecutable="true">
+    <bpmn:laneSet>
+      <bpmn:lane id="DevLane" name="Developer">
+        <bpmn:flowNodeRef>ExclusiveGateway_027tl96</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>DevSelectCloseOption</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_15cjtzi</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="EngineLane" name="Engine">
+        <bpmn:flowNodeRef>SubProcess_0qmg2un</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_0baxbmd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_0rdh4sd</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CreateArtifactsSub</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>BoundaryEvent_03tjt4f</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CatchException</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>RequestArtifactsNotification</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CloseTimerNotification</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>CloseExtraArtifactsNotification</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_1awjq12</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ResetReminderTimer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>WaitAfterCreateTimer</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:sequenceFlow id="SequenceFlow_0gkzt8k" sourceRef="BoundaryEvent_03tjt4f" targetRef="CatchException" />
+    <bpmn:sequenceFlow id="SequenceFlow_0s727dx" name="" sourceRef="ExclusiveGateway_027tl96" targetRef="CreateArtifactsSub">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_0r0c3wh" sourceRef="StartEvent_1" targetRef="ExclusiveGateway_027tl96" />
+    <bpmn:inclusiveGateway id="ExclusiveGateway_027tl96" name="Create Additional Artifacts?">
+      <bpmn:incoming>SequenceFlow_0r0c3wh</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0s727dx</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_1v1jps9</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:startEvent id="StartEvent_1" name="Start Instance and Select Artifacts">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="additional_artifacts" label="additional_artifacts" type="boolean" defaultValue="false" />
+          <camunda:formField id="additional_artifacts_text" label="additional_artifacts_text" type="string" />
+          <camunda:formField id="bp_branch_type" label="bp_branch_type" type="string" />
+          <camunda:formField id="bp_schema_type" label="bp_schema_type" type="string" />
+          <camunda:formField id="bp_url" label="bp_url" type="string" />
+          <camunda:formField id="db_url" label="db_url" type="string" />
+          <camunda:formField id="git_branch_name" label="git_branch_name" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="git_token" label="git_token" type="string" />
+          <camunda:formField id="git_project" label="git_project" type="string" />
+          <camunda:formField id="git_commit" label="git_commit" type="string" />
+          <camunda:formField id="git_url" label="git_url" type="string" />
+          <camunda:formField id="sonarqube_profile" label="sonarqube_profile" type="string" />
+          <camunda:formField id="sonarqube_url" label="sonarqube_url" type="string" />
+          <camunda:formField id="test_environment" label="test_environment" type="boolean" defaultValue="false" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>SequenceFlow_0r0c3wh</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_01fuk9x" sourceRef="CatchException" targetRef="SubProcess_0qmg2un" />
+    <bpmn:subProcess id="CreateArtifactsSub" name="Create Artifacts">
+      <bpmn:incoming>SequenceFlow_0s727dx</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0w4w8qo</bpmn:outgoing>
+      <bpmn:serviceTask id="CreateBranch" name="Create Branch in Repository" camunda:asyncAfter="true" camunda:delegateExpression="#{createBranchAdapter}">
+        <bpmn:incoming>SequenceFlow_1dszh6q</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_1j4sxml</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:businessRuleTask id="SelectBuildJobs" name="Select Build Jobs" camunda:resultVariable="dmn_output" camunda:decisionRef="buildPipeline" camunda:mapDecisionResult="collectEntries">
+        <bpmn:incoming>SequenceFlow_1j4sxml</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_1jzaejf</bpmn:outgoing>
+      </bpmn:businessRuleTask>
+      <bpmn:serviceTask id="CreateOptionalArtifacts" name="Create Buildpipeline" camunda:delegateExpression="#{createBPAdapter}">
+        <bpmn:incoming>SequenceFlow_1jzaejf</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_0g1ov6s</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:sequenceFlow id="SequenceFlow_1j4sxml" sourceRef="CreateBranch" targetRef="SelectBuildJobs" />
+      <bpmn:sequenceFlow id="SequenceFlow_1jzaejf" sourceRef="SelectBuildJobs" targetRef="CreateOptionalArtifacts" />
+      <bpmn:startEvent id="StartEvent_0cr63e8">
+        <bpmn:outgoing>SequenceFlow_1dszh6q</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:sequenceFlow id="SequenceFlow_1dszh6q" sourceRef="StartEvent_0cr63e8" targetRef="CreateBranch" />
+      <bpmn:sequenceFlow id="SequenceFlow_0g1ov6s" sourceRef="CreateOptionalArtifacts" targetRef="CreateDatabase" />
+      <bpmn:sequenceFlow id="SequenceFlow_1xjrxm3" sourceRef="CreateDatabase" targetRef="CreateTestEnvironment" />
+      <bpmn:serviceTask id="CreateDatabase" name="Create Database" camunda:delegateExpression="#{createDatabaseAdapter}">
+        <bpmn:incoming>SequenceFlow_0g1ov6s</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_1xjrxm3</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:serviceTask id="CreateTestEnvironment" name="Create Test Environment" camunda:delegateExpression="#{createTestEnvAdapter}">
+        <bpmn:incoming>SequenceFlow_1xjrxm3</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_0m0201q</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:endEvent id="EndEvent_0qk186m">
+        <bpmn:incoming>SequenceFlow_1j9p106</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="SequenceFlow_0m0201q" sourceRef="CreateTestEnvironment" targetRef="CreateQualityRules" />
+      <bpmn:sequenceFlow id="SequenceFlow_1j9p106" sourceRef="CreateQualityRules" targetRef="EndEvent_0qk186m" />
+      <bpmn:serviceTask id="CreateQualityRules" name="Create &#38; Assign Quality Rules" camunda:delegateExpression="#{createQAAdapter}">
+        <bpmn:incoming>SequenceFlow_0m0201q</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_1j9p106</bpmn:outgoing>
+      </bpmn:serviceTask>
+    </bpmn:subProcess>
+    <bpmn:inclusiveGateway id="ExclusiveGateway_0baxbmd">
+      <bpmn:incoming>SequenceFlow_0zeu1n0</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_024ki6v</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_050fq0b</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:subProcess id="SubProcess_0qmg2un" name="Reset Artifacts">
+      <bpmn:incoming>SequenceFlow_01f98gq</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_01fuk9x</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1p012cp</bpmn:outgoing>
+      <bpmn:serviceTask id="CloseCreatedRessources" name="Close created Ressources" camunda:delegateExpression="#{emptyArtifactsAdapter}">
+        <bpmn:incoming>SequenceFlow_11u8qah</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_182mogb</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:serviceTask id="CloseBranch" name="Close Branch" camunda:delegateExpression="#{closeBranchAdapter}">
+        <bpmn:incoming>SequenceFlow_1lnpcbp</bpmn:incoming>
+        <bpmn:outgoing>SequenceFlow_11u8qah</bpmn:outgoing>
+      </bpmn:serviceTask>
+      <bpmn:endEvent id="EndEvent_1i7ju0y">
+        <bpmn:incoming>SequenceFlow_182mogb</bpmn:incoming>
+      </bpmn:endEvent>
+      <bpmn:sequenceFlow id="SequenceFlow_182mogb" sourceRef="CloseCreatedRessources" targetRef="EndEvent_1i7ju0y" />
+      <bpmn:sequenceFlow id="SequenceFlow_11u8qah" sourceRef="CloseBranch" targetRef="CloseCreatedRessources" />
+      <bpmn:startEvent id="StartEvent_1kcj5ss">
+        <bpmn:outgoing>SequenceFlow_1lnpcbp</bpmn:outgoing>
+      </bpmn:startEvent>
+      <bpmn:sequenceFlow id="SequenceFlow_1lnpcbp" sourceRef="StartEvent_1kcj5ss" targetRef="CloseBranch" />
+    </bpmn:subProcess>
+    <bpmn:endEvent id="EndEvent_0rdh4sd" name="All Artifacts closed">
+      <bpmn:incoming>SequenceFlow_0pklypy</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="DevSelectCloseOption" name="Select reset option" camunda:candidateGroups="sw_dev">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="deleteArtifacts" label="Delete Artifacts?" type="boolean" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1eqzlvv</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0qvubo3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_15cjtzi">
+      <bpmn:incoming>SequenceFlow_0qvubo3</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_01f98gq</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_1y5pqmp</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_1p012cp" sourceRef="SubProcess_0qmg2un" targetRef="ExclusiveGateway_1awjq12" />
+    <bpmn:sequenceFlow id="SequenceFlow_0pklypy" name="" sourceRef="ExclusiveGateway_1awjq12" targetRef="EndEvent_0rdh4sd">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_01f98gq" name="Close" sourceRef="ExclusiveGateway_15cjtzi" targetRef="SubProcess_0qmg2un">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${deleteArtifacts}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_1eqzlvv" sourceRef="CloseTimerNotification" targetRef="DevSelectCloseOption" />
+    <bpmn:sequenceFlow id="SequenceFlow_0qvubo3" sourceRef="DevSelectCloseOption" targetRef="ExclusiveGateway_15cjtzi" />
+    <bpmn:boundaryEvent id="BoundaryEvent_03tjt4f" attachedToRef="CreateArtifactsSub">
+      <bpmn:outgoing>SequenceFlow_0gkzt8k</bpmn:outgoing>
+      <bpmn:errorEventDefinition errorRef="Error_1n1rfed" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_1v1jps9" name="yes" sourceRef="ExclusiveGateway_027tl96" targetRef="RequestArtifactsNotification">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${additional_artifacts}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sendTask id="CatchException" name="Catch Exception Message" camunda:delegateExpression="#{NotificationAdapter}">
+      <bpmn:incoming>SequenceFlow_0gkzt8k</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_01fuk9x</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateThrowEvent id="RequestArtifactsNotification">
+      <bpmn:incoming>SequenceFlow_1v1jps9</bpmn:incoming>
+      <bpmn:messageEventDefinition camunda:delegateExpression="#{NotificationAdapter}" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:sendTask id="CloseTimerNotification" name="Ask Developer for Close" camunda:delegateExpression="#{NotificationAdapter}">
+      <bpmn:incoming>SequenceFlow_050fq0b</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1eqzlvv</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:intermediateThrowEvent id="CloseExtraArtifactsNotification">
+      <bpmn:incoming>SequenceFlow_08phy8x</bpmn:incoming>
+      <bpmn:messageEventDefinition camunda:delegateExpression="#{NotificationAdapter}" />
+    </bpmn:intermediateThrowEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_08phy8x" name="Yes" sourceRef="ExclusiveGateway_1awjq12" targetRef="CloseExtraArtifactsNotification">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${additional_artifacts}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:inclusiveGateway id="ExclusiveGateway_1awjq12" name="Additional Artifacts existing?">
+      <bpmn:incoming>SequenceFlow_1p012cp</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0pklypy</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_08phy8x</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_0zeu1n0" sourceRef="ResetReminderTimer" targetRef="ExclusiveGateway_0baxbmd" />
+    <bpmn:sequenceFlow id="SequenceFlow_050fq0b" sourceRef="ExclusiveGateway_0baxbmd" targetRef="CloseTimerNotification" />
+    <bpmn:sequenceFlow id="SequenceFlow_1y5pqmp" sourceRef="ExclusiveGateway_15cjtzi" targetRef="ResetReminderTimer">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!deleteArtifacts}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:intermediateCatchEvent id="ResetReminderTimer" name="30 Days">
+      <bpmn:incoming>SequenceFlow_1y5pqmp</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0zeu1n0</bpmn:outgoing>
+      <bpmn:timerEventDefinition>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">P30D</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:intermediateCatchEvent id="WaitAfterCreateTimer" name="20 Seconds">
+      <bpmn:incoming>SequenceFlow_0w4w8qo</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_024ki6v</bpmn:outgoing>
+      <bpmn:timerEventDefinition>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT20S</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_0w4w8qo" sourceRef="CreateArtifactsSub" targetRef="WaitAfterCreateTimer" />
+    <bpmn:sequenceFlow id="SequenceFlow_024ki6v" sourceRef="WaitAfterCreateTimer" targetRef="ExclusiveGateway_0baxbmd" />
+  </bpmn:process>
+  <bpmn:process id="ManualArtifacts" isExecutable="true">
+    <bpmn:sequenceFlow id="SequenceFlow_0eapk15" sourceRef="CreateArtifacts" targetRef="EndEvent_16j2bda" />
+    <bpmn:sequenceFlow id="SequenceFlow_0wc8lwk" sourceRef="StartEvent_1bbqpnl" targetRef="CreateArtifacts" />
+    <bpmn:sequenceFlow id="SequenceFlow_05z3xmb" sourceRef="CloseExtraArtifacts" targetRef="EndEvent_1d2fzwb" />
+    <bpmn:sequenceFlow id="SequenceFlow_169km13" sourceRef="StartEvent_0rw2qwd" targetRef="CloseExtraArtifacts" />
+    <bpmn:startEvent id="StartEvent_0rw2qwd">
+      <bpmn:outgoing>SequenceFlow_169km13</bpmn:outgoing>
+      <bpmn:messageEventDefinition messageRef="Message_0gee84e" />
+    </bpmn:startEvent>
+    <bpmn:endEvent id="EndEvent_16j2bda">
+      <bpmn:incoming>SequenceFlow_0eapk15</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:startEvent id="StartEvent_1bbqpnl" name="Request received">
+      <bpmn:outgoing>SequenceFlow_0wc8lwk</bpmn:outgoing>
+      <bpmn:messageEventDefinition messageRef="Message_1hyqv5q" />
+    </bpmn:startEvent>
+    <bpmn:userTask id="CreateArtifacts" name="Create Artifacts manually" camunda:candidateGroups="sysadmin">
+      <bpmn:incoming>SequenceFlow_0wc8lwk</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0eapk15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="EndEvent_1d2fzwb" name="All Artifacts closed">
+      <bpmn:incoming>SequenceFlow_05z3xmb</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="CloseExtraArtifacts" name="Close Artifacts manually" camunda:candidateGroups="sysadmin">
+      <bpmn:incoming>SequenceFlow_169km13</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_05z3xmb</bpmn:outgoing>
+    </bpmn:userTask>
+  </bpmn:process>
+  <bpmn:message id="Message_0i6lgzc" />
+  <bpmn:message id="Message_0gee84e" name="notifyAdminToDeleteArtifacts" />
+  <bpmn:message id="Message_1hyqv5q" name="notifyAdminToCreateArtifacts" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="BuildPipelinePrototype">
+      <bpmndi:BPMNShape id="ServiceTask_1hig6hk_di" bpmnElement="CreateBranch">
+        <dc:Bounds x="577" y="521" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BusinessRuleTask_0b07qkc_di" bpmnElement="SelectBuildJobs">
+        <dc:Bounds x="703" y="521" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_0w55rdc_di" bpmnElement="CreateOptionalArtifacts">
+        <dc:Bounds x="835" y="521" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1j4sxml_di" bpmnElement="SequenceFlow_1j4sxml">
+        <di:waypoint xsi:type="dc:Point" x="677" y="561" />
+        <di:waypoint xsi:type="dc:Point" x="703" y="561" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="645" y="540" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1jzaejf_di" bpmnElement="SequenceFlow_1jzaejf">
+        <di:waypoint xsi:type="dc:Point" x="803" y="561" />
+        <di:waypoint xsi:type="dc:Point" x="835" y="561" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="774" y="540" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_0r2sjkb_di" bpmnElement="CloseBranch">
+        <dc:Bounds x="1979" y="527" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_11a86zx_di" bpmnElement="CloseCreatedRessources">
+        <dc:Bounds x="2125" y="527" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_1r5cdsp_di" bpmnElement="Participant_1r5cdsp">
+        <dc:Bounds x="45" y="-2" width="2763" height="829" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0rdh4sd_di" bpmnElement="EndEvent_0rdh4sd">
+        <dc:Bounds x="2672" y="540" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2664" y="580" width="55" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InclusiveGateway_0j35yxx_di" bpmnElement="ExclusiveGateway_0baxbmd">
+        <dc:Bounds x="1580" y="533" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1560" y="587" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_1jogte1_di" bpmnElement="ResetReminderTimer">
+        <dc:Bounds x="1539" y="396" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1486" y="408" width="41" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="141" y="156" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="116" y="192" width="89" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_0qmg2un_di" bpmnElement="SubProcess_0qmg2un" isExpanded="true">
+        <dc:Bounds x="1872" y="471" width="454" height="174" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SubProcess_1qhd204_di" bpmnElement="CreateArtifactsSub" isExpanded="true">
+        <dc:Bounds x="489" y="465" width="962" height="186" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BoundaryEvent_18uq4h9_di" bpmnElement="BoundaryEvent_03tjt4f">
+        <dc:Bounds x="1078" y="633" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1051" y="673" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0gkzt8k_di" bpmnElement="SequenceFlow_0gkzt8k">
+        <di:waypoint xsi:type="dc:Point" x="1096" y="669" />
+        <di:waypoint xsi:type="dc:Point" x="1096" y="720" />
+        <di:waypoint xsi:type="dc:Point" x="1388" y="720" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1066" y="688.5" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0r0c3wh_di" bpmnElement="SequenceFlow_0r0c3wh">
+        <di:waypoint xsi:type="dc:Point" x="177" y="174" />
+        <di:waypoint xsi:type="dc:Point" x="396" y="174" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="241.5" y="153" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_13s15y7_di" bpmnElement="Participant_13s15y7">
+        <dc:Bounds x="45" y="880" width="2768" height="218" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0s727dx_di" bpmnElement="SequenceFlow_0s727dx">
+        <di:waypoint xsi:type="dc:Point" x="446" y="174" />
+        <di:waypoint xsi:type="dc:Point" x="972" y="174" />
+        <di:waypoint xsi:type="dc:Point" x="972" y="465" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="477" y="152" width="12" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_03bgyrs_di" bpmnElement="StartEvent_1bbqpnl">
+        <dc:Bounds x="403" y="957" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="377" y="996" width="86" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_09vkv1s_di" bpmnElement="DevLane">
+        <dc:Bounds x="75" y="-2" width="2733" height="270" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0yjt8he_di" bpmnElement="EngineLane">
+        <dc:Bounds x="75" y="268" width="2733" height="559" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0wc8lwk_di" bpmnElement="SequenceFlow_0wc8lwk">
+        <di:waypoint xsi:type="dc:Point" x="439" y="975" />
+        <di:waypoint xsi:type="dc:Point" x="477" y="975" />
+        <di:waypoint xsi:type="dc:Point" x="477" y="975" />
+        <di:waypoint xsi:type="dc:Point" x="515" y="975" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="447" y="969" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_0z1vfis_di" bpmnElement="CreateArtifacts">
+        <dc:Bounds x="515" y="935" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="InclusiveGateway_0b4yulu_di" bpmnElement="ExclusiveGateway_027tl96">
+        <dc:Bounds x="396" y="149" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="379" y="112" width="83" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_0gh0scr_di" bpmnElement="DevSelectCloseOption">
+        <dc:Bounds x="1625" y="109" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_15cjtzi_di" bpmnElement="ExclusiveGateway_15cjtzi" isMarkerVisible="true">
+        <dc:Bounds x="1782" y="124" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1762" y="178" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0qvubo3_di" bpmnElement="SequenceFlow_0qvubo3">
+        <di:waypoint xsi:type="dc:Point" x="1725" y="149" />
+        <di:waypoint xsi:type="dc:Point" x="1782" y="149" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1709" y="128" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1wzr7ge_di" bpmnElement="StartEvent_0rw2qwd">
+        <dc:Bounds x="2446" y="957" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2246" y="997" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_169km13_di" bpmnElement="SequenceFlow_169km13">
+        <di:waypoint xsi:type="dc:Point" x="2482" y="975" />
+        <di:waypoint xsi:type="dc:Point" x="2529" y="975" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2460.5" y="954" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_1d2fzwb_di" bpmnElement="EndEvent_1d2fzwb">
+        <dc:Bounds x="2677" y="957" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2667" y="1002" width="55" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_05z3xmb_di" bpmnElement="SequenceFlow_05z3xmb">
+        <di:waypoint xsi:type="dc:Point" x="2629" y="975" />
+        <di:waypoint xsi:type="dc:Point" x="2677" y="975" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2608" y="954" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_0fcbuor_di" bpmnElement="CloseExtraArtifacts">
+        <dc:Bounds x="2529" y="935" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_01f98gq_di" bpmnElement="SequenceFlow_01f98gq">
+        <di:waypoint xsi:type="dc:Point" x="1807" y="174" />
+        <di:waypoint xsi:type="dc:Point" x="1807" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="1872" y="558" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1817" y="200" width="28" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_01fuk9x_di" bpmnElement="SequenceFlow_01fuk9x">
+        <di:waypoint xsi:type="dc:Point" x="1488" y="720" />
+        <di:waypoint xsi:type="dc:Point" x="1736" y="720" />
+        <di:waypoint xsi:type="dc:Point" x="1736" y="603" />
+        <di:waypoint xsi:type="dc:Point" x="1872" y="603" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1706" y="655.5" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0pklypy_di" bpmnElement="SequenceFlow_0pklypy">
+        <di:waypoint xsi:type="dc:Point" x="2489" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="2672" y="558" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2575" y="537" width="14" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1p012cp_di" bpmnElement="SequenceFlow_1p012cp">
+        <di:waypoint xsi:type="dc:Point" x="2326" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="2390" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="2390" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="2439" y="558" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2360" y="552" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_0cr63e8_di" bpmnElement="StartEvent_0cr63e8">
+        <dc:Bounds x="509" y="543" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="482" y="583" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1dszh6q_di" bpmnElement="SequenceFlow_1dszh6q">
+        <di:waypoint xsi:type="dc:Point" x="545" y="561" />
+        <di:waypoint xsi:type="dc:Point" x="577" y="561" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="516" y="540" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_0qk186m_di" bpmnElement="EndEvent_0qk186m">
+        <dc:Bounds x="1377" y="543" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1350" y="583" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0g1ov6s_di" bpmnElement="SequenceFlow_0g1ov6s">
+        <di:waypoint xsi:type="dc:Point" x="935" y="561" />
+        <di:waypoint xsi:type="dc:Point" x="975" y="561" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="910" y="540" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_1i7ju0y_di" bpmnElement="EndEvent_1i7ju0y">
+        <dc:Bounds x="2262" y="549" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2235" y="589" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_182mogb_di" bpmnElement="SequenceFlow_182mogb">
+        <di:waypoint xsi:type="dc:Point" x="2225" y="567" />
+        <di:waypoint xsi:type="dc:Point" x="2262" y="567" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2199" y="546" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_11u8qah_di" bpmnElement="SequenceFlow_11u8qah">
+        <di:waypoint xsi:type="dc:Point" x="2079" y="567" />
+        <di:waypoint xsi:type="dc:Point" x="2101" y="567" />
+        <di:waypoint xsi:type="dc:Point" x="2101" y="567" />
+        <di:waypoint xsi:type="dc:Point" x="2125" y="567" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2071" y="561" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="StartEvent_1kcj5ss_di" bpmnElement="StartEvent_1kcj5ss">
+        <dc:Bounds x="1897" y="549" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1870" y="589" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1lnpcbp_di" bpmnElement="SequenceFlow_1lnpcbp">
+        <di:waypoint xsi:type="dc:Point" x="1933" y="567" />
+        <di:waypoint xsi:type="dc:Point" x="1957" y="567" />
+        <di:waypoint xsi:type="dc:Point" x="1957" y="567" />
+        <di:waypoint xsi:type="dc:Point" x="1979" y="567" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1927" y="561" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1eqzlvv_di" bpmnElement="SequenceFlow_1eqzlvv">
+        <di:waypoint xsi:type="dc:Point" x="1675" y="323" />
+        <di:waypoint xsi:type="dc:Point" x="1675" y="189" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1645" y="250" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1xjrxm3_di" bpmnElement="SequenceFlow_1xjrxm3">
+        <di:waypoint xsi:type="dc:Point" x="1075" y="561" />
+        <di:waypoint xsi:type="dc:Point" x="1107" y="561" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1091" y="540" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_0d4xt5a_di" bpmnElement="CreateDatabase">
+        <dc:Bounds x="975" y="521" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1vf2xef_di" bpmnElement="CreateTestEnvironment">
+        <dc:Bounds x="1107" y="521" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0m0201q_di" bpmnElement="SequenceFlow_0m0201q">
+        <di:waypoint xsi:type="dc:Point" x="1207" y="561" />
+        <di:waypoint xsi:type="dc:Point" x="1239" y="561" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1223" y="540" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1j9p106_di" bpmnElement="SequenceFlow_1j9p106">
+        <di:waypoint xsi:type="dc:Point" x="1339" y="561" />
+        <di:waypoint xsi:type="dc:Point" x="1377" y="561" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1358" y="540" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_08qe5xb_di" bpmnElement="CreateQualityRules">
+        <dc:Bounds x="1239" y="521" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1v1jps9_di" bpmnElement="SequenceFlow_1v1jps9">
+        <di:waypoint xsi:type="dc:Point" x="421" y="199" />
+        <di:waypoint xsi:type="dc:Point" x="421" y="567" />
+        <di:waypoint xsi:type="dc:Point" x="421" y="702" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="436" y="229" width="19" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="IntermediateThrowEvent_1j0xnnj_di" bpmnElement="RequestArtifactsNotification">
+        <dc:Bounds x="403" y="702" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="420.9271457085828" y="742" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_0hhl7g4_di" bpmnElement="MessageFlow_0hhl7g4">
+        <di:waypoint xsi:type="dc:Point" x="421" y="738" />
+        <di:waypoint xsi:type="dc:Point" x="421" y="957" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="391" y="842" width="90" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_0yv5207_di" bpmnElement="CatchException">
+        <dc:Bounds x="1388" y="680" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendTask_0tzgfz8_di" bpmnElement="CloseTimerNotification">
+        <dc:Bounds x="1625" y="323" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_16j2bda_di" bpmnElement="EndEvent_16j2bda">
+        <dc:Bounds x="662" y="957" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="680" y="997" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0eapk15_di" bpmnElement="SequenceFlow_0eapk15">
+        <di:waypoint xsi:type="dc:Point" x="615" y="975" />
+        <di:waypoint xsi:type="dc:Point" x="662" y="975" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="638.5" y="954" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="IntermediateThrowEvent_09961ib_di" bpmnElement="CloseExtraArtifactsNotification">
+        <dc:Bounds x="2446" y="679" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2464" y="718.7524950099801" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_08phy8x_di" bpmnElement="SequenceFlow_08phy8x">
+        <di:waypoint xsi:type="dc:Point" x="2464" y="583" />
+        <di:waypoint xsi:type="dc:Point" x="2464" y="679" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2479" y="625" width="19" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="MessageFlow_11m29or_di" bpmnElement="MessageFlow_11m29or">
+        <di:waypoint xsi:type="dc:Point" x="2464" y="715" />
+        <di:waypoint xsi:type="dc:Point" x="2464" y="836" />
+        <di:waypoint xsi:type="dc:Point" x="2465" y="836" />
+        <di:waypoint xsi:type="dc:Point" x="2465" y="957" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2464.5" y="815" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="InclusiveGateway_1ny8k4t_di" bpmnElement="ExclusiveGateway_1awjq12">
+        <dc:Bounds x="2439" y="533" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2420" y="487" width="87" height="24" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0zeu1n0_di" bpmnElement="SequenceFlow_0zeu1n0">
+        <di:waypoint xsi:type="dc:Point" x="1557" y="432" />
+        <di:waypoint xsi:type="dc:Point" x="1557" y="473" />
+        <di:waypoint xsi:type="dc:Point" x="1596" y="542" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1572" y="446.5" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_050fq0b_di" bpmnElement="SequenceFlow_050fq0b">
+        <di:waypoint xsi:type="dc:Point" x="1630" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="1675" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="1675" y="403" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1652.5" y="537" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1y5pqmp_di" bpmnElement="SequenceFlow_1y5pqmp">
+        <di:waypoint xsi:type="dc:Point" x="1807" y="124" />
+        <di:waypoint xsi:type="dc:Point" x="1807" y="60" />
+        <di:waypoint xsi:type="dc:Point" x="1557" y="60" />
+        <di:waypoint xsi:type="dc:Point" x="1557" y="396" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1682" y="39" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="IntermediateCatchEvent_1igpnms_di" bpmnElement="WaitAfterCreateTimer">
+        <dc:Bounds x="1502" y="540" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1491" y="580" width="58" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0w4w8qo_di" bpmnElement="SequenceFlow_0w4w8qo">
+        <di:waypoint xsi:type="dc:Point" x="1451" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="1502" y="558" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1476.5" y="537" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_024ki6v_di" bpmnElement="SequenceFlow_024ki6v">
+        <di:waypoint xsi:type="dc:Point" x="1538" y="558" />
+        <di:waypoint xsi:type="dc:Point" x="1580" y="558" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1559" y="537" width="0" height="12" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

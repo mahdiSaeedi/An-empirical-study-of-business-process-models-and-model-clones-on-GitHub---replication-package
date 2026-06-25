@@ -1,0 +1,29 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:visa check,UID:BusinessRuleTask_1
+[NG] [AN] type:BusinessRuleTask,name:visa check,UID:BusinessRuleTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:visa require,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:visa check,UID:BusinessRuleTask_1;[ST] dataInputAssociations;[AN] type:Property,name:traveller
+[NG] [AN] type:BusinessRuleTask,name:visa check,UID:BusinessRuleTask_1;[ST] dataInputAssociations;[AN] type:Property,name:trip
+[NG] [AN] type:BusinessRuleTask,name:visa check,UID:BusinessRuleTask_1;[ST] dataOutputAssociations;[AN] type:Property,name:trip
+[NG] [AN] type:ExclusiveGateway,name:visa require,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_visa required;[AN] type:UserTask,name:apply visa,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:visa require,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no need for visa;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:apply visa,UID:UserTask_1;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send visa application,UID:IntermediateThrowEvent_1,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ParallelGateway,name:book,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:book,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:book hotel,UID:CallActivity_1
+[NG] [AN] type:ParallelGateway,name:book,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:book flight,UID:CallActivity_2
+[NG] [AN] type:CallActivity,name:book hotel,UID:CallActivity_1;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:book hotel,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:traveller
+[NG] [AN] type:CallActivity,name:book hotel,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:trip
+[NG] [AN] type:CallActivity,name:book hotel,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:hotel
+[NG] [AN] type:CallActivity,name:book hotel,UID:CallActivity_1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:book flight,UID:CallActivity_2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:book flight,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:traveller
+[NG] [AN] type:CallActivity,name:book flight,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:trip
+[NG] [AN] type:CallActivity,name:book flight,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:flight
+[NG] [AN] type:CallActivity,name:book flight,UID:CallActivity_2;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:confirm travel,UID:UserTask_2
+[NG] [AN] type:UserTask,name:confirm travel,UID:UserTask_2;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:EventBasedGateway,name:wait visa decision,UID:EventBasedGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:visasreject,UID:IntermediateCatchEvent_2,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:EventBasedGateway,name:wait visa decision,UID:EventBasedGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:visasapprove,UID:IntermediateCatchEvent_3,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:visasreject,UID:IntermediateCatchEvent_2,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:email rejection notice,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:IntermediateCatchEvent,name:visasapprove,UID:IntermediateCatchEvent_3,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:email rejection notice,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:visa reject,UID:EndEvent_3,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:send visa application,UID:IntermediateThrowEvent_1,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:EventBasedGateway,name:wait visa decision,UID:EventBasedGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false

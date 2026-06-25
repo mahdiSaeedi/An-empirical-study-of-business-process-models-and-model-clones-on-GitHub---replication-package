@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:register customer want borrow book,UID:Event_0wlrcml,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter login info,UID:Activity_0wflytd
+[NG] [AN] type:UserTask,name:enter login info,UID:Activity_0wflytd;[ST] outgoing_null;[AN] type:ServiceTask,name:check login datum,UID:Activity_0c3se5c
+[NG] [AN] type:ServiceTask,name:check login datum,UID:Activity_0c3se5c;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:correct,UID:Gateway_1000vti,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:correct,UID:Gateway_1000vti,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:BusinessRuleTask,name:due,UID:Activity_161n6sd
+[NG] [AN] type:ExclusiveGateway,name:correct,UID:Gateway_1000vti,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:enter login info,UID:Activity_0wflytd
+[NG] [AN] type:BusinessRuleTask,name:due,UID:Activity_161n6sd;[ST] outgoing_null;[AN] type:ServiceTask,name:dueinfo,UID:Activity_0epq90e
+[NG] [AN] type:ServiceTask,name:dueinfo,UID:Activity_0epq90e;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0yv7ps0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0yv7ps0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_can continue;[AN] type:UserTask,name:book selection,UID:Activity_0gib0r9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0yv7ps0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_user not allowed;[AN] type:UserTask,name:enter login info,UID:Activity_0wflytd
+[NG] [AN] type:UserTask,name:book selection,UID:Activity_0gib0r9;[ST] outgoing_null;[AN] type:ServiceTask,name:check availability,UID:Activity_0s1sjt5
+[NG] [AN] type:ServiceTask,name:check availability,UID:Activity_0s1sjt5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0r24wkz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_00jsjpt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_done browsing;[AN] type:ServiceTask,name:print delivery note,UID:Activity_1qrdjzy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_00jsjpt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_continue browsing;[AN] type:UserTask,name:book selection,UID:Activity_0gib0r9
+[NG] [AN] type:ServiceTask,name:print delivery note,UID:Activity_1qrdjzy;[ST] outgoing_null;[AN] type:ManualTask,name:send book,UID:Activity_16brgfk
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0r24wkz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_enough;[AN] type:UserTask,name:browse,UID:Activity_0e2b7mm
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0r24wkz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not enough;[AN] type:UserTask,name:book selection,UID:Activity_0gib0r9
+[NG] [AN] type:UserTask,name:browse,UID:Activity_0e2b7mm;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_00jsjpt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

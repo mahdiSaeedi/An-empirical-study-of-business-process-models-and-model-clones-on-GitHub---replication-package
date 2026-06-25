@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_Start;[AN] type:ScriptTask,name:light prepare fact,UID:ScriptTask_1,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:light prepare fact,UID:ScriptTask_1,scriptFormat:null;[ST] outgoing_Rules;[AN] type:BusinessRuleTask,name:light business rule,UID:BusinessRuleTask_1
+[NG] [AN] type:ExclusiveGateway,name:light level,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Dark;[AN] type:ScriptTask,name:dark,UID:ScriptTask_6,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:light level,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Dim;[AN] type:ScriptTask,name:dim,UID:ScriptTask_3,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:light level,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Bright;[AN] type:ScriptTask,name:bright -,UID:ScriptTask_4,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:light level,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Full;[AN] type:ScriptTask,name:full,UID:ScriptTask_2,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:dim,UID:ScriptTask_3,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end normal,UID:EndEvent_4,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:bright -,UID:ScriptTask_4,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end bright,UID:EndEvent_1,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:light business rule,UID:BusinessRuleTask_1;[ST] outgoing_Light;[AN] type:ExclusiveGateway,name:light level,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ScriptTask,name:dark,UID:ScriptTask_6,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end dark,UID:EndEvent_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:full,UID:ScriptTask_2,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end full,UID:EndEvent_2,eventDefinition:terminateeventdefinitionimpl

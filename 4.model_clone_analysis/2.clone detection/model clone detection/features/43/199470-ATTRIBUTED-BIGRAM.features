@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:request,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:handleRequest
+[NG] [AN] type:UserTask,name:-,UID:handleRequest;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:request approve,UID:requestApprovedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:requestApprovedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_不批准;[AN] type:UserTask,name:adjust vacation request,UID:adjustVacationRequestTask
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:requestApprovedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask1
+[NG] [AN] type:ManualTask,name:send confirmation e-mail,UID:sendApprovalMail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd1
+[NG] [AN] type:UserTask,name:adjust vacation request,UID:adjustVacationRequestTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:resend request,UID:resendRequestDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:resend request,UID:resendRequestDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_重发;[AN] type:UserTask,name:-,UID:handleRequest
+[NG] [AN] type:ExclusiveGateway,name:resend request,UID:resendRequestDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_不重发 ;[AN] type:EndEvent,name:-,UID:theEnd2
+[NG] [AN] type:UserTask,name:-,UID:usertask1;[ST] outgoing_批准;[AN] type:UserTask,name:-,UID:usertask2
+[NG] [AN] type:UserTask,name:-,UID:usertask2;[ST] outgoing_结算完成;[AN] type:ManualTask,name:send confirmation e-mail,UID:sendApprovalMail

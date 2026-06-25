@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:invokebusinessprocess,UID:Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:openticket,UID:theTask1
+[NG] [AN] type:UserTask,name:openticket,UID:theTask1;[ST] outgoing_null;[AN] type:UserTask,name:notification agent,UID:theTask2
+[NG] [AN] type:UserTask,name:notification agent,UID:theTask2;[ST] outgoing_null;[AN] type:UserTask,name:assign task,UID:theTask3
+[NG] [AN] type:UserTask,name:assign task,UID:theTask3;[ST] outgoing_null;[AN] type:UserTask,name:complete task,UID:theTask7
+[NG] [AN] type:UserTask,name:complete task,UID:theTask7;[ST] outgoing_null;[AN] type:UserTask,name:review,UID:theTask8
+[NG] [AN] type:UserTask,name:taskescalation,UID:theTask4;[ST] outgoing_null;[AN] type:UserTask,name:approval,UID:theTask5
+[NG] [AN] type:IntermediateCatchEvent,name:timercatchevent,UID:timerintermediatecatchevent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:taskescalation,UID:theTask4
+[NG] [AN] type:UserTask,name:approval,UID:theTask5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:notification agent,UID:theTask2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent
+[NG] [AN] type:UserTask,name:review,UID:theTask8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:approval,UID:theTask5
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent

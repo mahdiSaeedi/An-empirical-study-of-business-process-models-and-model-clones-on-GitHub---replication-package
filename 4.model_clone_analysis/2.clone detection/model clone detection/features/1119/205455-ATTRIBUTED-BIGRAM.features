@@ -1,0 +1,58 @@
+[NG] [AN] type:Task,name:save request,UID:_76;[ST] outgoing_null;[AN] type:Task,name:credit analysis task,UID:_84
+[NG] [AN] type:Task,name:save request,UID:_76;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_287,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:pend - pre-qual approval,UID:_180
+[NG] [AN] type:CallActivity,name:product status pend,UID:_74;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_76
+[NG] [AN] type:CallActivity,name:product status pend,UID:_74;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_74;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_74;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:approve - pre-qual,UID:_75;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_74
+[NG] [AN] type:Task,name:approve - pre-qual,UID:_75;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:credit analysis task,UID:_84;[ST] outgoing_null;[AN] type:Task,name:pend - credit approval,UID:_288
+[NG] [AN] type:Task,name:credit analysis task,UID:_84;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:approve,UID:_93;[ST] outgoing_null;[AN] type:CallActivity,name:product status - approve,UID:_95
+[NG] [AN] type:Task,name:approve,UID:_93;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_95;[ST] outgoing_null;[AN] type:ScriptTask,name:set final decision date current date,UID:_254,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_95;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_95;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_95;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_88;[ST] outgoing_null;[AN] type:Task,name:pend - product decision,UID:_289
+[NG] [AN] type:Task,name:save request,UID:_88;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set approval expiration date,UID:_97,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_290
+[NG] [AN] type:ScriptTask,name:set final decision date current date,UID:_254,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:set approval expiration date,UID:_97,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:pend - credit approval,UID:_288;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_88
+[NG] [AN] type:Task,name:pend - credit approval,UID:_288;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pend - product decision,UID:_289;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_295,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:pend - product decision,UID:_289;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pend - pre-qual approval,UID:_184;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_291,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:Task,name:pend - pre-qual approval,UID:_184;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_291,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Return to RM;[AN] type:Task,name:return realtionship manager,UID:_292
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_291,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Approved to Credit Analyst;[AN] type:ExclusiveGateway,name:credit analyst,UID:_296,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_291,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Decline;[AN] type:Task,name:decline,UID:_297
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_291,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Withdraw;[AN] type:Task,name:withdraw,UID:_298
+[NG] [AN] type:Task,name:return realtionship manager,UID:_292;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_293
+[NG] [AN] type:Task,name:return realtionship manager,UID:_292;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save request,UID:_293;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_294
+[NG] [AN] type:Task,name:save request,UID:_293;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_295,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:Task,name:approve,UID:_93
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_295,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Retuen to Credit Analyst;[AN] type:ExclusiveGateway,name:credit analyst,UID:_296,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:credit analyst,UID:_296,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:approve - pre-qual,UID:_75
+[NG] [AN] type:Task,name:decline,UID:_297;[ST] outgoing_null;[AN] type:CallActivity,name:product status - decline,UID:_301
+[NG] [AN] type:Task,name:decline,UID:_297;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:withdraw,UID:_298;[ST] outgoing_null;[AN] type:CallActivity,name:product status - withdraw,UID:_302
+[NG] [AN] type:Task,name:withdraw,UID:_298;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save request,UID:_182;[ST] outgoing_null;[AN] type:Task,name:pend - pre-qual approval,UID:_184
+[NG] [AN] type:Task,name:save request,UID:_182;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_301;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_299
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_301;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_301;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_301;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:product status - withdraw,UID:_302;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_300
+[NG] [AN] type:CallActivity,name:product status - withdraw,UID:_302;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - withdraw,UID:_302;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - withdraw,UID:_302;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend - pre-qual approval,UID:_180;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_181
+[NG] [AN] type:Task,name:pend - pre-qual approval,UID:_180;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_181;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_182
+[NG] [AN] type:CallActivity,name:product status pend,UID:_181;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_181;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_181;[ST] calledElementRef;[AN] type:CallableElement,name:-

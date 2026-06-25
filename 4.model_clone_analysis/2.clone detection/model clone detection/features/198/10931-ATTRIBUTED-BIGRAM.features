@@ -1,0 +1,24 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit book detail form,UID:SubmitBookDetailsForm
+[NG] [AN] type:UserTask,name:submit book detail form,UID:SubmitBookDetailsForm;[ST] outgoing_null;[AN] type:ServiceTask,name:create book prototype,UID:CreateBookPrototype
+[NG] [AN] type:ServiceTask,name:create book prototype,UID:CreateBookPrototype;[ST] outgoing_null;[AN] type:ServiceTask,name:auto generate editor,UID:AutoGenerateEditor
+[NG] [AN] type:ServiceTask,name:auto generate editor,UID:AutoGenerateEditor;[ST] outgoing_null;[AN] type:SendTask,name:send email editor,UID:SendEmailToEditor
+[NG] [AN] type:SendTask,name:send email editor,UID:SendEmailToEditor;[ST] outgoing_null;[AN] type:CallActivity,name:review book prototype,UID:ReviewBookPrototype,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl
+[NG] [AN] type:CallActivity,name:review book prototype,UID:ReviewBookPrototype,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:CallActivity,name:writer upload book,UID:WriterUploadBook,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:CallActivity,name:review book prototype,UID:ReviewBookPrototype,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_0f2n4e9,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0zfio6v
+[NG] [AN] type:CallActivity,name:writer upload book,UID:WriterUploadBook,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:CallActivity,name:check plagiarism,UID:CheckPlagiarism,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl
+[NG] [AN] type:CallActivity,name:writer upload book,UID:WriterUploadBook,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_1ehrf9g,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:upload time expire mail,UID:UploadTimeExpiredMail
+[NG] [AN] type:SendTask,name:upload time expire mail,UID:UploadTimeExpiredMail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1bie9ve
+[NG] [AN] type:CallActivity,name:check plagiarism,UID:CheckPlagiarism,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:choose send beta reader,UID:ChooseToSendToBetaReaders
+[NG] [AN] type:CallActivity,name:check plagiarism,UID:CheckPlagiarism,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:BoundaryEvent,name:-,UID:Event_0lf8kzp,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_09wus3j
+[NG] [AN] type:UserTask,name:choose send beta reader,UID:ChooseToSendToBetaReaders;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0q0kkrr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0q0kkrr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_is Not Sent To Beta Readres;[AN] type:ServiceTask,name:add lector book,UID:addLectorToBook
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0q0kkrr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_is Sent To Beta Readres;[AN] type:UserTask,name:choose beta reader,UID:ChooseBetaReaders
+[NG] [AN] type:UserTask,name:choose beta reader,UID:ChooseBetaReaders;[ST] outgoing_null;[AN] type:ServiceTask,name:add beta reader book,UID:AddBetaReadersToBook
+[NG] [AN] type:ServiceTask,name:add beta reader book,UID:AddBetaReadersToBook;[ST] outgoing_null;[AN] type:CallActivity,name:beta reader,UID:BetaReaders
+[NG] [AN] type:CallActivity,name:beta reader,UID:BetaReaders;[ST] outgoing_null;[AN] type:Task,name:-,UID:Activity_0ygzv24
+[NG] [AN] type:CallActivity,name:beta reader,UID:BetaReaders;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:-,UID:Activity_0ygzv24;[ST] outgoing_null;[AN] type:ServiceTask,name:add lector book,UID:addLectorToBook
+[NG] [AN] type:ServiceTask,name:add lector book,UID:addLectorToBook;[ST] outgoing_null;[AN] type:Task,name:-,UID:Activity_1mhhai5

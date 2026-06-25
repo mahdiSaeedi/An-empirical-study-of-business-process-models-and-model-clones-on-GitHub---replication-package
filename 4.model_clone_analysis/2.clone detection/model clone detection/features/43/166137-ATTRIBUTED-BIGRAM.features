@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:-,UID:DeleteVfModuleBB_Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check helm,UID:CheckIfIsHelm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:prepare request,UID:DeleteVfModuleVnfAdapter;[ST] outgoing_null;[AN] type:CallActivity,name:vnf adapter,UID:VnfAdapter
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleDeleteStatus;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:DeleteVfModuleBB_End
+[NG] [AN] type:CallActivity,name:vnf adapter,UID:VnfAdapter;[ST] outgoing_null;[AN] type:ServiceTask,name:create cloud variable,UID:ServiceTask_08ulmzc
+[NG] [AN] type:CallActivity,name:vnf adapter,UID:VnfAdapter;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleHeatStackId;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleDeleteStatus
+[NG] [AN] type:ServiceTask,name:aai delete -lrb- net policy -rrb-,UID:DeleteNetworkPolicies;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vnf -rrb-,UID:UpdateVnfIpv4OamAddress
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vnf -rrb-,UID:UpdateVnfManagementV6Address;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleContrailServiceInstanceFqdn
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vnf -rrb-,UID:UpdateVnfIpv4OamAddress;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vnf -rrb-,UID:UpdateVnfManagementV6Address
+[NG] [AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleContrailServiceInstanceFqdn;[ST] outgoing_null;[AN] type:ServiceTask,name:aai update -lrb- vf module -rrb-,UID:UpdateVfModuleHeatStackId
+[NG] [AN] type:IntermediateCatchEvent,name:update aai,UID:aaiCatch,parellelMultiple:false,eventDefinition:linkeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:aai delete -lrb- net policy -rrb-,UID:DeleteNetworkPolicies
+[NG] [AN] type:ServiceTask,name:aai delete -lrb- inventory -rrb-,UID:ServiceTask_0itw3by;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:update aai,UID:aaiThrow,eventDefinition:linkeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:create cloud variable,UID:ServiceTask_08ulmzc;[ST] outgoing_null;[AN] type:ServiceTask,name:aai delete -lrb- inventory -rrb-,UID:ServiceTask_0itw3by
+[NG] [AN] type:StartEvent,name:-,UID:Event_0dfwcfl,containingSubprocess:inventory error handle,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:process error,UID:Activity_025387k,containingSubprocess:inventory error handle
+[NG] [AN] type:ServiceTask,name:process error,UID:Activity_025387k,containingSubprocess:inventory error handle;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_00dlrto,containingSubprocess:inventory error handle
+[NG] [AN] type:ServiceTask,name:cnf adapter,UID:Activity_1aqardy;[ST] outgoing_null;[AN] type:CallActivity,name:update cnf datum aai,UID:UpdateCnfAai
+[NG] [AN] type:ExclusiveGateway,name:check helm,UID:CheckIfIsHelm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:cnf adapter,UID:Activity_1aqardy
+[NG] [AN] type:ExclusiveGateway,name:check helm,UID:CheckIfIsHelm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:prepare request,UID:DeleteVfModuleVnfAdapter
+[NG] [AN] type:CallActivity,name:update cnf datum aai,UID:UpdateCnfAai;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:update aai,UID:aaiThrow,eventDefinition:linkeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:update cnf datum aai,UID:UpdateCnfAai;[ST] calledElementRef;[AN] type:CallableElement,name:-

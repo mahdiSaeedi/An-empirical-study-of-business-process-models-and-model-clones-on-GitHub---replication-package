@@ -1,0 +1,10 @@
+[NG] [AN] type:Task,name:verify requirement,UID:Task_6,lane:post-sale,process:default process;[ST] outgoing_null;[AN] type:Task,name:accumulate requirement,UID:Task_3,lane:pre-sale,process:default process
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,lane:pre-sale,process:default process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:accumulate requirement,UID:Task_3,lane:pre-sale,process:default process
+[NG] [AN] type:Task,name:accumulate requirement,UID:Task_3,lane:pre-sale,process:default process;[ST] outgoing_;[AN] type:Task,name:develop product,UID:Task_4,lane:engineering,process:default process
+[NG] [AN] type:Task,name:develop product,UID:Task_4,lane:engineering,process:default process;[ST] outgoing_;[AN] type:Task,name:sell customer,UID:Task_5,lane:sale,process:default process
+[NG] [AN] type:Task,name:sell customer,UID:Task_5,lane:sale,process:default process;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:bug list,UID:IntermediateCatchEvent_1,lane:consult,process:default process,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:sell customer,UID:Task_5,lane:sale,process:default process;[ST] outgoing_;[AN] type:Task,name:verify requirement,UID:Task_6,lane:post-sale,process:default process
+[NG] [AN] type:IntermediateCatchEvent,name:bug list,UID:IntermediateCatchEvent_1,lane:consult,process:default process,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:consult require,UID:Task_7,lane:consult,process:default process
+[NG] [AN] type:Task,name:consult require,UID:Task_7,lane:consult,process:default process;[ST] outgoing_null;[AN] type:Task,name:bug diagnose,UID:Task_8,lane:consult,process:default process
+[NG] [AN] type:Task,name:bug diagnose,UID:Task_8,lane:consult,process:default process;[ST] outgoing_null;[AN] type:Task,name:develop patch,UID:Task_9,lane:engineering,process:default process
+[NG] [AN] type:Task,name:develop patch,UID:Task_9,lane:engineering,process:default process;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1,lane:engineering,process:default process

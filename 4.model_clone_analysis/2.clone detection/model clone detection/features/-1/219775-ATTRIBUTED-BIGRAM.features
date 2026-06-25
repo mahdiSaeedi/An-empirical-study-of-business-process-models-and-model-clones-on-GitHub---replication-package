@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:search payment method,UID:Task_1ny7yxq
+[NG] [AN] type:Task,name:search payment method,UID:Task_1ny7yxq;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive method payment instruction,UID:Task_0vux2x4,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive method payment instruction,UID:Task_0vux2x4,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:send method payment instruction,UID:Task_05pco3m
+[NG] [AN] type:SendTask,name:send method payment instruction,UID:Task_05pco3m;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive choose payment method,UID:Task_0ojbx26,instantiate:false
+[NG] [AN] type:SendTask,name:notify,UID:Task_0ji3pbm;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_19o57lg
+[NG] [AN] type:ReceiveTask,name:receive choose payment method,UID:Task_0ojbx26,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:confirm payment,UID:Task_1ipxkfh
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b1w0n5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:SendTask,name:notify,UID:Task_0ji3pbm
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b1w0n5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fail;[AN] type:UserTask,name:confirm payment,UID:Task_1ipxkfh
+[NG] [AN] type:ServiceTask,name:process payment,UID:Task_1pj92hm;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b1w0n5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_08joy9t,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Confirm;[AN] type:ServiceTask,name:process payment,UID:Task_1pj92hm
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_08joy9t,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:EndEvent,name:-,UID:EndEvent_0uclc60,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:confirm payment,UID:Task_1ipxkfh;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_08joy9t,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_07lsiwl,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:search method payment instruction,UID:Task_0irh9vu
+[NG] [AN] type:ServiceTask,name:search method payment instruction,UID:Task_0irh9vu;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_06yy4cy
+[NG] [AN] type:ServiceTask,name:search method payment instruction,UID:Task_0irh9vu;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_0kwt1rp

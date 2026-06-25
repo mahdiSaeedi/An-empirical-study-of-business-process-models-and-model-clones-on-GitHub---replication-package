@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:sign form,UID:sign_up_form
+[NG] [AN] type:UserTask,name:sign form,UID:sign_up_form;[ST] outgoing_null;[AN] type:ServiceTask,name:sign verification,UID:sign_up_verification
+[NG] [AN] type:ServiceTask,name:sign verification,UID:sign_up_verification;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:verify,UID:is_verified,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:user account activation,UID:user_account_activation;[ST] outgoing_null;[AN] type:ServiceTask,name:process account activation,UID:process_activation
+[NG] [AN] type:ExclusiveGateway,name:reviewer,UID:is_reviewer_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Author;[AN] type:EndEvent,name:-,UID:EndEvent_1ob1ukh
+[NG] [AN] type:ExclusiveGateway,name:reviewer,UID:is_reviewer_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reviewer;[AN] type:UserTask,name:reviewerconfirmation,UID:reviewer_confirmation
+[NG] [AN] type:UserTask,name:reviewerconfirmation,UID:reviewer_confirmation;[ST] outgoing_null;[AN] type:ServiceTask,name:process reviewer confirmation,UID:process_reviewer_confirmation
+[NG] [AN] type:ServiceTask,name:activationlinksend,UID:activation_link_sending;[ST] outgoing_null;[AN] type:UserTask,name:user account activation,UID:user_account_activation
+[NG] [AN] type:ServiceTask,name:process account activation,UID:process_activation;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reviewer,UID:is_reviewer_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:process reviewer confirmation,UID:process_reviewer_confirmation;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:IntermediateThrowEvent_074znst
+[NG] [AN] type:ExclusiveGateway,name:verify,UID:is_verified,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:ver error,UID:EndEvent_0ceyzca
+[NG] [AN] type:ExclusiveGateway,name:verify,UID:is_verified,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:generate activation link,UID:generate_activation_link
+[NG] [AN] type:ServiceTask,name:generate activation link,UID:generate_activation_link;[ST] outgoing_null;[AN] type:ServiceTask,name:activationlinksend,UID:activation_link_sending
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0yynvjx,containingSubprocess:null,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error handler,UID:ServiceTask_1syre8r,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:error handler,UID:ServiceTask_1syre8r,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_137uvnu,containingSubprocess:null

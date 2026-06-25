@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:alfresco start,UID:alfrescoStartevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:create draft policy,UID:usertask3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:revise draft policy,UID:usertask5
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:submit approval,UID:usertask6
+[NG] [AN] type:UserTask,name:create draft policy,UID:usertask3;[ST] outgoing_null;[AN] type:UserTask,name:review draft policy,UID:usertask4
+[NG] [AN] type:UserTask,name:review draft policy,UID:usertask4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:revise draft policy,UID:usertask5;[ST] outgoing_null;[AN] type:UserTask,name:review draft policy,UID:usertask4
+[NG] [AN] type:UserTask,name:submit approval,UID:usertask6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:reject,UID:usertask8
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:update status,UID:alfrescoScripttask3
+[NG] [AN] type:UserTask,name:reject,UID:usertask8;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:update status,UID:alfrescoScripttask3;[ST] outgoing_null;[AN] type:ServiceTask,name:archive policy version,UID:alfrescoScripttask4
+[NG] [AN] type:ServiceTask,name:archive policy version,UID:alfrescoScripttask4;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

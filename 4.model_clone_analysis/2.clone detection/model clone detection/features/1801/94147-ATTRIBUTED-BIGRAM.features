@@ -1,0 +1,27 @@
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:develop book outline,UID:_5
+[NG] [AN] type:UserTask,name:develop book outline,UID:_5;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:develop book outline,UID:_5;[ST] outgoing_null;[AN] type:SubProcess,name:text editing,UID:_26,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:develop book outline,UID:_5;[ST] outgoing_null;[AN] type:SubProcess,name:cover definition,UID:_18,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:develop book outline,UID:_5;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_3
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:text edit,UID:_9,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:cover complete,UID:_11,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:text edit,UID:_9,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:_14,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:cover complete,UID:_11,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:_14,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:publish book,UID:_13;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_44
+[NG] [AN] type:ServiceTask,name:publish book,UID:_13;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_52
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:_14,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:publish book,UID:_13
+[NG] [AN] type:StartEvent,name:start event,UID:_27,containingSubprocess:text editing,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:develop book text main concept,UID:_35,containingSubprocess:text editing
+[NG] [AN] type:UserTask,name:develop book text main concept,UID:_35,containingSubprocess:text editing;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:concept complete,UID:_37,containingSubprocess:text editing,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:UserTask,name:develop book text main concept,UID:_35,containingSubprocess:text editing;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:-,UID:_3
+[NG] [AN] type:UserTask,name:develop book text main concept,UID:_35,containingSubprocess:text editing;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_30
+[NG] [AN] type:IntermediateThrowEvent,name:concept complete,UID:_37,containingSubprocess:text editing,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:edit book text,UID:_39,containingSubprocess:text editing
+[NG] [AN] type:UserTask,name:edit book text,UID:_39,containingSubprocess:text editing;[ST] outgoing_null;[AN] type:EndEvent,name:text edit,UID:_32,containingSubprocess:text editing,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:UserTask,name:edit book text,UID:_39,containingSubprocess:text editing;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:-,UID:_30
+[NG] [AN] type:UserTask,name:edit book text,UID:_39,containingSubprocess:text editing;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_34
+[NG] [AN] type:SubProcess,name:text editing,UID:_26,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_44
+[NG] [AN] type:UserTask,name:develop book cover,UID:_22,containingSubprocess:cover definition;[ST] outgoing_null;[AN] type:EndEvent,name:cover complete,UID:_24,containingSubprocess:cover definition,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:UserTask,name:develop book cover,UID:_22,containingSubprocess:cover definition;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:-,UID:_30
+[NG] [AN] type:UserTask,name:develop book cover,UID:_22,containingSubprocess:cover definition;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:-,UID:_50
+[NG] [AN] type:IntermediateCatchEvent,name:concept complete,UID:_20,containingSubprocess:cover definition,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:develop book cover,UID:_22,containingSubprocess:cover definition
+[NG] [AN] type:StartEvent,name:start event,UID:_19,containingSubprocess:cover definition,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:concept complete,UID:_20,containingSubprocess:cover definition,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:SubProcess,name:cover definition,UID:_18,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_44

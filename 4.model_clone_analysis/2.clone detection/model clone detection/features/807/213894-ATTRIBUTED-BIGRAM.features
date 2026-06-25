@@ -1,0 +1,13 @@
+[NG] [AN] type:SendTask,name:ship command,UID:sShipCommand;[ST] outgoing_null;[AN] type:SendTask,name:send invoice,UID:sSendInvoice
+[NG] [AN] type:SendTask,name:send invoice,UID:sSendInvoice;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sEnd
+[NG] [AN] type:Task,name:invoice management,UID:sInvoiceManagement;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:sPar2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:prepare command,UID:sPrepareCommand;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:sPar2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:-,UID:sStart,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:sPar1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:sPar1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:prepare command,UID:sPrepareCommand
+[NG] [AN] type:ParallelGateway,name:-,UID:sPar1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:invoice management,UID:sInvoiceManagement
+[NG] [AN] type:ParallelGateway,name:-,UID:sPar2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:ship command,UID:sShipCommand
+[NG] [AN] type:StartEvent,name:-,UID:cStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:send command,UID:cSendCommand
+[NG] [AN] type:SendTask,name:send command,UID:cSendCommand;[ST] outgoing_null;[AN] type:Task,name:store request,UID:cStoreRequest
+[NG] [AN] type:ReceiveTask,name:receive invoice,UID:cReceiveInvoice,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive goods,UID:cReceiveGoods,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive goods,UID:cReceiveGoods,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:cEnd
+[NG] [AN] type:Task,name:store request,UID:cStoreRequest;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive invoice,UID:cReceiveInvoice,instantiate:false

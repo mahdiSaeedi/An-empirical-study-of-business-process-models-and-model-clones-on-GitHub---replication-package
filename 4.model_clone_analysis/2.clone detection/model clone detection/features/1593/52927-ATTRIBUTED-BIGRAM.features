@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check order pick criterion,UID:Activity_0ibwhlx
+[NG] [AN] type:ExclusiveGateway,name:product available,UID:Gateway_0lnepod,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:partial shipment,UID:Gateway_199lq3v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:product available,UID:Gateway_0lnepod,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1gqppaq,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:partial shipment,UID:Gateway_199lq3v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1gqppaq,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:partial shipment,UID:Gateway_199lq3v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:pick pack exception,UID:Activity_04olxnf,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1gqppaq,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SubProcess,name:pick pack product,UID:Activity_1pujj6r,triggeredByEvent:false
+[NG] [AN] type:BusinessRuleTask,name:check order pick criterion,UID:Activity_0ibwhlx;[ST] outgoing_null;[AN] type:UserTask,name:create pick list,UID:Activity_1cj3lb6
+[NG] [AN] type:BusinessRuleTask,name:check order pick criterion,UID:Activity_0ibwhlx;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:pick list criterion,UID:Flow_09yu7dc
+[NG] [AN] type:BusinessRuleTask,name:check order pick criterion,UID:Activity_0ibwhlx;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:customer database,UID:Flow_0crwmjn
+[NG] [AN] type:UserTask,name:create pick list,UID:Activity_1cj3lb6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:product available,UID:Gateway_0lnepod,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:create pick list,UID:Activity_1cj3lb6;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:pick list,UID:Flow_03tv19q
+[NG] [AN] type:SubProcess,name:pick pack exception,UID:Activity_04olxnf,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0abgous
+[NG] [AN] type:SubProcess,name:pick pack product,UID:Activity_1pujj6r,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0x5irjo
+[NG] [AN] type:SubProcess,name:pick pack product,UID:Activity_1pujj6r,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:pick list,UID:Flow_03tv19q

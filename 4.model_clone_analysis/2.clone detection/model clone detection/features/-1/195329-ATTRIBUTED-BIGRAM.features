@@ -1,0 +1,5 @@
+[NG] [AN] type:StartEvent,name:start workflow,UID:startWorkflow,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:step - camel sync call,UID:step1
+[NG] [AN] type:ServiceTask,name:step - camel sync call,UID:step1;[ST] outgoing_null;[AN] type:ServiceTask,name:step - camel async call,UID:step2
+[NG] [AN] type:ServiceTask,name:step - camel async call,UID:step2;[ST] outgoing_null;[AN] type:ServiceTask,name:step - camel sync call,UID:step3
+[NG] [AN] type:ServiceTask,name:step - camel sync call,UID:step3;[ST] outgoing_null;[AN] type:ReceiveTask,name:step callback listener,UID:step2Completed,instantiate:false
+[NG] [AN] type:ReceiveTask,name:step callback listener,UID:step2Completed,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:end workflow,UID:end

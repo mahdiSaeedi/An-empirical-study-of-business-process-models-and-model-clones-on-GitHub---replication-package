@@ -1,0 +1,19 @@
+[NG] [AN] type:ServiceTask,name:create send offer,UID:Activity_0q05inu;[ST] outgoing_null;[AN] type:UserTask,name:review customer answer,UID:Activity_1pr6dqj
+[NG] [AN] type:ServiceTask,name:create send offer,UID:Activity_0q05inu;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:new offer,UID:DataObjectReference_069g60p
+[NG] [AN] type:UserTask,name:assign lead sale person,UID:Activity_1q2qm7z;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:customer inquiry,UID:Gateway_0u0kx6y,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:test drive,UID:Activity_00l7f01;[ST] outgoing_null;[AN] type:ServiceTask,name:create send offer,UID:Activity_0q05inu
+[NG] [AN] type:UserTask,name:schedule test drive,UID:Activity_1ty1bjc;[ST] outgoing_null;[AN] type:UserTask,name:test drive,UID:Activity_00l7f01
+[NG] [AN] type:UserTask,name:deliver car,UID:Activity_1bzfdku;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_048zdlm
+[NG] [AN] type:UserTask,name:change offer,UID:Activity_0orwyg0;[ST] outgoing_null;[AN] type:ServiceTask,name:create send offer,UID:Activity_0q05inu
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0ewemjd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Accepted;[AN] type:UserTask,name:authentication,UID:Activity_0nj99aw
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0ewemjd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Not accepted;[AN] type:UserTask,name:change offer,UID:Activity_0orwyg0
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0ewemjd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_No new offer;[AN] type:EndEvent,name:-,UID:Event_0j7i47s
+[NG] [AN] type:ExclusiveGateway,name:test drive request,UID:Gateway_171glvv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:create send offer,UID:Activity_0q05inu
+[NG] [AN] type:ExclusiveGateway,name:test drive request,UID:Gateway_171glvv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:schedule test drive,UID:Activity_1ty1bjc
+[NG] [AN] type:UserTask,name:ask test drive desire,UID:Activity_0sxmujp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:test drive request,UID:Gateway_171glvv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:customer inquiry,UID:Gateway_0u0kx6y,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Offer;[AN] type:UserTask,name:detail requirement analysis,UID:Activity_0fvz9ef
+[NG] [AN] type:ExclusiveGateway,name:customer inquiry,UID:Gateway_0u0kx6y,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Test;[AN] type:UserTask,name:schedule test drive,UID:Activity_1ty1bjc
+[NG] [AN] type:StartEvent,name:message chatbot receive,UID:Event_1aakghg,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:assign lead sale person,UID:Activity_1q2qm7z
+[NG] [AN] type:UserTask,name:review customer answer,UID:Activity_1pr6dqj;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0ewemjd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:authentication,UID:Activity_0nj99aw;[ST] outgoing_null;[AN] type:UserTask,name:deliver car,UID:Activity_1bzfdku
+[NG] [AN] type:UserTask,name:detail requirement analysis,UID:Activity_0fvz9ef;[ST] outgoing_null;[AN] type:UserTask,name:ask test drive desire,UID:Activity_0sxmujp

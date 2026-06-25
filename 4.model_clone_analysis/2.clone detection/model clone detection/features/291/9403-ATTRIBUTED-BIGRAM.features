@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validate application,UID:Task_0quqll5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1p1p182,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:approve applicant,UID:task_approve_applicant
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1p1p182,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:reject applicant,UID:task_reject_applicant
+[NG] [AN] type:ServiceTask,name:approve applicant,UID:task_approve_applicant;[ST] outgoing_null;[AN] type:EndEvent,name:application approve,UID:EndEvent_0gw789j
+[NG] [AN] type:ServiceTask,name:reject applicant,UID:task_reject_applicant;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:EndEvent_0umb5wh
+[NG] [AN] type:ExclusiveGateway,name:approval need,UID:ExclusiveGateway_1aao0u2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:approve application,UID:task_approve_application
+[NG] [AN] type:ExclusiveGateway,name:approval need,UID:ExclusiveGateway_1aao0u2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:approve applicant,UID:task_approve_applicant
+[NG] [AN] type:ServiceTask,name:validate application,UID:Task_0quqll5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approval need,UID:ExclusiveGateway_1aao0u2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:validate application,UID:Task_0quqll5;[ST] outgoing_null;[AN] type:ServiceTask,name:reject applicant,UID:task_reject_applicant
+[NG] [AN] type:UserTask,name:approve application,UID:task_approve_application;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1p1p182,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

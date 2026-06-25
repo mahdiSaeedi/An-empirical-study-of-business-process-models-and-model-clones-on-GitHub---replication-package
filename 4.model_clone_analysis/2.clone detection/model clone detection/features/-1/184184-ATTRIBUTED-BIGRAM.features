@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:promotion notice generate,UID:Event_0izzlmk,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:assign reviewerbased configure business rule,UID:Activity_0fj3t33
+[NG] [AN] type:ServiceTask,name:assign reviewerbased configure business rule,UID:Activity_0fj3t33;[ST] outgoing_null;[AN] type:UserTask,name:review change,UID:Activity_0jvyfjt
+[NG] [AN] type:UserTask,name:review change,UID:Activity_0jvyfjt;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid,UID:Gateway_1r0dinq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:Gateway_1r0dinq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:set state approve,UID:Activity_0p0tcby
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:Gateway_1r0dinq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:set state inprogress,UID:Activity_10v99o2
+[NG] [AN] type:Task,name:set state approve,UID:Activity_0p0tcby;[ST] outgoing_null;[AN] type:Task,name:modify lifecycle carry object,UID:Activity_0cpkwts
+[NG] [AN] type:ServiceTask,name:set state inprogress,UID:Activity_10v99o2;[ST] outgoing_null;[AN] type:EndEvent,name:promotion fail,UID:Event_1qo1fri
+[NG] [AN] type:Task,name:modify lifecycle carry object,UID:Activity_0cpkwts;[ST] outgoing_null;[AN] type:EndEvent,name:promote,UID:Event_1fyoc7z
+[NG] [AN] type:StartEvent,name:evaluate approver base product context,UID:Event_17tn38m,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:evaluate reviewer,UID:Activity_14vpf19
+[NG] [AN] type:ServiceTask,name:evaluate reviewer,UID:Activity_14vpf19;[ST] outgoing_null;[AN] type:EndEvent,name:reviewer,UID:Event_1a1jj9c,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:evaluate reviewer,UID:Activity_14vpf19;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:plm database,UID:DataStoreReference_1uya45s
+[NG] [AN] type:ExclusiveGateway,name:approveable,UID:Gateway_19mxrmw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:Task,name:submit approval,UID:Activity_0suq42h
+[NG] [AN] type:ExclusiveGateway,name:approveable,UID:Gateway_19mxrmw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_denied;[AN] type:Task,name:tag conflict rule,UID:Activity_0riwd32
+[NG] [AN] type:Task,name:review,UID:Activity_0n9c2gu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approveable,UID:Gateway_19mxrmw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:Event_0aiwqrm,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:review,UID:Activity_0n9c2gu
+[NG] [AN] type:Task,name:submit approval,UID:Activity_0suq42h;[ST] outgoing_null;[AN] type:EndEvent,name:finish review,UID:Event_0yd368y
+[NG] [AN] type:Task,name:tag conflict rule,UID:Activity_0riwd32;[ST] outgoing_null;[AN] type:EndEvent,name:finish review,UID:Event_0yd368y

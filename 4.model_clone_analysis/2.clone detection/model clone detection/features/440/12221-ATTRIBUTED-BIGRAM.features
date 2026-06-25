@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start,UID:obj.21448,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ExclusiveGateway,name:amendment request provide,UID:obj.21490,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:fill amendment template,UID:obj.21451;[ST] outgoing_;[AN] type:UserTask,name:sign request,UID:obj.21457
+[NG] [AN] type:UserTask,name:fill amendment template,UID:obj.21451;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:amendment template -lsb- fill -rsb-,UID:obj.21454
+[NG] [AN] type:UserTask,name:fill amendment template,UID:obj.21451;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:amendment template -lsb- fill create -rsb-,UID:obj.21460
+[NG] [AN] type:UserTask,name:sign request,UID:obj.21457;[ST] outgoing_;[AN] type:SendTask,name:send amendment,UID:obj.21466
+[NG] [AN] type:UserTask,name:sign request,UID:obj.21457;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:amendment template,UID:obj.21493
+[NG] [AN] type:UserTask,name:sign request,UID:obj.21457;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:amendment template -lsb- sign create -rsb-,UID:obj.21472
+[NG] [AN] type:Task,name:discuss amendment,UID:obj.21463;[ST] outgoing_;[AN] type:ExclusiveGateway,name:amendment request accept,UID:obj.21481,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:send amendment,UID:obj.21466;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:obj.21478,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:send amendment,UID:obj.21466;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:amendment template -lsb- sign -rsb-,UID:obj.21496
+[NG] [AN] type:ReceiveTask,name:request amendment,UID:obj.21475,instantiate:false;[ST] outgoing_;[AN] type:Task,name:discuss amendment,UID:obj.21463
+[NG] [AN] type:ExclusiveGateway,name:-,UID:obj.21478,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:obj.21469
+[NG] [AN] type:ExclusiveGateway,name:amendment request accept,UID:obj.21481,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:fill amendment template,UID:obj.21451
+[NG] [AN] type:ExclusiveGateway,name:amendment request accept,UID:obj.21481,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:-,UID:obj.21478,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:amendment request provide,UID:obj.21490,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ReceiveTask,name:request amendment,UID:obj.21475,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:amendment request provide,UID:obj.21490,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:-,UID:obj.21478,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1

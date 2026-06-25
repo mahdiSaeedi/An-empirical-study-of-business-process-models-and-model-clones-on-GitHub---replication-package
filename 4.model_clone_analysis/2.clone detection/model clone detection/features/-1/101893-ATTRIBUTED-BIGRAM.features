@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:-,UID:Event_06syq64,containingSubprocess:actualizar stock,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:leer stock actual,UID:Activity_00ev560,containingSubprocess:actualizar stock
+[NG] [AN] type:Task,name:leer stock actual,UID:Activity_00ev560,containingSubprocess:actualizar stock;[ST] outgoing_null;[AN] type:Task,name:descontar pedido,UID:Activity_1anzuyy,containingSubprocess:actualizar stock
+[NG] [AN] type:Task,name:leer stock actual,UID:Activity_00ev560,containingSubprocess:actualizar stock;[ST] outgoing_null;[AN] type:Task,name:descontar fallado,UID:Activity_0jdf5hu,containingSubprocess:actualizar stock
+[NG] [AN] type:SubProcess,name:actualizar stock,UID:Activity_0d8mqd1,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_1dl3ejd
+[NG] [AN] type:SubProcess,name:actualizar stock,UID:Activity_0d8mqd1,triggeredByEvent:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_1dl3ejd
+[NG] [AN] type:SubProcess,name:comenzar pedido,UID:Activity_0jmf6pc,triggeredByEvent:false;[ST] outgoing_null;[AN] type:SubProcess,name:actualizar stock,UID:Activity_0d8mqd1,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:comenzar pedido,UID:Activity_0jmf6pc,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1dymawb
+[NG] [AN] type:Task,name:verificar stock,UID:Activity_1494ed9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:existe,UID:Gateway_1vg81mo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:verificar stock,UID:Activity_1494ed9;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_1dl3ejd
+[NG] [AN] type:Task,name:vender,UID:Activity_1xuremo;[ST] outgoing_null;[AN] type:Task,name:verificar stock,UID:Activity_1494ed9
+[NG] [AN] type:Task,name:generar ticket,UID:Activity_1wsi9mk;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1dymawb
+[NG] [AN] type:ExclusiveGateway,name:existe,UID:Gateway_1vg81mo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:generar ticket,UID:Activity_1wsi9mk
+[NG] [AN] type:ExclusiveGateway,name:existe,UID:Gateway_1vg81mo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:desea intentar de nuevo,UID:Gateway_1ngkgbc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:desea intentar de nuevo,UID:Gateway_1ngkgbc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1;[ST] outgoing_Si;[AN] type:Task,name:vender,UID:Activity_1xuremo

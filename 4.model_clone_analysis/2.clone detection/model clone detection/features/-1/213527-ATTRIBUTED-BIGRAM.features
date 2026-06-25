@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:merge feature branch develop,UID:mergeFeatureBranchToDevelop
+[NG] [AN] type:Task,name:deploy integration,UID:deploy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent
+[NG] [AN] type:Task,name:analyse image vulnerability,UID:analyseImageForVulnerabilities;[ST] outgoing_null;[AN] type:Task,name:deploy integration,UID:deploy
+[NG] [AN] type:Task,name:upload container image image repository,UID:uploadContainerImageToImageRepository;[ST] outgoing_null;[AN] type:Task,name:analyse image vulnerability,UID:analyseImageForVulnerabilities
+[NG] [AN] type:Task,name:build container image,UID:buildContainerImage;[ST] outgoing_null;[AN] type:Task,name:upload container image image repository,UID:uploadContainerImageToImageRepository
+[NG] [AN] type:Task,name:merge feature branch develop,UID:mergeFeatureBranchToDevelop;[ST] outgoing_null;[AN] type:CallActivity,name:perform build,UID:buildProject
+[NG] [AN] type:CallActivity,name:perform build,UID:buildProject;[ST] outgoing_null;[AN] type:Task,name:build container image,UID:buildContainerImage
+[NG] [AN] type:CallActivity,name:perform build,UID:buildProject;[ST] calledElementRef;[AN] type:CallableElement,name:-

@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:evtStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:initial check,UID:tskInitialCheck
+[NG] [AN] type:UserTask,name:initial check,UID:tskInitialCheck;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterIntialCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterIntialCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:technical check,UID:tskTechnicalCheck
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterIntialCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:reject cv,UID:tskRejectCV
+[NG] [AN] type:UserTask,name:technical check,UID:tskTechnicalCheck;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterTechnicalCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterTechnicalCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:phone interview,UID:tskPhoneInterview
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterTechnicalCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:reject cv,UID:tskRejectCV
+[NG] [AN] type:UserTask,name:phone interview,UID:tskPhoneInterview;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterPhoneInterview,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterPhoneInterview,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:arrange exam,UID:tskArrangeExam
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:gtwAfterPhoneInterview,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:reject cv,UID:tskRejectCV
+[NG] [AN] type:UserTask,name:arrange exam,UID:tskArrangeExam;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:evtEnd
+[NG] [AN] type:UserTask,name:reject cv,UID:tskRejectCV;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:evtEnd

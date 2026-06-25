@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:isStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_begin;[AN] type:UserTask,name:worker,UID:WorkerTask
+[NG] [AN] type:UserTask,name:worker,UID:WorkerTask;[ST] outgoing_workerToBusiness;[AN] type:UserTask,name:businessaudit,UID:BusinessAuditTask
+[NG] [AN] type:UserTask,name:businessaudit,UID:BusinessAuditTask;[ST] outgoing_businessToContract;[AN] type:UserTask,name:contractaudit,UID:ContractAuditTask
+[NG] [AN] type:UserTask,name:businessaudit,UID:BusinessAuditTask;[ST] outgoing_BusinessNoPass;[AN] type:UserTask,name:worker,UID:WorkerTask
+[NG] [AN] type:UserTask,name:contractaudit,UID:ContractAuditTask;[ST] outgoing_contractToSeal;[AN] type:UserTask,name:contractseal,UID:ContractSealTask
+[NG] [AN] type:UserTask,name:contractaudit,UID:ContractAuditTask;[ST] outgoing_contractNoPass;[AN] type:UserTask,name:worker,UID:WorkerTask
+[NG] [AN] type:UserTask,name:contractseal,UID:ContractSealTask;[ST] outgoing_over;[AN] type:EndEvent,name:end,UID:isEnd

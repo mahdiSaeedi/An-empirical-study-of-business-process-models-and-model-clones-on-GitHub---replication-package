@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask8
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask8;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask6
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask6;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask1
+[NG] [AN] type:UserTask,name:-,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${asWorkerDecision=='decline'};[AN] type:ServiceTask,name:email -,UID:servicetask4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${asWorkerDecision=='accept'} ;[AN] type:ServiceTask,name:-,UID:servicetask5
+[NG] [AN] type:ServiceTask,name:email -,UID:servicetask4;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask5;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask2
+[NG] [AN] type:UserTask,name:-,UID:usertask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${asWorkerDecision1=='rezscan'};[AN] type:ServiceTask,name:-,UID:servicetask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${asWorkerDecision1=='rezpost'};[AN] type:ServiceTask,name:-,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

@@ -1,0 +1,43 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:entry,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:entry,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:user validation,UID:CallActivity_3
+[NG] [AN] type:CallActivity,name:user validation,UID:CallActivity_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:event loop,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:user validation,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:usertoken
+[NG] [AN] type:CallActivity,name:user validation,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:CallActivity,name:user validation,UID:CallActivity_3;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:IntermediateThrowEvent,name:send session lifecycle end,UID:IntermediateThrowEvent_1,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:script task,UID:ScriptTask_2,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:script task,UID:ScriptTask_2,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end session workflow,UID:EndEvent_8,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:event loop,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:script task,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:authinit,UID:CallActivity_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check new session,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:authinit,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:CallActivity,name:authinit,UID:CallActivity_6;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:check new session,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:ScriptTask,name:set dashboard current display,UID:ScriptTask_7,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:check new session,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:merge,UID:ExclusiveGateway_10,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:merge,UID:ExclusiveGateway_10,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:route,UID:ExclusiveGateway_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ScriptTask,name:set dashboard current display,UID:ScriptTask_7,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:merge,UID:ExclusiveGateway_10,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:display bucket page,UID:CallActivity_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:event loop,UID:ExclusiveGateway_22,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:display bucket page,UID:CallActivity_15;[ST] dataInputAssociations;[AN] type:Property,name:recentmessage
+[NG] [AN] type:CallActivity,name:display bucket page,UID:CallActivity_15;[ST] dataInputAssociations;[AN] type:Property,name:usertoken
+[NG] [AN] type:CallActivity,name:display bucket page,UID:CallActivity_15;[ST] dataOutputAssociations;[AN] type:Property,name:message
+[NG] [AN] type:CallActivity,name:display bucket page,UID:CallActivity_15;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:show dashboard,UID:CallActivity_16;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:event loop,UID:ExclusiveGateway_22,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:show dashboard,UID:CallActivity_16;[ST] dataInputAssociations;[AN] type:Property,name:recentmessage
+[NG] [AN] type:CallActivity,name:show dashboard,UID:CallActivity_16;[ST] dataInputAssociations;[AN] type:Property,name:usertoken
+[NG] [AN] type:CallActivity,name:show dashboard,UID:CallActivity_16;[ST] dataOutputAssociations;[AN] type:Property,name:message
+[NG] [AN] type:CallActivity,name:show dashboard,UID:CallActivity_16;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:route,UID:ExclusiveGateway_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:CallActivity,name:display bucket page,UID:CallActivity_15
+[NG] [AN] type:ExclusiveGateway,name:route,UID:ExclusiveGateway_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:CallActivity,name:detail page,UID:CallActivity_17
+[NG] [AN] type:ExclusiveGateway,name:route,UID:ExclusiveGateway_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ScriptTask,name:log,UID:ScriptTask_15,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:route,UID:ExclusiveGateway_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:CallActivity,name:show dashboard,UID:CallActivity_16
+[NG] [AN] type:CallActivity,name:detail page,UID:CallActivity_17;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:event loop,UID:ExclusiveGateway_22,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:detail page,UID:CallActivity_17;[ST] dataInputAssociations;[AN] type:Property,name:usertoken
+[NG] [AN] type:CallActivity,name:detail page,UID:CallActivity_17;[ST] dataInputAssociations;[AN] type:Property,name:recentmessage
+[NG] [AN] type:CallActivity,name:detail page,UID:CallActivity_17;[ST] dataOutputAssociations;[AN] type:Property,name:message
+[NG] [AN] type:CallActivity,name:detail page,UID:CallActivity_17;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:log,UID:ScriptTask_15,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send session lifecycle end,UID:IntermediateThrowEvent_1,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:event loop,UID:ExclusiveGateway_22,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:event loop,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_AUTH_INIT;[AN] type:CallActivity,name:authinit,UID:CallActivity_6
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NOT AUTH_INIT;[AN] type:ScriptTask,name:set new message current state message,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:set new message current state message,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:merge,UID:ExclusiveGateway_10,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:script task,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:script task,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:script task,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_1,eventDefinition:terminateeventdefinitionimpl

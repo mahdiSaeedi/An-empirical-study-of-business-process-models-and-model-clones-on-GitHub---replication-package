@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start frame digitization,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:asset specification,UID:Task_Asset_Specification
+[NG] [AN] type:UserTask,name:asset specification,UID:Task_Asset_Specification;[ST] outgoing_null;[AN] type:UserTask,name:qa asset specification,UID:Task_QA_Asset_Specification
+[NG] [AN] type:UserTask,name:qa asset specification,UID:Task_QA_Asset_Specification;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1c0nnex,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:asset creation,UID:Task_Asset_Creation;[ST] outgoing_null;[AN] type:UserTask,name:asset qa,UID:Task_Asset_QA
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1c0nnex,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:asset creation,UID:Task_Asset_Creation
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1c0nnex,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:asset specification,UID:Task_Asset_Specification
+[NG] [AN] type:UserTask,name:asset qa,UID:Task_Asset_QA;[ST] outgoing_Completed ?;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ui9zf1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ui9zf1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:EndEvent,name:finish frame digitization,UID:EndEvent_17vp7j3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ui9zf1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:asset creation,UID:Task_Asset_Creation

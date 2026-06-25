@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:create reservation,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:process payment,UID:Task_0dseism
+[NG] [AN] type:ServiceTask,name:process payment,UID:Task_0dseism;[ST] outgoing_null;[AN] type:ServiceTask,name:save reservation,UID:Task_05s667f
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_10t7etv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:notify dealer,UID:Task_0ldpvid
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_10t7etv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:update salesforce,UID:Task_1q029fe
+[NG] [AN] type:ServiceTask,name:save reservation,UID:Task_05s667f;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_10t7etv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:update salesforce,UID:Task_1q029fe;[ST] outgoing_null;[AN] type:EndEvent,name:reservation complete,UID:EndEvent_1cs5xoa
+[NG] [AN] type:SendTask,name:notify dealer,UID:Task_0ldpvid;[ST] outgoing_null;[AN] type:ReceiveTask,name:dealer confirm,UID:Task_0cbg8mb,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,instantiate:false
+[NG] [AN] type:ReceiveTask,name:dealer confirm,UID:Task_0cbg8mb,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:reservation complete,UID:EndEvent_1cs5xoa
+[NG] [AN] type:BoundaryEvent,name:-,UID:IntermediateThrowEvent_017qt33,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:SendTask,name:send reminder,UID:Task_0m6lwa5
+[NG] [AN] type:SendTask,name:send reminder,UID:Task_0m6lwa5;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_08opt24

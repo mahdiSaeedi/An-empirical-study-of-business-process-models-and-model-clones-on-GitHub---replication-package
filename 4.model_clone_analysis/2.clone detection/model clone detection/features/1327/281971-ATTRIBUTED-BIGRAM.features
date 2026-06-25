@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:hello,UID:_2
+[NG] [AN] type:UserTask,name:hello,UID:_2;[ST] outgoing_null;[AN] type:ServiceTask,name:throw exception,UID:_3
+[NG] [AN] type:ServiceTask,name:throw exception,UID:_3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:throw exception,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ServiceTask,name:throw exception,UID:_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:substart,UID:_X-1,containingSubprocess:exception handler,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:handle exception,UID:_X-2,containingSubprocess:exception handler
+[NG] [AN] type:ServiceTask,name:handle exception,UID:_X-2,containingSubprocess:exception handler;[ST] outgoing_null;[AN] type:EndEvent,name:subend,UID:_X-3,containingSubprocess:exception handler
+[NG] [AN] type:ServiceTask,name:handle exception,UID:_X-2,containingSubprocess:exception handler;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ServiceTask,name:handle exception,UID:_X-2,containingSubprocess:exception handler;[ST] dataOutputAssociations;[AN] type:Property,name:-

@@ -1,0 +1,17 @@
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ls9ofg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Wrong Code;[AN] type:ServiceTask,name:reject promo,UID:Task_03atu89
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ls9ofg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Correct Code;[AN] type:ServiceTask,name:check date validity,UID:Task_0yxcnaf
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ng8flz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Expired;[AN] type:ServiceTask,name:return message available,UID:Task_1sam8e7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ng8flz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Still Valid;[AN] type:ServiceTask,name:get book info,UID:Task_1943sr8
+[NG] [AN] type:ServiceTask,name:check promo code,UID:Task_0npbrag;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ls9ofg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:check promo code,UID:Task_0npbrag;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:db,UID:DataStoreReference_0c47qw7
+[NG] [AN] type:ServiceTask,name:reject promo,UID:Task_03atu89;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1j8tl9d
+[NG] [AN] type:ServiceTask,name:check date validity,UID:Task_0yxcnaf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ng8flz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:check date validity,UID:Task_0yxcnaf;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:db,UID:DataStoreReference_0c47qw7
+[NG] [AN] type:ServiceTask,name:return message available,UID:Task_1sam8e7;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_14vht1a
+[NG] [AN] type:ServiceTask,name:get book info,UID:Task_1943sr8;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate price promo,UID:Task_0tlt9an
+[NG] [AN] type:ServiceTask,name:get book info,UID:Task_1943sr8;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:db,UID:DataStoreReference_0c47qw7
+[NG] [AN] type:ServiceTask,name:calculate price promo,UID:Task_0tlt9an;[ST] outgoing_null;[AN] type:ServiceTask,name:update price,UID:Task_0lbuije
+[NG] [AN] type:ServiceTask,name:update price,UID:Task_0lbuije;[ST] outgoing_null;[AN] type:ServiceTask,name:send success message,UID:Task_11iv1a6
+[NG] [AN] type:ServiceTask,name:update price,UID:Task_0lbuije;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:db,UID:DataStoreReference_0c47qw7
+[NG] [AN] type:ServiceTask,name:send success message,UID:Task_11iv1a6;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1loro9d
+[NG] [AN] type:StartEvent,name:book information receive,UID:StartEventProcessStarted,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check promo code,UID:Task_0npbrag

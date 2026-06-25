@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:pizza order receive,UID:StartEvent_1,lane:pizza service,process:null,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:take pizza order,UID:Task_1g2qcye,lane:pizza service,process:null
+[NG] [AN] type:Task,name:take pizza order,UID:Task_1g2qcye,lane:pizza service,process:null;[ST] outgoing_null;[AN] type:SendTask,name:forward order chef,UID:Task_1vbdu8o,lane:pizza service,process:null
+[NG] [AN] type:Task,name:take pizza order,UID:Task_1g2qcye,lane:pizza service,process:null;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:order,UID:DataObjectReference_0exqq7k
+[NG] [AN] type:Task,name:bake pizza,UID:Task_11eiz81,lane:pizza service,process:null;[ST] outgoing_null;[AN] type:Task,name:deliver pizza,UID:Task_1fcf3cg,lane:courier,process:null
+[NG] [AN] type:Task,name:bake pizza,UID:Task_11eiz81,lane:pizza service,process:null;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:order,UID:DataObjectReference_0exqq7k
+[NG] [AN] type:Task,name:deliver pizza,UID:Task_1fcf3cg,lane:courier,process:null;[ST] outgoing_null;[AN] type:Task,name:process payment,UID:Task_1oza4je,lane:courier,process:null
+[NG] [AN] type:Task,name:deliver pizza,UID:Task_1fcf3cg,lane:courier,process:null;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:order,UID:DataObjectReference_0exqq7k
+[NG] [AN] type:Task,name:process payment,UID:Task_1oza4je,lane:courier,process:null;[ST] outgoing_null;[AN] type:EndEvent,name:pizza deliver,UID:EndEvent_0jbhup8,lane:courier,process:null
+[NG] [AN] type:SendTask,name:forward order chef,UID:Task_1vbdu8o,lane:pizza service,process:null;[ST] outgoing_null;[AN] type:Task,name:bake pizza,UID:Task_11eiz81,lane:pizza service,process:null
+[NG] [AN] type:SendTask,name:forward order chef,UID:Task_1vbdu8o,lane:pizza service,process:null;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:order,UID:DataObjectReference_0exqq7k

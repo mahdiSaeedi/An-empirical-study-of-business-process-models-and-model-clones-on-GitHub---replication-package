@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:find date location,UID:usertask1
+[NG] [AN] type:UserTask,name:find date location,UID:usertask1;[ST] outgoing_;[AN] type:ServiceTask,name:create training date training manager,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:create training date training manager,UID:servicetask1;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:week date,UID:sid-E7490EAF-9D6D-4550-95A0-A8E15B90421C,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:week date,UID:sid-E7490EAF-9D6D-4550-95A0-A8E15B90421C,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_;[AN] type:ServiceTask,name:notify training manager,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:notify training manager,UID:servicetask2;[ST] outgoing_;[AN] type:UserTask,name:decide whether training take place,UID:usertask2
+[NG] [AN] type:UserTask,name:decide whether training take place,UID:usertask2;[ST] outgoing_;[AN] type:ServiceTask,name:update training date,UID:servicetask3
+[NG] [AN] type:ServiceTask,name:update training date,UID:servicetask3;[ST] outgoing_;[AN] type:ServiceTask,name:notify registration process,UID:servicetask4
+[NG] [AN] type:ServiceTask,name:notify registration process,UID:servicetask4;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:cancel room reservation,UID:usertask3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:UserTask,name:cancel room reservation,UID:usertask3;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1

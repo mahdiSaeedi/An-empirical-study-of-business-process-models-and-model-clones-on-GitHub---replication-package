@@ -1,0 +1,1 @@
+note: copy clustering results (as folders with model files) under this folder for clone detection within each cluster.

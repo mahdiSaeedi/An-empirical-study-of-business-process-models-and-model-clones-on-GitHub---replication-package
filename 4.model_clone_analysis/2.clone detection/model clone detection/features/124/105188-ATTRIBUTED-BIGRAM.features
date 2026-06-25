@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:receive inspection,UID:_2
+[NG] [AN] type:UserTask,name:receive inspection,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:receive inspection use inspection supplier,UID:_3
+[NG] [AN] type:UserTask,name:receive inspection use inspection supplier,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_4
+[NG] [AN] type:UserTask,name:receive inspector,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_5
+[NG] [AN] type:UserTask,name:receive inspector,UID:_5;[ST] outgoing_null;[AN] type:UserTask,name:buyer,UID:_6
+[NG] [AN] type:UserTask,name:buyer,UID:_6;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_7
+[NG] [AN] type:UserTask,name:receive inspector,UID:_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:first article inspection,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:receive inspector,UID:_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:receive inspector,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:receive inspector,UID:_10;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_11
+[NG] [AN] type:UserTask,name:receive inspector,UID:_11;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_12
+[NG] [AN] type:UserTask,name:receive inspector,UID:_12;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_13
+[NG] [AN] type:UserTask,name:receive inspector,UID:_13;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_14
+[NG] [AN] type:UserTask,name:receive inspector,UID:_14;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_15
+[NG] [AN] type:UserTask,name:quality manager,UID:_15;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_16
+[NG] [AN] type:UserTask,name:quality manager,UID:_16;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_17
+[NG] [AN] type:UserTask,name:receive inspector,UID:_17;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:receive inspector,UID:_19;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:receive inspector,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:receive inspector,UID:_20;[ST] outgoing_null;[AN] type:UserTask,name:material review board -lrb- mrb -rrb-,UID:_21
+[NG] [AN] type:UserTask,name:material review board -lrb- mrb -rrb-,UID:_21;[ST] outgoing_null;[AN] type:UserTask,name:change approve supplier list item datum,UID:_22
+[NG] [AN] type:UserTask,name:change approve supplier list item datum,UID:_22;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_23
+[NG] [AN] type:ExclusiveGateway,name:first article inspection,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_9
+[NG] [AN] type:ExclusiveGateway,name:first article inspection,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:receive inspector,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_19
+[NG] [AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:receive inspector,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:receive inspector,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_10
+[NG] [AN] type:ExclusiveGateway,name:receive inspector,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:receive inspector,UID:_20

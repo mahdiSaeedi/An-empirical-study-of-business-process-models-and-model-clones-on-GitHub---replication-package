@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get list people invite,UID:createListOfPeople
+[NG] [AN] type:ServiceTask,name:get list people invite,UID:createListOfPeople;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:invitationSubProcess,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:invitationSubProcessStart,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:sendInvitation,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:-,UID:sendInvitation,containingSubprocess:null;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait,UID:waitForResponse,containingSubprocess:null,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait,UID:waitForResponse,containingSubprocess:null,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:invitationSubProcessEnd,containingSubprocess:null
+[NG] [AN] type:SubProcess,name:-,UID:invitationSubProcess,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ScriptTask,name:execute script,UID:confirmMovementTask,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:execute script,UID:confirmMovementTask,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd

@@ -1,0 +1,8 @@
+[NG] [AN] type:ServiceTask,name:delete file,UID:alfrescoScripttask_DeleteFile;[ST] outgoing_null;[AN] type:UserTask,name:file delete,UID:alfrescoUsertaskFileDeleted
+[NG] [AN] type:StartEvent,name:alfresco start,UID:alfrescoStartevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:file deletion request,UID:alfrescoUsertaskInitialRequest
+[NG] [AN] type:UserTask,name:file deletion request,UID:alfrescoUsertaskInitialRequest;[ST] outgoing_null;[AN] type:UserTask,name:file deletion request - authorise,UID:alfrescoUsertaskDecision
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ServiceTask,name:delete file,UID:alfrescoScripttask_DeleteFile
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:UserTask,name:file delete,UID:alfrescoUsertaskFileNotDeleted
+[NG] [AN] type:UserTask,name:file deletion request - authorise,UID:alfrescoUsertaskDecision;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:file delete,UID:alfrescoUsertaskFileNotDeleted;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:file delete,UID:alfrescoUsertaskFileDeleted;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

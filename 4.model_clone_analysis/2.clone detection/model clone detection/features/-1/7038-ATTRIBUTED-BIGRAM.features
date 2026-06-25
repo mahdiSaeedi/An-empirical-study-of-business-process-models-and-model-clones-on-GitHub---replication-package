@@ -1,0 +1,15 @@
+[NG] [AN] type:Task,name:provide search interface ds metadata,UID:_6,lane:broker,process:null;[ST] outgoing_null;[AN] type:Task,name:metadata search interface,UID:_13,lane:broker,process:null
+[NG] [AN] type:Task,name:provide search interface ds metadata,UID:_6,lane:broker,process:null;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:-,UID:_7
+[NG] [AN] type:Task,name:install id connector external datum source,UID:_23,lane:consumer,process:null;[ST] outgoing_null;[AN] type:ManualTask,name:map ds internal connector,UID:_26,lane:consumer,process:null
+[NG] [AN] type:Task,name:install id connector external datum source,UID:_23,lane:consumer,process:null;[ST] outgoing_null;[AN] type:SubProcess,name:establish legal agreement datum provider,UID:_44,lane:consumer,process:null,triggeredByEvent:false
+[NG] [AN] type:ManualTask,name:map ds internal connector,UID:_26,lane:consumer,process:null;[ST] outgoing_null;[AN] type:ManualTask,name:orchestrate datum flow,UID:_29,lane:consumer,process:null
+[NG] [AN] type:ManualTask,name:orchestrate datum flow,UID:_29,lane:consumer,process:null;[ST] outgoing_null;[AN] type:Task,name:initiate datum exchange,UID:_31,lane:consumer,process:null
+[NG] [AN] type:Task,name:initiate datum exchange,UID:_31,lane:consumer,process:null;[ST] outgoing_null;[AN] type:SendTask,name:query datum,UID:_33,lane:consumer,process:null
+[NG] [AN] type:ReceiveTask,name:receive query,UID:_37,lane:provider,process:null,instantiate:false;[ST] outgoing_null;[AN] type:Task,name:process query,UID:_39,lane:provider,process:null
+[NG] [AN] type:Task,name:process query,UID:_39,lane:provider,process:null;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:_40
+[NG] [AN] type:SubProcess,name:establish legal agreement datum provider,UID:_44,lane:consumer,process:null,triggeredByEvent:false;[ST] outgoing_null;[AN] type:SubProcess,name:establish legal agreement datum consumer,UID:_47,lane:provider,process:null,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:establish legal agreement datum consumer,UID:_47,lane:provider,process:null,triggeredByEvent:false;[ST] outgoing_null;[AN] type:SubProcess,name:establish legal agreement datum provider,UID:_44,lane:consumer,process:null,triggeredByEvent:false
+[NG] [AN] type:SendTask,name:provide query result,UID:_50,lane:provider,process:null;[ST] outgoing_null;[AN] type:SendTask,name:send transaction information,UID:_58,lane:provider,process:null
+[NG] [AN] type:ReceiveTask,name:recive query result,UID:_52,lane:consumer,process:null,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:acknowledge receipt datum,UID:_57,lane:consumer,process:null
+[NG] [AN] type:ReceiveTask,name:receive transaction datum,UID:_60,lane:clearing house,process:null,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:_59
+[NG] [AN] type:Task,name:provide interface log transaction datum,UID:_12,lane:clearing house,process:null;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive transaction datum,UID:_60,lane:clearing house,process:null,instantiate:false

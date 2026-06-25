@@ -1,0 +1,27 @@
+[NG] [AN] type:StartEvent,name:start flow,UID:createSI_startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:preprocess incoming request,UID:preProcessRequest_ScriptTask,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess incoming request,UID:preProcessRequest_ScriptTask,scriptFormat:groovy;[ST] outgoing_;[AN] type:CallActivity,name:call custom get service,UID:CustomE2EGetService
+[NG] [AN] type:CallActivity,name:call custom get service,UID:CustomE2EGetService;[ST] outgoing_;[AN] type:ScriptTask,name:post process aai get,UID:ScriptTask_0i8cqdy,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call custom get service,UID:CustomE2EGetService;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:call custom put service,UID:CustomE2EPutService;[ST] outgoing_null;[AN] type:ScriptTask,name:post process aai put,UID:ScriptTask_0q37vn9,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call custom put service,UID:CustomE2EPutService;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0yljq9y,containingSubprocess:sub-process application error,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:pre process rollback,UID:ScriptTask_0ocetux,containingSubprocess:sub-process application error,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call,UID:CallActivity_1srx6p6,containingSubprocess:sub-process application error;[ST] outgoing_null;[AN] type:ScriptTask,name:post process rollback,UID:ScriptTask_1p0vyip,containingSubprocess:sub-process application error,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call,UID:CallActivity_1srx6p6,containingSubprocess:sub-process application error;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:pre process rollback,UID:ScriptTask_0ocetux,containingSubprocess:sub-process application error,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call,UID:CallActivity_1srx6p6,containingSubprocess:sub-process application error
+[NG] [AN] type:ScriptTask,name:post process rollback,UID:ScriptTask_1p0vyip,containingSubprocess:sub-process application error,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_117lkk3,containingSubprocess:sub-process application error
+[NG] [AN] type:ScriptTask,name:post process aai get,UID:ScriptTask_0i8cqdy,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call custom put service,UID:CustomE2EPutService
+[NG] [AN] type:ScriptTask,name:post process aai put,UID:ScriptTask_0q37vn9,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource oper status,UID:Task_0uiekmn,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare resource requst overlay,UID:ScriptTask_0081lne,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:call overlay create,UID:CallActivity_09c3ajg
+[NG] [AN] type:ScriptTask,name:prepare resource request vepc,UID:ScriptTask_0wvq4t8,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call docreatevfcnetworkserviceinstance vepc,UID:CallActivity_0uwm4l1
+[NG] [AN] type:CallActivity,name:call docreatevfcnetworkserviceinstance vepc,UID:CallActivity_0uwm4l1;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource request vim,UID:Task_0aidjmp,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call docreatevfcnetworkserviceinstance vepc,UID:CallActivity_0uwm4l1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:post config service instance creation,UID:ScriptTask_1xdjlzm,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0kbbt94
+[NG] [AN] type:ScriptTask,name:prepare resource oper status,UID:Task_0uiekmn,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:init resource oper status,UID:Task_0raqlqc
+[NG] [AN] type:ServiceTask,name:init resource oper status,UID:Task_0raqlqc;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource request vepc,UID:ScriptTask_0wvq4t8,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare resource request vim,UID:Task_0aidjmp,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call docreatevfcnetworkserviceinstance vim,UID:Task_03n6y9h
+[NG] [AN] type:CallActivity,name:call docreatevfcnetworkserviceinstance vim,UID:Task_03n6y9h;[ST] outgoing_null;[AN] type:ServiceTask,name:call sync sdnc service create,UID:Task_0io5qby
+[NG] [AN] type:CallActivity,name:call docreatevfcnetworkserviceinstance vim,UID:Task_03n6y9h;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:call sync sdnc service create,UID:Task_0io5qby;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource request underlay,UID:Task_0pkhzoj,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare resource request underlay,UID:Task_0pkhzoj,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:call underlay create,UID:Task_0gs55f1
+[NG] [AN] type:ServiceTask,name:call underlay create,UID:Task_0gs55f1;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare resource requst overlay,UID:ScriptTask_0081lne,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:call overlay create,UID:CallActivity_09c3ajg;[ST] outgoing_null;[AN] type:ScriptTask,name:post config service instance creation,UID:ScriptTask_1xdjlzm,scriptFormat:groovy

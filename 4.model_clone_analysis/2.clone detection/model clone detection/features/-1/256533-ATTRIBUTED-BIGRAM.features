@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:user fill form,UID:user_registration_form
+[NG] [AN] type:UserTask,name:user fill form,UID:user_registration_form;[ST] outgoing_null;[AN] type:ServiceTask,name:validate form,UID:Activity_07vtk07
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1aup845,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_form not valid;[AN] type:UserTask,name:user fill form,UID:user_registration_form
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1aup845,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_04ef4eo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_04ef4eo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_BETA;[AN] type:UserTask,name:user pick genre beta,UID:user_beta
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_04ef4eo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not BETA;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0azrz1e,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0azrz1e,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:send confirmation email,UID:Activity_0j6brsj
+[NG] [AN] type:UserTask,name:user pick genre beta,UID:user_beta;[ST] outgoing_null;[AN] type:ServiceTask,name:process genre,UID:Activity_0tyswuv
+[NG] [AN] type:ServiceTask,name:validate form,UID:Activity_07vtk07;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1aup845,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:send confirmation email,UID:Activity_0j6brsj;[ST] outgoing_null;[AN] type:UserTask,name:confirm registration,UID:Activity_0y31qlg
+[NG] [AN] type:UserTask,name:confirm registration,UID:Activity_0y31qlg;[ST] outgoing_reader  has confirmed;[AN] type:ServiceTask,name:confirm reader confirmation,UID:Activity_0fxvcpm
+[NG] [AN] type:ServiceTask,name:confirm reader confirmation,UID:Activity_0fxvcpm;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0farrz2
+[NG] [AN] type:ServiceTask,name:send email cancelation registration,UID:Activity_05p0da5;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0b3301k
+[NG] [AN] type:ServiceTask,name:process genre,UID:Activity_0tyswuv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0azrz1e,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_0qgm7xk,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:send email cancelation registration,UID:Activity_05p0da5

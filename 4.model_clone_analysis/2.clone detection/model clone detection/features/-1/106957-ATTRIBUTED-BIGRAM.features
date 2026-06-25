@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:process start,UID:StartEventProcessStarted,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:retrieve bill amount via form,UID:Task_Retrieve_Bill_Amount_Via_Form
+[NG] [AN] type:Task,name:process payment,UID:Task_1cyos90;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:process payment type,UID:ExclusiveGateway_102m6h6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:cash,UID:Task_1k44lpb;[ST] outgoing_null;[AN] type:ScriptTask,name:print receipt,UID:Task_1ju56sd,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:print receipt,UID:Task_1ju56sd,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:stop review,UID:Task_149gth2
+[NG] [AN] type:ScriptTask,name:report bill amount,UID:Task_1igz0hp,scriptFormat:null;[ST] outgoing_null;[AN] type:UserTask,name:request form payment,UID:Task_0ym16ny
+[NG] [AN] type:UserTask,name:retrieve bill amount via form,UID:Task_Retrieve_Bill_Amount_Via_Form;[ST] outgoing_null;[AN] type:ScriptTask,name:report bill amount,UID:Task_1igz0hp,scriptFormat:null
+[NG] [AN] type:UserTask,name:request form payment,UID:Task_0ym16ny;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:verify form payment -lrb- dmn -rrb-,UID:Task_0926zoo
+[NG] [AN] type:BusinessRuleTask,name:verify form payment -lrb- dmn -rrb-,UID:Task_0926zoo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1n6mbb5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1n6mbb5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Valid Payment Type;[AN] type:Task,name:process payment,UID:Task_1cyos90
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1n6mbb5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:request form payment,UID:Task_0ym16ny
+[NG] [AN] type:UserTask,name:stop review,UID:Task_149gth2;[ST] outgoing_null;[AN] type:EndEvent,name:process end,UID:EndEventProcessEnded
+[NG] [AN] type:ExclusiveGateway,name:process payment type,UID:ExclusiveGateway_102m6h6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Cash;[AN] type:Task,name:cash,UID:Task_1k44lpb
+[NG] [AN] type:ExclusiveGateway,name:process payment type,UID:ExclusiveGateway_102m6h6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Visa;[AN] type:ServiceTask,name:visa,UID:Task_1usxx24
+[NG] [AN] type:ExclusiveGateway,name:process payment type,UID:ExclusiveGateway_102m6h6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_MasterCard;[AN] type:ServiceTask,name:mastercard,UID:Task_0yx73bt
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1j6gdd9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Successful;[AN] type:ScriptTask,name:print receipt,UID:Task_1ju56sd,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1j6gdd9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:request form payment,UID:Task_0ym16ny
+[NG] [AN] type:ScriptTask,name:verify payment success,UID:Task_0fbs6zs,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1j6gdd9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:visa,UID:Task_1usxx24;[ST] outgoing_null;[AN] type:ScriptTask,name:verify payment success,UID:Task_0fbs6zs,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:mastercard,UID:Task_0yx73bt;[ST] outgoing_null;[AN] type:ScriptTask,name:verify payment success,UID:Task_0fbs6zs,scriptFormat:javascript

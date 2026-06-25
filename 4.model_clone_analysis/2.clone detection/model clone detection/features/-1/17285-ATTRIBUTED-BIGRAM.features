@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:order place,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:determine risk fraud,UID:Task_0fgmsf9
+[NG] [AN] type:BusinessRuleTask,name:determine risk fraud,UID:Task_0fgmsf9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qnqmr9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qnqmr9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_risky order;[AN] type:UserTask,name:approve order,UID:UserTask_ApproveOrder
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qnqmr9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_normal order;[AN] type:ServiceTask,name:payment,UID:Task_1rezvtb
+[NG] [AN] type:ExclusiveGateway,name:manually approve,UID:ExclusiveGateway_0vq09bn,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:payment,UID:Task_1rezvtb
+[NG] [AN] type:ExclusiveGateway,name:manually approve,UID:ExclusiveGateway_0vq09bn,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:order cancel,UID:EndEvent_050ahgo
+[NG] [AN] type:UserTask,name:approve order,UID:UserTask_ApproveOrder;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:manually approve,UID:ExclusiveGateway_0vq09bn,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:initiate delivery,UID:Task_1lan2u3;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait delivery,UID:ReceiveTask_WaitForDelivery,instantiate:false
+[NG] [AN] type:ServiceTask,name:payment,UID:Task_1rezvtb;[ST] outgoing_null;[AN] type:SendTask,name:initiate delivery,UID:Task_1lan2u3
+[NG] [AN] type:ReceiveTask,name:wait delivery,UID:ReceiveTask_WaitForDelivery,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:order ship,UID:EndEvent_OrderShipped

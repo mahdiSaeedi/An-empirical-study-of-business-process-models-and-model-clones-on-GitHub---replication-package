@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validation delegate,UID:Activity_0e7l43t
+[NG] [AN] type:ServiceTask,name:input validation,UID:Activity_09kqn02;[ST] outgoing_null;[AN] type:ServiceTask,name:process application,UID:Activity_10innb7
+[NG] [AN] type:ServiceTask,name:validation delegate,UID:Activity_0e7l43t;[ST] outgoing_null;[AN] type:ServiceTask,name:input validation,UID:Activity_09kqn02
+[NG] [AN] type:ServiceTask,name:process application,UID:Activity_10innb7;[ST] outgoing_null;[AN] type:ServiceTask,name:output conversion,UID:Activity_0krxxrg
+[NG] [AN] type:ExclusiveGateway,name:validation failure check,UID:Gateway_0rean1r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Validation Failed;[AN] type:EndEvent,name:end event error,UID:Event_18uizwz
+[NG] [AN] type:ExclusiveGateway,name:validation failure check,UID:Gateway_0rean1r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Validation Succes;[AN] type:ServiceTask,name:new business orchestration,UID:Activity_0ec89fq
+[NG] [AN] type:ServiceTask,name:new business orchestration,UID:Activity_0ec89fq;[ST] outgoing_null;[AN] type:EndEvent,name:policy issue,UID:Event_0uo63f2
+[NG] [AN] type:ServiceTask,name:new business orchestration,UID:Activity_0ec89fq;[ST] outgoing_null;[AN] type:ReceiveTask,name:recieve admin message,UID:Activity_0rfscpe,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,instantiate:false
+[NG] [AN] type:ReceiveTask,name:recieve admin message,UID:Activity_0rfscpe,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:process admin message,UID:Activity_0cmsp22
+[NG] [AN] type:ServiceTask,name:process admin message,UID:Activity_0cmsp22;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:Event_0uzssvf
+[NG] [AN] type:ServiceTask,name:output conversion,UID:Activity_0krxxrg;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:validation failure check,UID:Gateway_0rean1r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

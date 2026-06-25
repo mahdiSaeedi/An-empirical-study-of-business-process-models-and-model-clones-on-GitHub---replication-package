@@ -1,0 +1,45 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check magazine open access,UID:Task_1fighbh
+[NG] [AN] type:ServiceTask,name:check author fee,UID:Task_134r72k;[ST] outgoing_null;[AN] type:UserTask,name:insert article,UID:Task_0084rjd
+[NG] [AN] type:ServiceTask,name:check author fee,UID:Task_134r72k;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:Subscription,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:insert article,UID:Task_0084rjd;[ST] outgoing_null;[AN] type:SendTask,name:send email author main editor,UID:Task_1bbreyz
+[NG] [AN] type:SendTask,name:send email author main editor,UID:Task_1bbreyz;[ST] outgoing_null;[AN] type:UserTask,name:review article,UID:Task_18lrc1l
+[NG] [AN] type:UserTask,name:review article,UID:Task_18lrc1l;[ST] outgoing_null;[AN] type:SendTask,name:refuse sci-area,UID:Task_1wgm8db
+[NG] [AN] type:UserTask,name:review article,UID:Task_18lrc1l;[ST] outgoing_null;[AN] type:UserTask,name:editor check pdf file,UID:Task_16mb1sw
+[NG] [AN] type:SendTask,name:refuse sci-area,UID:Task_1wgm8db;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0l4jvev,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:editor check pdf file,UID:Task_16mb1sw;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0yxnmih,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:author correct format pdf,UID:Task_1vnlk5f;[ST] outgoing_null;[AN] type:UserTask,name:author correct pdf,UID:Task_1hyrdtp,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:author correct pdf,UID:Task_1hyrdtp,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:send email author main editor,UID:Task_1bbreyz
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1161p7r,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:notify refuse article,UID:Task_0qdvzqh
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0yxnmih,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:author correct format pdf,UID:Task_1vnlk5f
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0yxnmih,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:choose editor scientific field notify,UID:Task_153t6rm
+[NG] [AN] type:SendTask,name:notify refuse article,UID:Task_0qdvzqh;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1iyp6xv,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:choose editor scientific field notify,UID:Task_153t6rm;[ST] outgoing_null;[AN] type:UserTask,name:number reviewer,UID:Task_0t3uvd9
+[NG] [AN] type:UserTask,name:choose reviewer,UID:Task_15mqqrv;[ST] outgoing_null;[AN] type:UserTask,name:reviewer review article,UID:Task_08a2cdk,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:reviewer review article,UID:Task_08a2cdk,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:editor decide review reviewer,UID:Task_0fi2g6d
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1t12h33,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:notify editor choose new reviewer,UID:Task_0iyfwcv
+[NG] [AN] type:SendTask,name:notify editor choose new reviewer,UID:Task_0iyfwcv;[ST] outgoing_null;[AN] type:UserTask,name:choose reviewer,UID:Task_15mqqrv
+[NG] [AN] type:UserTask,name:editor decide review reviewer,UID:Task_0fi2g6d;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0293bsb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0293bsb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_accepted;[AN] type:SendTask,name:notify author acceptance,UID:Task_023etq6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0293bsb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_small or big changes;[AN] type:SendTask,name:notify author correction,UID:Task_0430kfr
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0293bsb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_refused;[AN] type:SendTask,name:notify author reject,UID:Task_0nzvrhv
+[NG] [AN] type:SendTask,name:notify author acceptance,UID:Task_023etq6;[ST] outgoing_null;[AN] type:ServiceTask,name:assign doi,UID:Task_1wjr1vf
+[NG] [AN] type:SendTask,name:notify author correction,UID:Task_0430kfr;[ST] outgoing_null;[AN] type:UserTask,name:correct article,UID:Task_0aywvhw,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:correct article,UID:Task_0aywvhw,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:editor check correction,UID:Task_0ow7ybn
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1f2wwf0,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:notify author reject,UID:Task_0nzvrhv
+[NG] [AN] type:UserTask,name:editor check correction,UID:Task_0ow7ybn;[ST] outgoing_null;[AN] type:SendTask,name:notify author correction,UID:Task_0430kfr
+[NG] [AN] type:UserTask,name:editor check correction,UID:Task_0ow7ybn;[ST] outgoing_null;[AN] type:UserTask,name:reviewer review article,UID:Task_08a2cdk,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:editor check correction,UID:Task_0ow7ybn;[ST] outgoing_null;[AN] type:SendTask,name:notify author reject,UID:Task_0nzvrhv
+[NG] [AN] type:UserTask,name:editor check correction,UID:Task_0ow7ybn;[ST] outgoing_null;[AN] type:SendTask,name:notify author acceptance,UID:Task_023etq6
+[NG] [AN] type:ServiceTask,name:assign doi,UID:Task_1wjr1vf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0j8lg5z,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0j8lg5z,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0i5ytro
+[NG] [AN] type:UserTask,name:number reviewer,UID:Task_0t3uvd9;[ST] outgoing_null;[AN] type:UserTask,name:choose reviewer,UID:Task_15mqqrv
+[NG] [AN] type:SendTask,name:notify author reject,UID:Task_0nzvrhv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0j8lg5z,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:check magazine open access,UID:Task_1fighbh;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1h0ogu7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1h0ogu7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not open access;[AN] type:UserTask,name:insert article,UID:Task_0084rjd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1h0ogu7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_open access;[AN] type:ServiceTask,name:check author fee,UID:Task_134r72k
+[NG] [AN] type:UserTask,name:insert subscription detail,UID:Task_1jr6wyb,containingSubprocess:null;[ST] outgoing_null;[AN] type:ServiceTask,name:save database,UID:Task_0z7kk25,containingSubprocess:null
+[NG] [AN] type:UserTask,name:insert subscription detail,UID:Task_1jr6wyb,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1mgb8jv,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:save database,UID:Task_0z7kk25,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1mgb8jv,containingSubprocess:null
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1hbp1tl,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:insert subscription detail,UID:Task_1jr6wyb,containingSubprocess:null
+[NG] [AN] type:SubProcess,name:-,UID:Subscription,triggeredByEvent:false;[ST] outgoing_Author is now subscribed;[AN] type:UserTask,name:insert article,UID:Task_0084rjd
+[NG] [AN] type:SubProcess,name:-,UID:Subscription,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0jc5zzx

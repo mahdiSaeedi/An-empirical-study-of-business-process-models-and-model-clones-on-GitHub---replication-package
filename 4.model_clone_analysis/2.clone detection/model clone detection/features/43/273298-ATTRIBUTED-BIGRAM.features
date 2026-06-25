@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_checkpoint 0;[AN] type:UserTask,name:user task,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_checkpoint 1;[AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_checkpoint 2;[AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:user task,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:UserTask_2
+[NG] [AN] type:UserTask,name:user task,UID:UserTask_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:UserTask_3
+[NG] [AN] type:UserTask,name:user task,UID:UserTask_3;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:EndEvent_1
+[NG] [AN] type:StartEvent,name:restart,UID:StartEvent_2,containingSubprocess:event handler,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:restart process instance,UID:Task_1,containingSubprocess:event handler
+[NG] [AN] type:Task,name:restart process instance,UID:Task_1,containingSubprocess:event handler;[ST] outgoing_null;[AN] type:EndEvent,name:restartend,UID:EndEvent_2,containingSubprocess:event handler
+[NG] [AN] type:Task,name:restart process instance,UID:Task_1,containingSubprocess:event handler;[ST] dataInputAssociations;[AN] type:Property,name:dataa
+[NG] [AN] type:Task,name:restart process instance,UID:Task_1,containingSubprocess:event handler;[ST] dataInputAssociations;[AN] type:Property,name:datab
+[NG] [AN] type:Task,name:restart process instance,UID:Task_1,containingSubprocess:event handler;[ST] dataInputAssociations;[AN] type:Property,name:datac

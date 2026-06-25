@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:-,UID:Y
+[NG] [AN] type:UserTask,name:-,UID:A;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:-,UID:B;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:-,UID:Y;[ST] outgoing_;[AN] type:ServiceTask,name:service task,UID:servicetask1,boundaryEventName:,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:-,UID:A
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:-,UID:B
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask1,boundaryEventName:,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:-,UID:boundaryerror1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:false;[ST] outgoing_;[AN] type:UserTask,name:-,UID:G
+[NG] [AN] type:UserTask,name:-,UID:G;[ST] outgoing_;[AN] type:UserTask,name:-,UID:Y

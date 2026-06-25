@@ -1,0 +1,45 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:init duration,UID:_3,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:init duration,UID:_3,scriptFormat:null;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:timer,UID:_4,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:timer,UID:_4,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SubProcess,name:tradingday,UID:_2,boundaryEventName:timerevent,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:startsubprocess,UID:_2-1,containingSubprocess:tradingday,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:init parameter,UID:_2-2,containingSubprocess:tradingday,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:init parameter,UID:_2-2,containingSubprocess:tradingday,scriptFormat:null;[ST] outgoing_null;[AN] type:Task,name:addprocessidtocashboxtask,UID:_2-14,containingSubprocess:tradingday
+[NG] [AN] type:Task,name:addprocessidtocashboxtask,UID:_2-14,containingSubprocess:tradingday;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_2-3,containingSubprocess:tradingday,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:addprocessidtocashboxtask,UID:_2-14,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:addprocessidtocashboxtask,UID:_2-14,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:addprocessidtocashboxtask,UID:_2-14,containingSubprocess:tradingday;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:join,UID:_2-3,containingSubprocess:tradingday,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:close,UID:_2-4,containingSubprocess:tradingday
+[NG] [AN] type:UserTask,name:close,UID:_2-4,containingSubprocess:tradingday;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare signal value close clear transition list,UID:_2-5,containingSubprocess:tradingday,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:prepare signal value close clear transition list,UID:_2-5,containingSubprocess:tradingday,scriptFormat:null;[ST] outgoing_null;[AN] type:Task,name:-,UID:_2-12,containingSubprocess:tradingday
+[NG] [AN] type:Task,name:-,UID:_2-12,containingSubprocess:tradingday;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare transition cancel approve,UID:_2-13,containingSubprocess:tradingday,scriptFormat:null
+[NG] [AN] type:Task,name:-,UID:_2-12,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-12,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-12,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-12,containingSubprocess:tradingday;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:prepare transition cancel approve,UID:_2-13,containingSubprocess:tradingday,scriptFormat:null;[ST] outgoing_null;[AN] type:UserTask,name:cancelorapprove,UID:_2-6,containingSubprocess:tradingday
+[NG] [AN] type:UserTask,name:cancelorapprove,UID:_2-6,containingSubprocess:tradingday;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:split cancel approve,UID:_2-7,containingSubprocess:tradingday,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:cancelorapprove,UID:_2-6,containingSubprocess:tradingday;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:split cancel approve,UID:_2-7,containingSubprocess:tradingday,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare signal value approve clear transition list,UID:_2-8,containingSubprocess:tradingday,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:split cancel approve,UID:_2-7,containingSubprocess:tradingday,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare signal value cancel clear transition list,UID:_2-9,containingSubprocess:tradingday,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:prepare signal value approve clear transition list,UID:_2-8,containingSubprocess:tradingday,scriptFormat:null;[ST] outgoing_null;[AN] type:Task,name:-,UID:_2-10,containingSubprocess:tradingday
+[NG] [AN] type:Task,name:-,UID:_2-10,containingSubprocess:tradingday;[ST] outgoing_null;[AN] type:EndEvent,name:endsubprocessprocess,UID:_2-21,containingSubprocess:tradingday
+[NG] [AN] type:Task,name:-,UID:_2-10,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-10,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-10,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-10,containingSubprocess:tradingday;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:prepare signal value cancel clear transition list,UID:_2-9,containingSubprocess:tradingday,scriptFormat:null;[ST] outgoing_null;[AN] type:Task,name:-,UID:_2-11,containingSubprocess:tradingday
+[NG] [AN] type:Task,name:-,UID:_2-11,containingSubprocess:tradingday;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare transition close,UID:_2-15,containingSubprocess:tradingday,scriptFormat:null
+[NG] [AN] type:Task,name:-,UID:_2-11,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-11,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-11,containingSubprocess:tradingday;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_2-11,containingSubprocess:tradingday;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:prepare transition close,UID:_2-15,containingSubprocess:tradingday,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_2-3,containingSubprocess:tradingday,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SubProcess,name:tradingday,UID:_2,boundaryEventName:timerevent,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_21,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:event,UID:_28,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:join,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:send signal approve payment point,UID:_31,scriptFormat:null
+[NG] [AN] type:BoundaryEvent,name:timerevent,UID:_30,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:join,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:send signal approve payment point,UID:_31,scriptFormat:null;[ST] outgoing_null;[AN] type:Task,name:-,UID:_32
+[NG] [AN] type:Task,name:-,UID:_32;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_33,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:-,UID:_32;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_32;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_32;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:-,UID:_32;[ST] dataOutputAssociations;[AN] type:Property,name:-

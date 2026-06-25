@@ -1,0 +1,270 @@
+[NG] [AN] type:UserTask,name:confirm age income employment,UID:UserTask_0yrx03n;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:sum income eligibility check source,UID:BusinessRuleTask_0o7u06n
+[NG] [AN] type:UserTask,name:social network email,UID:UserTask_02zq59s;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b4t397,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:real estate address education maritial status etc,UID:UserTask_0nk0bvv;[ST] outgoing_null;[AN] type:ServiceTask,name:pesel parser,UID:Task_0tn7jdd
+[NG] [AN] type:BusinessRuleTask,name:ko min income source,UID:BusinessRuleTask_1jixpqs;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_1ov5f2a
+[NG] [AN] type:ExclusiveGateway,name:pass,UID:ExclusiveGateway_11h1r9m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:send email welcome letter,UID:Task_1dayp55
+[NG] [AN] type:ExclusiveGateway,name:pass,UID:ExclusiveGateway_11h1r9m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:decline,UID:ServiceTask_08fwnyt
+[NG] [AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_0pzno91,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:decline,UID:EndEvent_1h5mpyj
+[NG] [AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_0pzno91,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:real estate address education maritial status etc,UID:UserTask_0nk0bvv
+[NG] [AN] type:ServiceTask,name:store property education merital status child,UID:ServiceTask_0sy0116;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:credit policy check,UID:BusinessRuleTask_0q77cp0
+[NG] [AN] type:BusinessRuleTask,name:credit policy check,UID:BusinessRuleTask_0q77cp0;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:dp disposable income declare,UID:BusinessRuleTask_1x0kglw
+[NG] [AN] type:BusinessRuleTask,name:koapplicationscore,UID:BusinessRuleTask_0cw3is8;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:Task_03g3hdp
+[NG] [AN] type:BusinessRuleTask,name:krd check,UID:BusinessRuleTask_0up90md;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:Task_0rz1c2o
+[NG] [AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_17y4hh0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:declare datum verification,UID:BusinessRuleTask_0cx3nim
+[NG] [AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_17y4hh0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline application,UID:Task_1q9gnjg
+[NG] [AN] type:UserTask,name:offer configuration screen,UID:UserTask_1geyvo1;[ST] outgoing_null;[AN] type:ServiceTask,name:calc disbursementday,UID:Task_0p7096b
+[NG] [AN] type:BusinessRuleTask,name:declare datum verification,UID:BusinessRuleTask_0cx3nim;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait verification,UID:Task_101fpt6,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_0b75myz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:send sm accept,UID:Task_04bh77s
+[NG] [AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_0b75myz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline application,UID:Task_1q9gnjg
+[NG] [AN] type:ServiceTask,name:check user already register field valid,UID:ServiceTask_0bpyv7z;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:user exist,UID:ExclusiveGatewayCheckIfUserExists,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:send verification code via sm smscodesent,UID:ServiceTask_1048iht;[ST] outgoing_null;[AN] type:ServiceTask,name:get promo code percent,UID:Task_03irexn
+[NG] [AN] type:ExclusiveGateway,name:code need modify phone,UID:ExclusiveGateway_0x89arp,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3;[ST] outgoing_back;[AN] type:UserTask,name:enter phone number,UID:UserTask_1dxdsv5
+[NG] [AN] type:ExclusiveGateway,name:code need modify phone,UID:ExclusiveGateway_0x89arp,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:code correct,UID:ExclusiveGateway_02kudoq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:code need modify phone,UID:ExclusiveGateway_0x89arp,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3;[ST] outgoing_resend-sms;[AN] type:ScriptTask,name:clear smscodeenter,UID:ScriptTask_1vhcqs9,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:enter code smscodeenter,UID:UserTask_0wpjbvd;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:code need modify phone,UID:ExclusiveGateway_0x89arp,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:enter phone number,UID:UserTask_1dxdsv5;[ST] outgoing_null;[AN] type:ServiceTask,name:send verification code via sm smscodesent,UID:ServiceTask_1048iht
+[NG] [AN] type:StartEvent,name:new user phone amount tendor,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0d91dp5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:try resend sm code,UID:UserTask_0b6cmn9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:code need modify phone,UID:ExclusiveGateway_0x89arp,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:code correct,UID:ExclusiveGateway_02kudoq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:set risk parameter,UID:ScriptTask_0lvfrn3,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:code correct,UID:ExclusiveGateway_02kudoq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:try resend sm code,UID:UserTask_0b6cmn9
+[NG] [AN] type:ServiceTask,name:create user userid,UID:ServiceTask_1tfigax;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1osiwoo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:ko min age,UID:BusinessRuleTask_19ob1wj;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_0lpvyrn
+[NG] [AN] type:BusinessRuleTask,name:ko employment type,UID:BusinessRuleTask_1ijzv7g;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_1ql1i1q
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b4t397,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:store email facebook datum,UID:ServiceTask_1etz6aq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0b4t397,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:social net warn,UID:UserTask_0vv0ugf
+[NG] [AN] type:UserTask,name:social net warn,UID:UserTask_0vv0ugf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v6pihe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v6pihe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:store email facebook datum,UID:ServiceTask_1etz6aq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v6pihe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:social network email,UID:UserTask_02zq59s
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14hcpgi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_New customer;[AN] type:ServiceTask,name:check blacklist,UID:Task_0874htd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14hcpgi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:customer already exist check passpord login exist,UID:UserTask_05ci74r
+[NG] [AN] type:ServiceTask,name:check customer already register,UID:ServiceTask_1c8rni6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14hcpgi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:customer already exist check passpord login exist,UID:UserTask_05ci74r;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ss1h0b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ss1h0b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:user exist please login,UID:UserTask_0qqavdl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ss1h0b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Recheck passport data;[AN] type:UserTask,name:real estate address education maritial status etc,UID:UserTask_0nk0bvv
+[NG] [AN] type:ServiceTask,name:agreement preparation,UID:ServiceTask_0ujdpf9;[ST] outgoing_null;[AN] type:ServiceTask,name:send sm,UID:ServiceTask_0ufokeu
+[NG] [AN] type:UserTask,name:confirm agreement,UID:UserTask_0cszjj5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rijo4z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rijo4z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02omfb4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rijo4z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Send another SMS;[AN] type:ServiceTask,name:agreement preparation,UID:ServiceTask_0ujdpf9
+[NG] [AN] type:ServiceTask,name:send sm,UID:ServiceTask_0ufokeu;[ST] outgoing_null;[AN] type:UserTask,name:confirm agreement,UID:UserTask_0cszjj5
+[NG] [AN] type:ScriptTask,name:clear smscodeenter,UID:ScriptTask_1vhcqs9,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:resend verification code,UID:ServiceTask_0ru3ad6
+[NG] [AN] type:BusinessRuleTask,name:ko resident income,UID:BusinessRuleTask_1vbixsr;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_04ug23v
+[NG] [AN] type:BusinessRuleTask,name:ko work experience,UID:BusinessRuleTask_106nt4k;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_169xr8c
+[NG] [AN] type:BusinessRuleTask,name:ko sum min income,UID:BusinessRuleTask_0ppynca;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_1713yud
+[NG] [AN] type:BusinessRuleTask,name:ko temp contract exp,UID:BusinessRuleTask_0djzawk;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_1b0khzn
+[NG] [AN] type:BusinessRuleTask,name:df application abroad,UID:BusinessRuleTask_03ft240;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_0ny61uw
+[NG] [AN] type:ServiceTask,name:create application applicationid,UID:ServiceTask_1v0dmvb;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:ko min age,UID:BusinessRuleTask_19ob1wj
+[NG] [AN] type:ServiceTask,name:customer history lookup,UID:ServiceTask_10h8bpg;[ST] outgoing_null;[AN] type:ServiceTask,name:create application applicationid,UID:ServiceTask_1v0dmvb
+[NG] [AN] type:UserTask,name:decline,UID:UserTask_0tqg0i2;[ST] outgoing_null;[AN] type:EndEvent,name:decline,UID:EndEvent_1aex35z
+[NG] [AN] type:ServiceTask,name:decline,UID:ServiceTask_08fwnyt;[ST] outgoing_null;[AN] type:UserTask,name:decline,UID:UserTask_0tqg0i2
+[NG] [AN] type:ServiceTask,name:store email facebook datum,UID:ServiceTask_1etz6aq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_0pzno91,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:application score new,UID:BusinessRuleTask_0mwu50h;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:koapplicationscore,UID:BusinessRuleTask_0cw3is8
+[NG] [AN] type:BusinessRuleTask,name:dp disposable income declare,UID:BusinessRuleTask_1x0kglw;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_08fkdir
+[NG] [AN] type:ScriptTask,name:set risk parameter,UID:ScriptTask_0lvfrn3,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:check user already register field valid,UID:ServiceTask_0bpyv7z
+[NG] [AN] type:BusinessRuleTask,name:dp dti declare,UID:BusinessRuleTask_0k70u8f;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_0xeunqq
+[NG] [AN] type:BusinessRuleTask,name:dp age,UID:BusinessRuleTask_0fdjtmi;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_1wcze3z
+[NG] [AN] type:ServiceTask,name:warn list check,UID:ServiceTask_1njv6vv;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:ServiceTask_01wl5tc
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06ynbmc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline,UID:Task_0hs2efy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06ynbmc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:request bik,UID:ScriptTask_12j17gq,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:calc value bik,UID:ScriptTask_1wdoded,scriptFormat:groovy;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:komaxpossiblepmt,UID:Task_12zr4z5
+[NG] [AN] type:BusinessRuleTask,name:param risk grade application,UID:BusinessRuleTask_0zqd6mb;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:param risk grade customer new balloon short,UID:BusinessRuleTask_1iinn37
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tzn48f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:param top-up eligibility,UID:BusinessRuleTask_04wkz6e
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tzn48f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:set decre cut-off,UID:ScriptTask_08cjx8u,scriptFormat:groovy
+[NG] [AN] type:BusinessRuleTask,name:param top-up eligibility,UID:BusinessRuleTask_04wkz6e;[ST] outgoing_null;[AN] type:ScriptTask,name:calc offer param,UID:ScriptTask_1dnepmi,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:set decre cut-off,UID:ScriptTask_08cjx8u,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_1tqk7l5
+[NG] [AN] type:UserTask,name:user exist please login,UID:UserTask_0qqavdl;[ST] outgoing_null;[AN] type:EndEvent,name:login exist user,UID:EndEvent_0mu95e3
+[NG] [AN] type:ScriptTask,name:calc offer param,UID:ScriptTask_1dnepmi,scriptFormat:groovy;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:balloon ammoun correction,UID:BusinessRuleTask_1k1whdv
+[NG] [AN] type:BusinessRuleTask,name:balloon ammoun correction,UID:BusinessRuleTask_1k1whdv;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:balloontenorcorrection,UID:BusinessRuleTask_13x0ar4
+[NG] [AN] type:BusinessRuleTask,name:pricing balloon short,UID:BusinessRuleTask_1h8qvue;[ST] outgoing_null;[AN] type:ScriptTask,name:maxamount short balloon,UID:ScriptTask_0aacc3d,scriptFormat:groovy
+[NG] [AN] type:BusinessRuleTask,name:balloontenorcorrection,UID:BusinessRuleTask_13x0ar4;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:pricing balloon short,UID:BusinessRuleTask_1h8qvue
+[NG] [AN] type:BusinessRuleTask,name:param risk grade customer new balloon,UID:BusinessRuleTask_08x4dig;[ST] outgoing_null;[AN] type:ScriptTask,name:param risk grade annuity,UID:ScriptTask_0gmqewz,scriptFormat:groovy
+[NG] [AN] type:BusinessRuleTask,name:param risk grade customer new balloon short,UID:BusinessRuleTask_1iinn37;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:param risk grade customer new balloon,UID:BusinessRuleTask_08x4dig
+[NG] [AN] type:BusinessRuleTask,name:princing balloon,UID:BusinessRuleTask_1use6hg;[ST] outgoing_null;[AN] type:ScriptTask,name:maxamount baloon,UID:ScriptTask_1px858v,scriptFormat:groovy
+[NG] [AN] type:BusinessRuleTask,name:pricing annuity,UID:BusinessRuleTask_0xonlok;[ST] outgoing_null;[AN] type:ScriptTask,name:maxamount annuity,UID:ScriptTask_14qo4hh,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:param risk grade annuity,UID:ScriptTask_0gmqewz,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0tzn48f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:resend verification code,UID:ServiceTask_0ru3ad6;[ST] outgoing_;[AN] type:UserTask,name:enter code smscodeenter,UID:UserTask_0wpjbvd
+[NG] [AN] type:ScriptTask,name:maxamount short balloon,UID:ScriptTask_0aacc3d,scriptFormat:groovy;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:princing balloon,UID:BusinessRuleTask_1use6hg
+[NG] [AN] type:ScriptTask,name:maxamount baloon,UID:ScriptTask_1px858v,scriptFormat:groovy;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:pricing annuity,UID:BusinessRuleTask_0xonlok
+[NG] [AN] type:ScriptTask,name:maxamount annuity,UID:ScriptTask_14qo4hh,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:topup calculator constant payment,UID:ScriptTask_0tzirio,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:topup calculator constant payment,UID:ScriptTask_0tzirio,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:topup calculator decrease payment,UID:ScriptTask_1e04xwj,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:topup calculator decrease payment,UID:ScriptTask_1e04xwj,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:add shadow client status offer,UID:Task_1pci75z
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_1wcze3z;[ST] outgoing_null;[AN] type:ServiceTask,name:warn list check,UID:ServiceTask_1njv6vv
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_0lpvyrn;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:ko resident income,UID:BusinessRuleTask_1vbixsr
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_04ug23v;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:ko work experience,UID:BusinessRuleTask_106nt4k
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_169xr8c;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:ko employment type,UID:BusinessRuleTask_1ijzv7g
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_1ql1i1q;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:ko sum min income,UID:BusinessRuleTask_0ppynca
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_1713yud;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:ko min income source,UID:BusinessRuleTask_1jixpqs
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_1ov5f2a;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:ko temp contract exp,UID:BusinessRuleTask_0djzawk
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_1b0khzn;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:df application abroad,UID:BusinessRuleTask_03ft240
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_0ny61uw;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:ServiceTask_05o5bok
+[NG] [AN] type:ServiceTask,name:check result,UID:ServiceTask_05o5bok;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pass,UID:ExclusiveGateway_11h1r9m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_08fkdir;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:dp dti declare,UID:BusinessRuleTask_0k70u8f
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_0xeunqq;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:ServiceTask_0i76fhw
+[NG] [AN] type:ServiceTask,name:check result,UID:ServiceTask_0i76fhw;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ybirfi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ybirfi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline,UID:ServiceTask_08fwnyt
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ybirfi,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check citizenship,UID:Task_1th85ic
+[NG] [AN] type:ServiceTask,name:check result,UID:ServiceTask_01wl5tc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06ynbmc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_1tqk7l5;[ST] outgoing_null;[AN] type:ServiceTask,name:decline,UID:ServiceTask_1x48d0k
+[NG] [AN] type:ServiceTask,name:call krd,UID:ServiceTask_0xruxea;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:krd check,UID:BusinessRuleTask_0up90md
+[NG] [AN] type:BusinessRuleTask,name:sum income eligibility check source,UID:BusinessRuleTask_0o7u06n;[ST] outgoing_null;[AN] type:ServiceTask,name:customer history lookup,UID:ServiceTask_10h8bpg
+[NG] [AN] type:ExclusiveGateway,name:product type,UID:ExclusiveGateway_1u8j55g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_product = Short Balloon;[AN] type:ScriptTask,name:short balloon,UID:ScriptTask_06579be,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:product type,UID:ExclusiveGateway_1u8j55g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ScriptTask,name:balloon,UID:ScriptTask_0371nfp,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:product type,UID:ExclusiveGateway_1u8j55g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ServiceTask,name:annuity,UID:ScriptTask_109prrx
+[NG] [AN] type:ExclusiveGateway,name:product type,UID:ExclusiveGateway_1u8j55g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ServiceTask,name:top,UID:ScriptTask_0i2x5pv
+[NG] [AN] type:ExclusiveGateway,name:product type,UID:ExclusiveGateway_1u8j55g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_null;[AN] type:ScriptTask,name:top dec,UID:Task_13n0mc2,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:balloon,UID:ScriptTask_0371nfp,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:generate pdf agreement,UID:Task_1xwc8bb
+[NG] [AN] type:ReceiveTask,name:wait verification,UID:Task_101fpt6,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_0b75myz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:place deal,UID:Task_1e56q01;[ST] outgoing_null;[AN] type:ServiceTask,name:send status place deal,UID:Task_1agjcj2
+[NG] [AN] type:UserTask,name:thank application accept,UID:Task_0u8bww6;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_02qa3au
+[NG] [AN] type:ServiceTask,name:decline application,UID:Task_1q9gnjg;[ST] outgoing_null;[AN] type:ServiceTask,name:send sm decline,UID:Task_0ghrxi6
+[NG] [AN] type:BusinessRuleTask,name:check citizenship,UID:Task_1th85ic;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:Task_16wkfl6
+[NG] [AN] type:ServiceTask,name:save result,UID:Task_16wkfl6;[ST] outgoing_null;[AN] type:ScriptTask,name:check pesel,UID:Task_1mu883f,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:check result,UID:Task_02ie33r;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0cmojuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0cmojuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:check customer already register,UID:ServiceTask_1c8rni6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0cmojuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline,UID:ServiceTask_08fwnyt
+[NG] [AN] type:ScriptTask,name:check pesel,UID:Task_1mu883f,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:Task_0dd52d0
+[NG] [AN] type:ServiceTask,name:save result,UID:Task_0dd52d0;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:Task_02ie33r
+[NG] [AN] type:ExclusiveGateway,name:user exist,UID:ExclusiveGatewayCheckIfUserExists,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0jvswpc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:user exist,UID:ExclusiveGatewayCheckIfUserExists,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:create user userid,UID:ServiceTask_1tfigax
+[NG] [AN] type:ScriptTask,name:top dec,UID:Task_13n0mc2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:generate pdf agreement,UID:Task_1xwc8bb
+[NG] [AN] type:ServiceTask,name:save result,UID:Task_0rz1c2o;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:Task_0vgmyhz
+[NG] [AN] type:ServiceTask,name:check result,UID:Task_0vgmyhz;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ok,UID:ExclusiveGateway_17y4hh0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:save result,UID:Task_03g3hdp;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:dp age,UID:BusinessRuleTask_0fdjtmi
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0d91dp5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_1b6o5xv,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0d91dp5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:load main set,UID:Task_179dso4
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_1b6o5xv,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:timeout,UID:Task_083nxnr,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:timeout,UID:Task_083nxnr,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1jg8gr8,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:generate pdf agreement,UID:Task_1xwc8bb;[ST] outgoing_null;[AN] type:ServiceTask,name:send sm,UID:ServiceTask_0ufokeu
+[NG] [AN] type:ServiceTask,name:decline,UID:Task_0fwb71z;[ST] outgoing_null;[AN] type:UserTask,name:decline,UID:Task_1b0xl1t
+[NG] [AN] type:UserTask,name:decline,UID:Task_1b0xl1t;[ST] outgoing_null;[AN] type:EndEvent,name:decline,UID:EndEvent_17yism5,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:komaxpossiblepmt,UID:Task_12zr4z5;[ST] outgoing_null;[AN] type:ServiceTask,name:save decre,UID:Task_1esec6d
+[NG] [AN] type:ServiceTask,name:save decre,UID:Task_1esec6d;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:Task_0rajn72
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0578srz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:param risk grade application,UID:BusinessRuleTask_0zqd6mb
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0578srz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline,UID:Task_0fwb71z
+[NG] [AN] type:ServiceTask,name:check result,UID:Task_0rajn72;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0578srz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:check pesel schybka,UID:Task_0hik6pc;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:tamga reject,UID:Task_0iuvrof
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0oas50x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline,UID:Task_1326isy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0oas50x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:application score new,UID:BusinessRuleTask_0mwu50h
+[NG] [AN] type:ServiceTask,name:decline,UID:Task_1326isy;[ST] outgoing_null;[AN] type:UserTask,name:decline,UID:Task_1ea4upi
+[NG] [AN] type:UserTask,name:decline,UID:Task_1ea4upi;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_04pqlsn
+[NG] [AN] type:ServiceTask,name:check pesel freezl,UID:Task_0jdguqk;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:tamga freezl reject,UID:BusinessRuleTask_0el86g7
+[NG] [AN] type:ServiceTask,name:save result,UID:Task_1cjn8er;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:Task_0agv1yk
+[NG] [AN] type:ServiceTask,name:send email welcome letter,UID:Task_1dayp55;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1n1tjfw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:send sm decline,UID:Task_0ghrxi6;[ST] outgoing_null;[AN] type:EndEvent,name:decline,UID:EndEvent_0tw0bvw,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:application decline,UID:Task_0x2tlk2;[ST] outgoing_null;[AN] type:UserTask,name:decline,UID:Task_0mo2mct
+[NG] [AN] type:UserTask,name:decline,UID:Task_0mo2mct;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1wjje0a,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:send sm accept,UID:Task_04bh77s;[ST] outgoing_null;[AN] type:ServiceTask,name:place deal,UID:Task_1e56q01
+[NG] [AN] type:ServiceTask,name:decline,UID:Task_0hs2efy;[ST] outgoing_null;[AN] type:UserTask,name:decline,UID:Task_0fpynx0
+[NG] [AN] type:UserTask,name:decline,UID:Task_0fpynx0;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_07ptzo2,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:decline,UID:ServiceTask_1x48d0k;[ST] outgoing_null;[AN] type:UserTask,name:decline,UID:UserTask_0umnlau
+[NG] [AN] type:UserTask,name:decline,UID:UserTask_0umnlau;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0me0dy5,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:final datum verification,UID:ServiceTask_1on5vc7;[ST] outgoing_null;[AN] type:ServiceTask,name:send status congratulation,UID:Task_0vgc7zb
+[NG] [AN] type:UserTask,name:decline,UID:Task_0sr0i3h;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_03tbk7l,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:application decline,UID:Task_0bz2g9n;[ST] outgoing_null;[AN] type:ServiceTask,name:send sm decline,UID:Task_1j3owoe
+[NG] [AN] type:ScriptTask,name:bm decre unsuccessful,UID:Task_1kg2fgn,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:Task_06hbzk9
+[NG] [AN] type:UserTask,name:wait verification result,UID:Task_1aadt13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ky08ye,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:redirect bm,UID:Task_1p7bcpu;[ST] outgoing_null;[AN] type:UserTask,name:wait verification result,UID:Task_1aadt13
+[NG] [AN] type:ServiceTask,name:bm verification enable,UID:Task_09p0sw1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0gnn1ef,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16s7rag,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0hvzskm,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16s7rag,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait payment itn bm,UID:Task_08sfby4,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16s7rag,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:bm decre unsuccessful,UID:ScriptTask_1qq3yce,scriptFormat:groovy
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ozz944,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait payment itn bm,UID:Task_08sfby4,instantiate:false
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ozz944,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait verification itn bm,UID:Task_0f15w2q,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0gnn1ef,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:final datum verification,UID:ServiceTask_1on5vc7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0gnn1ef,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare validation,UID:ServiceTask_0fzzby5
+[NG] [AN] type:ReceiveTask,name:wait payment itn bm,UID:Task_08sfby4,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_16s7rag,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:prepare validation,UID:ServiceTask_0fzzby5;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1focw9d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:send sm decline,UID:Task_1j3owoe;[ST] outgoing_null;[AN] type:EndEvent,name:decline,UID:IntermediateThrowEvent_1bnj75a,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ReceiveTask,name:wait verification itn bm,UID:Task_0f15w2q,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0reqzmj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0reqzmj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait verification itn bm,UID:Task_0f15w2q,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0reqzmj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0hvzskm,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0reqzmj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:bm decre unsuccessful,UID:Task_1kg2fgn,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:save result,UID:Task_06hbzk9;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:ServiceTask_0vqyo86
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1focw9d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ozz944,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1focw9d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:redirect bm,UID:Task_1p7bcpu
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0hvzskm,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:final datum verification,UID:ServiceTask_1on5vc7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ky08ye,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:decline,UID:Task_0sr0i3h
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ky08ye,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:thank application accept,UID:Task_0u8bww6
+[NG] [AN] type:ScriptTask,name:bm decre unsuccessful,UID:ScriptTask_1qq3yce,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_148nhmg
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_148nhmg;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:ServiceTask_0vqyo86
+[NG] [AN] type:ServiceTask,name:check result,UID:ServiceTask_0vqyo86;[ST] outgoing_null;[AN] type:ServiceTask,name:application decline,UID:Task_0bz2g9n
+[NG] [AN] type:ServiceTask,name:bm cache lookup,UID:Task_07l0klv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v26u9n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v26u9n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:bm verification enable,UID:Task_09p0sw1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v26u9n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:bmverification ok cache,UID:Task_1jv2wvp,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v26u9n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:negative bm cache check,UID:Task_1hgxkdq,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:bmverification ok cache,UID:Task_1jv2wvp,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0jpon83,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:negative bm cache check,UID:Task_1hgxkdq,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:Task_10jeaae
+[NG] [AN] type:ServiceTask,name:save result,UID:Task_10jeaae;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:Task_11hqvnt
+[NG] [AN] type:ServiceTask,name:check result,UID:Task_11hqvnt;[ST] outgoing_null;[AN] type:ServiceTask,name:application decline,UID:Task_1tl7inr
+[NG] [AN] type:ServiceTask,name:application decline,UID:Task_1tl7inr;[ST] outgoing_null;[AN] type:UserTask,name:decline,UID:Task_0sni0yk
+[NG] [AN] type:UserTask,name:decline,UID:Task_0sni0yk;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1nqd9o3
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0jpon83,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:final datum verification,UID:ServiceTask_1on5vc7
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0jpon83,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:thank application accept,UID:Task_1d1aeft
+[NG] [AN] type:UserTask,name:thank application accept,UID:Task_1d1aeft;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1412aax
+[NG] [AN] type:ServiceTask,name:get promo code percent,UID:Task_03irexn;[ST] outgoing_null;[AN] type:ScriptTask,name:set risk parameter,UID:ScriptTask_0lvfrn3,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:request bik,UID:ScriptTask_12j17gq,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:calc value bik,UID:ScriptTask_1wdoded,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:short balloon,UID:ScriptTask_06579be,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:generate pdf agreement,UID:Task_1xwc8bb
+[NG] [AN] type:BusinessRuleTask,name:tamga reject,UID:Task_0iuvrof;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:Task_1cjn8er
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0h2v4n6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:check pesel freezl,UID:Task_0jdguqk
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0h2v4n6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline,UID:Task_1326isy
+[NG] [AN] type:ServiceTask,name:check result,UID:Task_0agv1yk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0h2v4n6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:tamga freezl reject,UID:BusinessRuleTask_0el86g7;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_0grhx90
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_0grhx90;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:ServiceTask_11dbybr
+[NG] [AN] type:ServiceTask,name:check result,UID:ServiceTask_11dbybr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0oas50x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qgyeak,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:send verification code via sm smscodesent,UID:ServiceTask_1048iht
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qgyeak,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:set risk parameter,UID:ScriptTask_0lvfrn3,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qgyeak,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:read cross sell datum,UID:ServiceTask_1pvava0
+[NG] [AN] type:ServiceTask,name:check shadow client fill variable,UID:Task_10dak0j;[ST] outgoing_null;[AN] type:ServiceTask,name:check prolongation,UID:Task_0myjy21
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0jvswpc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:confirm age income employment,UID:UserTask_0yrx03n
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0jvswpc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:sum income eligibility check source,UID:BusinessRuleTask_0o7u06n
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1osiwoo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:confirm age income employment,UID:UserTask_0yrx03n
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1osiwoo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:sum income eligibility check source,UID:BusinessRuleTask_0o7u06n
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1n1tjfw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:real estate address education maritial status etc,UID:UserTask_0nk0bvv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1n1tjfw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:store property education merital status child,UID:ServiceTask_0sy0116
+[NG] [AN] type:ServiceTask,name:add shadow client status offer,UID:Task_1pci75z;[ST] outgoing_null;[AN] type:ServiceTask,name:send offer status,UID:Task_0dr7a3s
+[NG] [AN] type:ServiceTask,name:check cross-sell,UID:ServiceTask_06j0t39;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qgyeak,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:read cross sell datum,UID:ServiceTask_1pvava0;[ST] outgoing_null;[AN] type:ServiceTask,name:x-sell mail,UID:Task_0g7ih26
+[NG] [AN] type:ScriptTask,name:cross sell groovy,UID:ScriptTask_1nvtvly,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:calc disbursementday,UID:ScriptTask_1rewazs,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:calc disbursementday,UID:ScriptTask_1rewazs,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:generate pdf agreement,UID:Task_1xwc8bb
+[NG] [AN] type:ServiceTask,name:pesel parser,UID:Task_0tn7jdd;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:ServiceTask_1oh8wqn
+[NG] [AN] type:ServiceTask,name:save result,UID:ServiceTask_1oh8wqn;[ST] outgoing_null;[AN] type:ServiceTask,name:store property education merital status child,UID:ServiceTask_0sy0116
+[NG] [AN] type:ServiceTask,name:check blacklist,UID:Task_0874htd;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:warn list,UID:Task_0ogoiza
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_004ftr1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:check pesel schybka,UID:Task_0hik6pc
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_004ftr1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:decline,UID:Task_1326isy
+[NG] [AN] type:BusinessRuleTask,name:warn list,UID:Task_0ogoiza;[ST] outgoing_null;[AN] type:ServiceTask,name:save result,UID:Task_08genvs
+[NG] [AN] type:ServiceTask,name:save result,UID:Task_08genvs;[ST] outgoing_null;[AN] type:ServiceTask,name:check result,UID:Task_0k1abnp
+[NG] [AN] type:ServiceTask,name:check result,UID:Task_0k1abnp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_004ftr1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:xsell employment,UID:Task_1fo7sxr;[ST] outgoing_null;[AN] type:ScriptTask,name:cross sell groovy,UID:ScriptTask_1nvtvly,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:choose payment method,UID:Task_1m3lzzd;[ST] outgoing_null;[AN] type:ServiceTask,name:instantor save req,UID:Task_0caw4w6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0hdbsr3,gatewayDirection:unspecified,gatewayInFlowSize:0,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:offer configuration screen,UID:UserTask_1geyvo1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0hdbsr3,gatewayDirection:unspecified,gatewayInFlowSize:0,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:offer configuration screen,UID:UserTask_1geyvo1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kru7xu,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:bm cache lookup,UID:Task_07l0klv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kru7xu,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_090jgsp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_090jgsp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:thank application accept,UID:Task_1d1aeft
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_090jgsp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:final datum verification,UID:ServiceTask_1on5vc7
+[NG] [AN] type:ServiceTask,name:x-sell mail,UID:Task_0g7ih26;[ST] outgoing_null;[AN] type:UserTask,name:xsell employment,UID:Task_1fo7sxr
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02omfb4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:instantor cache lookup,UID:Task_0vkum5z
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02omfb4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1927hi1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1927hi1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait verification,UID:Task_101fpt6,instantiate:false
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1927hi1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:thank application accept,UID:Task_1d1aeft
+[NG] [AN] type:ServiceTask,name:send offer status,UID:Task_0dr7a3s;[ST] outgoing_null;[AN] type:UserTask,name:offer configuration screen,UID:UserTask_1geyvo1
+[NG] [AN] type:ServiceTask,name:send status congratulation,UID:Task_0vgc7zb;[ST] outgoing_null;[AN] type:ServiceTask,name:call krd,UID:ServiceTask_0xruxea
+[NG] [AN] type:ServiceTask,name:send status place deal,UID:Task_1agjcj2;[ST] outgoing_null;[AN] type:ServiceTask,name:super deal service,UID:Task_1wuvcsc
+[NG] [AN] type:ServiceTask,name:activate deal,UID:Task_104hj0q;[ST] outgoing_null;[AN] type:ServiceTask,name:add shadow client status place deal,UID:Task_143b4mv
+[NG] [AN] type:ServiceTask,name:init superdeal,UID:Task_0uomhvy;[ST] outgoing_null;[AN] type:ServiceTask,name:activate deal,UID:Task_104hj0q
+[NG] [AN] type:ServiceTask,name:super deal service,UID:Task_1wuvcsc;[ST] outgoing_null;[AN] type:ServiceTask,name:init superdeal,UID:Task_0uomhvy
+[NG] [AN] type:ServiceTask,name:add shadow client status place deal,UID:Task_143b4mv;[ST] outgoing_null;[AN] type:ServiceTask,name:send mail agreement,UID:Task_1b3t0nf
+[NG] [AN] type:ServiceTask,name:send mail agreement,UID:Task_1b3t0nf;[ST] outgoing_null;[AN] type:EndEvent,name:place deal,UID:EndEvent_06n75hp
+[NG] [AN] type:ServiceTask,name:bank service tranche,UID:Task_15x4qcv;[ST] outgoing_null;[AN] type:EndEvent,name:place deal,UID:EndEvent_06n75hp
+[NG] [AN] type:ServiceTask,name:instantor cache lookup,UID:Task_0vkum5z;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0iiq5r7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0iiq5r7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:choose payment method,UID:Task_1m3lzzd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0iiq5r7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kru7xu,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:instantor save req,UID:Task_0caw4w6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kru7xu,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:load main set,UID:Task_179dso4;[ST] outgoing_null;[AN] type:ServiceTask,name:check shadow client fill variable,UID:Task_10dak0j
+[NG] [AN] type:ServiceTask,name:check prolongation,UID:Task_0myjy21;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_08553l8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_08553l8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:check cross-sell,UID:ServiceTask_06j0t39
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_08553l8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare prolongation,UID:Task_1fwxfkj
+[NG] [AN] type:ServiceTask,name:prolongate,UID:Task_0vaigex;[ST] outgoing_null;[AN] type:ServiceTask,name:send sm,UID:ServiceTask_0ufokeu
+[NG] [AN] type:ServiceTask,name:prepare prolongation,UID:Task_1fwxfkj;[ST] outgoing_null;[AN] type:ServiceTask,name:prolongate,UID:Task_0vaigex
+[NG] [AN] type:ServiceTask,name:calc disbursementday,UID:Task_0p7096b;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:product type,UID:ExclusiveGateway_1u8j55g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5
+[NG] [AN] type:ServiceTask,name:annuity,UID:ScriptTask_109prrx;[ST] outgoing_null;[AN] type:ServiceTask,name:generate pdf agreement,UID:Task_1xwc8bb
+[NG] [AN] type:ServiceTask,name:top,UID:ScriptTask_0i2x5pv;[ST] outgoing_null;[AN] type:ServiceTask,name:generate pdf agreement,UID:Task_1xwc8bb

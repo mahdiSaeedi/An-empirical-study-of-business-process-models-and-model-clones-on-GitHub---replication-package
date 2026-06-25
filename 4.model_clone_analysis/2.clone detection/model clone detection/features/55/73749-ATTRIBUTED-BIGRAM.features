@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:payment retrieval request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:deduct exist customer credit,UID:Task_0eg06m6
+[NG] [AN] type:ServiceTask,name:deduct exist customer credit,UID:Task_0eg06m6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:payment complete,UID:ExclusiveGateway_0g664lc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:payment complete,UID:ExclusiveGateway_0g664lc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:charge credit card,UID:Task_05vkw7h,boundaryEventName:credit card fail,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:payment complete,UID:ExclusiveGateway_0g664lc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:response,UID:Task_1xg40d3
+[NG] [AN] type:ServiceTask,name:charge credit card,UID:Task_05vkw7h,boundaryEventName:credit card fail,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:response,UID:Task_1xg40d3
+[NG] [AN] type:BoundaryEvent,name:credit card fail,UID:IntermediateThrowEvent_00kj8ud,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:restore customer credit,UID:Task_12e9t5y
+[NG] [AN] type:ServiceTask,name:restore customer credit,UID:Task_12e9t5y;[ST] outgoing_null;[AN] type:ServiceTask,name:deduct exist customer credit,UID:Task_0eg06m6
+[NG] [AN] type:ServiceTask,name:response,UID:Task_1xg40d3;[ST] outgoing_null;[AN] type:EndEvent,name:payment receive,UID:EndEvent_1gd45ew

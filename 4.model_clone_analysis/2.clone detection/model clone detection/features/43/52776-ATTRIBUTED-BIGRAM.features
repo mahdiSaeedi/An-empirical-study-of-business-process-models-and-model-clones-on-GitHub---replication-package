@@ -1,0 +1,11 @@
+[NG] [AN] type:UserTask,name:work,UID:Task_1iq7kqr;[ST] outgoing_null;[AN] type:EndEvent,name:payment receive,UID:EndEvent_0769is9
+[NG] [AN] type:IntermediateCatchEvent,name:card charge,UID:IntermediateThrowEvent_02dfk5c,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:work,UID:Task_1iq7kqr
+[NG] [AN] type:UserTask,name:work,UID:Task_1it4opi;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1lc63xo,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:charge credit card,UID:ServiceTask_10hm6pn;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1lc63xo,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_174hy3n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:charge credit card,UID:ServiceTask_10hm6pn
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_174hy3n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:work,UID:Task_1it4opi
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1lc63xo,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:card charge,UID:IntermediateThrowEvent_02dfk5c,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:payment request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_174hy3n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:work,UID:Task_0f4ut06;[ST] outgoing_null;[AN] type:SendTask,name:send notification,UID:Task_1xit3nl
+[NG] [AN] type:StartEvent,name:charge request,UID:StartEvent_0oidg4k,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:work,UID:Task_0f4ut06
+[NG] [AN] type:SendTask,name:send notification,UID:Task_1xit3nl;[ST] outgoing_null;[AN] type:EndEvent,name:credit card charge,UID:EndEvent_066i5at

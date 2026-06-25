@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:createorderactivity,UID:CreateOrderActivity
+[NG] [AN] type:ServiceTask,name:createorderactivity,UID:CreateOrderActivity;[ST] outgoing_null;[AN] type:ServiceTask,name:createpaymentorderactivity,UID:CreatePaymentOrderActivity
+[NG] [AN] type:ServiceTask,name:createpaymentorderactivity,UID:CreatePaymentOrderActivity;[ST] outgoing_null;[AN] type:ReceiveTask,name:paysuccesscallbackactivity,UID:WaitPayCallBackActivity,instantiate:false
+[NG] [AN] type:ReceiveTask,name:paysuccesscallbackactivity,UID:WaitPayCallBackActivity,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:securitycheckactivity,UID:SecurityCheckActivity,instantiate:false
+[NG] [AN] type:ReceiveTask,name:securitycheckactivity,UID:SecurityCheckActivity,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:securityresultcheck,UID:SecurityResultCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:createdeliveryorderactivity,UID:CreateDeliveryOrderActivity;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1imw0ds
+[NG] [AN] type:ReceiveTask,name:waitpeoplecheckactivity,UID:WaitPeopleCheckActivity,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:createdeliveryorderactivity,UID:CreateDeliveryOrderActivity
+[NG] [AN] type:ExclusiveGateway,name:securityresultcheck,UID:SecurityResultCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:waitpeoplecheckactivity,UID:WaitPeopleCheckActivity,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:securityresultcheck,UID:SecurityResultCheck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:createdeliveryorderactivity,UID:CreateDeliveryOrderActivity

@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:request loan,UID:Event_0wp9f6p,parellelMultiple:false,isInterrupting:true;[ST] outgoing_via mail or via internet;[AN] type:Task,name:review bank official,UID:Activity_1icj4g0
+[NG] [AN] type:Task,name:review bank official,UID:Activity_1icj4g0;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:request decline,UID:Gateway_16fa1pq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:request decline,UID:Gateway_16fa1pq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:inform costumer,UID:Activity_1xrjg74
+[NG] [AN] type:ExclusiveGateway,name:request decline,UID:Gateway_16fa1pq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:send two copy contract costumer,UID:Activity_0kgte5a
+[NG] [AN] type:Task,name:inform costumer,UID:Activity_1xrjg74;[ST] outgoing_null;[AN] type:EndEvent,name:put archive,UID:Event_0r3kaaa
+[NG] [AN] type:Task,name:send two copy contract costumer,UID:Activity_0kgte5a;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:costumer sign one copy contract,UID:Gateway_13y8l67,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:costumer sign one copy contract,UID:Gateway_13y8l67,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:consumer get money,UID:Event_0bkagt9
+[NG] [AN] type:ExclusiveGateway,name:costumer sign one copy contract,UID:Gateway_13y8l67,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:wait answer,UID:Activity_1gqebjg
+[NG] [AN] type:Task,name:wait answer,UID:Activity_1gqebjg;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:costumer sign one copy contract,UID:Gateway_13y8l67,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2

@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:select support ticket,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:handle support ticket,UID:UserTask_1
+[NG] [AN] type:UserTask,name:handle support ticket,UID:UserTask_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:handle support ticket,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:handle support ticket,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Close ticket;[AN] type:ServiceTask,name:close ticket,UID:ServiceTask_1
+[NG] [AN] type:ExclusiveGateway,name:handle support ticket,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Escalate ticket ;[AN] type:ServiceTask,name:escalate,UID:ServiceTask_2
+[NG] [AN] type:ExclusiveGateway,name:handle support ticket,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Respond to customer;[AN] type:ServiceTask,name:respond customer,UID:ServiceTask_3
+[NG] [AN] type:ServiceTask,name:close ticket,UID:ServiceTask_1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:ServiceTask,name:escalate,UID:ServiceTask_2;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:ServiceTask,name:respond customer,UID:ServiceTask_3;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2

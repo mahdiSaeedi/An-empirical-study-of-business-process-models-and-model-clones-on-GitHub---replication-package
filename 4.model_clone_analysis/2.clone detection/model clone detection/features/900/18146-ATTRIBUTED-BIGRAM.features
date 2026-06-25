@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:SE-1279923112491-1443451994,parellelMultiple:false,isInterrupting:true;[ST] outgoing_start;[AN] type:Task,name:tradingsystem,UID:TK-1279923112491-320331222
+[NG] [AN] type:Task,name:tradingsystem,UID:TK-1279923112491-320331222;[ST] outgoing_validateTrade;[AN] type:Task,name:validationservice,UID:TK-1279923112491-288852477
+[NG] [AN] type:Task,name:validationservice,UID:TK-1279923112491-288852477;[ST] outgoing_--;[AN] type:ExclusiveGateway,name:-,UID:EG-1279923112491-614927558,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:EG-1279923112491-614927558,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_exceedsCreditLimit;[AN] type:Task,name:exceptionmanager,UID:TK-1279923112491-612193870
+[NG] [AN] type:ExclusiveGateway,name:-,UID:EG-1279923112491-614927558,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_storeTrade;[AN] type:Task,name:tradestore,UID:TK-1279923112491-1129832176
+[NG] [AN] type:Task,name:exceptionmanager,UID:TK-1279923112491-612193870;[ST] outgoing_end;[AN] type:EndEvent,name:-,UID:EE-1279923112491-1853848851
+[NG] [AN] type:Task,name:tradestore,UID:TK-1279923112491-1129832176;[ST] outgoing_--;[AN] type:ParallelGateway,name:-,UID:AG-1279923112491-1155083250,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:AG-1279923112491-1155083250,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_updateRecords;[AN] type:Task,name:booksandrecord,UID:TK-1279923112491-1409120486
+[NG] [AN] type:ParallelGateway,name:-,UID:AG-1279923112491-1155083250,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_generateDocuments;[AN] type:Task,name:documentgeneration,UID:TK-1279923112491-1900910951
+[NG] [AN] type:Task,name:booksandrecord,UID:TK-1279923112491-1409120486;[ST] outgoing_end;[AN] type:EndEvent,name:-,UID:EE-1279923112491-1853848851
+[NG] [AN] type:Task,name:documentgeneration,UID:TK-1279923112491-1900910951;[ST] outgoing_end;[AN] type:EndEvent,name:-,UID:EE-1279923112491-1853848851

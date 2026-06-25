@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start supplier bill workflow,UID:Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:verify supplier bill,UID:Verify
+[NG] [AN] type:UserTask,name:verify supplier bill,UID:Verify;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:forward supplier bill,UID:Forward;[ST] outgoing_null;[AN] type:ServiceTask,name:geneate bill number,UID:Geneate_Bill_Number
+[NG] [AN] type:UserTask,name:approve supplier bill,UID:Approve;[ST] outgoing_null;[AN] type:EndEvent,name:complete supplier bill workflow,UID:End
+[NG] [AN] type:ServiceTask,name:geneate bill number,UID:Geneate_Bill_Number;[ST] outgoing_null;[AN] type:UserTask,name:approve supplier bill,UID:Approve
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:forward supplier bill,UID:Forward
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:approve supplier bill,UID:Approve

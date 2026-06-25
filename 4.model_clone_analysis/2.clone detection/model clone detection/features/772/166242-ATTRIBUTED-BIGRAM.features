@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_0zs8ezi,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess request,UID:ScriptTask_0n2z0z7,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess request,UID:ScriptTask_0n2z0z7,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:send request nssmf adapter,UID:ScriptTask_15a7mua,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send request nssmf adapter,UID:ScriptTask_15a7mua,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:query nssus progress adapter,UID:Task_1ym947s,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:query nssus progress adapter,UID:Task_1ym947s,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare update orchestration task,UID:ScriptTask_0ki1c4k,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare update orchestration task,UID:ScriptTask_0ki1c4k,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call handleorchestrationtask,UID:CallActivity_0knipxf
+[NG] [AN] type:CallActivity,name:call handleorchestrationtask,UID:CallActivity_0knipxf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:complete,UID:ExclusiveGateway_11gv703,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:call handleorchestrationtask,UID:CallActivity_0knipxf;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:complete,UID:ExclusiveGateway_11gv703,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_false;[AN] type:ScriptTask,name:time delay,UID:ScriptTask_1s7bt3s,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:complete,UID:ExclusiveGateway_11gv703,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:-,UID:IntermediateThrowEvent_10xe1qh
+[NG] [AN] type:ScriptTask,name:time delay,UID:ScriptTask_1s7bt3s,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:query nssus progress adapter,UID:Task_1ym947s,scriptFormat:groovy

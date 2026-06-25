@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get iovation datum,UID:GET_IOVATION_DATA
+[NG] [AN] type:ServiceTask,name:get iovation datum,UID:GET_IOVATION_DATA;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0r4lwnd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:get sentilink datum,UID:GET_SENTILINK_DATA,boundaryEventName:sentlinkfraud,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:Event_1gws1d2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0r4lwnd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:get sentilink datum,UID:GET_SENTILINK_DATA,boundaryEventName:sentlinkfraud,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0r4lwnd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:reject application,UID:Activity_1wprgi0
+[NG] [AN] type:ServiceTask,name:reject application,UID:Activity_1wprgi0;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:Event_1gws1d2
+[NG] [AN] type:BoundaryEvent,name:sentlinkfraud,UID:Event_07atv6t,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:handle sentlink fraud case,UID:Activity_1a3xjsd

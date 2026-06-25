@@ -1,0 +1,10 @@
+[NG] [AN] type:Task,name:evaluate severity,UID:task_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:inform claimant,UID:task_3;[ST] outgoing_null;[AN] type:Task,name:check completeness,UID:task_9
+[NG] [AN] type:Task,name:check insurance,UID:task_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check completeness,UID:task_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_14,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:evaluate severity,UID:task_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no Insurance;[AN] type:Task,name:reject claim,UID:task_7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_complex;[AN] type:Task,name:send relevant form,UID:task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_11,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_simple;[AN] type:Task,name:send relevant form,UID:task_0
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_14,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_complete;[AN] type:Task,name:register claim,UID:task_6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_14,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not complete;[AN] type:Task,name:inform claimant,UID:task_3

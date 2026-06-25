@@ -1,0 +1,10 @@
+[NG] [AN] type:Task,name:handle return request,UID:Task_0zs8ai5;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1j0o10q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:archive return request,UID:Task_0ox3m1q;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_18t1exr,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:collect return,UID:Task_1g5l68i,boundaryEventName:return break,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_18t1exr,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1j0o10q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:collect return,UID:Task_1g5l68i,boundaryEventName:return break,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1j0o10q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:archive return request,UID:Task_0ox3m1q
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_18t1exr,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:StartEvent,name:return request receive,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:handle return request,UID:Task_0zs8ai5
+[NG] [AN] type:Task,name:clarify customer,UID:Task_1qos0r1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1g8kgvr
+[NG] [AN] type:Task,name:clarify customer,UID:Task_1qos0r1;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:letter customer,UID:DataObjectReference_1x3envq
+[NG] [AN] type:BoundaryEvent,name:return break,UID:BoundaryEvent_0zy3ci9,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:clarify customer,UID:Task_1qos0r1

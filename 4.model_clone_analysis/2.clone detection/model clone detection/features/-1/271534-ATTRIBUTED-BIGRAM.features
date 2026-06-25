@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:get update user detail,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:api-store update user detail,UID:Task_1;[ST] outgoing_null;[AN] type:InclusiveGateway,name:gateway,UID:InclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:api-store update user detail,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:endpoint
+[NG] [AN] type:InclusiveGateway,name:gateway,UID:InclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ACK;[AN] type:Task,name:api-dedupengine check,UID:Task_2
+[NG] [AN] type:InclusiveGateway,name:gateway,UID:InclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NACK;[AN] type:ScriptTask,name:nack handler,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:api-dedupengine check,UID:Task_2;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_3
+[NG] [AN] type:Task,name:api-dedupengine check,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:endpoint
+[NG] [AN] type:ScriptTask,name:nack handler,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2
+[NG] [AN] type:ScriptTask,name:get update user detail,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:api-store update user detail,UID:Task_1

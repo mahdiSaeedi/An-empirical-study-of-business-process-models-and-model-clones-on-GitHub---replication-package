@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:alfresco script task,UID:alfrescoScripttask1
+[NG] [AN] type:UserTask,name:review task,UID:reviewTask,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:review decision,UID:reviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:review decision,UID:reviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:document approve,UID:approved
+[NG] [AN] type:ExclusiveGateway,name:review decision,UID:reviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:document reject,UID:rejected
+[NG] [AN] type:UserTask,name:document approve,UID:approved;[ST] outgoing_null;[AN] type:ServiceTask,name:alfresco script task,UID:alfrescoScripttask2
+[NG] [AN] type:UserTask,name:document reject,UID:rejected;[ST] outgoing_null;[AN] type:UserTask,name:revise,UID:alfrescoUsertask1
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:alfresco script task,UID:alfrescoScripttask1
+[NG] [AN] type:ServiceTask,name:alfresco script task,UID:alfrescoScripttask1;[ST] outgoing_null;[AN] type:UserTask,name:review task,UID:reviewTask,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:alfresco script task,UID:alfrescoScripttask2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:UserTask,name:revise,UID:alfrescoUsertask1;[ST] outgoing_null;[AN] type:ServiceTask,name:alfresco script task,UID:alfrescoScripttask1

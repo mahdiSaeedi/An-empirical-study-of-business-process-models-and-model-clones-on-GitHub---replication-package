@@ -1,0 +1,17 @@
+[NG] [AN] type:ServiceTask,name:emailcustomer,UID:ACT9080210591759;[ST] outgoing_sf50;[AN] type:EndEvent,name:end,UID:EVT908019744515,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:emailcustomer,UID:ACT9080210591759;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:BusinessRuleTask,name:watchlistcandidate,UID:ACT9080213219994;[ST] outgoing_sf34;[AN] type:ExclusiveGateway,name:validate,UID:GTW9080216109321,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:watchlistcandidate,UID:ACT9080213219994;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:BusinessRuleTask,name:watchlistcandidate,UID:ACT9080213219994;[ST] dataInputAssociations;[AN] type:DataObject,name:customerpref,UID:customerPrefs,isCollection:false
+[NG] [AN] type:BusinessRuleTask,name:watchlistcandidate,UID:ACT9080213219994;[ST] dataOutputAssociations;[AN] type:DataObject,name:decision,UID:decision,isCollection:false
+[NG] [AN] type:UserTask,name:approve,UID:ACT9080224311326;[ST] outgoing_sf48;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:GTW9080230516791,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve,UID:ACT9080224311326;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:approve,UID:ACT9080224311326;[ST] dataOutputAssociations;[AN] type:DataObject,name:decision,UID:decision,isCollection:false
+[NG] [AN] type:ServiceTask,name:checkpref,UID:ACT9098364664088;[ST] outgoing_sf17;[AN] type:BusinessRuleTask,name:watchlistcandidate,UID:ACT9080213219994
+[NG] [AN] type:ServiceTask,name:checkpref,UID:ACT9098364664088;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:checkpref,UID:ACT9098364664088;[ST] dataOutputAssociations;[AN] type:DataObject,name:customerpref,UID:customerPrefs,isCollection:false
+[NG] [AN] type:StartEvent,name:start,UID:EVT9080197445098,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:false;[ST] outgoing_sf31;[AN] type:ServiceTask,name:checkpref,UID:ACT9098364664088
+[NG] [AN] type:ExclusiveGateway,name:validate,UID:GTW9080216109321,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf35;[AN] type:ServiceTask,name:emailcustomer,UID:ACT9080210591759
+[NG] [AN] type:ExclusiveGateway,name:validate,UID:GTW9080216109321,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf37;[AN] type:UserTask,name:approve,UID:ACT9080224311326
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:GTW9080230516791,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf41;[AN] type:ServiceTask,name:emailcustomer,UID:ACT9080210591759
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:GTW9080230516791,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf45;[AN] type:EndEvent,name:end,UID:EVT908019744515,eventDefinition:messageeventdefinitionimpl

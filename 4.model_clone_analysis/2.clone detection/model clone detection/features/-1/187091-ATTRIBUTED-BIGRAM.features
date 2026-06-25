@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:git post-receive,UID:_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:push websub notification,UID:_4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:push repository,UID:_12
+[NG] [AN] type:SendTask,name:push websub notification,UID:_4;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:-,UID:_14
+[NG] [AN] type:StartEvent,name:receive webmention,UID:_23,parellelMultiple:false,isInterrupting:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:preapprove,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:preapprove,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:commit change git repo git note,UID:_24
+[NG] [AN] type:ExclusiveGateway,name:preapprove,UID:_25,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:add event queue,UID:_28
+[NG] [AN] type:SendTask,name:add event queue,UID:_28;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:validate,UID:_30,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:accept,UID:_34;[ST] outgoing_null;[AN] type:Task,name:commit change git repo git note,UID:_24
+[NG] [AN] type:ExclusiveGateway,name:validate,UID:_30,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:reject,UID:_32
+[NG] [AN] type:ExclusiveGateway,name:validate,UID:_30,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:accept,UID:_34
+[NG] [AN] type:StartEvent,name:mention repo,UID:_17,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:check mention,UID:_19,instantiate:false
+[NG] [AN] type:StartEvent,name:receive websub notification,UID:_15,parellelMultiple:false,isInterrupting:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:fetch git repo note,UID:_38,instantiate:false
+[NG] [AN] type:ReceiveTask,name:check mention,UID:_19,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:send webmention,UID:_21

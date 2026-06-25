@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create loan application process variable,UID:createApplication
+[NG] [AN] type:ServiceTask,name:create loan application process variable,UID:createApplication;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check credit,UID:checkCredit
+[NG] [AN] type:BusinessRuleTask,name:check credit,UID:checkCredit;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:evaluate loan request,UID:evaluateLoanRequest
+[NG] [AN] type:BusinessRuleTask,name:evaluate loan request,UID:evaluateLoanRequest;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Denied;[AN] type:ServiceTask,name:display loan request outcome,UID:displayResult
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Approved;[AN] type:ServiceTask,name:display loan request outcome,UID:displayResult
+[NG] [AN] type:ExclusiveGateway,name:approval gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Needs manager approval;[AN] type:UserTask,name:evaluate loan request manager,UID:evaluateRequestByManager
+[NG] [AN] type:ServiceTask,name:display loan request outcome,UID:displayResult;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:evaluate loan request manager,UID:evaluateRequestByManager;[ST] outgoing_null;[AN] type:ServiceTask,name:update manager check,UID:updateManagerCheck
+[NG] [AN] type:ServiceTask,name:update manager check,UID:updateManagerCheck;[ST] outgoing_null;[AN] type:ServiceTask,name:display loan request outcome,UID:displayResult

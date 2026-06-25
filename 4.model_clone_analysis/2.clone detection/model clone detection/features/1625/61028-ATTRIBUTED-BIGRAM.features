@@ -1,0 +1,13 @@
+[NG] [AN] type:Task,name:application evaluation,UID:Activity_1c8m98k;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0rcin92,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:create new bank account,UID:Activity_08suywp;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0vit7y1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:send welcome pack,UID:Activity_0307r6q;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0l6im9p,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send credit card,UID:Activity_1p2cmdr;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0l6im9p,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send pin,UID:Activity_1shsqfy;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0l6im9p,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:notity customer via email,UID:Activity_0zafv8a;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:Event_0700mqe
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0rcin92,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Application rejected;[AN] type:Task,name:notity customer via email,UID:Activity_0zafv8a
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0rcin92,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Application approved;[AN] type:Task,name:create new bank account,UID:Activity_08suywp
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0vit7y1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send pin,UID:Activity_1shsqfy
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0vit7y1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send credit card,UID:Activity_1p2cmdr
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0vit7y1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send welcome pack,UID:Activity_0307r6q
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0l6im9p,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:application approve,UID:Event_053hfc6
+[NG] [AN] type:StartEvent,name:application receive,UID:Event_04ww2tn,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:application evaluation,UID:Activity_1c8m98k

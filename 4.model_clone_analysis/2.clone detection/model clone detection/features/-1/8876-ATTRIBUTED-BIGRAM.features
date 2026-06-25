@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:initial,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:get document collection,UID:Task_1
+[NG] [AN] type:Task,name:get document collection,UID:Task_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:unapproved,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:unapproved,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not yet checked;[AN] type:UserTask,name:approve reject,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:unapproved,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved or Rejected;[AN] type:EndEvent,name:already approve reject,UID:EndEvent_2
+[NG] [AN] type:SendTask,name:ask resubmission,UID:SendTask_1;[ST] outgoing_null;[AN] type:EndEvent,name:complete process,UID:EndEvent_1
+[NG] [AN] type:SendTask,name:ask resubmission,UID:SendTask_1;[ST] dataInputAssociations;[AN] type:Property,name:rejectionmessage
+[NG] [AN] type:Task,name:set collection approve,UID:Task_3;[ST] outgoing_null;[AN] type:SendTask,name:inform approval,UID:SendTask_2
+[NG] [AN] type:Task,name:set collection reject,UID:Task_2;[ST] outgoing_null;[AN] type:SendTask,name:ask resubmission,UID:SendTask_1
+[NG] [AN] type:SendTask,name:inform approval,UID:SendTask_2;[ST] outgoing_null;[AN] type:EndEvent,name:complete process,UID:EndEvent_1
+[NG] [AN] type:SendTask,name:inform approval,UID:SendTask_2;[ST] dataInputAssociations;[AN] type:Property,name:successmessage
+[NG] [AN] type:UserTask,name:approve reject,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve reject,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve reject,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:Task,name:set collection reject,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:approve reject,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:Task,name:set collection approve,UID:Task_3

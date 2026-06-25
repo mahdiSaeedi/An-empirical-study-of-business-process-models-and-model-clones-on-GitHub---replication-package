@@ -1,0 +1,32 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create,UID:create
+[NG] [AN] type:ServiceTask,name:create,UID:create;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:createGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:create approval,UID:createApproval
+[NG] [AN] type:UserTask,name:create approval,UID:createApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:createApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:reject,UID:reject,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:generate token,UID:generateToken
+[NG] [AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:activate,UID:activate
+[NG] [AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:suspend,UID:suspend
+[NG] [AN] type:ServiceTask,name:activate,UID:activate;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:generate token,UID:generateToken;[ST] outgoing_null;[AN] type:UserTask,name:create,UID:created
+[NG] [AN] type:UserTask,name:create,UID:created;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:optinGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:optinGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:remove token activate,UID:removeToken,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:optinGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:create,UID:created
+[NG] [AN] type:ScriptTask,name:remove token activate,UID:removeToken,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:UserTask,name:active,UID:active;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:update,UID:update
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:suspend,UID:suspend
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ServiceTask,name:update,UID:update;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:suspend,UID:suspend;[ST] outgoing_null;[AN] type:UserTask,name:suspend,UID:suspended
+[NG] [AN] type:UserTask,name:suspend,UID:suspended;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:reactivate,UID:reactivate
+[NG] [AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ServiceTask,name:reactivate,UID:reactivate;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ScriptTask,name:reject,UID:reject,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:reject,UID:rejected
+[NG] [AN] type:UserTask,name:reject,UID:rejected;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:rejectedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:rejectedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ExclusiveGateway,name:-,UID:rejectedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:reject,UID:rejected
+[NG] [AN] type:ServiceTask,name:delete,UID:delete;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd

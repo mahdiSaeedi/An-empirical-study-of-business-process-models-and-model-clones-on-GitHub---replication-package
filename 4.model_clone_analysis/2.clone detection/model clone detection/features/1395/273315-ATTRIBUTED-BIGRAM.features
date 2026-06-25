@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:inittask,UID:Task_1
+[NG] [AN] type:Task,name:inittask,UID:Task_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:try rest call,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:inittask,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:maxattempt
+[NG] [AN] type:Task,name:inittask,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:initialdelayinsecond
+[NG] [AN] type:Task,name:inittask,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:contenttype
+[NG] [AN] type:Task,name:inittask,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:numattempt
+[NG] [AN] type:Task,name:inittask,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:maxattempt
+[NG] [AN] type:Task,name:inittask,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:initialdelayinsecond
+[NG] [AN] type:Task,name:inittask,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:contenttype
+[NG] [AN] type:ExclusiveGateway,name:try rest call,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:rest,UID:Task_2,boundaryEventName:restexception,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:Task,name:rest,UID:Task_2,boundaryEventName:restexception,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:rest call ok,UID:EndEvent_1
+[NG] [AN] type:Task,name:rest,UID:Task_2,boundaryEventName:restexception,boundaryEventType:erroreventdefinitionimpl;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:rest,UID:Task_2,boundaryEventName:restexception,boundaryEventType:erroreventdefinitionimpl;[ST] dataInputAssociations;[AN] type:Property,name:method
+[NG] [AN] type:ExclusiveGateway,name:time user,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_user;[AN] type:UserTask,name:wait user,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:time user,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_time;[AN] type:IntermediateCatchEvent,name:wait time,UID:IntermediateCatchEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:wait user,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:try rest call,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:BoundaryEvent,name:restexception,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:increaseattempt,UID:Task_4
+[NG] [AN] type:Task,name:increaseattempt,UID:Task_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:time user,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:increaseattempt,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:numattempt
+[NG] [AN] type:Task,name:increaseattempt,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:initialdelayinsecond
+[NG] [AN] type:Task,name:increaseattempt,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:numattempt
+[NG] [AN] type:Task,name:increaseattempt,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:delayattempt
+[NG] [AN] type:IntermediateCatchEvent,name:wait time,UID:IntermediateCatchEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:try rest call,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1

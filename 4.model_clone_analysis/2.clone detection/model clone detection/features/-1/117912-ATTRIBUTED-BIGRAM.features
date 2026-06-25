@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1uj6x74,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1uj6x74,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:set threshold,UID:SetThresholdTo2000
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1uj6x74,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:set threshold,UID:SetThresholdTo1000
+[NG] [AN] type:ServiceTask,name:set threshold,UID:SetThresholdTo1000;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:ProcessFile1
+[NG] [AN] type:ServiceTask,name:set threshold,UID:SetThresholdTo2000;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:ProcessFile2
+[NG] [AN] type:ServiceTask,name:-,UID:ProcessFile1;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:Result1
+[NG] [AN] type:ServiceTask,name:-,UID:ProcessFile2;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:Result2
+[NG] [AN] type:ServiceTask,name:-,UID:Result1;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0iysg35,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:-,UID:Result2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0iysg35,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0iysg35,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:final result,UID:FinalResults
+[NG] [AN] type:ServiceTask,name:final result,UID:FinalResults;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1iulv3y

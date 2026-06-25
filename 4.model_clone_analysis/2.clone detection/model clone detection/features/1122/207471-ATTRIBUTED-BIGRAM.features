@@ -1,0 +1,24 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:ucc master flow wait state,UID:_25
+[NG] [AN] type:Task,name:uccfilingintegrationtask,UID:_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:uccfilingintegrationtask,UID:_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:uccfilingintegrationtask,UID:_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_changeStatusToSubmitted;[AN] type:Task,name:statusupdatetosubmitt,UID:_12
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_changeStatusToSubmitFailed;[AN] type:Task,name:statusupdatesubmitfail,UID:_13
+[NG] [AN] type:Task,name:statusupdatetosubmitt,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:timertaskgatewayforuccstatusupdate,UID:_21,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:statusupdatetosubmitt,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:statusupdatesubmitfail,UID:_13;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_14
+[NG] [AN] type:Task,name:statusupdatesubmitfail,UID:_13;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:updatefilingstatusintegrationtask,UID:_17;[ST] outgoing_null;[AN] type:ScriptTask,name:filing status post processing script,UID:_29,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:updatefilingstatusintegrationtask,UID:_17;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:timertask,UID:_16;[ST] outgoing_null;[AN] type:Task,name:updatefilingstatusintegrationtask,UID:_17
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_tryAgainConstraint;[AN] type:ExclusiveGateway,name:timertaskgatewayforuccstatusupdate,UID:_21,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_updateStatusConstraint;[AN] type:Task,name:statusupdatetocancelledorfile,UID:_28
+[NG] [AN] type:ExclusiveGateway,name:timertaskgatewayforuccstatusupdate,UID:_21,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:timertask,UID:_16
+[NG] [AN] type:IntermediateCatchEvent,name:uccfilingevent,UID:_23,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:setpacketnumscript,UID:_22,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:setpacketnumscript,UID:_22,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:uccfilingintegrationtask,UID:_5
+[NG] [AN] type:Task,name:ucc master flow wait state,UID:_25;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_24,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:filing status post processing script,UID:_29,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:save ucc,UID:_30
+[NG] [AN] type:Task,name:statusupdatetocancelledorfile,UID:_28;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_15
+[NG] [AN] type:Task,name:statusupdatetocancelledorfile,UID:_28;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save ucc,UID:_30;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:save ucc,UID:_30;[ST] dataInputAssociations;[AN] type:Property,name:-

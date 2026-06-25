@@ -1,0 +1,61 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:set workflow context,UID:_jbpm-unique-2
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_70,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_105,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:setup,UID:_64,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:signal protect complete,UID:_65;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_82
+[NG] [AN] type:Task,name:transcode,UID:_66;[ST] outgoing_null;[AN] type:Task,name:protect,UID:_67
+[NG] [AN] type:Task,name:transcode,UID:_66;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_6,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_102,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:protect,UID:_67;[ST] outgoing_null;[AN] type:Task,name:signal protect complete,UID:_65
+[NG] [AN] type:Task,name:protect,UID:_67;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:setup,UID:_64,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:purge,UID:_77;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_86,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:purge,UID:_77;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_77;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_77;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_77;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:purge,UID:_77;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:log media error,UID:_73,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_81
+[NG] [AN] type:ScriptTask,name:log qa error,UID:_74,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_89
+[NG] [AN] type:Task,name:commit point,UID:_75;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_86,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Purge Deferred;[AN] type:EndEvent,name:end,UID:_87
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_86,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Purge Executed;[AN] type:EndEvent,name:terminate,UID:_80,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:log publish error,UID:_93,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_95
+[NG] [AN] type:ScriptTask,name:log purge error,UID:_92,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_101
+[NG] [AN] type:Task,name:publish,UID:_88;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_3
+[NG] [AN] type:Task,name:publish,UID:_88;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:publish,UID:_88;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_91,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_104,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_90,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_103,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_102,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_102,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:extract signal datum,UID:_47,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_103,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:log purge error,UID:_92,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_103,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_110,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_6,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_98,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_75
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_98,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_98,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_97,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_98,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_110,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_98,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_108,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_98,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_109,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_98,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_107,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_97,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_94,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_110,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_90,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_108,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_70,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_109,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_91,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:transcode,UID:_66
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:purge,UID:_77
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:program content qa,UID:_53
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_106,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:log media error,UID:_73,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_106,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_107,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_107,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_59,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:extract signal datum,UID:_47,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_104,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:log publish error,UID:_93,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_104,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_109,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_105,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:log qa error,UID:_74,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_105,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_108,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:program metadata qa,UID:_55;[ST] outgoing_null;[AN] type:Task,name:publish,UID:_88
+[NG] [AN] type:Task,name:program metadata qa,UID:_55;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:program content qa,UID:_53;[ST] outgoing_null;[AN] type:Task,name:program metadata qa,UID:_55
+[NG] [AN] type:Task,name:program content qa,UID:_53;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_59,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_106,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:set workflow context,UID:_jbpm-unique-2;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_98,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:7

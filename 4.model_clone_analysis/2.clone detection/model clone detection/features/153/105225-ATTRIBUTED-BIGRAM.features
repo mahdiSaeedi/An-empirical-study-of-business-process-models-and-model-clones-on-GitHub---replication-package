@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:external process - consign material rework supplier mrb,UID:_2
+[NG] [AN] type:UserTask,name:external process - consign material rework supplier mrb,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:external process - inspect return product,UID:_3
+[NG] [AN] type:UserTask,name:external process - inspect return product,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:external process - issue production material supplier,UID:_4
+[NG] [AN] type:UserTask,name:external process - issue production material supplier,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:external process - obsolete material,UID:_5
+[NG] [AN] type:UserTask,name:external process - obsolete material,UID:_5;[ST] outgoing_null;[AN] type:UserTask,name:external process - receive customer return,UID:_6
+[NG] [AN] type:UserTask,name:external process - receive customer return,UID:_6;[ST] outgoing_null;[AN] type:UserTask,name:external process - release impound material,UID:_7
+[NG] [AN] type:UserTask,name:external process - release impound material,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:external process - return material supplier mrb,UID:_8
+[NG] [AN] type:UserTask,name:external process - return material supplier mrb,UID:_8;[ST] outgoing_null;[AN] type:UserTask,name:external process - scrap,UID:_9
+[NG] [AN] type:UserTask,name:external process - scrap,UID:_9;[ST] outgoing_null;[AN] type:UserTask,name:external process - servicing return product,UID:_10
+[NG] [AN] type:UserTask,name:external process - servicing return product,UID:_10;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_11
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_11;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_12
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:international shipment,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_14;[ST] outgoing_null;[AN] type:UserTask,name:shipping supervisor,UID:_15
+[NG] [AN] type:UserTask,name:shipping supervisor,UID:_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping clerk,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_16;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_17
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_17;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipment repair product return customer,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_19;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping clerk,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_20;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_21
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_21;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_22
+[NG] [AN] type:UserTask,name:shipping clerk,UID:_22;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_23
+[NG] [AN] type:ExclusiveGateway,name:international shipment,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:international shipment,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping clerk,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:shipment repair product return customer,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_19
+[NG] [AN] type:ExclusiveGateway,name:shipment repair product return customer,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping clerk,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:shipping clerk,UID:_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_16
+[NG] [AN] type:ExclusiveGateway,name:shipping clerk,UID:_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:shipping clerk,UID:_20

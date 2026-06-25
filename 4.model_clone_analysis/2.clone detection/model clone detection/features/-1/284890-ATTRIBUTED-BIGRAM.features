@@ -1,0 +1,18 @@
+[NG] [AN] type:UserTask,name:upgrade contract,UID:_34;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_38,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:upgrade contract,UID:_35;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_18,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:analyze complaint,UID:_32
+[NG] [AN] type:UserTask,name:analyze complaint,UID:_32;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:type complaint,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:analyze complaint,UID:_32;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:type complaint,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_delivery issue;[AN] type:Task,name:ask reliable delivery,UID:_40
+[NG] [AN] type:ExclusiveGateway,name:type complaint,UID:_33,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_product issue;[AN] type:UserTask,name:check quality product,UID:_20
+[NG] [AN] type:UserTask,name:change supplier,UID:_36;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_14,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:change delivery guy,UID:_37;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_39,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:ask reliable delivery,UID:_40;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:delivery improve,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:ask better quality,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:supplier improve quality,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:check quality product,UID:_20;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pass test,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:pass test,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ok;[AN] type:EndEvent,name:end,UID:_2,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:pass test,UID:_27,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_nok;[AN] type:Task,name:ask better quality,UID:_13
+[NG] [AN] type:ExclusiveGateway,name:supplier improve quality,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:upgrade contract,UID:_35
+[NG] [AN] type:ExclusiveGateway,name:supplier improve quality,UID:_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:change supplier,UID:_36
+[NG] [AN] type:ExclusiveGateway,name:delivery improve,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:upgrade contract,UID:_34
+[NG] [AN] type:ExclusiveGateway,name:delivery improve,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:change delivery guy,UID:_37

@@ -1,0 +1,24 @@
+[NG] [AN] type:Task,name:receive denial-information,UID:Task_0o9ezaj;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1pdt1zb
+[NG] [AN] type:ManualTask,name:sign send copy customer,UID:Task_0en7qy9;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0s7vhbh
+[NG] [AN] type:ManualTask,name:receive papers,UID:Task_0e7mpg0;[ST] outgoing_null;[AN] type:ManualTask,name:sign send copy customer,UID:Task_0en7qy9
+[NG] [AN] type:ManualTask,name:prepare contractual papers,UID:Task_1n4gcbl;[ST] outgoing_null;[AN] type:ManualTask,name:send contract customer -lsb- postal service -rsb-,UID:Task_0ygy3i5
+[NG] [AN] type:UserTask,name:alternative offer create,UID:Task_1azzqde;[ST] outgoing_null;[AN] type:ManualTask,name:customer contact negotation,UID:Task_1nf8cmv
+[NG] [AN] type:ManualTask,name:receive aplication,UID:Task_08qh07o;[ST] outgoing_null;[AN] type:UserTask,name:check miss information,UID:Task_0eu581n
+[NG] [AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_119rokr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Accepted;[AN] type:ManualTask,name:prepare contractual papers,UID:Task_1n4gcbl
+[NG] [AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_119rokr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Alternative offer;[AN] type:UserTask,name:alternative offer create,UID:Task_1azzqde
+[NG] [AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_119rokr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Rejected;[AN] type:ManualTask,name:customer inform rejection,UID:Task_09y8xk0
+[NG] [AN] type:UserTask,name:ass application,UID:Task_0icgr0n;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_119rokr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:check miss information,UID:Task_0eu581n;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_08wqlls,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_08wqlls,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:ass application,UID:Task_0icgr0n
+[NG] [AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_08wqlls,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:request miss information,UID:Task_1gephcb
+[NG] [AN] type:Task,name:receive copy,UID:Task_0olfy7j;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1bjwe9r
+[NG] [AN] type:ManualTask,name:receive papers,UID:Task_1lm6wnl;[ST] outgoing_null;[AN] type:ManualTask,name:sign send papers back,UID:Task_0mk80jj
+[NG] [AN] type:ManualTask,name:expert inform denial,UID:Task_0b0djxr;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0esvtzr
+[NG] [AN] type:UserTask,name:customer receive decide offer,UID:Task_1363agu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:alternative offer accept,UID:ExclusiveGateway_1ldffye,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:alternative offer accept,UID:ExclusiveGateway_1ldffye,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:ManualTask,name:expertis inform acceptance,UID:Task_1ja97ap
+[NG] [AN] type:ExclusiveGateway,name:alternative offer accept,UID:ExclusiveGateway_1ldffye,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ManualTask,name:expert inform denial,UID:Task_0b0djxr
+[NG] [AN] type:ManualTask,name:receive rejection,UID:Task_0a5ns1t;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1oyo35x
+[NG] [AN] type:UserTask,name:receive notice information miss,UID:Task_0rbbfnd;[ST] outgoing_null;[AN] type:UserTask,name:fill miss information,UID:Task_0n70gqp
+[NG] [AN] type:UserTask,name:fill miss information,UID:Task_0n70gqp;[ST] outgoing_null;[AN] type:ManualTask,name:send information,UID:Task_1c7th50
+[NG] [AN] type:UserTask,name:find fill insurance application,UID:Task_0xy5g22;[ST] outgoing_null;[AN] type:ManualTask,name:send information,UID:Task_1c7th50
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:find fill insurance application,UID:Task_0xy5g22

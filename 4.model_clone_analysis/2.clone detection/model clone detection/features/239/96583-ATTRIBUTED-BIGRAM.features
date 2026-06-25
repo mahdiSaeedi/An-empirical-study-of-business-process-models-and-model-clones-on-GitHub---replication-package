@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartProcess,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:quotation handle,UID:TaskQuotationHandling
+[NG] [AN] type:Task,name:quotation handle,UID:TaskQuotationHandling;[ST] outgoing_;[AN] type:SubProcess,name:approve order,UID:SubProcessApproveOrder,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GatewayOrderApprovedDecision,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ParallelGateway,name:-,UID:ParaSplitOrderAndShipment,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GatewayOrderApprovedDecision,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:TerminateProcess,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:order handle,UID:_6-190;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParaJoinOderAndShipment,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:shipping handle,UID:_6-241;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ParaJoinOderAndShipment,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:review order,UID:TaskReviewOrder;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndProcess
+[NG] [AN] type:ParallelGateway,name:-,UID:ParaSplitOrderAndShipment,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:order handle,UID:_6-190
+[NG] [AN] type:ParallelGateway,name:-,UID:ParaSplitOrderAndShipment,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:shipping handle,UID:_6-241
+[NG] [AN] type:ParallelGateway,name:-,UID:ParaJoinOderAndShipment,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:review order,UID:TaskReviewOrder
+[NG] [AN] type:UserTask,name:approve customer,UID:TaskApproveCustomer,containingSubprocess:approve order;[ST] outgoing_;[AN] type:UserTask,name:approve product,UID:TaskApproveProduct,containingSubprocess:approve order
+[NG] [AN] type:UserTask,name:approve product,UID:TaskApproveProduct,containingSubprocess:approve order;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:SubProcessEnd,containingSubprocess:approve order
+[NG] [AN] type:StartEvent,name:-,UID:SubProcessStart,containingSubprocess:approve order,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:approve customer,UID:TaskApproveCustomer,containingSubprocess:approve order
+[NG] [AN] type:SubProcess,name:approve order,UID:SubProcessApproveOrder,triggeredByEvent:false;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:GatewayOrderApprovedDecision,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2

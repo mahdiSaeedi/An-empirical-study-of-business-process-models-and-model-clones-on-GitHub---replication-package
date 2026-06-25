@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:banking card insert atm,UID:StartEvent_164yu83,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:enter digit pin,UID:Activity_1v9z1iv
+[NG] [AN] type:ExclusiveGateway,name:type transaction,UID:Gateway_1p6fakj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_withdraw cash;[AN] type:Task,name:customer enter amount money,UID:Activity_0jguaaf
+[NG] [AN] type:ExclusiveGateway,name:type transaction,UID:Gateway_1p6fakj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_deposit cash;[AN] type:Task,name:customer place money cash deposit,UID:Activity_1qmhm7y
+[NG] [AN] type:Task,name:customer enter amount money,UID:Activity_0jguaaf;[ST] outgoing_null;[AN] type:Task,name:reconfirm amount,UID:Activity_1vaq2o8
+[NG] [AN] type:Task,name:customer place money cash deposit,UID:Activity_1qmhm7y;[ST] outgoing_null;[AN] type:Task,name:reconfirm amount deposit,UID:Activity_0tpsbvu
+[NG] [AN] type:Task,name:enter digit pin,UID:Activity_1v9z1iv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:type transaction,UID:Gateway_1p6fakj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:reconfirm amount,UID:Activity_1vaq2o8;[ST] outgoing_null;[AN] type:Task,name:customer collect cash,UID:Activity_0otn87d
+[NG] [AN] type:Task,name:reconfirm amount deposit,UID:Activity_0tpsbvu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transaction,UID:Gateway_1hlpegx,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:customer collect cash,UID:Activity_0otn87d;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transaction,UID:Gateway_1hlpegx,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:transaction,UID:Gateway_1hlpegx,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:Task,name:enter digit pin,UID:Activity_1v9z1iv
+[NG] [AN] type:ExclusiveGateway,name:transaction,UID:Gateway_1hlpegx,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:ExclusiveGateway,name:request receipt,UID:Gateway_1ydklvq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:request receipt,UID:Gateway_1ydklvq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:Task,name:print receipt,UID:Activity_0re9j82
+[NG] [AN] type:ExclusiveGateway,name:request receipt,UID:Gateway_1ydklvq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:IntermediateThrowEvent,name:return card,UID:Event_08kzffn
+[NG] [AN] type:Task,name:print receipt,UID:Activity_0re9j82;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:return card,UID:Event_08kzffn

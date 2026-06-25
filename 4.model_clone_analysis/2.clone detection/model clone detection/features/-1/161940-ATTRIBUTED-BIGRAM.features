@@ -1,0 +1,8 @@
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1vxpw8k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_${x == 'deposit'};[AN] type:ServiceTask,name:deposit,UID:ServiceTask_DepositAdapter
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1vxpw8k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_${x == 'transfer'};[AN] type:ServiceTask,name:transfer,UID:ServiceTask_TransferAdapter
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1vxpw8k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_${x == 'withdraw'};[AN] type:ServiceTask,name:withdraw,UID:ServiceTask_WithdrawAdapter
+[NG] [AN] type:ServiceTask,name:deposit,UID:ServiceTask_DepositAdapter;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0zk3fnz
+[NG] [AN] type:ServiceTask,name:withdraw,UID:ServiceTask_WithdrawAdapter;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_08yd2y3
+[NG] [AN] type:ServiceTask,name:transfer,UID:ServiceTask_TransferAdapter;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_19gsds3
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1sjy8ue,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get transaction type,UID:ServiceTask_TransactionAdapter
+[NG] [AN] type:ServiceTask,name:get transaction type,UID:ServiceTask_TransactionAdapter;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1vxpw8k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3

@@ -1,0 +1,11 @@
+[NG] [AN] type:Task,name:configuration task,UID:_17;[ST] outgoing_null;[AN] type:Task,name:profile read,UID:_18
+[NG] [AN] type:Task,name:configuration task,UID:_17;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:configuration task,UID:_17
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_14,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:Task,name:profile read,UID:_18;[ST] outgoing_null;[AN] type:Task,name:serialize profile,UID:_12
+[NG] [AN] type:Task,name:serialize profile,UID:_12;[ST] outgoing_null;[AN] type:Task,name:save profile,UID:_13
+[NG] [AN] type:Task,name:serialize profile,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save profile,UID:_13;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_5,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_14,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:handle error,UID:_15,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:handle error,UID:_15,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_16,eventDefinition:terminateeventdefinitionimpl

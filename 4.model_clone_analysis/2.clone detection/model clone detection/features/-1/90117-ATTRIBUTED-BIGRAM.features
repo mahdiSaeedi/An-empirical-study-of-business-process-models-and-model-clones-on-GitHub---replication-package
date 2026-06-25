@@ -1,0 +1,18 @@
+[NG] [AN] type:CallActivity,name:inventory check,UID:call_inventory_check,boundaryEventName:goods available,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:CallActivity,name:payment,UID:call_payment,boundaryEventName:payment expire,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:CallActivity,name:inventory check,UID:call_inventory_check,boundaryEventName:goods available,boundaryEventType:erroreventdefinitionimpl;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:payment,UID:call_payment,boundaryEventName:payment expire,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:CallActivity,name:delivery,UID:call_delivery
+[NG] [AN] type:CallActivity,name:payment,UID:call_payment,boundaryEventName:payment expire,boundaryEventType:timereventdefinitionimpl;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:delivery,UID:call_delivery;[ST] outgoing_null;[AN] type:EndEvent,name:order ship,UID:end
+[NG] [AN] type:CallActivity,name:delivery,UID:call_delivery;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:BoundaryEvent,name:goods available,UID:BoundaryEvent_0cqilq1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:order fulfil,UID:abort_not_fulfilled
+[NG] [AN] type:BoundaryEvent,name:payment expire,UID:BoundaryEvent_1u8qip7,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:order cancel,UID:abort_cancelled
+[NG] [AN] type:StartEvent,name:order create,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:inventory check,UID:call_inventory_check,boundaryEventName:goods available,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:StartEvent,name:-,UID:inv_start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check inventory,UID:service_inventory_check
+[NG] [AN] type:ServiceTask,name:check inventory,UID:service_inventory_check;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:goods available,UID:xor_goods_available,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:goods available,UID:xor_goods_available,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:-,UID:inv_end
+[NG] [AN] type:ExclusiveGateway,name:goods available,UID:xor_goods_available,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:-,UID:inv_no_goods_end,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0uwf3q5,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:provide payment information,UID:user_select_payment
+[NG] [AN] type:UserTask,name:provide payment information,UID:user_select_payment;[ST] outgoing_null;[AN] type:ServiceTask,name:execute payment,UID:Task_0ham4vd
+[NG] [AN] type:ServiceTask,name:execute payment,UID:Task_0ham4vd;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0tg4k9a
+[NG] [AN] type:StartEvent,name:-,UID:del_start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:deliver goods,UID:service_deliver_goods
+[NG] [AN] type:ServiceTask,name:deliver goods,UID:service_deliver_goods;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:del_end

@@ -1,0 +1,15 @@
+[NG] [AN] type:ScriptTask,name:prepare list doc generate,UID:_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:document generation call,UID:_3
+[NG] [AN] type:Task,name:document generation call,UID:_3;[ST] outgoing_null;[AN] type:SubProcess,name:multiple instance,UID:_4,triggeredByEvent:false
+[NG] [AN] type:Task,name:document generation call,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:document generation call,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_4-2-1,containingSubprocess:multiple instance,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Document Generated;[AN] type:ScriptTask,name:status pend review,UID:_4-2-2,containingSubprocess:multiple instance,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_4-2-1,containingSubprocess:multiple instance,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Generation Failed;[AN] type:ScriptTask,name:status generation fail,UID:_4-2-3,containingSubprocess:multiple instance,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:status pend review,UID:_4-2-2,containingSubprocess:multiple instance,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_4-2-7,containingSubprocess:multiple instance
+[NG] [AN] type:ScriptTask,name:status generation fail,UID:_4-2-3,containingSubprocess:multiple instance,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_4-2-8,containingSubprocess:multiple instance
+[NG] [AN] type:StartEvent,name:start,UID:_4-2-4,containingSubprocess:multiple instance,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_4-2-1,containingSubprocess:multiple instance,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:save entity,UID:_4-2-7,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4-2-5,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:save entity,UID:_4-2-7,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save entity,UID:_4-2-8,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4-2-6,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:save entity,UID:_4-2-8,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SubProcess,name:multiple instance,UID:_4,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_5
+[NG] [AN] type:StartEvent,name:start,UID:_7,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare list doc generate,UID:_2,scriptFormat:http   wwwjavacomjava

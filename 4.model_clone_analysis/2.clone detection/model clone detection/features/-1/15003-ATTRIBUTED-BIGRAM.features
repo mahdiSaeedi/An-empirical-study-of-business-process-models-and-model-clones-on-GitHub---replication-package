@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:flight book request,UID:StartEvent_0yl644x,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:book flight,UID:ServiceTask_1ripe2l
+[NG] [AN] type:ServiceTask,name:book flight,UID:ServiceTask_1ripe2l;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1g77gk9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:send online ticket,UID:SendTask_0y8wofp;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_19s1zwo
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0sn6s4u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_00avi7i
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0sn6s4u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:send online ticket,UID:SendTask_0y8wofp
+[NG] [AN] type:Task,name:validate payment,UID:Task_0dce5u7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0sn6s4u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_16u40ms,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:validate payment,UID:Task_0dce5u7
+[NG] [AN] type:SendTask,name:send payment information,UID:SendTask_0vycg33;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_16u40ms,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1g77gk9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_00avi7i
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1g77gk9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:send payment information,UID:SendTask_0vycg33

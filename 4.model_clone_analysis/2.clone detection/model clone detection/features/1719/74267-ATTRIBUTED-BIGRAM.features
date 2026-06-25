@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:goods shipment start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:request quote,UID:Task_0ghctt7
+[NG] [AN] type:UserTask,name:ship goods,UID:Task_1npom1e;[ST] outgoing_null;[AN] type:EndEvent,name:goods shipment complete,UID:EndEvent_07yyzjo
+[NG] [AN] type:UserTask,name:submit quote,UID:Task_05ejlzn,containingSubprocess:submit quote;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1mwy9td,containingSubprocess:submit quote
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_012dki7,containingSubprocess:submit quote,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit quote,UID:Task_05ejlzn,containingSubprocess:submit quote
+[NG] [AN] type:SubProcess,name:submit quote,UID:SubProcess_0kspeem,triggeredByEvent:false;[ST] outgoing_null;[AN] type:UserTask,name:ship goods,UID:Task_1npom1e
+[NG] [AN] type:UserTask,name:request quote,UID:Task_0ghctt7;[ST] outgoing_null;[AN] type:SubProcess,name:submit quote,UID:SubProcess_0kspeem,triggeredByEvent:false

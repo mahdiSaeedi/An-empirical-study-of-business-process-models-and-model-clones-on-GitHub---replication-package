@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:initiate vacation request,UID:initiateVacationRequest
+[NG] [AN] type:UserTask,name:initiate vacation request,UID:initiateVacationRequest;[ST] outgoing_null;[AN] type:UserTask,name:handle vacation request,UID:handleVacationRequest
+[NG] [AN] type:UserTask,name:handle vacation request,UID:handleVacationRequest;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:request approve,UID:requestApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:requestApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:send confirmation e-mail,UID:sendConfirmationE-mail
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:requestApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:adjust vacation request,UID:adjustVacationRequest
+[NG] [AN] type:ServiceTask,name:send confirmation e-mail,UID:sendConfirmationE-mail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end0
+[NG] [AN] type:UserTask,name:adjust vacation request,UID:adjustVacationRequest;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:resend request,UID:resendRequest,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:resend request,UID:resendRequest,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:handle vacation request,UID:handleVacationRequest
+[NG] [AN] type:ExclusiveGateway,name:resend request,UID:resendRequest,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end1

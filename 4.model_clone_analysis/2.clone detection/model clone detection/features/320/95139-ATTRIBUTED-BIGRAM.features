@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:script task -lrb- groovy -rrb-,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:-lsb- -rsb- -rrb-,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask4;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask5
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask5;[ST] outgoing_null;[AN] type:UserTask,name:-lsb- -rsb- -rrb-,UID:usertask1
+[NG] [AN] type:ServiceTask,name:e-mail,UID:servicetask6;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:-,UID:servicetask7;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_asEnum_decision_1=='reject';[AN] type:ServiceTask,name:e-mail,UID:servicetask6
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_asEnum_decision_1=='accept';[AN] type:ServiceTask,name:-,UID:servicetask7
+[NG] [AN] type:ScriptTask,name:script task -lrb- groovy -rrb-,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:script task -lrb- javascript -rrb-,UID:scripttask2,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:script task -lrb- javascript -rrb-,UID:scripttask2,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ServiceTask,name:-,UID:servicetask4

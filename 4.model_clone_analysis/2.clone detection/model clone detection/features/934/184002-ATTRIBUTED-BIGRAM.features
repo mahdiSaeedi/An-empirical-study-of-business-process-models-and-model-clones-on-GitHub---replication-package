@@ -1,0 +1,94 @@
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check authentication,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:reboot modem sub process,UID:CallActivity_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:reboot modem sub process,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:reboot modem sub process,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:reboot modem sub process,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1;[ST] outgoing_;[AN] type:Task,name:check authentication,UID:Task_3
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:open conf call nohd add static ip product code,UID:Task_2;[ST] outgoing_;[AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_1
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:verify static ip product code present ensemble,UID:Task_1
+[NG] [AN] type:Task,name:verify static ip product code present ensemble,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:verify static ip product code present ensemble,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:verify static ip product code present ensemble,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:UserTask,name:open conf call nohd add static ip product code,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:validate ipm static ip range present,UID:Task_15
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:Task,name:check customer type,UID:Task_9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Y;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check customer type,UID:Task_9;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check customer type,UID:Task_9;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:contact tech lead correct siat static ip,UID:Task_13;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:ensemblestaticip,UID:Task_4
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:refresh hc call activity,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_4
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthabletosurfnonctlsite,UID:CallActivity_4;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:UserTask,name:instruct customer manual modem configuration,UID:Task_11;[ST] outgoing_;[AN] type:CallActivity,name:reboot modem sub process,UID:CallActivity_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_N;[AN] type:UserTask,name:instruct customer manual modem configuration,UID:Task_11
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Raise Ticket;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_10,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:modemauthchecknabor call activity,UID:CallActivity_5;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:validate ipm static ip range present,UID:Task_15;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:validate ipm static ip range present,UID:Task_15;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate ipm static ip range present,UID:Task_15;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate ipm static ip range present,UID:Task_15;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate ipm static ip range present,UID:Task_15;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Business;[AN] type:UserTask,name:contact tech lead correct siat static ip,UID:Task_13
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Residential;[AN] type:UserTask,name:contact nohd correct profile siat,UID:Task_14
+[NG] [AN] type:UserTask,name:contact nohd correct profile siat,UID:Task_14;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:ensemblestaticip,UID:Task_4;[ST] outgoing_;[AN] type:Task,name:wan ip,UID:Task_5
+[NG] [AN] type:Task,name:ensemblestaticip,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:ensemblestaticip,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:ensemblestaticip,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:ensemblestaticip,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:ensemblestaticip,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:ensemblestaticip,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wan ip,UID:Task_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Null;[AN] type:Task,name:ipverification,UID:Task_6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:validate wan ip ipm static ip match,UID:BusinessRuleTask_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:ipverification,UID:Task_6;[ST] outgoing_;[AN] type:BusinessRuleTask,name:validate wan ip ipm static ip match,UID:BusinessRuleTask_1
+[NG] [AN] type:Task,name:ipverification,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:ipverification,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:ipverification,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:ipverification,UID:Task_6;[ST] dataOutputAssociations;[AN] type:Property,name:-

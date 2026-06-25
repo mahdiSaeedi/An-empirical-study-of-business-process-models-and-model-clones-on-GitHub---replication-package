@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:strawberry need water,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check water enough,UID:Activity_1mi9itq,boundaryEventName:much water,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:UserTask,name:try eat strawberry,UID:say-hello;[ST] outgoing_null;[AN] type:EndEvent,name:strawberry happy,UID:EndEvent_0x6ir2l
+[NG] [AN] type:ServiceTask,name:check water enough,UID:Activity_1mi9itq,boundaryEventName:much water,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:give enough water,UID:Gateway_1e5pg59,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:give enough water,UID:Gateway_1e5pg59,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:try eat strawberry,UID:say-hello
+[NG] [AN] type:ExclusiveGateway,name:give enough water,UID:Gateway_1e5pg59,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:go buy strawberry,UID:Activity_1lnlqsg
+[NG] [AN] type:UserTask,name:go buy strawberry,UID:Activity_1lnlqsg;[ST] outgoing_null;[AN] type:EndEvent,name:strawberry go die,UID:Event_1hss4iw
+[NG] [AN] type:BoundaryEvent,name:much water,UID:Event_0rb7jej,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:enter new amount water,UID:Activity_1657ywv
+[NG] [AN] type:UserTask,name:enter new amount water,UID:Activity_1657ywv;[ST] outgoing_null;[AN] type:ServiceTask,name:check water enough,UID:Activity_1mi9itq,boundaryEventName:much water,boundaryEventType:erroreventdefinitionimpl

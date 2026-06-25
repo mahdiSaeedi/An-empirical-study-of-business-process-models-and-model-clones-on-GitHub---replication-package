@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:startevent,UID:processstart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:applier,UID:applier
+[NG] [AN] type:UserTask,name:applier,UID:applier;[ST] outgoing_null;[AN] type:UserTask,name:deptmng,UID:dept_mng
+[NG] [AN] type:UserTask,name:deptmng,UID:dept_mng;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:exclusive_gateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:exclusive_gateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_tovicemng;[AN] type:UserTask,name:vicemng,UID:vice_mng
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:exclusive_gateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_tognlmng;[AN] type:UserTask,name:gnlmng,UID:gnl_mng
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:exclusive_gateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_tospecial;[AN] type:UserTask,name:special,UID:special
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:exclusive_gateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_deptMngRejected;[AN] type:UserTask,name:applier,UID:applier
+[NG] [AN] type:UserTask,name:vicemng,UID:vice_mng;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_9,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:gnlmng,UID:gnl_mng;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_9,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:special,UID:special;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_9,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_9,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:EndEvent,name:endevent,UID:end
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_9,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:2;[ST] outgoing_faliure;[AN] type:UserTask,name:applier,UID:applier

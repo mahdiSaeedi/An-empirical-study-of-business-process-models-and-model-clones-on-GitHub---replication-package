@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter application detail,UID:Activity_1kquihc
+[NG] [AN] type:UserTask,name:enter application detail,UID:Activity_1kquihc;[ST] outgoing_null;[AN] type:ServiceTask,name:get credit score,UID:Activity_0araewg
+[NG] [AN] type:ServiceTask,name:get credit score,UID:Activity_0araewg;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check application automatically,UID:Activity_1x8jw91
+[NG] [AN] type:BusinessRuleTask,name:check application automatically,UID:Activity_1x8jw91;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:risk,UID:Gateway_1968y8b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:risk,UID:Gateway_1968y8b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_green;[AN] type:ServiceTask,name:deliver confirmation,UID:Activity_1m5qjmg
+[NG] [AN] type:ExclusiveGateway,name:risk,UID:Gateway_1968y8b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_red;[AN] type:ServiceTask,name:reject application,UID:Activity_0g7l8dd
+[NG] [AN] type:ExclusiveGateway,name:risk,UID:Gateway_1968y8b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_yellow;[AN] type:UserTask,name:decide application,UID:Activity_0qolupe
+[NG] [AN] type:ServiceTask,name:deliver confirmation,UID:Activity_1m5qjmg;[ST] outgoing_null;[AN] type:SendTask,name:send confirmation,UID:Activity_0wzryrl
+[NG] [AN] type:SendTask,name:send confirmation,UID:Activity_0wzryrl;[ST] outgoing_null;[AN] type:EndEvent,name:application issue,UID:Event_0xurm09
+[NG] [AN] type:ServiceTask,name:reject application,UID:Activity_0g7l8dd;[ST] outgoing_null;[AN] type:SendTask,name:send rejection,UID:Activity_1mm1wj0
+[NG] [AN] type:SendTask,name:send rejection,UID:Activity_1mm1wj0;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:Event_0lo6ihp
+[NG] [AN] type:UserTask,name:decide application,UID:Activity_0qolupe;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision,UID:Gateway_1obc2nj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:Gateway_1obc2nj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_application accepted;[AN] type:ServiceTask,name:deliver confirmation,UID:Activity_1m5qjmg
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:Gateway_1obc2nj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_application declined;[AN] type:ServiceTask,name:reject application,UID:Activity_0g7l8dd

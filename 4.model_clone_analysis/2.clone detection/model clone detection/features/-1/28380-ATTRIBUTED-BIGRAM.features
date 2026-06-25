@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:tobewrite,UID:writeplan
+[NG] [AN] type:UserTask,name:tobewrite,UID:writeplan;[ST] outgoing_null;[AN] type:UserTask,name:tobereview,UID:reviewplan
+[NG] [AN] type:UserTask,name:tobereview,UID:reviewplan;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:g1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:g1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_不通过;[AN] type:UserTask,name:tobewrite,UID:writeplan
+[NG] [AN] type:ExclusiveGateway,name:-,UID:g1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_通过;[AN] type:UserTask,name:tobeconfirm,UID:confirmplan
+[NG] [AN] type:UserTask,name:tobeconfirm,UID:confirmplan;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:g2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:g2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_不通过;[AN] type:UserTask,name:tobewrite,UID:writeplan
+[NG] [AN] type:ExclusiveGateway,name:-,UID:g2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_通过;[AN] type:UserTask,name:tobeimplement,UID:implementplan
+[NG] [AN] type:UserTask,name:tobeimplement,UID:implementplan;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

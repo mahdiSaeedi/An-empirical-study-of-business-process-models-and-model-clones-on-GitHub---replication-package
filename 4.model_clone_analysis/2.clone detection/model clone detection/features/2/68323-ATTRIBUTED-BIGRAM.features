@@ -1,0 +1,12 @@
+[NG] [AN] type:UserTask,name:approve invoice,UID:approveInvoice;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:invoice approve,UID:invoice_approved,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve invoice,UID:approveInvoice;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:approve,UID:Bpmn_DataObjectReference_YGA4YLH1EeSuDf0W70XLGw
+[NG] [AN] type:ExclusiveGateway,name:invoice approve,UID:invoice_approved,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:prepare bank transfer,UID:prepareBankTransfer
+[NG] [AN] type:ExclusiveGateway,name:invoice approve,UID:invoice_approved,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:rechnung klren,UID:reviewInvoice
+[NG] [AN] type:UserTask,name:assign approver,UID:assignApprover;[ST] outgoing_null;[AN] type:UserTask,name:approve invoice,UID:approveInvoice
+[NG] [AN] type:UserTask,name:rechnung klren,UID:reviewInvoice;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:review successful,UID:reviewSuccessful_gw,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:rechnung klren,UID:reviewInvoice;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:clarify,UID:Bpmn_DataObjectReference_cdsDQLH1EeSuDf0W70XLGw
+[NG] [AN] type:ExclusiveGateway,name:review successful,UID:reviewSuccessful_gw,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:approve invoice,UID:approveInvoice
+[NG] [AN] type:ExclusiveGateway,name:review successful,UID:reviewSuccessful_gw,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:invoice process,UID:invoiceNotProcessed
+[NG] [AN] type:StartEvent,name:invoice receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:assign approver,UID:assignApprover
+[NG] [AN] type:UserTask,name:prepare bank transfer,UID:prepareBankTransfer;[ST] outgoing_null;[AN] type:ServiceTask,name:archive invoice,UID:archiveInvoice
+[NG] [AN] type:ServiceTask,name:archive invoice,UID:archiveInvoice;[ST] outgoing_null;[AN] type:EndEvent,name:invoice process,UID:invoiceProcessed

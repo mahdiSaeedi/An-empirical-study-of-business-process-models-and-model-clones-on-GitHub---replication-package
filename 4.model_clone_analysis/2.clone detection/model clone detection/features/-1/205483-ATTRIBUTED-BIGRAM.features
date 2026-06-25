@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:new authenticity proof,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:select collection,UID:Task_1se2sak
+[NG] [AN] type:UserTask,name:hold nfc phone near iot secureelement,UID:Task_1l41cnf;[ST] outgoing_null;[AN] type:ServiceTask,name:read public key nfc tag,UID:Task_1s7twt8
+[NG] [AN] type:UserTask,name:select collection,UID:Task_1se2sak;[ST] outgoing_null;[AN] type:UserTask,name:hold nfc phone near iot secureelement,UID:Task_1l41cnf
+[NG] [AN] type:ServiceTask,name:verify sign message,UID:Task_0fx3d16;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:verify,UID:ExclusiveGateway_0inpp5f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:verify,UID:ExclusiveGateway_0inpp5f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:fake product detect,UID:EndEvent_0we9kiy
+[NG] [AN] type:ExclusiveGateway,name:verify,UID:ExclusiveGateway_0inpp5f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:product authenticity verify,UID:EndEvent_00x6xtn
+[NG] [AN] type:ServiceTask,name:read public key nfc tag,UID:Task_1s7twt8;[ST] outgoing_null;[AN] type:ServiceTask,name:check public key exist,UID:Task_0nttvuv
+[NG] [AN] type:ServiceTask,name:check public key exist,UID:Task_0nttvuv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exist,UID:ExclusiveGateway_1ijhdp1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exist,UID:ExclusiveGateway_1ijhdp1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:fake product detect,UID:EndEvent_1gw221n
+[NG] [AN] type:ExclusiveGateway,name:exist,UID:ExclusiveGateway_1ijhdp1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:SendTask,name:send random message,UID:Task_1bdhp6o
+[NG] [AN] type:ReceiveTask,name:receive sign message,UID:Task_1bdfizu,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:verify sign message,UID:Task_0fx3d16
+[NG] [AN] type:ReceiveTask,name:receive random message,UID:Task_1sgw5db,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:sign random message,UID:Task_1lfecxq
+[NG] [AN] type:ServiceTask,name:sign random message,UID:Task_1lfecxq;[ST] outgoing_null;[AN] type:SendTask,name:send sign message,UID:Task_07k5ujy

@@ -1,0 +1,93 @@
+[NG] [AN] type:StartEvent,name:start,UID:_9,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:script,UID:_11,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:wait state,UID:_10;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_7,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:script,UID:_11,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:wait state,UID:_10
+[NG] [AN] type:IntermediateCatchEvent,name:submitdocumentforreview,UID:_12,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_39,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:status - pend review,UID:_13,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_84
+[NG] [AN] type:IntermediateCatchEvent,name:documentsigningcomplete,UID:_19,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_54
+[NG] [AN] type:ScriptTask,name:status - signing complete,UID:_20,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:document signing verification task,UID:_22
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Declined;[AN] type:ScriptTask,name:status - decline,UID:_25,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:ScriptTask,name:status - accept,UID:_24,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:document signing verification task,UID:_22;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:document signing verification task,UID:_22;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:document signing verification task,UID:_22;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:status - decline,UID:_25,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_26,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:status - accept,UID:_24,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:watermark archive - upload,UID:_61,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:document approval task -lrb- team -rrb-,UID:_27;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_70,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:document approval task -lrb- team -rrb-,UID:_27;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:document approval task -lrb- team -rrb-,UID:_27;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_26,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_66,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Esignature;[AN] type:ScriptTask,name:prepare document esignature initialization,UID:_28,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Wet Signature;[AN] type:ExclusiveGateway,name:gateway,UID:_53,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:prepare document esignature initialization,UID:_28,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:initialize document esignature - call,UID:_48
+[NG] [AN] type:Task,name:save entity,UID:_34;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_35
+[NG] [AN] type:Task,name:save entity,UID:_34;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:document generation call,UID:_38;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:document generation call,UID:_38;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:document generation call,UID:_38;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_39,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:status - pend review,UID:_13,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:IntermediateCatchEvent,name:generatedocument,UID:_36,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_50,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:prepare document generation,UID:_37,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:document generation call,UID:_38
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Document Generated;[AN] type:ExclusiveGateway,name:gateway,UID:_39,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Generation Failed;[AN] type:ScriptTask,name:status - generation fail,UID:_79,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_40,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Signing Completed;[AN] type:ScriptTask,name:status - signing complete,UID:_20,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_40,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Signatures Pending;[AN] type:EndEvent,name:end,UID:_42
+[NG] [AN] type:ScriptTask,name:verify signature,UID:_41,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_40,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:update document sale force,UID:_46;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_34
+[NG] [AN] type:CallActivity,name:update document sale force,UID:_46;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update document sale force,UID:_46;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update document sale force,UID:_46;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update document sale force,UID:_46;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update document sale force,UID:_46;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update document sale force,UID:_46;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update document sale force,UID:_46;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:prepare sale force update,UID:_47,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:update document sale force,UID:_46
+[NG] [AN] type:ScriptTask,name:status - approve,UID:_45,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_66,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:save entity,UID:_51;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_82,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:save entity,UID:_51;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_50,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare document generation,UID:_37,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_49,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approve;[AN] type:ExclusiveGateway,name:gateway,UID:_29,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_49,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Regenerate;[AN] type:ExclusiveGateway,name:gateway,UID:_50,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:initialize document esignature - call,UID:_48;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_67,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:initialize document esignature - call,UID:_48;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:initialize document esignature - call,UID:_48;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_55,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:print doc service,UID:_56
+[NG] [AN] type:Task,name:save entity,UID:_54;[ST] outgoing_null;[AN] type:ScriptTask,name:verify signature,UID:_41,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:save entity,UID:_54;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_53,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:status - approve,UID:_45,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:save document,UID:_57;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_58
+[NG] [AN] type:Task,name:save document,UID:_57;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:print doc service,UID:_56;[ST] outgoing_null;[AN] type:Task,name:save document,UID:_57
+[NG] [AN] type:Task,name:print doc service,UID:_56;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:status - archive,UID:_63,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_77,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:archivedocumentevent,UID:_62,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:status - archive,UID:_63,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:watermark archive - upload,UID:_61,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_26,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:determine team,UID:_68,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:document approval task -lrb- team -rrb-,UID:_27
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_69,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_To Team ;[AN] type:ScriptTask,name:determine team,UID:_68,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_69,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_To Owner;[AN] type:Task,name:document approval task -lrb- owner -rrb-,UID:_71
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_69,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Auto Approve;[AN] type:ScriptTask,name:auto approve,UID:_72,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_70,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_49,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:document approval task -lrb- owner -rrb-,UID:_71;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_70,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:document approval task -lrb- owner -rrb-,UID:_71;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:document approval task -lrb- owner -rrb-,UID:_71;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_66,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare sale force update,UID:_47,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_67,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Initialize Document Failed;[AN] type:ExclusiveGateway,name:gateway,UID:_39,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_67,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Archive;[AN] type:ScriptTask,name:archive upload - archive,UID:_85,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:reg document archive task,UID:_76;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_78,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:reg document archive task,UID:_76;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:reg document archive task,UID:_76;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_77,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reg B Document;[AN] type:Task,name:reg document archive task,UID:_76
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_77,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Document Without Type Check;[AN] type:ExclusiveGateway,name:gateway,UID:_78,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_78,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_66,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:status - generation fail,UID:_79,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_51
+[NG] [AN] type:ScriptTask,name:auto approve,UID:_72,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_70,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:check doc eligible auto approval,UID:_73,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_69,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_74,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:auto generate timer delay -rrb-,UID:_75
+[NG] [AN] type:Task,name:auto generate timer delay -rrb-,UID:_75;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_50,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:archive upload - archive,UID:_85,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_53,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:save entity,UID:_84;[ST] outgoing_null;[AN] type:ScriptTask,name:check doc eligible auto approval,UID:_73,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:save entity,UID:_84;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:auto doc generation - fail,UID:_80;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_81
+[NG] [AN] type:Task,name:auto doc generation - fail,UID:_80;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:auto doc generation - fail,UID:_80;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_82,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Create Task;[AN] type:Task,name:auto doc generation - fail,UID:_80
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_82,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Task;[AN] type:EndEvent,name:end,UID:_83

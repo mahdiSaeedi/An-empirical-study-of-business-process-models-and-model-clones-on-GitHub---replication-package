@@ -1,0 +1,21 @@
+[NG] [AN] type:StartEvent,name:start return process,UID:StartReturnProcess,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate refund amount,UID:CalculateRefund
+[NG] [AN] type:ServiceTask,name:calculate refund amount,UID:CalculateRefund;[ST] outgoing_null;[AN] type:UserTask,name:confirm refund,UID:ConfirmRefund_UserTask
+[NG] [AN] type:ServiceTask,name:capture refund,UID:CaptureRefund;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:fail capture,UID:CaptureFail;[ST] outgoing_ modify to handle failure;[AN] type:UserTask,name:confirm refund,UID:ConfirmRefund_UserTask
+[NG] [AN] type:ServiceTask,name:success capture,UID:SuccessCapture;[ST] outgoing_null;[AN] type:ServiceTask,name:tax reverse,UID:ReverseTax
+[NG] [AN] type:ServiceTask,name:inventory update,UID:InventoryUpdate;[ST] outgoing_null;[AN] type:EndEvent,name:end return process,UID:EndReturnProcess
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:fail capture,UID:CaptureFail
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:success capture,UID:SuccessCapture
+[NG] [AN] type:ServiceTask,name:success tax reverse,UID:SuccessTaxReverse;[ST] outgoing_null;[AN] type:ServiceTask,name:inventory update,UID:InventoryUpdate
+[NG] [AN] type:ServiceTask,name:fail tax reverse,UID:TaxReverseFail;[ST] outgoing_null;[AN] type:UserTask,name:fix tax reverse,UID:FixTaxReverse_UserTask
+[NG] [AN] type:ServiceTask,name:tax reverse,UID:ReverseTax;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:fail tax reverse,UID:TaxReverseFail
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:success tax reverse,UID:SuccessTaxReverse
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_auto refund;[AN] type:ServiceTask,name:capture refund,UID:CaptureRefund
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_manual refund;[AN] type:ServiceTask,name:tax reverse,UID:ReverseTax
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_cancel;[AN] type:ServiceTask,name:cancel return,UID:CancelReturn
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_update;[AN] type:ServiceTask,name:update return,UID:UpdateReturn
+[NG] [AN] type:ServiceTask,name:update return,UID:UpdateReturn;[ST] outgoing_null;[AN] type:UserTask,name:confirm refund,UID:ConfirmRefund_UserTask
+[NG] [AN] type:UserTask,name:confirm refund,UID:ConfirmRefund_UserTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ServiceTask,name:cancel return,UID:CancelReturn;[ST] outgoing_null;[AN] type:EndEvent,name:end return process,UID:EndReturnProcess
+[NG] [AN] type:UserTask,name:fix tax reverse,UID:FixTaxReverse_UserTask;[ST] outgoing_null;[AN] type:EndEvent,name:end return process,UID:EndReturnProcess

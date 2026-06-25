@@ -1,0 +1,39 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:general accounting manager,UID:_30,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:new account need establish,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:general ledger chart account maintenance,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:general accounting manager,UID:_30,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_8;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_9
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:originator,UID:_31,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:originator,UID:_10;[ST] outgoing_null;[AN] type:UserTask,name:originator,UID:_11
+[NG] [AN] type:UserTask,name:originator,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:general accounting manager,UID:_30,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_12;[ST] outgoing_null;[AN] type:UserTask,name:controller,UID:_13
+[NG] [AN] type:UserTask,name:controller,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:update originator require,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:controller,UID:_15;[ST] outgoing_null;[AN] type:UserTask,name:controller,UID:_16
+[NG] [AN] type:UserTask,name:controller,UID:_16;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:originator,UID:_31,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:controller,UID:_17;[ST] outgoing_null;[AN] type:UserTask,name:controller,UID:_18
+[NG] [AN] type:UserTask,name:controller,UID:_18;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:controller,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:controller,UID:_19;[ST] outgoing_null;[AN] type:UserTask,name:accounting clerk,UID:_20
+[NG] [AN] type:UserTask,name:accounting clerk,UID:_20;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reverse journal entry,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:accounting clerk,UID:_22;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accounting clerk,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:accounting clerk,UID:_23;[ST] outgoing_null;[AN] type:UserTask,name:accounting clerk,UID:_24
+[NG] [AN] type:UserTask,name:accounting clerk,UID:_24;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accounting clerk,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:accounting clerk,UID:_25;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accounting clerk,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:accounting clerk,UID:_26;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_27
+[NG] [AN] type:UserTask,name:general accounting manager,UID:_27;[ST] outgoing_null;[AN] type:UserTask,name:processing subledger datum general ledger,UID:_28
+[NG] [AN] type:UserTask,name:processing subledger datum general ledger,UID:_28;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_29
+[NG] [AN] type:ExclusiveGateway,name:new account need establish,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:general ledger chart account maintenance,UID:_4
+[NG] [AN] type:ExclusiveGateway,name:new account need establish,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:update originator require,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:update originator require,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:journal entry already post,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:update originator require,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_8
+[NG] [AN] type:ExclusiveGateway,name:journal entry already post,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:controller approval require,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:journal entry already post,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accounting clerk,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:controller approval require,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_12
+[NG] [AN] type:ExclusiveGateway,name:controller approval require,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:controller,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:update originator require,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:controller,UID:_15
+[NG] [AN] type:ExclusiveGateway,name:update originator require,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:controller,UID:_17
+[NG] [AN] type:ExclusiveGateway,name:reverse journal entry,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:accounting clerk,UID:_22
+[NG] [AN] type:ExclusiveGateway,name:reverse journal entry,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:accounting clerk,UID:_23
+[NG] [AN] type:ExclusiveGateway,name:general accounting manager,UID:_30,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:general accounting manager,UID:_2
+[NG] [AN] type:ExclusiveGateway,name:originator,UID:_31,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:originator,UID:_10
+[NG] [AN] type:ExclusiveGateway,name:controller,UID:_32,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:controller,UID:_19
+[NG] [AN] type:ExclusiveGateway,name:accounting clerk,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:accounting clerk,UID:_25
+[NG] [AN] type:ExclusiveGateway,name:accounting clerk,UID:_34,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:accounting clerk,UID:_26

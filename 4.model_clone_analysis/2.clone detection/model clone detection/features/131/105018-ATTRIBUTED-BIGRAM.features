@@ -1,0 +1,18 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:material review board,UID:_2
+[NG] [AN] type:UserTask,name:material review board,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:inspector,UID:_3
+[NG] [AN] type:UserTask,name:inspector,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:inspector,UID:_4
+[NG] [AN] type:UserTask,name:inspector,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase material reject receive inspection,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:inspector,UID:_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:inspector,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:inspector,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:inspector,UID:_8
+[NG] [AN] type:UserTask,name:inspector,UID:_8;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk manufacture clerk,UID:_9
+[NG] [AN] type:UserTask,name:stockroom clerk manufacture clerk,UID:_9;[ST] outgoing_null;[AN] type:UserTask,name:stockroom clerk manufacture clerk,UID:_10
+[NG] [AN] type:UserTask,name:stockroom clerk manufacture clerk,UID:_10;[ST] outgoing_null;[AN] type:UserTask,name:inspector,UID:_11
+[NG] [AN] type:UserTask,name:inspector,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:inspector,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:inspector,UID:_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:inspector,UID:_14;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_15
+[NG] [AN] type:ExclusiveGateway,name:purchase material reject receive inspection,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:inspector,UID:_6
+[NG] [AN] type:ExclusiveGateway,name:purchase material reject receive inspection,UID:_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:inspector,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:inspector,UID:_13
+[NG] [AN] type:ExclusiveGateway,name:correct inventory transaction require,UID:_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:inspector,UID:_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:inspector,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:inspector,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:inspector,UID:_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:inspector,UID:_14

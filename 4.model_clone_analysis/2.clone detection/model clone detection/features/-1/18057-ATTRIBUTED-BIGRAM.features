@@ -1,0 +1,24 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1kc52hy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ManualTask,name:clean board,UID:Activity_1vkrzi4;[ST] outgoing_;[AN] type:ManualTask,name:create new milestone,UID:Activity_0ylrqon
+[NG] [AN] type:ManualTask,name:create new milestone,UID:Activity_0ylrqon;[ST] outgoing_null;[AN] type:ManualTask,name:move open issue new milestone,UID:Activity_1bkdaht
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_14v8q6b,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0qv5wfv
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1kc52hy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ManualTask,name:clean board,UID:Activity_1vkrzi4
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1kc52hy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ManualTask,name:create draft release,UID:Activity_19mf9yu
+[NG] [AN] type:ManualTask,name:move open issue new milestone,UID:Activity_1bkdaht;[ST] outgoing_null;[AN] type:ManualTask,name:close old milestone,UID:Activity_0su1e1m
+[NG] [AN] type:ManualTask,name:close old milestone,UID:Activity_0su1e1m;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_14v8q6b,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ManualTask,name:create draft release,UID:Activity_19mf9yu;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:Gateway_14v8q6b,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:create branch,UID:Activity_1bhgf6d;[ST] outgoing_null;[AN] type:Task,name:update demo,UID:Activity_0psb71e
+[NG] [AN] type:Task,name:update demo,UID:Activity_0psb71e;[ST] outgoing_null;[AN] type:Task,name:example use new lib version,UID:Activity_05bnrr8
+[NG] [AN] type:Task,name:example use new lib version,UID:Activity_05bnrr8;[ST] outgoing_null;[AN] type:Task,name:commit push,UID:Activity_0ufxnnm
+[NG] [AN] type:Task,name:commit push,UID:Activity_0ufxnnm;[ST] outgoing_null;[AN] type:Task,name:create pull request,UID:Activity_00zlh4r
+[NG] [AN] type:Task,name:create pull request,UID:Activity_00zlh4r;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_17bnk72
+[NG] [AN] type:StartEvent,name:git tag creation,UID:Event_1l5gjmk,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:create branch,UID:Activity_1bhgf6d
+[NG] [AN] type:StartEvent,name:start github workflow,UID:Event_01l25ts,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:restore latest release lib version,UID:Activity_0clkmjh
+[NG] [AN] type:Task,name:restore latest release lib version,UID:Activity_0clkmjh;[ST] outgoing_null;[AN] type:Task,name:bump lib version,UID:Activity_03iow9o
+[NG] [AN] type:Task,name:bump lib version,UID:Activity_03iow9o;[ST] outgoing_null;[AN] type:Task,name:create git tag,UID:Activity_0to7gqr
+[NG] [AN] type:Task,name:create git tag,UID:Activity_0to7gqr;[ST] outgoing_null;[AN] type:Task,name:set development version,UID:Activity_0tbsbnp
+[NG] [AN] type:Task,name:set development version,UID:Activity_0tbsbnp;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1c7unhb
+[NG] [AN] type:Task,name:checkout tag,UID:Activity_008msrg;[ST] outgoing_null;[AN] type:Task,name:run npm publish,UID:Activity_1f9ixy1
+[NG] [AN] type:Task,name:run npm publish,UID:Activity_1f9ixy1;[ST] outgoing_null;[AN] type:Task,name:notify repository new release,UID:Activity_0eet9u8
+[NG] [AN] type:StartEvent,name:git tag creation,UID:Event_1fli1ah,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:checkout tag,UID:Activity_008msrg
+[NG] [AN] type:Task,name:notify repository new release,UID:Activity_0eet9u8;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_10749b4

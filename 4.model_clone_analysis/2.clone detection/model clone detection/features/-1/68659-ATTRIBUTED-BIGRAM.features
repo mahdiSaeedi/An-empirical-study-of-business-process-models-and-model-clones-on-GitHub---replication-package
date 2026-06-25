@@ -1,0 +1,132 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1fulh0e,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:en reception,UID:Task_14a8r0l,instantiate:false
+[NG] [AN] type:ReceiveTask,name:en reception,UID:Task_14a8r0l,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:mrn generation,UID:Task_0zuizg7
+[NG] [AN] type:ReceiveTask,name:en reception,UID:Task_14a8r0l,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:en,UID:DataStoreReference_0et6csn
+[NG] [AN] type:SendTask,name:mrn consignment,UID:Task_01rxb3d;[ST] outgoing_null;[AN] type:ReceiveTask,name:mma reception,UID:Task_1jhxl88,instantiate:false
+[NG] [AN] type:SendTask,name:mrn consignment,UID:Task_01rxb3d;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:mrn,UID:DataStoreReference_0jgmu71
+[NG] [AN] type:UserTask,name:mrn generation,UID:Task_0zuizg7;[ST] outgoing_null;[AN] type:SendTask,name:mrn consignment,UID:Task_01rxb3d
+[NG] [AN] type:ReceiveTask,name:mma reception,UID:Task_1jhxl88,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:generation,UID:Task_1c0le46
+[NG] [AN] type:ReceiveTask,name:mma reception,UID:Task_1jhxl88,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:mma,UID:DataStoreReference_0vjlcv3
+[NG] [AN] type:UserTask,name:generation,UID:Task_1c0le46;[ST] outgoing_null;[AN] type:SendTask,name:consignment,UID:Task_13fu303
+[NG] [AN] type:SendTask,name:consignment,UID:Task_13fu303;[ST] outgoing_null;[AN] type:ReceiveTask,name:custom declaration reception,UID:Task_0yb97iv,instantiate:false
+[NG] [AN] type:ReceiveTask,name:custom declaration reception,UID:Task_0yb97iv,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:custom declaration ok,UID:ExclusiveGateway_0odmgqg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ReceiveTask,name:custom declaration reception,UID:Task_0yb97iv,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:custom declaration,UID:DataStoreReference_1y0f1mj
+[NG] [AN] type:ExclusiveGateway,name:custom declaration ok,UID:ExclusiveGateway_0odmgqg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:clear code generation,UID:Task_0ystlhc
+[NG] [AN] type:ExclusiveGateway,name:custom declaration ok,UID:ExclusiveGateway_0odmgqg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:EndEvent_18a2m22
+[NG] [AN] type:UserTask,name:clear code generation,UID:Task_0ystlhc;[ST] outgoing_null;[AN] type:SendTask,name:clear code consignment,UID:Task_02tnkft
+[NG] [AN] type:SendTask,name:clear code consignment,UID:Task_02tnkft;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0mlrren
+[NG] [AN] type:SendTask,name:leave book,UID:Task_1kzw3ha;[ST] outgoing_null;[AN] type:ReceiveTask,name:book ok reception,UID:Task_0f1f2im,instantiate:false
+[NG] [AN] type:Task,name:date generation,UID:Task_1j0at7j;[ST] outgoing_null;[AN] type:SendTask,name:pickup book,UID:Task_1trpcyl
+[NG] [AN] type:Task,name:date generation,UID:Task_1j0at7j;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:date,UID:DataStoreReference_0cl64td
+[NG] [AN] type:SendTask,name:pickup book,UID:Task_1trpcyl;[ST] outgoing_null;[AN] type:ReceiveTask,name:pickup book answer reception,UID:Task_19frgsq,instantiate:false
+[NG] [AN] type:ReceiveTask,name:leave ok reception,UID:Task_11pgjlc,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:leave book,UID:Task_1kzw3ha
+[NG] [AN] type:SendTask,name:leave documentation consignment,UID:Task_189grux;[ST] outgoing_null;[AN] type:ReceiveTask,name:leave ok reception,UID:Task_11pgjlc,instantiate:false
+[NG] [AN] type:SendTask,name:leave documentation consignment,UID:Task_189grux;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:delivery order,UID:DataStoreReference_17rryew
+[NG] [AN] type:SendTask,name:leave documentation consignment,UID:Task_189grux;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:waybill,UID:DataStoreReference_05w0jnz
+[NG] [AN] type:SendTask,name:leave documentation consignment,UID:Task_189grux;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:custom declaration,UID:DataStoreReference_1bp3zaj
+[NG] [AN] type:ReceiveTask,name:shipment ok reception,UID:Task_12gbks7,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:leave documentation consignment,UID:Task_189grux
+[NG] [AN] type:SendTask,name:shipment request,UID:Task_076fyn0;[ST] outgoing_null;[AN] type:ReceiveTask,name:shipment ok reception,UID:Task_12gbks7,instantiate:false
+[NG] [AN] type:UserTask,name:waybill generation,UID:Task_1r5nom6;[ST] outgoing_null;[AN] type:SendTask,name:shipment request,UID:Task_076fyn0
+[NG] [AN] type:UserTask,name:waybill generation,UID:Task_1r5nom6;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:waybill,UID:DataStoreReference_05w0jnz
+[NG] [AN] type:ManualTask,name:delivery service choice,UID:Task_0wykbyd;[ST] outgoing_null;[AN] type:UserTask,name:waybill generation,UID:Task_1r5nom6
+[NG] [AN] type:ReceiveTask,name:delivery order reception,UID:Task_0syrkwh,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ksl649,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ReceiveTask,name:delivery order reception,UID:Task_0syrkwh,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:delivery order,UID:DataStoreReference_17rryew
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ksl649,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ManualTask,name:delivery service choice,UID:Task_0wykbyd
+[NG] [AN] type:ReceiveTask,name:clear code reception,UID:Task_1omqott,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ksl649,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:custom declaration consignment,UID:Task_1otmjc2;[ST] outgoing_null;[AN] type:ReceiveTask,name:clear code reception,UID:Task_1omqott,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:pickup ok,UID:ExclusiveGateway_09g4urh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:date generation,UID:Task_1j0at7j
+[NG] [AN] type:ExclusiveGateway,name:pickup ok,UID:ExclusiveGateway_09g4urh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ksl649,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ReceiveTask,name:pickup book answer reception,UID:Task_19frgsq,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pickup ok,UID:ExclusiveGateway_09g4urh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:custom declaration generation,UID:Task_0xfsip8;[ST] outgoing_null;[AN] type:SendTask,name:custom declaration consignment,UID:Task_1otmjc2
+[NG] [AN] type:UserTask,name:custom declaration generation,UID:Task_0xfsip8;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:custom declaration,UID:DataStoreReference_1bp3zaj
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1q443ij,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:custom declaration generation,UID:Task_0xfsip8
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1q443ij,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:date generation,UID:Task_1j0at7j
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1q443ij,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ReceiveTask,name:delivery order reception,UID:Task_0syrkwh,instantiate:false
+[NG] [AN] type:ReceiveTask,name:appointment reception,UID:Task_0rtdxpc,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1q443ij,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1afqjzk,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:appointment reception,UID:Task_0rtdxpc,instantiate:false
+[NG] [AN] type:ReceiveTask,name:book ok reception,UID:Task_0f1f2im,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0635963
+[NG] [AN] type:SendTask,name:pickup ok,UID:Task_12hec0r;[ST] outgoing_null;[AN] type:ReceiveTask,name:access request reception,UID:Task_14w6eei,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1r6b82o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:pickup ok,UID:Task_12hec0r
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1r6b82o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:pickup refulal,UID:Task_08pboko
+[NG] [AN] type:ReceiveTask,name:pickup book request reception,UID:Task_1hh8u8n,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1r6b82o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0xmfdvx,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:pickup book request reception,UID:Task_1hh8u8n,instantiate:false
+[NG] [AN] type:ReceiveTask,name:access request reception,UID:Task_14w6eei,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:access ok,UID:ExclusiveGateway_0d67eue,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:access ok,UID:ExclusiveGateway_0d67eue,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:UserTask,name:gatein refusal,UID:Task_1xflgq3
+[NG] [AN] type:ExclusiveGateway,name:access ok,UID:ExclusiveGateway_0d67eue,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:gatein ok,UID:Task_0cnnlih
+[NG] [AN] type:Task,name:tbd,UID:Task_1djuhq6;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1s0xgzp
+[NG] [AN] type:UserTask,name:gatein refusal,UID:Task_1xflgq3;[ST] outgoing_null;[AN] type:Task,name:tbd,UID:Task_1djuhq6
+[NG] [AN] type:SendTask,name:gatein ok,UID:Task_0cnnlih;[ST] outgoing_null;[AN] type:ReceiveTask,name:terminal enter complete reception,UID:Task_19j4usa,instantiate:false
+[NG] [AN] type:ReceiveTask,name:terminal enter complete reception,UID:Task_19j4usa,instantiate:false;[ST] outgoing_null;[AN] type:ManualTask,name:truck load,UID:Task_1fo1n0o
+[NG] [AN] type:ManualTask,name:truck load,UID:Task_1fo1n0o;[ST] outgoing_null;[AN] type:SendTask,name:truck load complete,UID:Task_1ujvwo6
+[NG] [AN] type:SendTask,name:truck load complete,UID:Task_1ujvwo6;[ST] outgoing_null;[AN] type:ReceiveTask,name:gateout reception,UID:Task_0651h87,instantiate:false
+[NG] [AN] type:ReceiveTask,name:gateout reception,UID:Task_0651h87,instantiate:false;[ST] outgoing_null;[AN] type:Task,name:terminal exit,UID:Task_18fs097
+[NG] [AN] type:Task,name:terminal exit,UID:Task_18fs097;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0bstk0z
+[NG] [AN] type:UserTask,name:policy generation,UID:Task_1ldwils;[ST] outgoing_null;[AN] type:UserTask,name:mma generation,UID:Task_04qivw6
+[NG] [AN] type:ReceiveTask,name:mrn reception,UID:Task_10wmwvx,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:policy generation,UID:Task_1ldwils
+[NG] [AN] type:ReceiveTask,name:mrn reception,UID:Task_10wmwvx,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:mrn,UID:DataStoreReference_1lqnkn3
+[NG] [AN] type:SendTask,name:en submission,UID:Task_17m7741;[ST] outgoing_null;[AN] type:ReceiveTask,name:mrn reception,UID:Task_10wmwvx,instantiate:false
+[NG] [AN] type:SendTask,name:en submission,UID:Task_17m7741;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:en,UID:DataStoreReference_1ykk78n
+[NG] [AN] type:UserTask,name:en generation,UID:Task_1cyro1x;[ST] outgoing_null;[AN] type:SendTask,name:en submission,UID:Task_17m7741
+[NG] [AN] type:UserTask,name:en generation,UID:Task_1cyro1x;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:en,UID:DataStoreReference_1ykk78n
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1tdevs7,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:en generation,UID:Task_1cyro1x
+[NG] [AN] type:SendTask,name:mma submission,UID:Task_1nuw7cj;[ST] outgoing_null;[AN] type:ReceiveTask,name:reception,UID:Task_1c2s0yr,instantiate:false
+[NG] [AN] type:UserTask,name:mma generation,UID:Task_04qivw6;[ST] outgoing_null;[AN] type:SendTask,name:mma submission,UID:Task_1nuw7cj
+[NG] [AN] type:ReceiveTask,name:reception,UID:Task_1c2s0yr,instantiate:false;[ST] outgoing_null;[AN] type:ManualTask,name:custom clerance agent choice,UID:Task_1wbtm54
+[NG] [AN] type:ReceiveTask,name:reception,UID:Task_1c2s0yr,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_1jmk2g8
+[NG] [AN] type:ManualTask,name:custom clerance agent choice,UID:Task_1wbtm54;[ST] outgoing_null;[AN] type:SendTask,name:appointment,UID:Task_06p22t0
+[NG] [AN] type:SendTask,name:appointment,UID:Task_06p22t0;[ST] outgoing_null;[AN] type:UserTask,name:delivery order generation,UID:Task_0aaiyz9
+[NG] [AN] type:UserTask,name:delivery order generation,UID:Task_0aaiyz9;[ST] outgoing_null;[AN] type:SendTask,name:delivery order consignment,UID:Task_1gilesl
+[NG] [AN] type:UserTask,name:delivery order generation,UID:Task_0aaiyz9;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:delivery order,UID:DataStoreReference_1h6057w
+[NG] [AN] type:SendTask,name:delivery order consignment,UID:Task_1gilesl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1a6wx0e
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1j52jkp,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:shipment request reception,UID:Task_1q06y4s,instantiate:false
+[NG] [AN] type:ReceiveTask,name:shipment request reception,UID:Task_1q06y4s,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipment request ok,UID:ExclusiveGateway_17kf6wa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1
+[NG] [AN] type:ReceiveTask,name:shipment request reception,UID:Task_1q06y4s,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:date,UID:DataStoreReference_1k49tgj
+[NG] [AN] type:ExclusiveGateway,name:shipment request ok,UID:ExclusiveGateway_17kf6wa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1;[ST] outgoing_Yes;[AN] type:SendTask,name:transport request,UID:Task_0j1trhk
+[NG] [AN] type:SendTask,name:transport request,UID:Task_0j1trhk;[ST] outgoing_null;[AN] type:ReceiveTask,name:transport ok reception,UID:Task_0lo1u3n,instantiate:false
+[NG] [AN] type:ReceiveTask,name:transport ok reception,UID:Task_0lo1u3n,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:shipment ok,UID:Task_1ktjmtw
+[NG] [AN] type:SendTask,name:shipment ok,UID:Task_1ktjmtw;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0dvva1i
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0qmjgqh,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:transport request reception,UID:Task_14tdzq8
+[NG] [AN] type:Task,name:transport request reception,UID:Task_14tdzq8;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transport ok,UID:ExclusiveGateway_0428mo1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:transport ok,UID:ExclusiveGateway_0428mo1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:transport ok,UID:Task_12tqixi
+[NG] [AN] type:ExclusiveGateway,name:transport ok,UID:ExclusiveGateway_0428mo1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:tbd,UID:Task_0qnmj8b
+[NG] [AN] type:UserTask,name:tbd,UID:Task_0qnmj8b;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_16pfemh
+[NG] [AN] type:SendTask,name:transport ok,UID:Task_12tqixi;[ST] outgoing_null;[AN] type:ReceiveTask,name:book ok reception,UID:Task_1dvttwl,instantiate:false
+[NG] [AN] type:ReceiveTask,name:book ok reception,UID:Task_1dvttwl,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:access request,UID:Task_0dnmze6
+[NG] [AN] type:SendTask,name:access request,UID:Task_0dnmze6;[ST] outgoing_null;[AN] type:ReceiveTask,name:gatein ok reception,UID:Task_0epnl30,instantiate:false
+[NG] [AN] type:ReceiveTask,name:gatein ok reception,UID:Task_0epnl30,instantiate:false;[ST] outgoing_null;[AN] type:ManualTask,name:terminal enter,UID:Task_0ly1fts
+[NG] [AN] type:ManualTask,name:terminal enter,UID:Task_0ly1fts;[ST] outgoing_null;[AN] type:SendTask,name:terminal enter complete,UID:Task_1nr22rk
+[NG] [AN] type:SendTask,name:terminal enter complete,UID:Task_1nr22rk;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0f8j589
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1wgljkh,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:leave documentation reception,UID:Task_0ktduga,instantiate:false
+[NG] [AN] type:UserTask,name:evaluate request,UID:Task_15ogza0;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:leave documentation ok,UID:ExclusiveGateway_18t5gju,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:evaluate request,UID:Task_15ogza0;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:delivery order custom declaration waybill,UID:DataStoreReference_0jnpbri
+[NG] [AN] type:ReceiveTask,name:leave documentation reception,UID:Task_0ktduga,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:evaluate request,UID:Task_15ogza0
+[NG] [AN] type:ReceiveTask,name:leave documentation reception,UID:Task_0ktduga,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:delivery order custom declaration waybill,UID:DataStoreReference_0jnpbri
+[NG] [AN] type:ExclusiveGateway,name:leave documentation ok,UID:ExclusiveGateway_18t5gju,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:leave ok,UID:Task_1xnagc6
+[NG] [AN] type:ExclusiveGateway,name:leave documentation ok,UID:ExclusiveGateway_18t5gju,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:leave refusal,UID:Task_1627meh
+[NG] [AN] type:Task,name:tbd,UID:Task_0vzy320;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1ixrig6
+[NG] [AN] type:UserTask,name:leave refusal,UID:Task_1627meh;[ST] outgoing_null;[AN] type:Task,name:tbd,UID:Task_0vzy320
+[NG] [AN] type:SendTask,name:leave ok,UID:Task_1xnagc6;[ST] outgoing_null;[AN] type:ReceiveTask,name:leave book reception,UID:Task_0vcqaa0,instantiate:false
+[NG] [AN] type:ReceiveTask,name:leave book reception,UID:Task_0vcqaa0,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:availability check,UID:Task_02rmrsq
+[NG] [AN] type:UserTask,name:availability check,UID:Task_02rmrsq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:book ok,UID:ExclusiveGateway_1s26mwk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:book ok,UID:ExclusiveGateway_1s26mwk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:book ok,UID:Task_0wfys2y
+[NG] [AN] type:ExclusiveGateway,name:book ok,UID:ExclusiveGateway_1s26mwk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:book refusal,UID:Task_1ihu74q
+[NG] [AN] type:Task,name:tbd,UID:Task_1wh5h73;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1dpr6j9
+[NG] [AN] type:UserTask,name:book refusal,UID:Task_1ihu74q;[ST] outgoing_null;[AN] type:Task,name:tbd,UID:Task_1wh5h73
+[NG] [AN] type:ReceiveTask,name:permission ok reception,UID:Task_191rfuu,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1n85hwt,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:book ok,UID:Task_0wfys2y;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_07hddty,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:leave permission request,UID:Task_0vh9hdi;[ST] outgoing_null;[AN] type:ReceiveTask,name:permission ok reception,UID:Task_191rfuu,instantiate:false
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_07hddty,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:leave permission request,UID:Task_0vh9hdi
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_07hddty,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:truck load receive,UID:Task_11wrzzu,instantiate:false
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1n85hwt,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:gateout,UID:Task_0cdusxs
+[NG] [AN] type:ReceiveTask,name:truck load receive,UID:Task_11wrzzu,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1n85hwt,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:gateout,UID:Task_0cdusxs;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0uvbb4u
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0clpkgf,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:leave permission request reception,UID:Task_1aex5p9,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:permit,UID:ExclusiveGateway_0accita,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:leave permission generation,UID:Task_0yi1yw3
+[NG] [AN] type:ExclusiveGateway,name:permit,UID:ExclusiveGateway_0accita,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:leave permission refusal,UID:Task_0tllqe7
+[NG] [AN] type:UserTask,name:leave permission evaluation,UID:Task_1t8lqre;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:permit,UID:ExclusiveGateway_0accita,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:leave permission evaluation,UID:Task_1t8lqre;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:permit,UID:ExclusiveGateway_0accita,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:leave permission refusal,UID:Task_0tllqe7;[ST] outgoing_null;[AN] type:Task,name:tbd,UID:Task_0i156zt
+[NG] [AN] type:Task,name:tbd,UID:Task_0i156zt;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0zqa0pq
+[NG] [AN] type:ReceiveTask,name:leave permission request reception,UID:Task_1aex5p9,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:leave permission evaluation,UID:Task_1t8lqre
+[NG] [AN] type:SendTask,name:leave permission ok,UID:Task_1jj6u58;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0zqa0pq
+[NG] [AN] type:UserTask,name:leave permission generation,UID:Task_0yi1yw3;[ST] outgoing_null;[AN] type:SendTask,name:leave permission ok,UID:Task_1jj6u58
+[NG] [AN] type:UserTask,name:leave permission generation,UID:Task_0yi1yw3;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:leave permission,UID:DataStoreReference_0khuysa

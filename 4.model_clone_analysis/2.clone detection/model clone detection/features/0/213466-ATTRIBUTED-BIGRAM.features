@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_flow1;[AN] type:UserTask,name:approve reject request,UID:approveTask
+[NG] [AN] type:UserTask,name:approve reject request,UID:approveTask;[ST] outgoing_flow2;[AN] type:ExclusiveGateway,name:decision,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow3;[AN] type:ServiceTask,name:enter expense system,UID:handleTask
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow4;[AN] type:ServiceTask,name:send reject email,UID:rejectTask
+[NG] [AN] type:ServiceTask,name:enter expense system,UID:handleTask;[ST] outgoing_flow5;[AN] type:UserTask,name:expense approve,UID:expenseAprovedTask
+[NG] [AN] type:ServiceTask,name:send reject email,UID:rejectTask;[ST] outgoing_flow7;[AN] type:EndEvent,name:endevent,UID:endEvent2
+[NG] [AN] type:UserTask,name:expense approve,UID:expenseAprovedTask;[ST] outgoing_flow6;[AN] type:EndEvent,name:endevent,UID:endEvent

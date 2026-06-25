@@ -1,0 +1,18 @@
+[NG] [AN] type:StartEvent,name:order request,UID:Event_0btukiw,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:cashier service,UID:Activity_1c24rz8
+[NG] [AN] type:SendTask,name:cashier service,UID:Activity_1c24rz8;[ST] outgoing_null;[AN] type:SendTask,name:sort order service,UID:Activity_1ybqhgr
+[NG] [AN] type:SendTask,name:sort order service,UID:Activity_1ybqhgr;[ST] outgoing_null;[AN] type:ReceiveTask,name:order complete,UID:Activity_1lzsl4u,instantiate:false
+[NG] [AN] type:ReceiveTask,name:order complete,UID:Activity_1lzsl4u,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:order complete,UID:Event_1oqmmfn
+[NG] [AN] type:StartEvent,name:payment request,UID:Event_0okymg3,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:collect payment,UID:Activity_1trv2zv
+[NG] [AN] type:ServiceTask,name:collect payment,UID:Activity_1trv2zv;[ST] outgoing_null;[AN] type:EndEvent,name:payment collect,UID:Event_197uhkv
+[NG] [AN] type:InclusiveGateway,name:-,UID:Gateway_0qkl324,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Cake ordered;[AN] type:ServiceTask,name:get cake,UID:Activity_1ldu7a4
+[NG] [AN] type:InclusiveGateway,name:-,UID:Gateway_0qkl324,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Coffee ordered;[AN] type:SendTask,name:send order barista,UID:Activity_0y3at4v
+[NG] [AN] type:InclusiveGateway,name:-,UID:Gateway_0qkl324,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Do nothing;[AN] type:InclusiveGateway,name:-,UID:Gateway_0hpw7sb,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:get cake,UID:Activity_1ldu7a4;[ST] outgoing_null;[AN] type:SendTask,name:deliver cake,UID:Activity_1hwganv
+[NG] [AN] type:StartEvent,name:order receive,UID:Event_13w4nfc,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:Gateway_0qkl324,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:SendTask,name:send order barista,UID:Activity_0y3at4v;[ST] outgoing_null;[AN] type:ReceiveTask,name:coffee ready,UID:Activity_0iwqqhu,instantiate:false
+[NG] [AN] type:SendTask,name:deliver cake,UID:Activity_1hwganv;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:Gateway_0hpw7sb,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:-,UID:Gateway_0hpw7sb,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:order complete,UID:Event_0bcwcnt,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ReceiveTask,name:coffee ready,UID:Activity_0iwqqhu,instantiate:false;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:Gateway_0hpw7sb,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:coffee order receive,UID:Event_1rkeagr,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare coffee,UID:Activity_0u2yabj
+[NG] [AN] type:ServiceTask,name:prepare coffee,UID:Activity_0u2yabj;[ST] outgoing_null;[AN] type:SendTask,name:deliver coffee,UID:Activity_0nk0zvz
+[NG] [AN] type:SendTask,name:deliver coffee,UID:Activity_0nk0zvz;[ST] outgoing_null;[AN] type:EndEvent,name:coffee deliver,UID:Event_1sztd9m

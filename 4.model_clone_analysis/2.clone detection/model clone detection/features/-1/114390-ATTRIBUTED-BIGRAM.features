@@ -1,0 +1,10 @@
+[NG] [AN] type:SendTask,name:call assistance,UID:ACT18592123373518,boundaryEventName:entitlement,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_sf60;[AN] type:ReceiveTask,name:receive assistance response,UID:ACT18611260487562,instantiate:false
+[NG] [AN] type:SendTask,name:call assistance,UID:ACT18592123373518,boundaryEventName:entitlement,boundaryEventType:erroreventdefinitionimpl;[ST] dataInputAssociations;[AN] type:DataObject,name:incident,UID:Incident,isCollection:false
+[NG] [AN] type:ReceiveTask,name:receive assistance response,UID:ACT18611260487562,instantiate:false;[ST] outgoing_sf65;[AN] type:UserTask,name:view assistance response,UID:ACT18611271029869
+[NG] [AN] type:ReceiveTask,name:receive assistance response,UID:ACT18611260487562,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataObject,name:assistancepromise,UID:AssistancePromise,isCollection:false
+[NG] [AN] type:UserTask,name:view assistance response,UID:ACT18611271029869;[ST] outgoing_sf67;[AN] type:EndEvent,name:end,UID:EVT18611279595091
+[NG] [AN] type:UserTask,name:view assistance response,UID:ACT18611271029869;[ST] dataInputAssociations;[AN] type:DataObject,name:assistancepromise,UID:AssistancePromise,isCollection:false
+[NG] [AN] type:UserTask,name:car incident happen,UID:ACT18611966455126;[ST] outgoing_sf64;[AN] type:SendTask,name:call assistance,UID:ACT18592123373518,boundaryEventName:entitlement,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:UserTask,name:car incident happen,UID:ACT18611966455126;[ST] dataOutputAssociations;[AN] type:DataObject,name:incident,UID:Incident,isCollection:false
+[NG] [AN] type:StartEvent,name:start,UID:EVT18592116256926,parellelMultiple:false,isInterrupting:false;[ST] outgoing_sf14;[AN] type:UserTask,name:car incident happen,UID:ACT18611966455126
+[NG] [AN] type:BoundaryEvent,name:entitlement,UID:EVT18611264637417,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_sf63;[AN] type:UserTask,name:view assistance response,UID:ACT18611271029869

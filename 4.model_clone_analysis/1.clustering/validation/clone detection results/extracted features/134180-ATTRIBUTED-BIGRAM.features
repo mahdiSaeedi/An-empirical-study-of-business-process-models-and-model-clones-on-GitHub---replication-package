@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:prozessstart,UID:start_process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:benutzerinformationen eintragen,UID:add_user_information
+[NG] [AN] type:UserTask,name:benutzerinformationen eintragen,UID:add_user_information;[ST] outgoing_null;[AN] type:UserTask,name:validierung durch,UID:admin_check
+[NG] [AN] type:ScriptTask,name:log benutzerinfo,UID:logging_userinformation,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:erp system,UID:create_erp_user
+[NG] [AN] type:ServiceTask,name:erp system,UID:create_erp_user;[ST] outgoing_null;[AN] type:ServiceTask,name:personalsystem,UID:create_hr_user
+[NG] [AN] type:ServiceTask,name:personalsystem,UID:create_hr_user;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reisebereitschaft,UID:ExclusiveGateway_1vepdoc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:active directory und exchange,UID:create_ad_exchange_user;[ST] outgoing_null;[AN] type:ScriptTask,name:log benutzerinfo,UID:logging_userinformation,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:eingabe abteilungsleiter,UID:evaluate_training;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:entscheidung training,UID:decide_training
+[NG] [AN] type:BusinessRuleTask,name:entscheidung training,UID:decide_training;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:training gateway,UID:training_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:training gateway,UID:training_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Schulung akzeptiert;[AN] type:ScriptTask,name:mitarbeiter auf trainingsliste setzen,UID:add_employee_to_trainingslist,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:training gateway,UID:training_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Schulung abgelehnt;[AN] type:SendTask,name:informiere gesetzte e-mail,UID:inform_user
+[NG] [AN] type:ScriptTask,name:mitarbeiter auf trainingsliste setzen,UID:add_employee_to_trainingslist,scriptFormat:groovy;[ST] outgoing_null;[AN] type:SendTask,name:informiere gesetzte e-mail,UID:inform_user
+[NG] [AN] type:SendTask,name:informiere gesetzte e-mail,UID:inform_user;[ST] outgoing_null;[AN] type:EndEvent,name:prozessende,UID:end_process
+[NG] [AN] type:ExclusiveGateway,name:reisebereitschaft,UID:ExclusiveGateway_1vepdoc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ja;[AN] type:ServiceTask,name:reiseportal,UID:create_jira_user
+[NG] [AN] type:ExclusiveGateway,name:reisebereitschaft,UID:ExclusiveGateway_1vepdoc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_nein;[AN] type:UserTask,name:eingabe abteilungsleiter,UID:evaluate_training
+[NG] [AN] type:ServiceTask,name:reiseportal,UID:create_jira_user;[ST] outgoing_null;[AN] type:UserTask,name:eingabe abteilungsleiter,UID:evaluate_training
+[NG] [AN] type:UserTask,name:validierung durch,UID:admin_check;[ST] outgoing_null;[AN] type:ServiceTask,name:active directory und exchange,UID:create_ad_exchange_user

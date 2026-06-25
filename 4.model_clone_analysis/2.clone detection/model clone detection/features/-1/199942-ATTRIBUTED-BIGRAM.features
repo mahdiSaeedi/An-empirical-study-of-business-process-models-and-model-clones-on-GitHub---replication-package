@@ -1,0 +1,29 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:fill blank,UID:_2
+[NG] [AN] type:UserTask,name:fill blank,UID:_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:fill blank,UID:_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:fill blank,UID:_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Pre;[AN] type:ScriptTask,name:pre-order,UID:_jbpm-unique-6,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Nor;[AN] type:ScriptTask,name:normal,UID:_jbpm-unique-7,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:pre-order,UID:_jbpm-unique-6,scriptFormat:null;[ST] outgoing_null;[AN] type:UserTask,name:confrimyn,UID:_jbpm-unique-9
+[NG] [AN] type:ScriptTask,name:normal,UID:_jbpm-unique-7,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:paytoali,UID:_jbpm-unique-16
+[NG] [AN] type:UserTask,name:confrimyn,UID:_jbpm-unique-9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:confrimyn,UID:_jbpm-unique-9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:yes,UID:_jbpm-unique-11,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:fail,UID:_jbpm-unique-2,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:yes,UID:_jbpm-unique-11,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_7,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:fail,UID:_jbpm-unique-2,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:paytoali,UID:_jbpm-unique-16;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:paytoali,UID:_jbpm-unique-16;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:sendout,UID:_jbpm-unique-17;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:timer,UID:_jbpm-unique-24,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:sendout,UID:_jbpm-unique-17;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:receive,UID:_jbpm-unique-18;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:receive,UID:_jbpm-unique-18;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:sendout,UID:_jbpm-unique-17
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-19,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:receive,UID:_jbpm-unique-18
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:receive check,UID:_jbpm-unique-22,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:succ,UID:_jbpm-unique-21,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:receive check,UID:_jbpm-unique-22,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:succ,UID:_jbpm-unique-21,scriptFormat:null
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_jbpm-unique-23,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:timer,UID:_jbpm-unique-24,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_jbpm-unique-23,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl

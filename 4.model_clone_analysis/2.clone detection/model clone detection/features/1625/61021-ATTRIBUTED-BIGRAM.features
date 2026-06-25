@@ -1,0 +1,11 @@
+[NG] [AN] type:Task,name:evaluate application,UID:Activity_0973sxi;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:notify customer via email,UID:Activity_0q5d34u;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:Event_0jc52di
+[NG] [AN] type:Task,name:create bank account,UID:Activity_19eheb5;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0n9isgp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:send bank card via letter,UID:Activity_0row7qw;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0r0cczw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send pin via letter,UID:Activity_10n8enq;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0r0cczw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:create bank account,UID:Activity_19eheb5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejec-ted;[AN] type:Task,name:notify customer via email,UID:Activity_0q5d34u
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0r0cczw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:accout create,UID:Event_0shei7g
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0n9isgp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:send pin via letter,UID:Activity_10n8enq
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0n9isgp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:send bank card via letter,UID:Activity_0row7qw
+[NG] [AN] type:StartEvent,name:application receive,UID:Event_1vhsd5l,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:evaluate application,UID:Activity_0973sxi

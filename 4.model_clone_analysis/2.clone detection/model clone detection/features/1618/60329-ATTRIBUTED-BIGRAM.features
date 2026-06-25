@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:initial setup,UID:_jbpm-unique-10
+[NG] [AN] type:BusinessRuleTask,name:account miss info,UID:_jbpm-unique-0;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:person miss info,UID:_jbpm-unique-1
+[NG] [AN] type:BusinessRuleTask,name:person miss info,UID:_jbpm-unique-1;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:el lite miss info,UID:_jbpm-unique-2
+[NG] [AN] type:BusinessRuleTask,name:el lite miss info,UID:_jbpm-unique-2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_PreviewOnly;[AN] type:BusinessRuleTask,name:preview,UID:_jbpm-unique-4
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Regular;[AN] type:BusinessRuleTask,name:regular,UID:_jbpm-unique-5
+[NG] [AN] type:BusinessRuleTask,name:preview,UID:_jbpm-unique-4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:regular,UID:_jbpm-unique-5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:eligibility miss,UID:_jbpm-unique-8;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:misc miss,UID:_jbpm-unique-6
+[NG] [AN] type:BusinessRuleTask,name:summary,UID:_jbpm-unique-9;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:initial setup,UID:_jbpm-unique-10;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:account miss info,UID:_jbpm-unique-0
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:eligibility miss,UID:_jbpm-unique-8
+[NG] [AN] type:BusinessRuleTask,name:misc miss,UID:_jbpm-unique-6;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:summary,UID:_jbpm-unique-9

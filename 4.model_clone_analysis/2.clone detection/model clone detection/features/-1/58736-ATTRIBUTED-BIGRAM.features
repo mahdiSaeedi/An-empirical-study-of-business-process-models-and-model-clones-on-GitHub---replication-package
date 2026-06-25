@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:create record,UID:manual
+[NG] [AN] type:UserTask,name:create record,UID:manual;[ST] outgoing_Flow2;[AN] type:ScriptTask,name:-,UID:step1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:-,UID:step1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:timer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:-,UID:sid-314E1402-CDEF-4541-AF91-90DBB7368DC5,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:parallel1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:timer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:sid-314E1402-CDEF-4541-AF91-90DBB7368DC5,scriptFormat:groovy
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:parallel,UID:pstep1,scriptFormat:groovy
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:parallel,UID:pstep2,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:parallel,UID:pstep1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:combine1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:parallel,UID:pstep2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:combine1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:combine,UID:cstep3,scriptFormat:groovy;[ST] outgoing_null;[AN] type:SubProcess,name:subprocess,UID:makepayment,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:s1start1,containingSubprocess:subprocess,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:payment,UID:s1payment,containingSubprocess:subprocess,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:payment,UID:s1payment,containingSubprocess:subprocess,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:s1end,containingSubprocess:subprocess
+[NG] [AN] type:SubProcess,name:subprocess,UID:makepayment,triggeredByEvent:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:timer2,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:-,UID:combine1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:combine,UID:cstep3,scriptFormat:groovy
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:timer2,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-E7F9113F-3DCB-4E8A-9ABF-2332E537BE64

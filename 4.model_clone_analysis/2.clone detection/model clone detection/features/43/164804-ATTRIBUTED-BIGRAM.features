@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:process one,UID:PROCESS_ONE
+[NG] [AN] type:ServiceTask,name:process one,UID:PROCESS_ONE;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:flag true,UID:IF_GW_IS_TRUE,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:process two,UID:PROCESS_TWO;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_11ims3e
+[NG] [AN] type:ExclusiveGateway,name:flag true,UID:IF_GW_IS_TRUE,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes (isFlag = true);[AN] type:InclusiveGateway,name:-,UID:Gateway_03h0i0d,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:flag true,UID:IF_GW_IS_TRUE,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No (isFlag = false);[AN] type:SubProcess,name:sub-process,UID:SUB_PROCESS,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:Event_1tfv6ho,containingSubprocess:sub-process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:send message task,UID:SEND_MESSAGE_TASK,containingSubprocess:sub-process
+[NG] [AN] type:SendTask,name:send message task,UID:SEND_MESSAGE_TASK,containingSubprocess:sub-process;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive message task,UID:RECEVIVE_MESSAGE,containingSubprocess:sub-process,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive message task,UID:RECEVIVE_MESSAGE,containingSubprocess:sub-process,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_05y5ywb,containingSubprocess:sub-process
+[NG] [AN] type:SubProcess,name:sub-process,UID:SUB_PROCESS,triggeredByEvent:false;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:Gateway_03h0i0d,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:-,UID:Gateway_03h0i0d,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:process two,UID:PROCESS_TWO

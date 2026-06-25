@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:starttask,UID:UserTask_3
+[NG] [AN] type:ParallelGateway,name:split,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:UserTask,name:firstpath,UID:UserTask_1
+[NG] [AN] type:ParallelGateway,name:split,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:UserTask,name:secondpath,UID:UserTask_2
+[NG] [AN] type:ParallelGateway,name:split,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:ScriptTask,name:thirdpath,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:UserTask,name:firstpath,UID:UserTask_1;[ST] outgoing_;[AN] type:ParallelGateway,name:join,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:secondpath,UID:UserTask_2;[ST] outgoing_;[AN] type:ParallelGateway,name:join,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:thirdpath,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ParallelGateway,name:join,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:join,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:UserTask,name:starttask,UID:UserTask_3;[ST] outgoing_null;[AN] type:ParallelGateway,name:split,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3

@@ -1,0 +1,15 @@
+[NG] [AN] type:Task,name:checkout code,UID:_3;[ST] outgoing_null;[AN] type:Task,name:run tool version-manager,UID:_15
+[NG] [AN] type:Task,name:gb test -lcb- loopvaluename -rcb-,UID:_5;[ST] outgoing_null;[AN] type:Task,name:gb build -lcb- loopvaluename -rcb-,UID:_20
+[NG] [AN] type:Task,name:ensure tool version-manager,UID:_7;[ST] outgoing_null;[AN] type:Task,name:run tool version-manager,UID:_15
+[NG] [AN] type:Task,name:ensure tool mypy,UID:_8;[ST] outgoing_null;[AN] type:Task,name:run mypy,UID:_25
+[NG] [AN] type:Task,name:ensure tool,UID:_9;[ST] outgoing_null;[AN] type:Task,name:run,UID:_23
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:prepare build,UID:_31
+[NG] [AN] type:Task,name:run tool version-manager,UID:_15;[ST] outgoing_null;[AN] type:Task,name:gb test -lcb- loopvaluename -rcb-,UID:_5
+[NG] [AN] type:Task,name:run tool version-manager,UID:_15;[ST] outgoing_null;[AN] type:Task,name:run mypy,UID:_25
+[NG] [AN] type:Task,name:run tool version-manager,UID:_15;[ST] outgoing_null;[AN] type:Task,name:run,UID:_23
+[NG] [AN] type:Task,name:run,UID:_23;[ST] outgoing_null;[AN] type:Task,name:gb build -lcb- loopvaluename -rcb-,UID:_20
+[NG] [AN] type:Task,name:run mypy,UID:_25;[ST] outgoing_null;[AN] type:Task,name:gb build -lcb- loopvaluename -rcb-,UID:_20
+[NG] [AN] type:Task,name:prepare build,UID:_31;[ST] outgoing_null;[AN] type:Task,name:checkout code,UID:_3
+[NG] [AN] type:Task,name:prepare build,UID:_31;[ST] outgoing_null;[AN] type:Task,name:ensure tool version-manager,UID:_7
+[NG] [AN] type:Task,name:prepare build,UID:_31;[ST] outgoing_null;[AN] type:Task,name:ensure tool mypy,UID:_8
+[NG] [AN] type:Task,name:prepare build,UID:_31;[ST] outgoing_null;[AN] type:Task,name:ensure tool,UID:_9

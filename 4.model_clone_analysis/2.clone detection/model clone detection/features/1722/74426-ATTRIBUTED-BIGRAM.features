@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_AE Submit;[AN] type:ReceiveTask,name:send mail sd,UID:sendEmailToSD,instantiate:false
+[NG] [AN] type:UserTask,name:sd audit,UID:SD_audit;[ST] outgoing_Approved;[AN] type:UserTask,name:vp audit,UID:VP_audit
+[NG] [AN] type:UserTask,name:sd audit,UID:SD_audit;[ST] outgoing_Reject;[AN] type:ReceiveTask,name:send mail ae,UID:sendEmailRejectToAE,instantiate:false
+[NG] [AN] type:ReceiveTask,name:send mail sd,UID:sendEmailToSD,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:sd audit,UID:SD_audit
+[NG] [AN] type:ReceiveTask,name:send mail ae,UID:sendEmailApprovedToAE,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:cig audit,UID:CIG_audit
+[NG] [AN] type:ReceiveTask,name:send mail ae,UID:sendEmailRejectToAE,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:vp audit,UID:VP_audit;[ST] outgoing_Approved;[AN] type:ReceiveTask,name:send mail ae,UID:sendEmailApprovedToAE,instantiate:false
+[NG] [AN] type:UserTask,name:vp audit,UID:VP_audit;[ST] outgoing_Reject;[AN] type:ReceiveTask,name:send mail ae,UID:sendEmailRejectToAE,instantiate:false
+[NG] [AN] type:UserTask,name:cig audit,UID:CIG_audit;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

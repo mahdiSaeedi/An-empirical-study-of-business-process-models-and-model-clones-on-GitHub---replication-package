@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start migration,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:loadprocessdefinition,UID:Task_1
+[NG] [AN] type:Task,name:loadprocessdefinition,UID:Task_1;[ST] outgoing_null;[AN] type:SubProcess,name:process definition instance migration,UID:SubProcess_1,triggeredByEvent:false
+[NG] [AN] type:Task,name:loadprocessdefinition,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:loadprocessinstance,UID:Task_2,containingSubprocess:process definition instance migration;[ST] outgoing_null;[AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration
+[NG] [AN] type:Task,name:loadprocessinstance,UID:Task_2,containingSubprocess:process definition instance migration;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:StartEvent,name:start definition migration,UID:StartEvent_2,containingSubprocess:process definition instance migration,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:loadprocessinstance,UID:Task_2,containingSubprocess:process definition instance migration
+[NG] [AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration;[ST] outgoing_null;[AN] type:EndEvent,name:end definition migration,UID:EndEvent_3,containingSubprocess:process definition instance migration
+[NG] [AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration;[ST] dataInputAssociations;[AN] type:Property,name:olddeployment
+[NG] [AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration;[ST] dataInputAssociations;[AN] type:Property,name:newdeployment
+[NG] [AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration;[ST] dataInputAssociations;[AN] type:Property,name:processdefinitionid
+[NG] [AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration;[ST] dataInputAssociations;[AN] type:Property,name:processinstance
+[NG] [AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration;[ST] dataInputAssociations;[AN] type:Property,name:nodemappge
+[NG] [AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration;[ST] dataInputAssociations;[AN] type:Property,name:processdefinitionmapp
+[NG] [AN] type:Task,name:migrationtask,UID:Task_3,containingSubprocess:process definition instance migration;[ST] dataOutputAssociations;[AN] type:Property,name:report
+[NG] [AN] type:SubProcess,name:process definition instance migration,UID:SubProcess_1,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end migration,UID:EndEvent_2
+[NG] [AN] type:SubProcess,name:process definition instance migration,UID:SubProcess_1,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:processdefinition

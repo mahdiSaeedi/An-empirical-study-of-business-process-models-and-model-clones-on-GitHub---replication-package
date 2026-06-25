@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:writer report plagiarism,UID:WriterReportsPlagiarism
+[NG] [AN] type:UserTask,name:writer report plagiarism,UID:WriterReportsPlagiarism;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0bs3h15,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:notify main editor plagiarism,UID:NotifyMainEditorAboutPlagiarism;[ST] outgoing_null;[AN] type:UserTask,name:choose editor,UID:ChooseEditors
+[NG] [AN] type:UserTask,name:choose editor,UID:ChooseEditors;[ST] outgoing_null;[AN] type:ServiceTask,name:get editor list book path,UID:GetEditorsListAndBookPaths
+[NG] [AN] type:SendTask,name:send notification editor,UID:SendNotificationToAllEditors;[ST] outgoing_null;[AN] type:UserTask,name:leave note comparison,UID:LeavingANoteAboutComparison
+[NG] [AN] type:UserTask,name:leave note comparison,UID:LeavingANoteAboutComparison;[ST] outgoing_null;[AN] type:ServiceTask,name:fill board member list,UID:Activity_1vl2p36
+[NG] [AN] type:UserTask,name:choose replacment editor,UID:ChooseReplacmentEditorr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1i1nqqa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1i1nqqa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:send notification editor,UID:SendNotificationToAllEditors
+[NG] [AN] type:SendTask,name:notify board member,UID:NotifyBoardMembers;[ST] outgoing_null;[AN] type:UserTask,name:voting plagiarism,UID:VotingAboutPlagiarism
+[NG] [AN] type:UserTask,name:voting plagiarism,UID:VotingAboutPlagiarism;[ST] outgoing_null;[AN] type:ScriptTask,name:count vote,UID:CountVotes,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1fvx59u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Vote again;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0bs3h15,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1fvx59u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is Plagiarism;[AN] type:SendTask,name:notify writer book plagiat,UID:NotifyWritersThatBookIsPlagiat
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1fvx59u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is Not Plagiarism;[AN] type:SendTask,name:notify writer book plagiat,UID:NotifyWritersThatBookIsNotPlagiat
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0bs3h15,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:notify main editor plagiarism,UID:NotifyMainEditorAboutPlagiarism
+[NG] [AN] type:SendTask,name:notify writer book plagiat,UID:NotifyWritersThatBookIsPlagiat;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1m45ebq,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:notify writer book plagiat,UID:NotifyWritersThatBookIsNotPlagiat;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1m45ebq,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:get editor list book path,UID:GetEditorsListAndBookPaths;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1i1nqqa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_1hrsz1r,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:notify main editor,UID:NotifyMainEditor
+[NG] [AN] type:SendTask,name:notify main editor,UID:NotifyMainEditor;[ST] outgoing_null;[AN] type:UserTask,name:choose replacment editor,UID:ChooseReplacmentEditorr
+[NG] [AN] type:ServiceTask,name:fill board member list,UID:Activity_1vl2p36;[ST] outgoing_null;[AN] type:SendTask,name:notify board member,UID:NotifyBoardMembers
+[NG] [AN] type:ScriptTask,name:count vote,UID:CountVotes,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1fvx59u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1m45ebq,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1yod4jb

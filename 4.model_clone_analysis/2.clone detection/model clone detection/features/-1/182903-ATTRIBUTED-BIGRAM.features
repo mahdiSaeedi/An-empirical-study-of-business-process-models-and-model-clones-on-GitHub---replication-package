@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:ordre reu,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:vrifier lidentit du client -lrb- kyc -rrb-,UID:Activity_0lmin92
+[NG] [AN] type:ServiceTask,name:vrifier lidentit du client -lrb- kyc -rrb-,UID:Activity_0lmin92;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_05xrdq2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_05xrdq2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OK;[AN] type:ServiceTask,name:noter le client,UID:Activity_091k12f
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_05xrdq2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_KO;[AN] type:EndEvent,name:ordre rejet,UID:Event_0szbws3
+[NG] [AN] type:ServiceTask,name:noter le client,UID:Activity_091k12f;[ST] outgoing_null;[AN] type:UserTask,name:approuver lordre,UID:Activity_0wu0txm
+[NG] [AN] type:UserTask,name:approuver lordre,UID:Activity_0wu0txm;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1qzpsif,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1qzpsif,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_KO;[AN] type:EndEvent,name:ordre rejet,UID:Event_0cmrkuz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1qzpsif,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OK;[AN] type:ServiceTask,name:crer le compte dan le crm,UID:Activity_0w5x9w8
+[NG] [AN] type:ServiceTask,name:crer le compte dan le crm,UID:Activity_0w5x9w8;[ST] outgoing_null;[AN] type:ServiceTask,name:activer la ligne mobile du client -lrb- provision -rrb-,UID:Activity_05bftsu
+[NG] [AN] type:ServiceTask,name:activer la ligne mobile du client -lrb- provision -rrb-,UID:Activity_05bftsu;[ST] outgoing_null;[AN] type:ServiceTask,name:notifier le client,UID:Activity_063s5tb
+[NG] [AN] type:ServiceTask,name:notifier le client,UID:Activity_063s5tb;[ST] outgoing_null;[AN] type:EndEvent,name:ordre trait,UID:Event_03vvg90

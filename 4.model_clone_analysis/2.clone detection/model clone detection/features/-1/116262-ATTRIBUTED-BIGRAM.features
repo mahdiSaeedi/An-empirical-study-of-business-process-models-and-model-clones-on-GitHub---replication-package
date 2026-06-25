@@ -1,0 +1,39 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:magazine check,UID:Task_1b3hicl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13v6cq5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_open-access;[AN] type:ServiceTask,name:active membership fee check,UID:Task_1q3u6hf
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13v6cq5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_non open-access;[AN] type:UserTask,name:enter scientific work information,UID:Task_119770c
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kzugfr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_successfull payment;[AN] type:UserTask,name:enter scientific work information,UID:Task_119770c
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kzugfr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_unsuccessful payment;[AN] type:EndEvent,name:end,UID:EndEvent_16kph9l
+[NG] [AN] type:ServiceTask,name:active membership fee check,UID:Task_1q3u6hf;[ST] outgoing_no;[AN] type:SubProcess,name:payment process,UID:Task_0mv3dh7,triggeredByEvent:false
+[NG] [AN] type:ServiceTask,name:active membership fee check,UID:Task_1q3u6hf;[ST] outgoing_yes;[AN] type:UserTask,name:enter scientific work information,UID:Task_119770c
+[NG] [AN] type:SubProcess,name:payment process,UID:Task_0mv3dh7,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kzugfr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:enter scientific work information,UID:Task_119770c;[ST] outgoing_null;[AN] type:ServiceTask,name:notification author main editor,UID:Task_0ahy0b4
+[NG] [AN] type:ServiceTask,name:notification author main editor,UID:Task_0ahy0b4;[ST] outgoing_null;[AN] type:UserTask,name:review main editor,UID:Task_0o48haj
+[NG] [AN] type:UserTask,name:review main editor,UID:Task_0o48haj;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1xhctwf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1xhctwf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_unacceptable subject;[AN] type:ServiceTask,name:rejection notification,UID:Task_0os0phn
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1xhctwf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_acceptable subject;[AN] type:UserTask,name:content review,UID:Task_047s0lv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18c0lph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not formatted well;[AN] type:ServiceTask,name:notification additional correction author,UID:Task_0ihywib
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18c0lph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_well formated;[AN] type:ServiceTask,name:notification editor new scientific work,UID:Task_1u0oir3
+[NG] [AN] type:ServiceTask,name:notification additional correction author,UID:Task_0ihywib;[ST] outgoing_null;[AN] type:UserTask,name:additional work,UID:Task_01meowc
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wv53nj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_time elapsed;[AN] type:ServiceTask,name:rejection notification,UID:Task_1v9zt2x
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wv53nj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:notification author main editor,UID:Task_0ahy0b4
+[NG] [AN] type:ServiceTask,name:rejection notification,UID:Task_1v9zt2x;[ST] outgoing_end 4;[AN] type:EndEvent,name:-,UID:EndEvent_09xc95r
+[NG] [AN] type:ServiceTask,name:rejection notification,UID:Task_0os0phn;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1mau76p
+[NG] [AN] type:ServiceTask,name:notification editor new scientific work,UID:Task_1u0oir3;[ST] outgoing_null;[AN] type:ServiceTask,name:automatic recensent choose,UID:Task_1a5fypg
+[NG] [AN] type:ServiceTask,name:automatic recensent choose,UID:Task_1a5fypg;[ST] outgoing_null;[AN] type:UserTask,name:recension,UID:Task_1fj2jei
+[NG] [AN] type:UserTask,name:recension,UID:Task_1fj2jei;[ST] outgoing_null;[AN] type:UserTask,name:editor analysis recense work,UID:Task_0n887pv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v38jdm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_additional changes needed;[AN] type:UserTask,name:text edition,UID:Task_0zwdx70
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v38jdm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_accepted;[AN] type:ServiceTask,name:accept notification,UID:Task_0z8bdj3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v38jdm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_rejected;[AN] type:ServiceTask,name:rejection notification,UID:Task_1nhfntu
+[NG] [AN] type:UserTask,name:editor analysis recense work,UID:Task_0n887pv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v38jdm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:text edition,UID:Task_0zwdx70;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0e8m1k3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:rejection notification,UID:Task_1nhfntu;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1pn1mm8
+[NG] [AN] type:ServiceTask,name:accept notification,UID:Task_0z8bdj3;[ST] outgoing_null;[AN] type:ServiceTask,name:doi indexing,UID:Task_1ilmeuz
+[NG] [AN] type:ServiceTask,name:doi indexing,UID:Task_1ilmeuz;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_08jbqyy
+[NG] [AN] type:UserTask,name:additional work,UID:Task_01meowc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wv53nj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:check change,UID:Task_1yngp0a;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0hhxpy4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0e8m1k3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_minor changes;[AN] type:UserTask,name:check change,UID:Task_1yngp0a
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0e8m1k3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_major changes;[AN] type:UserTask,name:editor analysis recense work,UID:Task_0n887pv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0hhxpy4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_changes approved;[AN] type:ServiceTask,name:accept notification,UID:Task_0z8bdj3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0hhxpy4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not approved;[AN] type:UserTask,name:text edition,UID:Task_0zwdx70
+[NG] [AN] type:UserTask,name:content review,UID:Task_047s0lv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18c0lph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:magazine check,UID:Task_1b3hicl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13v6cq5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

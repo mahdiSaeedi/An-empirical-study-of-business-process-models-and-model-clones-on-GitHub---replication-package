@@ -1,0 +1,13 @@
+[NG] [AN] type:UserTask,name:acceptquotetask,UID:ACT10539847152587;[ST] outgoing_sf10539852007557;[AN] type:ScriptTask,name:determine cardinality,UID:ACT1053985371540,scriptFormat:null
+[NG] [AN] type:UserTask,name:acceptquotetask,UID:ACT10539847152587;[ST] dataInputAssociations;[AN] type:DataObject,name:quotepdo,UID:quotePDO,isCollection:false
+[NG] [AN] type:UserTask,name:acceptquotetask,UID:ACT10539847152587;[ST] dataOutputAssociations;[AN] type:DataObject,name:quotepdo,UID:quotePDO,isCollection:false
+[NG] [AN] type:UserTask,name:acceptquotetask,UID:ACT10539847152587;[ST] dataOutputAssociations;[AN] type:DataObject,name:salesrepoutcome,UID:salesrepOutcome,isCollection:false
+[NG] [AN] type:ScriptTask,name:determine cardinality,UID:ACT1053985371540,scriptFormat:null;[ST] outgoing_sf10539854706379;[AN] type:SubProcess,name:subprocess,UID:ACT10539856702837,triggeredByEvent:false
+[NG] [AN] type:ScriptTask,name:determine cardinality,UID:ACT1053985371540,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataObject,name:lineitemnodecount,UID:lineItemNodeCount,isCollection:false
+[NG] [AN] type:UserTask,name:salesmanagerapproval,UID:ACT10542306674185,containingSubprocess:subprocess;[ST] outgoing_sf10542314612829;[AN] type:EndEvent,name:end,UID:EVT10539856953320,containingSubprocess:subprocess
+[NG] [AN] type:UserTask,name:salesmanagerapproval,UID:ACT10542306674185,containingSubprocess:subprocess;[ST] dataInputAssociations;[AN] type:DataObject,name:quotepdo,UID:quotePDO,isCollection:false
+[NG] [AN] type:UserTask,name:salesmanagerapproval,UID:ACT10542306674185,containingSubprocess:subprocess;[ST] dataOutputAssociations;[AN] type:DataObject,name:quotepdo,UID:quotePDO,isCollection:false
+[NG] [AN] type:StartEvent,name:start,UID:EVT1053985695330,containingSubprocess:subprocess,parellelMultiple:false,isInterrupting:false;[ST] outgoing_sf10539856953445;[AN] type:UserTask,name:salesmanagerapproval,UID:ACT10542306674185,containingSubprocess:subprocess
+[NG] [AN] type:SubProcess,name:subprocess,UID:ACT10539856702837,triggeredByEvent:false;[ST] outgoing_sf10539856953438;[AN] type:Task,name:someotheractivity,UID:ACT10539927594940
+[NG] [AN] type:Task,name:someotheractivity,UID:ACT10539927594940;[ST] outgoing_sf10539928510687;[AN] type:EndEvent,name:end,UID:EVT10539816423315,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:start,UID:EVT10539816423343,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:false;[ST] outgoing_sf10539816423413;[AN] type:UserTask,name:acceptquotetask,UID:ACT10539847152587

@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:signal start,UID:signalstartevent1,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:initeventprocesshelper,UID:callactivity1
+[NG] [AN] type:ScriptTask,name:get subscriber ia,UID:scripttask7,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ScriptTask,name:get email userid,UID:scripttask11,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:format email message,UID:scripttask9,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:send email,UID:mailtask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sendEmail;[AN] type:ServiceTask,name:send email,UID:mailtask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_skipEmail;[AN] type:ScriptTask,name:log email,UID:scripttask10,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:log email,UID:scripttask10,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ScriptTask,name:get email userid,UID:scripttask11,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ScriptTask,name:format email message,UID:scripttask9,scriptFormat:javascript
+[NG] [AN] type:CallActivity,name:initeventprocesshelper,UID:callactivity1;[ST] outgoing_null;[AN] type:ScriptTask,name:get subscriber ia,UID:scripttask7,scriptFormat:javascript
+[NG] [AN] type:CallActivity,name:initeventprocesshelper,UID:callactivity1;[ST] calledElementRef;[AN] type:CallableElement,name:-

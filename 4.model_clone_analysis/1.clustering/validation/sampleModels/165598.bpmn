@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:activiti="http://activiti.org/bpmn" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:omgdc="http://www.omg.org/spec/DD/20100524/DC" xmlns:omgdi="http://www.omg.org/spec/DD/20100524/DI" typeLanguage="http://www.w3.org/2001/XMLSchema" expressionLanguage="http://www.w3.org/1999/XPath" targetNamespace="http://simulator.7w/age">
+  <signal id="go" name="Go" activiti:scope="processInstance"></signal>
+  <process id="age" name="Execution of an Age" isExecutable="true">
+    <startEvent id="startevent1" name="Start"></startEvent>
+    <endEvent id="endevent1" name="End"></endEvent>
+    <sequenceFlow id="repartir" sourceRef="gateway-elegir-lider" targetRef="prepare-age-deck"></sequenceFlow>
+    <exclusiveGateway id="gateway-elegir-lider" name="Gateway Elegir Lider" default="repartir"></exclusiveGateway>
+    <sequenceFlow id="flow8" sourceRef="startevent1" targetRef="gateway-elegir-lider"></sequenceFlow>
+    <sequenceFlow id="lideres" name="leaders | thrones" sourceRef="gateway-elegir-lider" targetRef="play-a-leader">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${game.leaders || game.thrones}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="flow10" sourceRef="prepare-age-deck" targetRef="choose-card-to-play"></sequenceFlow>
+    <serviceTask id="change-cards-in-hand" name="Change cards in hand" activiti:class="org.seven.wonders.services.HandOutCards">
+      <extensionElements>
+        <activiti:field name="currentAge">
+          <activiti:expression><![CDATA[${input}]]></activiti:expression>
+        </activiti:field>
+      </extensionElements>
+    </serviceTask>
+    <sequenceFlow id="flow11" sourceRef="change-cards-in-hand" targetRef="choose-card-to-play"></sequenceFlow>
+    <scriptTask id="prepare-age-deck" name="Prepare Age Deck" scriptFormat="groovy" activiti:autoStoreVariables="false">
+      <script>def age =Integer.valueOf(input)
+println "Entering Age $age"
+def cards = org.seven.wonders.cards.CardsFactory.getCards(age, game.totalPlayers(), game.cities)
+Collections.shuffle(cards);
+cards.each{
+	game.nextPlayer().add(it);
+}</script>
+    </scriptTask>
+    <sequenceFlow id="flow13" sourceRef="choose-card-to-play" targetRef="exclusivegateway1"></sequenceFlow>
+    <serviceTask id="choose-card-to-play" name="Play A Card" activiti:class="org.seven.wonders.services.ChooseCard"></serviceTask>
+    <serviceTask id="discard-last-card" name="Discard last card" activiti:class="org.seven.wonders.services.DiscardLastCard">
+      <extensionElements>
+        <activiti:field name="current">
+          <activiti:expression><![CDATA[${current}]]></activiti:expression>
+        </activiti:field>
+      </extensionElements>
+      <multiInstanceLoopCharacteristics isSequential="false" activiti:collection="${game.players}" activiti:elementVariable="current"></multiInstanceLoopCharacteristics>
+    </serviceTask>
+    <sequenceFlow id="flow14" sourceRef="discard-last-card" targetRef="endevent1"></sequenceFlow>
+    <exclusiveGateway id="exclusivegateway1" name="Exclusive Gateway" default="pass-cards"></exclusiveGateway>
+    <sequenceFlow id="flow15" sourceRef="play-a-leader" targetRef="prepare-age-deck"></sequenceFlow>
+    <sequenceFlow id="last-card" name="last card" sourceRef="exclusivegateway1" targetRef="discard-last-card">
+      <conditionExpression xsi:type="tFormalExpression"><![CDATA[${game.lastCard}]]></conditionExpression>
+    </sequenceFlow>
+    <sequenceFlow id="pass-cards" sourceRef="exclusivegateway1" targetRef="change-cards-in-hand"></sequenceFlow>
+    <serviceTask id="play-a-leader" name="Play Leader" activiti:class="org.seven.wonders.services.PlayLeader"></serviceTask>
+  </process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_age">
+    <bpmndi:BPMNPlane bpmnElement="age" id="BPMNPlane_age">
+      <bpmndi:BPMNShape bpmnElement="startevent1" id="BPMNShape_startevent1">
+        <omgdc:Bounds height="35.0" width="35.0" x="230.0" y="125.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="endevent1" id="BPMNShape_endevent1">
+        <omgdc:Bounds height="35.0" width="35.0" x="460.0" y="372.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="gateway-elegir-lider" id="BPMNShape_gateway-elegir-lider">
+        <omgdc:Bounds height="40.0" width="40.0" x="320.0" y="122.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="change-cards-in-hand" id="BPMNShape_change-cards-in-hand">
+        <omgdc:Bounds height="80.0" width="105.0" x="736.0" y="103.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="prepare-age-deck" id="BPMNShape_prepare-age-deck">
+        <omgdc:Bounds height="80.0" width="105.0" x="420.0" y="103.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="choose-card-to-play" id="BPMNShape_choose-card-to-play">
+        <omgdc:Bounds height="80.0" width="105.0" x="580.0" y="103.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="discard-last-card" id="BPMNShape_discard-last-card">
+        <omgdc:Bounds height="80.0" width="105.0" x="580.0" y="350.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="exclusivegateway1" id="BPMNShape_exclusivegateway1">
+        <omgdc:Bounds height="40.0" width="40.0" x="612.0" y="254.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape bpmnElement="play-a-leader" id="BPMNShape_play-a-leader">
+        <omgdc:Bounds height="80.0" width="105.0" x="420.0" y="235.0"></omgdc:Bounds>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge bpmnElement="repartir" id="BPMNEdge_repartir">
+        <omgdi:waypoint x="360.0" y="142.0"></omgdi:waypoint>
+        <omgdi:waypoint x="420.0" y="143.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow8" id="BPMNEdge_flow8">
+        <omgdi:waypoint x="265.0" y="142.0"></omgdi:waypoint>
+        <omgdi:waypoint x="320.0" y="142.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="lideres" id="BPMNEdge_lideres">
+        <omgdi:waypoint x="340.0" y="162.0"></omgdi:waypoint>
+        <omgdi:waypoint x="339.0" y="275.0"></omgdi:waypoint>
+        <omgdi:waypoint x="420.0" y="275.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="16.0" width="96.0" x="294.0" y="209.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow10" id="BPMNEdge_flow10">
+        <omgdi:waypoint x="525.0" y="143.0"></omgdi:waypoint>
+        <omgdi:waypoint x="580.0" y="143.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow11" id="BPMNEdge_flow11">
+        <omgdi:waypoint x="736.0" y="143.0"></omgdi:waypoint>
+        <omgdi:waypoint x="685.0" y="143.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow13" id="BPMNEdge_flow13">
+        <omgdi:waypoint x="632.0" y="183.0"></omgdi:waypoint>
+        <omgdi:waypoint x="632.0" y="254.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow14" id="BPMNEdge_flow14">
+        <omgdi:waypoint x="580.0" y="390.0"></omgdi:waypoint>
+        <omgdi:waypoint x="495.0" y="389.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="flow15" id="BPMNEdge_flow15">
+        <omgdi:waypoint x="472.0" y="235.0"></omgdi:waypoint>
+        <omgdi:waypoint x="472.0" y="183.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="last-card" id="BPMNEdge_last-card">
+        <omgdi:waypoint x="632.0" y="294.0"></omgdi:waypoint>
+        <omgdi:waypoint x="632.0" y="350.0"></omgdi:waypoint>
+        <bpmndi:BPMNLabel>
+          <omgdc:Bounds height="16.0" width="50.0" x="580.0" y="313.0"></omgdc:Bounds>
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge bpmnElement="pass-cards" id="BPMNEdge_pass-cards">
+        <omgdi:waypoint x="652.0" y="274.0"></omgdi:waypoint>
+        <omgdi:waypoint x="788.0" y="273.0"></omgdi:waypoint>
+        <omgdi:waypoint x="788.0" y="183.0"></omgdi:waypoint>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

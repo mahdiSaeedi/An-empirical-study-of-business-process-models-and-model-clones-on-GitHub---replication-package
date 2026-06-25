@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:manual approval,UID:callManualApproval
+[NG] [AN] type:CallActivity,name:manual approval,UID:callManualApproval;[ST] outgoing_approved?;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kusrkt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:manual approval,UID:callManualApproval;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kusrkt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:user approve,UID:approveUser
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0kusrkt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:user reject,UID:rejectUser
+[NG] [AN] type:ServiceTask,name:user reject,UID:rejectUser;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:ServiceTask,name:user approve,UID:approveUser;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:ServiceTask,name:validate approval,UID:approvalValidation;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_04fb2n7,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validate approval,UID:approvalValidation
+[NG] [AN] type:StartEvent,name:start sub,UID:startSub,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:Task_1i2rhs6,boundaryEventName:null,boundaryEventType:conditionaleventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1hk7cer,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:manual approval,UID:manualApproval,containingSubprocess:null
+[NG] [AN] type:UserTask,name:manual approval,UID:manualApproval,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1kjuig3,containingSubprocess:null
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_0450lgu,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_0oklv89,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1gk3pot,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:end sub,UID:endSub
+[NG] [AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_0oklv89,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:end sub,UID:endSub

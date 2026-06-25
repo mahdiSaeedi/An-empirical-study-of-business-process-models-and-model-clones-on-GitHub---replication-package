@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:create lead,UID:Create_Lead_Task
+[NG] [AN] type:UserTask,name:create lead,UID:Create_Lead_Task;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_132zc7x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_132zc7x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:collect customer information,UID:Collect_Customer_Info_Task
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_132zc7x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:establish credit proposition,UID:Establish_Credit_Proposition_Task
+[NG] [AN] type:UserTask,name:collect customer information,UID:Collect_Customer_Info_Task;[ST] outgoing_null;[AN] type:ServiceTask,name:lookup risk db,UID:Lookup_RiskDB_Task
+[NG] [AN] type:UserTask,name:establish credit proposition,UID:Establish_Credit_Proposition_Task;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1h98scv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:lookup risk db,UID:Lookup_RiskDB_Task;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1h98scv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1h98scv,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate risk score,UID:Calculate_Risk_Score_Task
+[NG] [AN] type:ServiceTask,name:calculate risk score,UID:Calculate_Risk_Score_Task;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ndiukk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ndiukk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_No decision;[AN] type:UserTask,name:perform human decision,UID:Perform_Human_Decision_Task
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ndiukk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Denied;[AN] type:ServiceTask,name:deny request,UID:Deny_Request_Task
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ndiukk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Approved;[AN] type:ServiceTask,name:approve request,UID:Approve_Request_Task
+[NG] [AN] type:ServiceTask,name:deny request,UID:Deny_Request_Task;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1qeobxg
+[NG] [AN] type:ServiceTask,name:approve request,UID:Approve_Request_Task;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1qeobxg
+[NG] [AN] type:UserTask,name:perform human decision,UID:Perform_Human_Decision_Task;[ST] outgoing_null;[AN] type:ServiceTask,name:approve request,UID:Approve_Request_Task
+[NG] [AN] type:UserTask,name:perform human decision,UID:Perform_Human_Decision_Task;[ST] outgoing_null;[AN] type:ServiceTask,name:deny request,UID:Deny_Request_Task

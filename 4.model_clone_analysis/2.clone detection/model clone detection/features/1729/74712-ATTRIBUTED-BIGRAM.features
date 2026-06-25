@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:bond item create mail isit mgr,UID:bondedItemCreatedMailtask
+[NG] [AN] type:ServiceTask,name:bond item create mail isit mgr,UID:bondedItemCreatedMailtask;[ST] outgoing_null;[AN] type:UserTask,name:isit mgr approval task,UID:ISITMgrApprovalTask
+[NG] [AN] type:UserTask,name:isit mgr approval task,UID:ISITMgrApprovalTask;[ST] outgoing_null;[AN] type:ServiceTask,name:set decision variable,UID:setDecisionVariable
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ServiceTask,name:approve mail isit member issue bond item task,UID:ApproveMailToISITMember
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:reject mail isit user,UID:RejectMailToISITUser
+[NG] [AN] type:ServiceTask,name:approve mail isit member issue bond item task,UID:ApproveMailToISITMember;[ST] outgoing_null;[AN] type:ServiceTask,name:approve mail security,UID:ApproveMailToSecurity
+[NG] [AN] type:ServiceTask,name:approve mail security,UID:ApproveMailToSecurity;[ST] outgoing_null;[AN] type:ServiceTask,name:approve mail employee,UID:ApproveMailToEmployee
+[NG] [AN] type:ServiceTask,name:approve mail employee,UID:ApproveMailToEmployee;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:reject mail isit user,UID:RejectMailToISITUser;[ST] outgoing_null;[AN] type:ServiceTask,name:assign isit user,UID:AssignToISITUser
+[NG] [AN] type:ServiceTask,name:assign isit user,UID:AssignToISITUser;[ST] outgoing_null;[AN] type:UserTask,name:bond item correction,UID:bondedItemCorrection
+[NG] [AN] type:UserTask,name:bond item correction,UID:bondedItemCorrection;[ST] outgoing_null;[AN] type:ServiceTask,name:correction mail manager,UID:correctionMailToManager
+[NG] [AN] type:ServiceTask,name:correction mail manager,UID:correctionMailToManager;[ST] outgoing_null;[AN] type:ServiceTask,name:assign isit manager,UID:assignToISITManager
+[NG] [AN] type:ServiceTask,name:assign isit manager,UID:assignToISITManager;[ST] outgoing_null;[AN] type:UserTask,name:isit mgr approval task,UID:ISITMgrApprovalTask
+[NG] [AN] type:ServiceTask,name:set decision variable,UID:setDecisionVariable;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

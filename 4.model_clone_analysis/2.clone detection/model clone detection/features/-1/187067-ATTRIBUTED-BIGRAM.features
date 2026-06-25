@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:-,UID:startnoneevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:capture hr datum,UID:formTask1
+[NG] [AN] type:UserTask,name:capture hr datum,UID:formTask1;[ST] outgoing_null;[AN] type:UserTask,name:capturefinancedata,UID:formTask2
+[NG] [AN] type:UserTask,name:capturefinancedata,UID:formTask2;[ST] outgoing_null;[AN] type:UserTask,name:capturecompetencedata,UID:formTask3
+[NG] [AN] type:UserTask,name:capturecompetencedata,UID:formTask3;[ST] outgoing_null;[AN] type:UserTask,name:approve,UID:formTask4
+[NG] [AN] type:UserTask,name:approve,UID:formTask4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ok,UID:exclusive_Databased_Gateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:wait min,UID:startTimerEvent1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:false;[ST] outgoing_null;[AN] type:ServiceTask,name:http task,UID:httpTask1
+[NG] [AN] type:ServiceTask,name:persist datum,UID:serviceTask1;[ST] outgoing_null;[AN] type:ServiceTask,name:http task,UID:httpTask2
+[NG] [AN] type:ExclusiveGateway,name:ok,UID:exclusive_Databased_Gateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:persist datum,UID:serviceTask1
+[NG] [AN] type:ExclusiveGateway,name:ok,UID:exclusive_Databased_Gateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:hr datum incomplete,UID:exclusive_Databased_Gateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:hr datum incomplete,UID:exclusive_Databased_Gateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:capture hr datum,UID:formTask1
+[NG] [AN] type:ExclusiveGateway,name:hr datum incomplete,UID:exclusive_Databased_Gateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:financedatacomplete,UID:exclusive_Databased_Gateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:financedatacomplete,UID:exclusive_Databased_Gateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:capturefinancedata,UID:formTask2
+[NG] [AN] type:ExclusiveGateway,name:financedatacomplete,UID:exclusive_Databased_Gateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:capturecompetencedata,UID:formTask3
+[NG] [AN] type:ServiceTask,name:http task,UID:httpTask2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endNoneEvent2

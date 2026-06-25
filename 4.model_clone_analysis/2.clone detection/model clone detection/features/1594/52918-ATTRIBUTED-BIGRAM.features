@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:erecycle inquiry initiate,UID:Event_1d77keg,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:add erecycle category,UID:Activity_1njjq4z
+[NG] [AN] type:ServiceTask,name:add erecycle category,UID:Activity_1njjq4z;[ST] outgoing_null;[AN] type:UserTask,name:enter postcode,UID:Activity_1c0nf46
+[NG] [AN] type:ServiceTask,name:add erecycle category,UID:Activity_1njjq4z;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_10f5cxp
+[NG] [AN] type:UserTask,name:enter postcode,UID:Activity_1c0nf46;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check pick postcode eligibility,UID:Activity_0rhgwar
+[NG] [AN] type:ExclusiveGateway,name:user eligible pick,UID:Gateway_13wbx4l,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:get pickup list,UID:Activity_01hoj9y
+[NG] [AN] type:ExclusiveGateway,name:user eligible pick,UID:Gateway_13wbx4l,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:erecycle process end,UID:Event_1yii74f
+[NG] [AN] type:ServiceTask,name:get pickup list,UID:Activity_01hoj9y;[ST] outgoing_null;[AN] type:UserTask,name:display available pick date time,UID:Activity_0hf4ixp
+[NG] [AN] type:ServiceTask,name:get pickup list,UID:Activity_01hoj9y;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_10f5cxp
+[NG] [AN] type:UserTask,name:display available pick date time,UID:Activity_0hf4ixp;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait scan time slot,UID:Event_1aj36hh,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:get scan information,UID:Activity_1n6ll5a;[ST] outgoing_null;[AN] type:UserTask,name:display confirm item receive,UID:Activity_0z0dedo
+[NG] [AN] type:ServiceTask,name:get scan information,UID:Activity_1n6ll5a;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_10f5cxp
+[NG] [AN] type:ServiceTask,name:scan receive item,UID:Activity_1boffsy;[ST] outgoing_null;[AN] type:ServiceTask,name:get scan information,UID:Activity_1n6ll5a
+[NG] [AN] type:ServiceTask,name:scan receive item,UID:Activity_1boffsy;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_10f5cxp
+[NG] [AN] type:UserTask,name:display confirm item receive,UID:Activity_0z0dedo;[ST] outgoing_null;[AN] type:ServiceTask,name:generate voucher,UID:Activity_0kuhpvr
+[NG] [AN] type:ServiceTask,name:get voucher,UID:Activity_13iehd6;[ST] outgoing_null;[AN] type:UserTask,name:show order handle,UID:Activity_04upr7h
+[NG] [AN] type:ServiceTask,name:get voucher,UID:Activity_13iehd6;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_10f5cxp
+[NG] [AN] type:ServiceTask,name:generate voucher,UID:Activity_0kuhpvr;[ST] outgoing_null;[AN] type:ServiceTask,name:get voucher,UID:Activity_13iehd6
+[NG] [AN] type:ServiceTask,name:generate voucher,UID:Activity_0kuhpvr;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_10f5cxp
+[NG] [AN] type:UserTask,name:show order handle,UID:Activity_04upr7h;[ST] outgoing_null;[AN] type:EndEvent,name:ercycle inquiry successful,UID:Event_12vx63s,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:check pick postcode eligibility,UID:Activity_0rhgwar;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:user eligible pick,UID:Gateway_13wbx4l,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:check pick postcode eligibility,UID:Activity_0rhgwar;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:erecycle dwh,UID:Flow_10f5cxp
+[NG] [AN] type:IntermediateCatchEvent,name:wait scan time slot,UID:Event_1aj36hh,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:scan receive item,UID:Activity_1boffsy

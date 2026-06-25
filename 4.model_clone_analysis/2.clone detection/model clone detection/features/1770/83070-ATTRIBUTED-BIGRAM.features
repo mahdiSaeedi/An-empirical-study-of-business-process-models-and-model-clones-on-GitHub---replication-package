@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit loan request,UID:loanRequest
+[NG] [AN] type:UserTask,name:submit loan request,UID:loanRequest;[ST] outgoing_null;[AN] type:ServiceTask,name:evaluate risk,UID:EvaluateRisk
+[NG] [AN] type:ServiceTask,name:evaluate risk,UID:EvaluateRisk;[ST] outgoing_null;[AN] type:ScriptTask,name:review application,UID:reviewApp,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:review application,UID:reviewApp,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:accept loan request reject,UID:decide
+[NG] [AN] type:UserTask,name:accept loan request reject,UID:decide;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:acceptReject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:acceptReject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:send loan rejection letter,UID:reject
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:acceptReject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:ServiceTask,name:send loan approval letter,UID:accept
+[NG] [AN] type:ServiceTask,name:send loan approval letter,UID:accept;[ST] outgoing_null;[AN] type:ServiceTask,name:notify main branch,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:send loan rejection letter,UID:reject;[ST] outgoing_Request Rejected;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:notify main branch,UID:servicetask1;[ST] outgoing_Request Accepted;[AN] type:EndEvent,name:request accept,UID:endevent1

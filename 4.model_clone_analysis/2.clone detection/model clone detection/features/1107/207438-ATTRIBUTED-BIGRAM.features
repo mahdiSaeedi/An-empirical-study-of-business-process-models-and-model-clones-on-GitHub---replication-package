@@ -1,0 +1,14 @@
+[NG] [AN] type:Task,name:save entity,UID:_17;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:save entity,UID:_17;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_16,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:script,UID:_21,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:script,UID:_21,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_22,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:generate document,UID:_20;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_5
+[NG] [AN] type:CallActivity,name:generate document,UID:_20;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate document,UID:_20;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:upload document check list - rule,UID:_6;[ST] outgoing_null;[AN] type:Task,name:generate document checklist - rule,UID:_14
+[NG] [AN] type:Task,name:upload document check list - rule,UID:_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:CallActivity,name:generate document,UID:_20
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_22,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_DocsChecklist;[AN] type:Task,name:upload document check list - rule,UID:_6
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_22,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Skip Docs Checklist;[AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:generate document checklist - rule,UID:_14;[ST] outgoing_null;[AN] type:Task,name:save entity,UID:_17
+[NG] [AN] type:Task,name:generate document checklist - rule,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-

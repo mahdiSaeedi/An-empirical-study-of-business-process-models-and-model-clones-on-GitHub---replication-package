@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:start_event,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:send receipt email,UID:util_send_receipt
+[NG] [AN] type:ExclusiveGateway,name:need review,UID:gw_review_check,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:enter odoo,UID:rpa_invoice_entry
+[NG] [AN] type:ExclusiveGateway,name:need review,UID:gw_review_check,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:user review,UID:user_review
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:gw_user_review,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:enter odoo,UID:rpa_invoice_entry
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:gw_user_review,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:send rejection email,UID:util_send_rejection
+[NG] [AN] type:Task,name:send receipt email,UID:util_send_receipt;[ST] outgoing_null;[AN] type:Task,name:extract invoice datum,UID:ocr_extract_data
+[NG] [AN] type:Task,name:extract invoice datum,UID:ocr_extract_data;[ST] outgoing_null;[AN] type:Task,name:validate invoice datum,UID:rule_data_validation
+[NG] [AN] type:Task,name:validate invoice datum,UID:rule_data_validation;[ST] outgoing_null;[AN] type:Task,name:quality control check,UID:qc_invoice
+[NG] [AN] type:Task,name:quality control check,UID:qc_invoice;[ST] outgoing_null;[AN] type:Task,name:review rule,UID:dmn_review
+[NG] [AN] type:Task,name:review rule,UID:dmn_review;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:need review,UID:gw_review_check,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:user review,UID:user_review;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:gw_user_review,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:enter odoo,UID:rpa_invoice_entry;[ST] outgoing_null;[AN] type:EndEvent,name:successful,UID:end_event_1
+[NG] [AN] type:Task,name:send rejection email,UID:util_send_rejection;[ST] outgoing_null;[AN] type:EndEvent,name:fail,UID:end_event_2

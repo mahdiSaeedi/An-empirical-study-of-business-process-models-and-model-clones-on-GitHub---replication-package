@@ -1,0 +1,22 @@
+[NG] [AN] type:UserTask,name:capture loan request,UID:ACT21977500711025;[ST] outgoing_sf21977500711092;[AN] type:UserTask,name:review loan application,UID:ACT21978153708327
+[NG] [AN] type:UserTask,name:capture loan request,UID:ACT21977500711025;[ST] dataInputAssociations;[AN] type:DataObject,name:loando,UID:loanDO,isCollection:false
+[NG] [AN] type:UserTask,name:capture loan request,UID:ACT21977500711025;[ST] dataOutputAssociations;[AN] type:DataObject,name:loando,UID:loanDO,isCollection:false
+[NG] [AN] type:UserTask,name:review loan application,UID:ACT21978153708327;[ST] outgoing_sf21978157470674;[AN] type:ExclusiveGateway,name:review outcome,UID:GTW21978158595439,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:review loan application,UID:ACT21978153708327;[ST] dataInputAssociations;[AN] type:DataObject,name:loando,UID:loanDO,isCollection:false
+[NG] [AN] type:UserTask,name:review loan application,UID:ACT21978153708327;[ST] dataOutputAssociations;[AN] type:DataObject,name:reviewoutcom,UID:reviewOutCom,isCollection:false
+[NG] [AN] type:ServiceTask,name:credit rating,UID:ACT21978164668768;[ST] outgoing_sf21978165905787;[AN] type:BusinessRuleTask,name:credit rule,UID:ACT21978167152727
+[NG] [AN] type:BusinessRuleTask,name:credit rule,UID:ACT21978167152727;[ST] outgoing_sf2197816875641;[AN] type:ExclusiveGateway,name:route,UID:GTW21978451709275,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:BusinessRuleTask,name:credit rule,UID:ACT21978167152727;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:BusinessRuleTask,name:credit rule,UID:ACT21978167152727;[ST] dataOutputAssociations;[AN] type:DataObject,name:route,UID:routing,isCollection:false
+[NG] [AN] type:ServiceTask,name:disburse loan,UID:ACT21978170069417;[ST] outgoing_sf21978172922819;[AN] type:EndEvent,name:end,UID:EVT21977500710939
+[NG] [AN] type:UserTask,name:underwriter review,UID:ACT21978199983291;[ST] outgoing_sf2197820287987;[AN] type:ExclusiveGateway,name:underwriter outcome,UID:GTW21978203459729,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:underwriter review,UID:ACT21978199983291;[ST] dataInputAssociations;[AN] type:DataObject,name:loando,UID:loanDO,isCollection:false
+[NG] [AN] type:UserTask,name:underwriter review,UID:ACT21978199983291;[ST] dataOutputAssociations;[AN] type:DataObject,name:underwriterreview,UID:underWriterReview,isCollection:false
+[NG] [AN] type:StartEvent,name:start,UID:EVT21977500710914,parellelMultiple:false,isInterrupting:false;[ST] outgoing_sf21977500711056;[AN] type:UserTask,name:capture loan request,UID:ACT21977500711025
+[NG] [AN] type:ExclusiveGateway,name:review outcome,UID:GTW21978158595439,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf21978160175486;[AN] type:ServiceTask,name:credit rating,UID:ACT21978164668768
+[NG] [AN] type:ExclusiveGateway,name:review outcome,UID:GTW21978158595439,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf21978174158532;[AN] type:UserTask,name:capture loan request,UID:ACT21977500711025
+[NG] [AN] type:ExclusiveGateway,name:underwriter outcome,UID:GTW21978203459729,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf21978205261567;[AN] type:ServiceTask,name:disburse loan,UID:ACT21978170069417
+[NG] [AN] type:ExclusiveGateway,name:underwriter outcome,UID:GTW21978203459729,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf21978227361317;[AN] type:EndEvent,name:end,UID:EVT21978223984591
+[NG] [AN] type:ExclusiveGateway,name:route,UID:GTW21978451709275,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_sf21978452695710;[AN] type:UserTask,name:underwriter review,UID:ACT21978199983291
+[NG] [AN] type:ExclusiveGateway,name:route,UID:GTW21978451709275,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_sf21978454780353;[AN] type:EndEvent,name:end,UID:EVT21978223984591
+[NG] [AN] type:ExclusiveGateway,name:route,UID:GTW21978451709275,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_sf21978462291944;[AN] type:ServiceTask,name:disburse loan,UID:ACT21978170069417

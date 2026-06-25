@@ -1,0 +1,14 @@
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:read rating scheme,UID:_2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_14,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:read rating scheme,UID:_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:read rating scheme,UID:_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:read relation scheme,UID:_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More Relationships to Read;[AN] type:Task,name:read relation scheme,UID:_6
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_All Relationships Read;[AN] type:Task,name:serialize rating,UID:_12
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:serialize rating,UID:_12;[ST] outgoing_null;[AN] type:Task,name:save rating,UID:_13
+[NG] [AN] type:Task,name:serialize rating,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save rating,UID:_13;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_5,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_14,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:handle error,UID:_15,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:handle error,UID:_15,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_16,eventDefinition:terminateeventdefinitionimpl

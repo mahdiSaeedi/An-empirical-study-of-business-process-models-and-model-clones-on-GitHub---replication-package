@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:credit card need,UID:CreditCardIsNeededStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:apply credit card,UID:ApplyForCreditCardTask
+[NG] [AN] type:UserTask,name:apply credit card,UID:ApplyForCreditCardTask;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:decide credit approval,UID:DecideOnCreditApprovalTask
+[NG] [AN] type:BusinessRuleTask,name:decide credit approval,UID:DecideOnCreditApprovalTask;[ST] outgoing_null;[AN] type:UserTask,name:review application,UID:ReviewTask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qa1h9r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:save database,UID:Task_07cud5o
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qa1h9r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:notify reject,UID:NotifyRejectTask
+[NG] [AN] type:UserTask,name:review application,UID:ReviewTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0qa1h9r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:notify approval,UID:NotifyApprovalTask;[ST] outgoing_null;[AN] type:EndEvent,name:credit card approve,UID:CreditCardApprovedEndEvent
+[NG] [AN] type:ServiceTask,name:notify reject,UID:NotifyRejectTask;[ST] outgoing_null;[AN] type:EndEvent,name:credit card reject,UID:CreditCardRejectedEndEvent
+[NG] [AN] type:ServiceTask,name:save database,UID:Task_07cud5o;[ST] outgoing_null;[AN] type:ServiceTask,name:notify approval,UID:NotifyApprovalTask

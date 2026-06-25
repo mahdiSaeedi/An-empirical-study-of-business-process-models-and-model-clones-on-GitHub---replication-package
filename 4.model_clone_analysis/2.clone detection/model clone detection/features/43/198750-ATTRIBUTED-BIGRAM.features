@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:Event_05idy03,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess request,UID:Activity_0kd9pxx,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess request,UID:Activity_0kd9pxx,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:init resource operation status,UID:Activity_1s8ojcr,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send sync response,UID:Activity_1dzkfh2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:whether network type,UID:Gateway_1baxf7k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:whether network type,UID:Gateway_1baxf7k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is TN ?;[AN] type:CallActivity,name:call tnmodifynssus,UID:Activity_192bdyv
+[NG] [AN] type:ExclusiveGateway,name:whether network type,UID:Gateway_1baxf7k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is AN ?;[AN] type:CallActivity,name:call anmodifynssi,UID:Activity_0t1g4mp
+[NG] [AN] type:ExclusiveGateway,name:whether network type,UID:Gateway_1baxf7k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is CN ?;[AN] type:CallActivity,name:call cnmodifynssus,UID:Activity_0v2hxmv
+[NG] [AN] type:ServiceTask,name:update resource operation status,UID:Activity_0ptby3d;[ST] outgoing_null;[AN] type:ScriptTask,name:send sync response,UID:Activity_1dzkfh2,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:init resource operation status,UID:Activity_1s8ojcr,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:update resource operation status,UID:Activity_0ptby3d
+[NG] [AN] type:CallActivity,name:call anmodifynssi,UID:Activity_0t1g4mp;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_103vvkf
+[NG] [AN] type:CallActivity,name:call anmodifynssi,UID:Activity_0t1g4mp;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:call cnmodifynssus,UID:Activity_0v2hxmv;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_103vvkf
+[NG] [AN] type:CallActivity,name:call cnmodifynssus,UID:Activity_0v2hxmv;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:call tnmodifynssus,UID:Activity_192bdyv;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_103vvkf
+[NG] [AN] type:CallActivity,name:call tnmodifynssus,UID:Activity_192bdyv;[ST] calledElementRef;[AN] type:CallableElement,name:-

@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:supervisor review task,UID:supervisorReviewTask
+[NG] [AN] type:UserTask,name:supervisor review task,UID:supervisorReviewTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:supervisor review decision,UID:supervisorReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:supervisor review decision,UID:supervisorReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:ap process task,UID:apProcessTask
+[NG] [AN] type:ExclusiveGateway,name:supervisor review decision,UID:supervisorReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:supervisor reject,UID:supervisorRejected
+[NG] [AN] type:UserTask,name:supervisor reject,UID:supervisorRejected;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:ap process task,UID:apProcessTask;[ST] outgoing_null;[AN] type:UserTask,name:final review task,UID:finalReviewTask
+[NG] [AN] type:ExclusiveGateway,name:final review decision,UID:finalReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:pay customer,UID:payCustomer
+[NG] [AN] type:ExclusiveGateway,name:final review decision,UID:finalReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:ap review task,UID:apReviewTask
+[NG] [AN] type:UserTask,name:final review task,UID:finalReviewTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:final review decision,UID:finalReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:ap review task,UID:apReviewTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ap review decision,UID:apReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:ap review decision,UID:apReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:ap review decision,UID:apReviewDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:ap reject,UID:apRejected
+[NG] [AN] type:UserTask,name:ap reject,UID:apRejected;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:pay customer,UID:payCustomer;[ST] outgoing_null;[AN] type:UserTask,name:process complete,UID:processCompleted
+[NG] [AN] type:UserTask,name:process complete,UID:processCompleted;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

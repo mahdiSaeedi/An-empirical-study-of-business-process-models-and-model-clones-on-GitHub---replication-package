@@ -1,0 +1,18 @@
+[NG] [AN] type:StartEvent,name:start - buyer arrival,UID:obj.29385,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:receive buyer request,UID:obj.29391
+[NG] [AN] type:ExclusiveGateway,name:item available,UID:obj.29388,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:place order item later delivery,UID:obj.29394
+[NG] [AN] type:ExclusiveGateway,name:item available,UID:obj.29388,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:SendTask,name:call depot clerk,UID:obj.29412
+[NG] [AN] type:Task,name:receive buyer request,UID:obj.29391;[ST] outgoing_;[AN] type:ExclusiveGateway,name:item available,UID:obj.29388,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:place order item later delivery,UID:obj.29394;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:obj.29400,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:obj.29400,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:deliver item order client,UID:obj.29406
+[NG] [AN] type:Task,name:deliver item order client,UID:obj.29406;[ST] outgoing_;[AN] type:EndEvent,name:stop - buyer departure,UID:obj.29403
+[NG] [AN] type:ReceiveTask,name:feedback depot clerk,UID:obj.29415,instantiate:false;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:obj.29400,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:pick item depot,UID:obj.29397;[ST] outgoing_;[AN] type:ExclusiveGateway,name:item ready,UID:obj.29493,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ReceiveTask,name:call sale clerk,UID:obj.29418,instantiate:false;[ST] outgoing_;[AN] type:Task,name:determine pick requirement,UID:obj.29485
+[NG] [AN] type:ReceiveTask,name:reply inspector,UID:obj.29427,instantiate:false;[ST] outgoing_;[AN] type:SendTask,name:reply sale clerk,UID:obj.29421
+[NG] [AN] type:ExclusiveGateway,name:item require special handle,UID:obj.29477,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:pick item depot,UID:obj.29397
+[NG] [AN] type:ExclusiveGateway,name:item require special handle,UID:obj.29477,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:pick item special handle,UID:obj.29481
+[NG] [AN] type:Task,name:pick item special handle,UID:obj.29481;[ST] outgoing_;[AN] type:ExclusiveGateway,name:item ready,UID:obj.29493,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:determine pick requirement,UID:obj.29485;[ST] outgoing_;[AN] type:ExclusiveGateway,name:item require special handle,UID:obj.29477,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:item ready,UID:obj.29493,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:SendTask,name:call inspector,UID:obj.29430
+[NG] [AN] type:Task,name:evaluate item quality,UID:obj.29433;[ST] outgoing_;[AN] type:SendTask,name:reply depot clerk,UID:obj.29439
+[NG] [AN] type:ReceiveTask,name:call depot clerk,UID:obj.29436,instantiate:false;[ST] outgoing_;[AN] type:Task,name:evaluate item quality,UID:obj.29433

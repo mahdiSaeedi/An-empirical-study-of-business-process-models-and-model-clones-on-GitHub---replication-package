@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:request authentication token -lrb- every hour -rrb-,UID:StartEvent_1mjesrs,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:obtain token,UID:Task_1edjwzw
+[NG] [AN] type:Task,name:obtain token,UID:Task_1edjwzw;[ST] outgoing_null;[AN] type:Task,name:store token accesstoken expiry,UID:Task_04cskuu
+[NG] [AN] type:Task,name:store token accesstoken expiry,UID:Task_04cskuu;[ST] outgoing_null;[AN] type:EndEvent,name:authentication token obtain,UID:EndEvent_1lstu4g
+[NG] [AN] type:Task,name:store token accesstoken expiry,UID:Task_04cskuu;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:aggregator database,UID:DataStoreReference_11cgr1n
+[NG] [AN] type:StartEvent,name:fetch single source -lrb- every minute weekday -rrb-,UID:StartEvent_1k3k8nq,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:pop source list source,UID:Task_058srh0
+[NG] [AN] type:Task,name:pop source list source,UID:Task_058srh0;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:add source queue,UID:IntermediateThrowEvent_14kesuq
+[NG] [AN] type:Task,name:pop source list source,UID:Task_058srh0;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:aggregator database,UID:DataStoreReference_11cgr1n
+[NG] [AN] type:Task,name:check location valid event process,UID:Task_195o1da;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_038vi01,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:add event eventzimmer api,UID:Task_1bv2dd5;[ST] outgoing_null;[AN] type:EndEvent,name:event add,UID:EndEvent_0mj05po
+[NG] [AN] type:StartEvent,name:fetch single event event queue,UID:StartEvent_0da00u7,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check location valid event process,UID:Task_195o1da
+[NG] [AN] type:StartEvent,name:fetch event source source queue,UID:StartEvent_1iz7k0e,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:add new event event queue delay,UID:IntermediateThrowEvent_0zqu9xg
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_038vi01,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:add event eventzimmer api,UID:Task_1bv2dd5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_038vi01,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:move event propose event,UID:IntermediateThrowEvent_1fb6ecu
+[NG] [AN] type:IntermediateThrowEvent,name:move event propose event,UID:IntermediateThrowEvent_1fb6ecu;[ST] outgoing_null;[AN] type:EndEvent,name:event add,UID:EndEvent_0mj05po

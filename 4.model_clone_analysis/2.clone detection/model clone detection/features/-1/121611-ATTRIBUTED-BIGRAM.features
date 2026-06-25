@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:purchaseFlowStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:chief decision,UID:chiefDecision
+[NG] [AN] type:UserTask,name:chief decision,UID:chiefDecision;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OK;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NG;[AN] type:ServiceTask,name:cancel,UID:cancel
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_over 200,000 yen;[AN] type:UserTask,name:manager decision,UID:managerDecision
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_under 200,000 yen;[AN] type:ServiceTask,name:apply,UID:apply
+[NG] [AN] type:UserTask,name:manager decision,UID:managerDecision;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NG;[AN] type:ServiceTask,name:cancel,UID:cancel
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OK;[AN] type:ServiceTask,name:apply,UID:apply
+[NG] [AN] type:ServiceTask,name:apply,UID:apply;[ST] outgoing_null;[AN] type:ReceiveTask,name:confirm,UID:confirm,instantiate:false
+[NG] [AN] type:ServiceTask,name:cancel,UID:cancel;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ReceiveTask,name:confirm,UID:confirm,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:purchaseFlowEnd

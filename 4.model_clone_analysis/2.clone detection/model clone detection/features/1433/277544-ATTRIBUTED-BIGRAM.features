@@ -1,0 +1,27 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:random task,UID:Task_11
+[NG] [AN] type:Task,name:random task,UID:Task_11;[ST] outgoing_null;[AN] type:Task,name:send mail,UID:Task_1
+[NG] [AN] type:Task,name:random task,UID:Task_11;[ST] dataInputAssociations;[AN] type:Property,name:nodeid
+[NG] [AN] type:Task,name:random task,UID:Task_11;[ST] dataInputAssociations;[AN] type:Property,name:workspace
+[NG] [AN] type:Task,name:random task,UID:Task_11;[ST] dataInputAssociations;[AN] type:Property,name:value
+[NG] [AN] type:Task,name:random task,UID:Task_11;[ST] dataOutputAssociations;[AN] type:Property,name:randomvalue
+[NG] [AN] type:ExclusiveGateway,name:end,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:EndEvent_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] outgoing_;[AN] type:ExclusiveGateway,name:end,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:nodeid
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:workspace
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:user
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:workflow
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:-,UID:UserTask_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check review,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:-,UID:UserTask_5;[ST] dataInputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:-,UID:UserTask_5;[ST] dataInputAssociations;[AN] type:Property,name:value
+[NG] [AN] type:UserTask,name:-,UID:UserTask_5;[ST] dataOutputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:-,UID:UserTask_5;[ST] dataOutputAssociations;[AN] type:Property,name:value
+[NG] [AN] type:UserTask,name:-,UID:UserTask_5;[ST] dataOutputAssociations;[AN] type:Property,name:outcome
+[NG] [AN] type:UserTask,name:-,UID:UserTask_5;[ST] dataOutputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:ExclusiveGateway,name:random test,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:UserTask_5
+[NG] [AN] type:ExclusiveGateway,name:random test,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:check review,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_publish;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:check review,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_skip;[AN] type:ExclusiveGateway,name:end,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:publish node,UID:Task_15
+[NG] [AN] type:Task,name:send mail,UID:Task_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:random test,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2

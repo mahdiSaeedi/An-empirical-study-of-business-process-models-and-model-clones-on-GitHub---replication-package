@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:welcome,UID:_4,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:welcome,UID:_4,scriptFormat:null;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:simple rule,UID:_5
+[NG] [AN] type:BusinessRuleTask,name:simple rule,UID:_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:request allow,UID:_6,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:request disallow,UID:_7,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_valid;[AN] type:ScriptTask,name:request allow,UID:_6,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_invalid;[AN] type:ScriptTask,name:request disallow,UID:_7,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_3,eventDefinition:terminateeventdefinitionimpl

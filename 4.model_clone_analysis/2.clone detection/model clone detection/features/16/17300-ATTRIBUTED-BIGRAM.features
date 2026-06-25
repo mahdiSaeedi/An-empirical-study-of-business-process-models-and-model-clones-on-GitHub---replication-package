@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:trip request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:book hotel,UID:ServiceTask_BookHotel
+[NG] [AN] type:ServiceTask,name:book hotel,UID:ServiceTask_BookHotel;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:successful,UID:ExclusiveGateway_18dnlxl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:book car,UID:ServiceTask_BookCar;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:successful,UID:ExclusiveGateway_07pbd0k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:book flight,UID:ServiceTask_BookFlight;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_0l0avlj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:successful,UID:ExclusiveGateway_18dnlxl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:book car,UID:ServiceTask_BookCar
+[NG] [AN] type:ExclusiveGateway,name:successful,UID:ExclusiveGateway_18dnlxl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:cancel hotel,UID:ServiceTask_CancelHotel
+[NG] [AN] type:ExclusiveGateway,name:successful,UID:ExclusiveGateway_07pbd0k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:book flight,UID:ServiceTask_BookFlight
+[NG] [AN] type:ExclusiveGateway,name:successful,UID:ExclusiveGateway_07pbd0k,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:cancel car,UID:ServiceTask_CancelCar
+[NG] [AN] type:ServiceTask,name:cancel car,UID:ServiceTask_CancelCar;[ST] outgoing_null;[AN] type:ServiceTask,name:cancel hotel,UID:ServiceTask_CancelHotel
+[NG] [AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_0l0avlj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:trip book,UID:EndEvent_1x8sklw
+[NG] [AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_0l0avlj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:cancel flight,UID:ServiceTask_CancelFlight
+[NG] [AN] type:ServiceTask,name:cancel flight,UID:ServiceTask_CancelFlight;[ST] outgoing_null;[AN] type:ServiceTask,name:cancel car,UID:ServiceTask_CancelCar
+[NG] [AN] type:ServiceTask,name:cancel hotel,UID:ServiceTask_CancelHotel;[ST] outgoing_null;[AN] type:EndEvent,name:trip book fail,UID:EndEvent_0nrvuxz

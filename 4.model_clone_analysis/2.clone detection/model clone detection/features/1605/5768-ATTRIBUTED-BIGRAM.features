@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get email config list,UID:getConfigDetails,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:get email config list,UID:getConfigDetails,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:check modify field,UID:servicetask1,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:check modify field,UID:servicetask1,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare mail content,UID:servicetask2,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:prepare mail content,UID:servicetask2,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6
+[NG] [AN] type:ServiceTask,name:error mail admin,UID:mailtask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent4
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error mail admin,UID:mailtask2
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror2,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error mail admin,UID:mailtask2
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror3,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error mail admin,UID:mailtask2
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:pmo mail,UID:mailtask9
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:admin mail,UID:mailtask11
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:supervisor mail,UID:mailtask12
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:mail,UID:mailtask10
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:hr mail,UID:mailtask8
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:finance mail,UID:mailtask13
+[NG] [AN] type:ServiceTask,name:hr mail,UID:mailtask8;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:pmo mail,UID:mailtask9;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:mail,UID:mailtask10;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:admin mail,UID:mailtask11;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:supervisor mail,UID:mailtask12;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:finance mail,UID:mailtask13;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3

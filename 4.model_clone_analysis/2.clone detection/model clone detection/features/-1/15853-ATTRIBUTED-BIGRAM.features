@@ -1,0 +1,43 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0g3nkiv,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:register,UID:Activity_0674zxz
+[NG] [AN] type:Task,name:pay bill,UID:Activity_0nkc1bk;[ST] outgoing_null;[AN] type:Task,name:wait,UID:Activity_10jvaih
+[NG] [AN] type:Task,name:register,UID:Activity_0674zxz;[ST] outgoing_null;[AN] type:Task,name:input address,UID:Activity_1glvh44
+[NG] [AN] type:Task,name:input address,UID:Activity_1glvh44;[ST] outgoing_null;[AN] type:Task,name:order,UID:Activity_0bzkq1l
+[NG] [AN] type:Task,name:order,UID:Activity_0bzkq1l;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_12au2l7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_12au2l7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if one time purchase;[AN] type:Task,name:pay bill,UID:Activity_0nkc1bk
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_12au2l7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:create payment option,UID:Activity_0geu9y4
+[NG] [AN] type:Task,name:create payment option,UID:Activity_0geu9y4;[ST] outgoing_null;[AN] type:Task,name:set delivery time,UID:Activity_1pgc097
+[NG] [AN] type:Task,name:set delivery time,UID:Activity_1pgc097;[ST] outgoing_null;[AN] type:Task,name:wait,UID:Activity_10jvaih
+[NG] [AN] type:Task,name:receive refund,UID:Activity_0838da7;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0dvcw1c
+[NG] [AN] type:Task,name:confirm receive,UID:Activity_0bpkf9p;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1knmcps
+[NG] [AN] type:Task,name:receive order,UID:Activity_0q5g61b;[ST] outgoing_null;[AN] type:Task,name:confirm receive,UID:Activity_0bpkf9p
+[NG] [AN] type:Task,name:ask refund,UID:Activity_0s0ueu0;[ST] outgoing_null;[AN] type:Task,name:receive refund,UID:Activity_0838da7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_006rh5c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if cancel order;[AN] type:Task,name:ask refund,UID:Activity_0s0ueu0
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_006rh5c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if no action;[AN] type:Task,name:receive order,UID:Activity_0q5g61b
+[NG] [AN] type:Task,name:wait,UID:Activity_10jvaih;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_006rh5c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:save daily,UID:Activity_11y62to;[ST] outgoing_null;[AN] type:Task,name:create bill,UID:Activity_0ehdxua
+[NG] [AN] type:Task,name:save one time,UID:Activity_1g1znfc;[ST] outgoing_null;[AN] type:Task,name:-lrb- additional -rrb- check cut time,UID:Activity_1f6aqdz
+[NG] [AN] type:Task,name:wait status order update,UID:Activity_0der3rr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0lm74em,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0lm74em,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if cancel;[AN] type:Task,name:notify seller,UID:Activity_1qvczpx
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0lm74em,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if receive;[AN] type:Task,name:transfer fund,UID:Activity_1xtcovi
+[NG] [AN] type:Task,name:notify seller,UID:Activity_1qvczpx;[ST] outgoing_null;[AN] type:Task,name:refund,UID:Activity_1ueqquf
+[NG] [AN] type:Task,name:create bill,UID:Activity_0ehdxua;[ST] outgoing_null;[AN] type:Task,name:validate bill,UID:Activity_1ac26ci
+[NG] [AN] type:Task,name:-lrb- additional -rrb- check cut time,UID:Activity_1f6aqdz;[ST] outgoing_null;[AN] type:Task,name:create bill,UID:Activity_1si8btl
+[NG] [AN] type:Task,name:create bill,UID:Activity_1si8btl;[ST] outgoing_null;[AN] type:Task,name:validate bill,UID:Activity_0wxzeiw
+[NG] [AN] type:Task,name:validate bill,UID:Activity_1ac26ci;[ST] outgoing_null;[AN] type:Task,name:notify order seller,UID:Activity_0cr4ur9
+[NG] [AN] type:Task,name:notify order seller,UID:Activity_0cr4ur9;[ST] outgoing_null;[AN] type:Task,name:wait status order update,UID:Activity_0der3rr
+[NG] [AN] type:Task,name:validate bill,UID:Activity_0wxzeiw;[ST] outgoing_null;[AN] type:Task,name:notify order seller,UID:Activity_0cr4ur9
+[NG] [AN] type:Task,name:register,UID:Activity_1fxf3bc;[ST] outgoing_null;[AN] type:Task,name:create store,UID:Activity_0pplswm
+[NG] [AN] type:StartEvent,name:-,UID:Event_0imc75a,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:register,UID:Activity_1fxf3bc
+[NG] [AN] type:Task,name:create store,UID:Activity_0pplswm;[ST] outgoing_null;[AN] type:Task,name:create product,UID:Activity_1gumo85
+[NG] [AN] type:Task,name:create product,UID:Activity_1gumo85;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1b6cyvm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:set sell area,UID:Activity_03sjz5z;[ST] outgoing_null;[AN] type:Task,name:receive order,UID:Activity_0gl6yx2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1b6cyvm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_for daily;[AN] type:Task,name:set price,UID:Activity_0k73os0
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1b6cyvm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_for one time purchase;[AN] type:Task,name:set price,UID:Activity_127ey3x
+[NG] [AN] type:Task,name:set price,UID:Activity_0k73os0;[ST] outgoing_null;[AN] type:Task,name:set sell area,UID:Activity_03sjz5z
+[NG] [AN] type:Task,name:set price,UID:Activity_127ey3x;[ST] outgoing_null;[AN] type:Task,name:set sell area,UID:Activity_03sjz5z
+[NG] [AN] type:Task,name:receive order,UID:Activity_0gl6yx2;[ST] outgoing_null;[AN] type:Task,name:prepare order,UID:Activity_1qq22l0
+[NG] [AN] type:Task,name:prepare order,UID:Activity_1qq22l0;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1nf843e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1nf843e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if cancel;[AN] type:EndEvent,name:-,UID:Event_11nzfoe
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1nf843e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if preparing complete;[AN] type:Task,name:send order,UID:Activity_1cmu4st
+[NG] [AN] type:Task,name:send order,UID:Activity_1cmu4st;[ST] outgoing_null;[AN] type:Task,name:receive fund,UID:Activity_1ff0rwa
+[NG] [AN] type:Task,name:receive fund,UID:Activity_1ff0rwa;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0lpolow

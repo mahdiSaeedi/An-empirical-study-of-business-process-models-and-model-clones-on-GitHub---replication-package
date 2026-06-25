@@ -1,0 +1,22 @@
+[NG] [AN] type:IntermediateThrowEvent,name:send grape,UID:Event_1yn9yil,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0e4or73,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:commission,UID:Event_1x84jq2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:farm grape,UID:Activity_18669zz
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1genliw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:send invoice,UID:Activity_05ctiex,scriptFormat:null
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1genliw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ManualTask,name:send grape,UID:Activity_1vk9uub
+[NG] [AN] type:ScriptTask,name:send invoice,UID:Activity_05ctiex,scriptFormat:null;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:delivery confirmation,UID:Event_0yq60xa,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ManualTask,name:send grape,UID:Activity_1vk9uub;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send grape,UID:Event_1yn9yil,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ManualTask,name:pick grape,UID:Activity_0so2smx;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:grape pick,UID:Event_12699v2
+[NG] [AN] type:ManualTask,name:farm grape,UID:Activity_18669zz;[ST] outgoing_null;[AN] type:ManualTask,name:pick grape,UID:Activity_0so2smx
+[NG] [AN] type:IntermediateThrowEvent,name:grape pick,UID:Event_12699v2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1genliw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:delivery confirmation,UID:Event_0yq60xa,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receive payment,UID:Event_10rnodo,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0e4or73,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end farm process,UID:Event_0lf2swx
+[NG] [AN] type:IntermediateCatchEvent,name:receive payment,UID:Event_10rnodo,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0e4or73,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateThrowEvent,name:deliver,UID:Event_0bsp2hi;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:confirm delivery,UID:Event_10fbrle,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:start delivery process,UID:Event_0ypbvrt,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:schedule delivery,UID:Activity_0xynal8
+[NG] [AN] type:ManualTask,name:schedule delivery,UID:Activity_0xynal8;[ST] outgoing_null;[AN] type:ManualTask,name:deliver,UID:Activity_1ra9u5v
+[NG] [AN] type:ManualTask,name:deliver,UID:Activity_1ra9u5v;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:deliver,UID:Event_0bsp2hi
+[NG] [AN] type:IntermediateThrowEvent,name:confirm delivery,UID:Event_10fbrle,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:end delivery process,UID:Event_0k70iz4
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1unkw38,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:order grape,UID:Activity_0y7p1zg
+[NG] [AN] type:ManualTask,name:order grape,UID:Activity_0y7p1zg;[ST] outgoing_null;[AN] type:ManualTask,name:process grape,UID:Activity_018aznr
+[NG] [AN] type:ManualTask,name:process grape,UID:Activity_018aznr;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:payment,UID:Event_0hvsgf3,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ManualTask,name:produce wine,UID:Activity_0q92qr6;[ST] outgoing_null;[AN] type:EndEvent,name:end winemaking process,UID:Event_0qb2ymi
+[NG] [AN] type:IntermediateThrowEvent,name:payment,UID:Event_0hvsgf3,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ManualTask,name:produce wine,UID:Activity_0q92qr6

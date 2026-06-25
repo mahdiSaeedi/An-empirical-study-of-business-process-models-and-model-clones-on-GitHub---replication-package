@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:_9,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:wait state,UID:_10
+[NG] [AN] type:Task,name:wait state,UID:_10;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_7,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_11,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:status active,UID:_18
+[NG] [AN] type:Task,name:user activation email,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:user activation email,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_15,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:status inactive,UID:_19
+[NG] [AN] type:Task,name:status inactive,UID:_19;[ST] outgoing_null;[AN] type:ScriptTask,name:temporary password,UID:_20,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:status inactive,UID:_19;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:status active,UID:_18;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:status active,UID:_18;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_userSource=Internal;[AN] type:Task,name:user activation email,UID:_12
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:temporary password,UID:_20,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_17
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_14

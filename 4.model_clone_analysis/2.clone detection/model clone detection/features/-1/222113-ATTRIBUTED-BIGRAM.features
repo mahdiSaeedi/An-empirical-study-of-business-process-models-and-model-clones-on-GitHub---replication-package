@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:omsproposalstartevent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:progress,UID:servicetask1
+[NG] [AN] type:UserTask,name:media planner review,UID:mpreviewtask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:proposal price review service,UID:proposalPriceReviewTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:admin review service,UID:adminReviewTask
+[NG] [AN] type:UserTask,name:pricing review,UID:reviewproposaltask;[ST] outgoing_null;[AN] type:ServiceTask,name:review service,UID:reviewservicetask
+[NG] [AN] type:ServiceTask,name:review service,UID:reviewservicetask;[ST] outgoing_null;[AN] type:UserTask,name:media planner review,UID:mpreviewtask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:reject,UID:rejectedByAdminTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:approve,UID:proposalApprovedTask
+[NG] [AN] type:ServiceTask,name:proposal price review service,UID:proposalPriceReviewTask;[ST] outgoing_null;[AN] type:UserTask,name:pricing review,UID:reviewproposaltask
+[NG] [AN] type:ServiceTask,name:reject,UID:rejectedByAdminTask;[ST] outgoing_null;[AN] type:UserTask,name:media planner review,UID:mpreviewtask
+[NG] [AN] type:ServiceTask,name:approve,UID:proposalApprovedTask;[ST] outgoing_null;[AN] type:EndEvent,name:processend,UID:omsProposalEndEvent
+[NG] [AN] type:ServiceTask,name:admin review service,UID:adminReviewTask;[ST] outgoing_null;[AN] type:UserTask,name:admin review,UID:adminReview
+[NG] [AN] type:UserTask,name:admin review,UID:adminReview;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:progress,UID:servicetask1;[ST] outgoing_null;[AN] type:UserTask,name:media planner review,UID:mpreviewtask

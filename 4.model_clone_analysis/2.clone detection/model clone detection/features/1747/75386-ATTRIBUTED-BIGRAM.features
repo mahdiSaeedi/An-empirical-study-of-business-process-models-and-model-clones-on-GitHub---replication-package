@@ -1,0 +1,5 @@
+[NG] [AN] type:Task,name:build germanium image,UID:_3;[ST] outgoing_null;[AN] type:SubProcess,name:test browser,UID:_7,triggeredByEvent:false
+[NG] [AN] type:Task,name:ensure docker tooling,UID:_4;[ST] outgoing_null;[AN] type:Task,name:build germanium image,UID:_3
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:ensure docker tooling,UID:_4
+[NG] [AN] type:Task,name:prepare firefox,UID:_8,containingSubprocess:test browser;[ST] outgoing_null;[AN] type:Task,name:test firefox,UID:_10,containingSubprocess:test browser
+[NG] [AN] type:SubProcess,name:test browser,UID:_7,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_13

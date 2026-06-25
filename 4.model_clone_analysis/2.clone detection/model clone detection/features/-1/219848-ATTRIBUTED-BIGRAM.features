@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startJournalReview,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:user claim task,UID:userClaimTask
+[NG] [AN] type:UserTask,name:user claim task,UID:userClaimTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:user review task,UID:userReviewTask;[ST] outgoing_null;[AN] type:ServiceTask,name:complete review notification,UID:completeReviewMailTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Decline;[AN] type:ServiceTask,name:decline notification,UID:declineNotificationMailTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accept;[AN] type:ServiceTask,name:accept notification,UID:acceptNotificationMailTask
+[NG] [AN] type:ServiceTask,name:decline notification,UID:declineNotificationMailTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endJournalReview
+[NG] [AN] type:ServiceTask,name:complete review notification,UID:completeReviewMailTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endJournalReview
+[NG] [AN] type:ServiceTask,name:accept notification,UID:acceptNotificationMailTask;[ST] outgoing_null;[AN] type:UserTask,name:user review task,UID:userReviewTask

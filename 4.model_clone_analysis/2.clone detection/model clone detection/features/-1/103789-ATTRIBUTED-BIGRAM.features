@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:start,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_flow1;[AN] type:UserTask,name:enter location city,UID:take_user_city
+[NG] [AN] type:UserTask,name:enter location city,UID:take_user_city;[ST] outgoing_flow1.1;[AN] type:ServiceTask,name:check conf room city valid,UID:check_user_city
+[NG] [AN] type:ServiceTask,name:check conf room city valid,UID:check_user_city;[ST] outgoing_flow1.2;[AN] type:ExclusiveGateway,name:-,UID:branchCityValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:enter building location,UID:take_user_building;[ST] outgoing_flow2;[AN] type:ServiceTask,name:check building name valid,UID:check_user_building
+[NG] [AN] type:ServiceTask,name:check building name valid,UID:check_user_building;[ST] outgoing_flow2.2;[AN] type:ExclusiveGateway,name:-,UID:branchBldgValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:enter floor number,UID:take_user_floor;[ST] outgoing_flow3;[AN] type:ServiceTask,name:check floor number valid,UID:check_user_floor
+[NG] [AN] type:ServiceTask,name:check floor number valid,UID:check_user_floor;[ST] outgoing_flow3.1;[AN] type:ExclusiveGateway,name:-,UID:branchFloorValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:enter room namer,UID:take_user_room;[ST] outgoing_flow4;[AN] type:ServiceTask,name:check room name valid,UID:check_user_room
+[NG] [AN] type:ServiceTask,name:check room name valid,UID:check_user_room;[ST] outgoing_flow4.1;[AN] type:ExclusiveGateway,name:-,UID:branchRoomValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:create ticket conf room av issue,UID:conf_room_create_ticket;[ST] outgoing_flow7;[AN] type:UserTask,name:display result user,UID:final_user_message
+[NG] [AN] type:UserTask,name:display result user,UID:final_user_message;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent
+[NG] [AN] type:ExclusiveGateway,name:-,UID:branchCityValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow1.3;[AN] type:UserTask,name:enter location city,UID:take_user_city
+[NG] [AN] type:ExclusiveGateway,name:-,UID:branchCityValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow1.4;[AN] type:UserTask,name:enter building location,UID:take_user_building
+[NG] [AN] type:ExclusiveGateway,name:-,UID:branchBldgValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow2.3;[AN] type:UserTask,name:enter building location,UID:take_user_building
+[NG] [AN] type:ExclusiveGateway,name:-,UID:branchBldgValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow2.4;[AN] type:UserTask,name:enter floor number,UID:take_user_floor
+[NG] [AN] type:ExclusiveGateway,name:-,UID:branchFloorValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow3.2;[AN] type:UserTask,name:enter floor number,UID:take_user_floor
+[NG] [AN] type:ExclusiveGateway,name:-,UID:branchFloorValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow3.3;[AN] type:UserTask,name:enter room namer,UID:take_user_room
+[NG] [AN] type:ExclusiveGateway,name:-,UID:branchRoomValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow4.2;[AN] type:UserTask,name:enter room namer,UID:take_user_room
+[NG] [AN] type:ExclusiveGateway,name:-,UID:branchRoomValid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow4.3;[AN] type:ServiceTask,name:create ticket conf room av issue,UID:conf_room_create_ticket

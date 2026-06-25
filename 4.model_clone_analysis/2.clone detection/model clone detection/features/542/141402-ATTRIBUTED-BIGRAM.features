@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:define job,UID:job-def
+[NG] [AN] type:UserTask,name:define job,UID:job-def;[ST] outgoing_null;[AN] type:UserTask,name:publish job,UID:job-pub
+[NG] [AN] type:UserTask,name:publish job,UID:job-pub;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:publish job gateway,UID:job-gw-pub,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:publish job gateway,UID:job-gw-pub,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:cancelend,UID:job-event-pubend
+[NG] [AN] type:ExclusiveGateway,name:publish job gateway,UID:job-gw-pub,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:wait applicant,UID:job-task-waitapplicants,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:wait applicant,UID:job-task-waitapplicants,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:short list applicant,UID:job-task-shortlist

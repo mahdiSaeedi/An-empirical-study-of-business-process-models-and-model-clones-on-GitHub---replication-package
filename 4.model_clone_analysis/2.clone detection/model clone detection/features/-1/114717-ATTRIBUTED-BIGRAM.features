@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:receive application letter,UID:usertask1
+[NG] [AN] type:UserTask,name:receive application letter,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Docs Not Completed;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Doc Completed;[AN] type:UserTask,name:check apply position,UID:usertask2
+[NG] [AN] type:UserTask,name:check apply position,UID:usertask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Vacancy;[AN] type:ScriptTask,name:archive doc,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Open Vacancy;[AN] type:UserTask,name:call candidate,UID:usertask3
+[NG] [AN] type:ScriptTask,name:archive doc,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:UserTask,name:call candidate,UID:usertask3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Attend;[AN] type:ScriptTask,name:archive doc,UID:scripttask2,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Attend;[AN] type:UserTask,name:test quesioner,UID:usertask4
+[NG] [AN] type:ScriptTask,name:archive doc,UID:scripttask2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:UserTask,name:test quesioner,UID:usertask4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${testResultValue >= 70};[AN] type:UserTask,name:interview,UID:usertask5
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_test result < 70;[AN] type:EndEvent,name:end,UID:endevent4
+[NG] [AN] type:UserTask,name:interview,UID:usertask5;[ST] outgoing_null;[AN] type:UserTask,name:offering,UID:usertask6
+[NG] [AN] type:UserTask,name:offering,UID:usertask6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_User Didn't Accept Offering;[AN] type:EndEvent,name:end,UID:endevent5
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_User Accept Offering;[AN] type:UserTask,name:sign new employee,UID:usertask7
+[NG] [AN] type:UserTask,name:sign new employee,UID:usertask7;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent6

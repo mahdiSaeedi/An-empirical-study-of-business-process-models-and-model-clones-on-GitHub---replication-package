@@ -1,0 +1,11 @@
+[NG] [AN] type:ScriptTask,name:economy,UID:ScriptTask_1,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:buy lunch,UID:usertask2
+[NG] [AN] type:ScriptTask,name:firstclass,UID:ScriptTask_2,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:eat,UID:usertask1
+[NG] [AN] type:UserTask,name:buyticket,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:buyticket,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:economy,UID:ScriptTask_1,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:firstclass,UID:ScriptTask_2,scriptFormat:javascript
+[NG] [AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ifBoughtLunch,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:eat,UID:usertask1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ifBoughtLunch,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:eat,UID:usertask1;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:buy lunch,UID:usertask2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ifBoughtLunch,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

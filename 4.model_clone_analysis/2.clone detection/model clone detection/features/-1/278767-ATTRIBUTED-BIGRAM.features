@@ -1,0 +1,21 @@
+[NG] [AN] type:StartEvent,name:-,UID:processStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check chargeback,UID:_A6C5E487-101F-41C8-A586-5E38E6F3A102
+[NG] [AN] type:UserTask,name:chargeback action task,UID:_4633B0E2-8DBC-4EA2-908E-2401FFB4ADA3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_65B40959-04D0-455F-8882-5F744A22DB35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_D321D850-3149-4719-8254-F086EFA0C232,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:add task action,UID:_A4731D90-C982-4307-861A-63793104491B,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_D321D850-3149-4719-8254-F086EFA0C232,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:apply chargeback,UID:_7F6F2595-F831-434B-987F-7968A9ADA232,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:build request,UID:_847FA89D-AA78-4F18-BA52-151885D14FF9,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:add task ticket,UID:_F241F893-640A-4982-8E38-FE7DAF6598A8
+[NG] [AN] type:BusinessRuleTask,name:check chargeback,UID:_A6C5E487-101F-41C8-A586-5E38E6F3A102;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_D321D850-3149-4719-8254-F086EFA0C232,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:check chargeback,UID:_A6C5E487-101F-41C8-A586-5E38E6F3A102;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:BusinessRuleTask,name:check chargeback,UID:_A6C5E487-101F-41C8-A586-5E38E6F3A102;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:apply chargeback,UID:_7F6F2595-F831-434B-987F-7968A9ADA232,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:add chargeback action,UID:_D07D2C47-061D-47EA-A80B-E55EF9FE7552
+[NG] [AN] type:ScriptTask,name:add task action,UID:_A4731D90-C982-4307-861A-63793104491B,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:add task action,UID:_ED3AF027-E662-49E0-8D20-B601C8EF8A98
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_65B40959-04D0-455F-8882-5F744A22DB35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_6125AE9E-629A-4FF2-8EAB-ECDDB74369E5
+[NG] [AN] type:CallActivity,name:add chargeback action,UID:_D07D2C47-061D-47EA-A80B-E55EF9FE7552;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_65B40959-04D0-455F-8882-5F744A22DB35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:add chargeback action,UID:_D07D2C47-061D-47EA-A80B-E55EF9FE7552;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:add chargeback action,UID:_D07D2C47-061D-47EA-A80B-E55EF9FE7552;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:add task action,UID:_ED3AF027-E662-49E0-8D20-B601C8EF8A98;[ST] outgoing_null;[AN] type:ScriptTask,name:build request,UID:_847FA89D-AA78-4F18-BA52-151885D14FF9,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:add task action,UID:_ED3AF027-E662-49E0-8D20-B601C8EF8A98;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:add task action,UID:_ED3AF027-E662-49E0-8D20-B601C8EF8A98;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:add task ticket,UID:_F241F893-640A-4982-8E38-FE7DAF6598A8;[ST] outgoing_null;[AN] type:UserTask,name:chargeback action task,UID:_4633B0E2-8DBC-4EA2-908E-2401FFB4ADA3
+[NG] [AN] type:CallActivity,name:add task ticket,UID:_F241F893-640A-4982-8E38-FE7DAF6598A8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:add task ticket,UID:_F241F893-640A-4982-8E38-FE7DAF6598A8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:add task ticket,UID:_F241F893-640A-4982-8E38-FE7DAF6598A8;[ST] dataOutputAssociations;[AN] type:Property,name:-

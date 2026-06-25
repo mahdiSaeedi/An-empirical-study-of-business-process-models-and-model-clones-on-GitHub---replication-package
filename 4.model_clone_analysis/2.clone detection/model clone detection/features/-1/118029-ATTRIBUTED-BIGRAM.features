@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:insert card,UID:Activity_0nj67b4
+[NG] [AN] type:Task,name:insert card,UID:Activity_0nj67b4;[ST] outgoing_null;[AN] type:SendTask,name:bank verfication,UID:Activity_0s0h3rc
+[NG] [AN] type:SendTask,name:bank verfication,UID:Activity_0s0h3rc;[ST] outgoing_null;[AN] type:Task,name:enter pin,UID:Activity_1p4xzjy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1m5iund,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Correct Pin;[AN] type:Task,name:withdraw,UID:Activity_0b8zeps
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1m5iund,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Incorrect Pin;[AN] type:EndEvent,name:-,UID:Event_0vkuwm7,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:-,UID:Event_1mm0fnd,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_Verifying Pin;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1m5iund,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:withdraw,UID:Activity_0b8zeps;[ST] outgoing_null;[AN] type:Task,name:choose account type,UID:Activity_125a2pu
+[NG] [AN] type:IntermediateCatchEvent,name:current,UID:Event_0iwnjt9,parellelMultiple:false,eventDefinition:linkeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:choose account type,UID:Activity_125a2pu
+[NG] [AN] type:Task,name:choose account type,UID:Activity_125a2pu;[ST] outgoing_null;[AN] type:Task,name:enter amount,UID:Activity_164xd3y
+[NG] [AN] type:IntermediateCatchEvent,name:savings,UID:Event_1is2q10,parellelMultiple:false,eventDefinition:linkeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:choose account type,UID:Activity_125a2pu
+[NG] [AN] type:Task,name:enter amount,UID:Activity_164xd3y;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check balance,UID:Gateway_1ip9sux,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:check balance,UID:Gateway_1ip9sux,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Low Balance;[AN] type:EndEvent,name:-,UID:Event_0vrw5a4,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:check balance,UID:Gateway_1ip9sux,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Sufficent Balance;[AN] type:Task,name:transaction,UID:Activity_1t1l0ja
+[NG] [AN] type:Task,name:transaction,UID:Activity_1t1l0ja;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:print receipt,UID:Gateway_1m1ym48,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:print receipt,UID:Activity_103pcvi;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:Event_1v4h5g5
+[NG] [AN] type:Task,name:enter pin,UID:Activity_1p4xzjy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1m5iund,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:enter pin,UID:Activity_1p4xzjy;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:Event_1mm0fnd,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:print receipt,UID:Gateway_1m1ym48,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:Task,name:print receipt,UID:Activity_103pcvi
+[NG] [AN] type:ExclusiveGateway,name:print receipt,UID:Gateway_1m1ym48,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:EndEvent,name:end,UID:Event_0cvzrjy

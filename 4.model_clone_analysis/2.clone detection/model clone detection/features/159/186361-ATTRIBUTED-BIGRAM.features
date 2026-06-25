@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:insert process instance,UID:_2,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:insert process instance,UID:_2,scriptFormat:null;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:define period,UID:_3
+[NG] [AN] type:BusinessRuleTask,name:define period,UID:_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:split,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:morning,UID:_5,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:afternoon,UID:_6,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ScriptTask,name:night,UID:_7,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:split,UID:_8,gatewayDirection:converge,gatewayInFlowSize:1,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_9,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_10,parellelMultiple:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:split,UID:_8,gatewayDirection:converge,gatewayInFlowSize:1,gatewayOutFlowSize:1

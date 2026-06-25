@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:submit document approval,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:submit document approval,UID:servicetask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:approvetask,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve document,UID:usertask1;[ST] outgoing_approved?;[AN] type:ExclusiveGateway,name:valid,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:review document,UID:usertask2;[ST] outgoing_reviewed?;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:approvetask,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approve;[AN] type:UserTask,name:approve document,UID:usertask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:approvetask,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_review;[AN] type:UserTask,name:review document,UID:usertask2
+[NG] [AN] type:UserTask,name:approve document,UID:usertask4;[ST] outgoing_approved?;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejected;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent5
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reviewed;[AN] type:UserTask,name:approve document,UID:usertask4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rework ;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejected;[AN] type:EndEvent,name:end,UID:endevent4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

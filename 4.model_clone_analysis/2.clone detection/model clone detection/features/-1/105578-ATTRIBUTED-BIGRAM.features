@@ -1,0 +1,25 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:get voucher,UID:ServiceTask_1
+[NG] [AN] type:ReceiveTask,name:wait get voucher,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_;[AN] type:ExclusiveGateway,name:voucher,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:get voucher,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ReceiveTask,name:wait get voucher,UID:ReceiveTask_1,instantiate:false
+[NG] [AN] type:ServiceTask,name:copy voucher dip,UID:ServiceTask_2;[ST] outgoing_;[AN] type:ReceiveTask,name:wait jscape response,UID:ReceiveTask_2,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:voucher,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:copy voucher dip,UID:ServiceTask_2
+[NG] [AN] type:ExclusiveGateway,name:voucher,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:match voucher,UID:ServiceTask_3
+[NG] [AN] type:ExclusiveGateway,name:match voucher,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:associate generate voucher,UID:ServiceTask_5
+[NG] [AN] type:ExclusiveGateway,name:match voucher,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:get state endpoint,UID:getStateEndpoints
+[NG] [AN] type:ReceiveTask,name:wait jscape response,UID:ReceiveTask_2,instantiate:false;[ST] outgoing_;[AN] type:ServiceTask,name:match voucher,UID:ServiceTask_3
+[NG] [AN] type:ReceiveTask,name:wait match voucher,UID:ReceiveTask_3,instantiate:false;[ST] outgoing_;[AN] type:ExclusiveGateway,name:match voucher,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:match voucher,UID:ServiceTask_3;[ST] outgoing_;[AN] type:ReceiveTask,name:wait match voucher,UID:ReceiveTask_3,instantiate:false
+[NG] [AN] type:ServiceTask,name:get state endpoint,UID:getStateEndpoints;[ST] outgoing_;[AN] type:SubProcess,name:get bulk credit per state,UID:GetBulkCreditPerState,triggeredByEvent:false
+[NG] [AN] type:CallActivity,name:vif production,UID:CallActivity_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:anymore vif voucher,UID:ExclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:vif production,UID:CallActivity_1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:send ecl response file,UID:ServiceTask_6;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:anymore vif voucher,UID:ExclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:CallActivity,name:vif production,UID:CallActivity_1
+[NG] [AN] type:ExclusiveGateway,name:anymore vif voucher,UID:ExclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:send ecl response file,UID:ServiceTask_6
+[NG] [AN] type:ServiceTask,name:associate generate voucher,UID:ServiceTask_5;[ST] outgoing_;[AN] type:ReceiveTask,name:wait associate generate voucher,UID:ReceiveTask_5,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait associate generate voucher,UID:ReceiveTask_5,instantiate:false;[ST] outgoing_;[AN] type:CallActivity,name:vif production,UID:CallActivity_1
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_2,containingSubprocess:get bulk credit per state,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:group match voucher per state,UID:ServiceTask_10,containingSubprocess:get bulk credit per state
+[NG] [AN] type:ServiceTask,name:group match voucher per state,UID:ServiceTask_10,containingSubprocess:get bulk credit per state;[ST] outgoing_;[AN] type:ServiceTask,name:create generatebulkcredit job,UID:ServiceTask_4,containingSubprocess:get bulk credit per state
+[NG] [AN] type:CallActivity,name:generate bulk credit,UID:CallActivity_2,containingSubprocess:get bulk credit per state;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2,containingSubprocess:get bulk credit per state
+[NG] [AN] type:CallActivity,name:generate bulk credit,UID:CallActivity_2,containingSubprocess:get bulk credit per state;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:create generatebulkcredit job,UID:ServiceTask_4,containingSubprocess:get bulk credit per state;[ST] outgoing_;[AN] type:CallActivity,name:generate bulk credit,UID:CallActivity_2,containingSubprocess:get bulk credit per state
+[NG] [AN] type:SubProcess,name:get bulk credit per state,UID:GetBulkCreditPerState,triggeredByEvent:false;[ST] outgoing_;[AN] type:ServiceTask,name:associate generate voucher,UID:ServiceTask_5

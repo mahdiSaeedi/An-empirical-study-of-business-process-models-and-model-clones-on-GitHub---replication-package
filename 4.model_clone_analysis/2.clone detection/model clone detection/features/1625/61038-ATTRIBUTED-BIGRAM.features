@@ -1,0 +1,13 @@
+[NG] [AN] type:Task,name:evaluate application,UID:Activity_1mp1057;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_06qc9h9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:notify customer,UID:Activity_0kl2tln;[ST] outgoing_null;[AN] type:EndEvent,name:enp -lrb- account create -rrb-,UID:Event_0s8ad8m
+[NG] [AN] type:Task,name:send pin,UID:Activity_0wqpdnm;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1soxdik,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send welcomepack,UID:Activity_048ihkn;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1soxdik,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send bankacc,UID:Activity_03bxrfp;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1soxdik,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:create account,UID:Activity_0u60wgt;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0nwnfqs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_06qc9h9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_application is rejected;[AN] type:Task,name:notify customer,UID:Activity_0kl2tln
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_06qc9h9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_application is approved;[AN] type:Task,name:create account,UID:Activity_0u60wgt
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0nwnfqs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send pin,UID:Activity_0wqpdnm
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0nwnfqs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send bankacc,UID:Activity_03bxrfp
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0nwnfqs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send welcomepack,UID:Activity_048ihkn
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1soxdik,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end -lrb- account create -rrb-,UID:Event_0i6g7hb
+[NG] [AN] type:StartEvent,name:start event -lrb- application receive -rrb-,UID:Event_0un72rf,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:evaluate application,UID:Activity_1mp1057

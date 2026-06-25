@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_0fr9mxs" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="3.5.0">
+  <bpmn:process id="mitarbeiter-entritt-process" name="Mitarbeiter-Eintritt" isExecutable="true">
+    <bpmn:startEvent id="start_process" name="Prozessstart">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="notification_email" label="Zu benachrichtigende E-Mail Adresse bei Prozessabschluss" type="string" defaultValue="schubert.jonas@web.de" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>SequenceFlow_1fp17al</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_1fp17al" sourceRef="start_process" targetRef="add_user_information" />
+    <bpmn:userTask id="add_user_information" name="Benutzerinformationen eintragen" camunda:assignee="${currentUser()}" camunda:candidateGroups="hr">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="first_name" label="Vorname" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="last_name" label="Nachname" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="department" label="Abteilung" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="hr" name="Personal" />
+            <camunda:value id="dev" name="Entwicklung" />
+            <camunda:value id="head" name="Geschäftsführung" />
+            <camunda:value id="sales" name="Verkauf" />
+          </camunda:formField>
+          <camunda:formField id="position" label="Position/Bezeichnung" type="string">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1fp17al</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0smac8p</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:scriptTask id="logging_userinformation" name="Logging Benutzerinfos" scriptFormat="groovy">
+      <bpmn:incoming>SequenceFlow_0k0ij93</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_05q80su</bpmn:outgoing>
+      <bpmn:script>new File('Log.txt').write("Name : " + first_name + " " + last_name + " --&gt; Created Username in AD: " + username);</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:serviceTask id="create_erp_user" name="ERP System" camunda:delegateExpression="${erpRequestProcessor}">
+      <bpmn:incoming>SequenceFlow_05q80su</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_06eik96</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_06eik96" sourceRef="create_erp_user" targetRef="create_hr_user" />
+    <bpmn:serviceTask id="create_hr_user" name="Personalsystem" camunda:class="de.fhms.winfo.PersoServiceDelegate">
+      <bpmn:incoming>SequenceFlow_06eik96</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1bfzkhe</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="create_ad_exchange_user" name="Active Directory und Exchange" camunda:class="de.fhms.winfo.AdExchangeServiceDelegate">
+      <bpmn:incoming>SequenceFlow_1v0qvc8</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0k0ij93</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0smac8p" sourceRef="add_user_information" targetRef="admin_check" />
+    <bpmn:sequenceFlow id="SequenceFlow_0k0ij93" sourceRef="create_ad_exchange_user" targetRef="logging_userinformation" />
+    <bpmn:sequenceFlow id="SequenceFlow_05q80su" sourceRef="logging_userinformation" targetRef="create_erp_user" />
+    <bpmn:userTask id="evaluate_training" name="Eingabe Abteilungsleiter" camunda:candidateGroups="${department}">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="first_name" label="Vorname" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="last_name" label="Nachname" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="username" label="Benutzername (generiert)" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="department" label="Abteilung" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="position" label="Position/Bezeichnung" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="type_of_enployment" label="Art der Anstellung" type="enum">
+            <camunda:validation>
+              <camunda:constraint name="required" />
+            </camunda:validation>
+            <camunda:value id="permanent" name="Festanstellung" />
+            <camunda:value id="part_time" name="Teilzeit" />
+            <camunda:value id="student" name="Student" />
+          </camunda:formField>
+          <camunda:formField id="limited" label="Befristet" type="boolean" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0z2eqnd</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0ud3be5</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1ddtw3h</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:businessRuleTask id="decide_training" name="Entscheidung Training" camunda:resultVariable="training" camunda:decisionRef="decideTrainingDMN" camunda:mapDecisionResult="singleEntry">
+      <bpmn:incoming>SequenceFlow_1ddtw3h</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0vt4gma</bpmn:outgoing>
+    </bpmn:businessRuleTask>
+    <bpmn:exclusiveGateway id="training_gateway" name="Training Gateway" default="training_declined">
+      <bpmn:incoming>SequenceFlow_0vt4gma</bpmn:incoming>
+      <bpmn:outgoing>training_approved</bpmn:outgoing>
+      <bpmn:outgoing>training_declined</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_0vt4gma" sourceRef="decide_training" targetRef="training_gateway" />
+    <bpmn:sequenceFlow id="training_approved" name="Schulung akzeptiert" sourceRef="training_gateway" targetRef="add_employee_to_trainingslist">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${training==true}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:scriptTask id="add_employee_to_trainingslist" name="Mitarbeiter auf Trainingsliste setzen" scriptFormat="groovy">
+      <bpmn:incoming>training_approved</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0hhavnq</bpmn:outgoing>
+      <bpmn:script>new File('Training.txt').write("Name : " + first_name + " " + last_name + ". Training: " + training);</bpmn:script>
+    </bpmn:scriptTask>
+    <bpmn:sequenceFlow id="SequenceFlow_1ddtw3h" sourceRef="evaluate_training" targetRef="decide_training" />
+    <bpmn:sequenceFlow id="training_declined" name="Schulung abgelehnt" sourceRef="training_gateway" targetRef="inform_user" />
+    <bpmn:endEvent id="end_process" name="Prozessende">
+      <bpmn:incoming>SequenceFlow_19u5cgt</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_19u5cgt" sourceRef="inform_user" targetRef="end_process" />
+    <bpmn:sequenceFlow id="SequenceFlow_0hhavnq" sourceRef="add_employee_to_trainingslist" targetRef="inform_user" />
+    <bpmn:sendTask id="inform_user" name="Informiere gesetzte E-Mail" camunda:class="de.fhms.winfo.InformUserDelegate">
+      <bpmn:incoming>training_declined</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0hhavnq</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_19u5cgt</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_1vepdoc" name="Reisebereitschaft" default="SequenceFlow_0z2eqnd">
+      <bpmn:incoming>SequenceFlow_1bfzkhe</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1nv7vf2</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_0z2eqnd</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_1bfzkhe" sourceRef="create_hr_user" targetRef="ExclusiveGateway_1vepdoc" />
+    <bpmn:sequenceFlow id="SequenceFlow_1nv7vf2" name="ja" sourceRef="ExclusiveGateway_1vepdoc" targetRef="create_jira_user">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${department=="sales"}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_0z2eqnd" name="nein" sourceRef="ExclusiveGateway_1vepdoc" targetRef="evaluate_training" />
+    <bpmn:sequenceFlow id="SequenceFlow_0ud3be5" sourceRef="create_jira_user" targetRef="evaluate_training" />
+    <bpmn:serviceTask id="create_jira_user" name="Reiseportal" camunda:class="de.fhms.winfo.JiraServiceDelegate">
+      <bpmn:incoming>SequenceFlow_1nv7vf2</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0ud3be5</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_1v0qvc8" sourceRef="admin_check" targetRef="create_ad_exchange_user" />
+    <bpmn:userTask id="admin_check" name="Validierung durch IT" camunda:assignee="admin" camunda:candidateGroups="it">
+      <bpmn:extensionElements>
+        <camunda:taskListener class="de.fhms.winfo.AdminValidationListener" event="create" />
+        <camunda:formData>
+          <camunda:formField id="first_name" label="Vorname" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="last_name" label="Nachname" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="department" label="Abteilung" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+          <camunda:formField id="position" label="Position/Bezeichnung" type="string">
+            <camunda:validation>
+              <camunda:constraint name="readonly" />
+            </camunda:validation>
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0smac8p</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1v0qvc8</bpmn:outgoing>
+    </bpmn:userTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="mitarbeiter-entritt-process">
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="start_process">
+        <dc:Bounds x="152" y="99" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="140" y="142" width="62" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1fp17al_di" bpmnElement="SequenceFlow_1fp17al">
+        <di:waypoint x="188" y="117" />
+        <di:waypoint x="240" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_08mft2c_di" bpmnElement="add_user_information">
+        <dc:Bounds x="240" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ScriptTask_07pbqgf_di" bpmnElement="logging_userinformation">
+        <dc:Bounds x="740" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1odae4i_di" bpmnElement="create_erp_user">
+        <dc:Bounds x="900" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_06eik96_di" bpmnElement="SequenceFlow_06eik96">
+        <di:waypoint x="1000" y="117" />
+        <di:waypoint x="1060" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_1a51p8j_di" bpmnElement="create_hr_user">
+        <dc:Bounds x="1060" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_1a1jfb4_di" bpmnElement="create_ad_exchange_user">
+        <dc:Bounds x="580" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0smac8p_di" bpmnElement="SequenceFlow_0smac8p">
+        <di:waypoint x="340" y="117" />
+        <di:waypoint x="410" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0k0ij93_di" bpmnElement="SequenceFlow_0k0ij93">
+        <di:waypoint x="680" y="117" />
+        <di:waypoint x="740" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_05q80su_di" bpmnElement="SequenceFlow_05q80su">
+        <di:waypoint x="840" y="117" />
+        <di:waypoint x="900" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_1s0sywg_di" bpmnElement="evaluate_training">
+        <dc:Bounds x="1440" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="BusinessRuleTask_1iiyhss_di" bpmnElement="decide_training">
+        <dc:Bounds x="1590" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1n8gs5z_di" bpmnElement="training_gateway" isMarkerVisible="true">
+        <dc:Bounds x="1735" y="92" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1717" y="62" width="86" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0vt4gma_di" bpmnElement="SequenceFlow_0vt4gma">
+        <di:waypoint x="1690" y="117" />
+        <di:waypoint x="1735" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0qq4bea_di" bpmnElement="training_approved">
+        <di:waypoint x="1760" y="142" />
+        <di:waypoint x="1760" y="230" />
+        <di:waypoint x="1880" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1706" y="176" width="48" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ScriptTask_0gkgxr7_di" bpmnElement="add_employee_to_trainingslist">
+        <dc:Bounds x="1880" y="190" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1ddtw3h_di" bpmnElement="SequenceFlow_1ddtw3h">
+        <di:waypoint x="1540" y="117" />
+        <di:waypoint x="1590" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_14xivyp_di" bpmnElement="training_declined">
+        <di:waypoint x="1785" y="117" />
+        <di:waypoint x="2060" y="117" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1905" y="86" width="49" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_1f13vhp_di" bpmnElement="end_process">
+        <dc:Bounds x="2212" y="99" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2198" y="142" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_19u5cgt_di" bpmnElement="SequenceFlow_19u5cgt">
+        <di:waypoint x="2160" y="117" />
+        <di:waypoint x="2212" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0hhavnq_di" bpmnElement="SequenceFlow_0hhavnq">
+        <di:waypoint x="1980" y="230" />
+        <di:waypoint x="2110" y="230" />
+        <di:waypoint x="2110" y="157" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_0s9j9fr_di" bpmnElement="inform_user">
+        <dc:Bounds x="2060" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1vepdoc_di" bpmnElement="ExclusiveGateway_1vepdoc" isMarkerVisible="true">
+        <dc:Bounds x="1205" y="92" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1187" y="73" width="85" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1bfzkhe_di" bpmnElement="SequenceFlow_1bfzkhe">
+        <di:waypoint x="1160" y="117" />
+        <di:waypoint x="1205" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1nv7vf2_di" bpmnElement="SequenceFlow_1nv7vf2">
+        <di:waypoint x="1230" y="142" />
+        <di:waypoint x="1230" y="230" />
+        <di:waypoint x="1310" y="230" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1241" y="183" width="9" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0z2eqnd_di" bpmnElement="SequenceFlow_0z2eqnd">
+        <di:waypoint x="1255" y="117" />
+        <di:waypoint x="1440" y="117" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1337" y="99" width="21" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0ud3be5_di" bpmnElement="SequenceFlow_0ud3be5">
+        <di:waypoint x="1410" y="230" />
+        <di:waypoint x="1490" y="230" />
+        <di:waypoint x="1490" y="157" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_09gb5m6_di" bpmnElement="create_jira_user">
+        <dc:Bounds x="1310" y="190" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1v0qvc8_di" bpmnElement="SequenceFlow_1v0qvc8">
+        <di:waypoint x="510" y="117" />
+        <di:waypoint x="580" y="117" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_13irk13_di" bpmnElement="admin_check">
+        <dc:Bounds x="410" y="77" width="100" height="80" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

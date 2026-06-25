@@ -1,0 +1,9 @@
+[NG] [AN] type:ServiceTask,name:read image,UID:ReadImage;[ST] outgoing_null;[AN] type:ServiceTask,name:read video,UID:readVideo
+[NG] [AN] type:StartEvent,name:file upload,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:read image,UID:ReadImage
+[NG] [AN] type:ServiceTask,name:read video,UID:readVideo;[ST] outgoing_null;[AN] type:SubProcess,name:yolo process loop,UID:YoloProcess,triggeredByEvent:false
+[NG] [AN] type:ServiceTask,name:writevideo,UID:WriteVideo;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_03k1a3r
+[NG] [AN] type:StartEvent,name:yolo sub start,UID:yoloStart,containingSubprocess:yolo process loop,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:histogram match,UID:ServiceTask_0bekpwl,containingSubprocess:yolo process loop
+[NG] [AN] type:ServiceTask,name:histogram match,UID:ServiceTask_0bekpwl,containingSubprocess:yolo process loop;[ST] outgoing_null;[AN] type:ServiceTask,name:classifyyolo,UID:ServiceTask_032g0s6,containingSubprocess:yolo process loop
+[NG] [AN] type:ServiceTask,name:classifyyolo,UID:ServiceTask_032g0s6,containingSubprocess:yolo process loop;[ST] outgoing_null;[AN] type:ServiceTask,name:rendergeometrycv,UID:ServiceTask_104011m,containingSubprocess:yolo process loop
+[NG] [AN] type:ServiceTask,name:rendergeometrycv,UID:ServiceTask_104011m,containingSubprocess:yolo process loop;[ST] outgoing_null;[AN] type:EndEvent,name:filescreat,UID:EndEvent_1ihggjl,containingSubprocess:yolo process loop
+[NG] [AN] type:SubProcess,name:yolo process loop,UID:YoloProcess,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:writevideo,UID:WriteVideo

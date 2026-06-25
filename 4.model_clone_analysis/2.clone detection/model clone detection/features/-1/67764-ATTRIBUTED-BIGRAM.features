@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:login,UID:loginTask
+[NG] [AN] type:UserTask,name:travel request,UID:request;[ST] outgoing_null;[AN] type:ServiceTask,name:read request db,UID:loadRequest
+[NG] [AN] type:ServiceTask,name:check personal fund,UID:servicetask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Personal funds not available;[AN] type:CallActivity,name:process request,UID:callactivity1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Personal funds available;[AN] type:ServiceTask,name:send mail student,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:send mail student,UID:servicetask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:read request db,UID:loadRequest;[ST] outgoing_null;[AN] type:ServiceTask,name:check personal fund,UID:servicetask1
+[NG] [AN] type:CallActivity,name:process request,UID:callactivity1;[ST] outgoing_null;[AN] type:ScriptTask,name:print result,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:process request,UID:callactivity1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:print result,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:login,UID:loginTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:UserTask,name:travel request,UID:request
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_failure;[AN] type:UserTask,name:login,UID:loginTask

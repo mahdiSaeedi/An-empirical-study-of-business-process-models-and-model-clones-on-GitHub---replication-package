@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:order place,UID:StartEvent_OrderPlaced,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:retrieve payment,UID:ServiceTask_RetrievePayment
+[NG] [AN] type:ServiceTask,name:retrieve payment,UID:ServiceTask_RetrievePayment;[ST] outgoing_null;[AN] type:ServiceTask,name:provapippo,UID:provapippo
+[NG] [AN] type:ServiceTask,name:ship goods,UID:ServiceTask_ShipGoods;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait goods ship,UID:ReceiveTask_WaitForGoodsShipped,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait goods ship,UID:ReceiveTask_WaitForGoodsShipped,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait minute,UID:IntermediateThrowEvent_10qjrod,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:wait minute,UID:IntermediateThrowEvent_10qjrod,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:order ship,UID:EndEvent_OrderShipped
+[NG] [AN] type:ServiceTask,name:provapippo,UID:provapippo;[ST] outgoing_null;[AN] type:ServiceTask,name:sendmail,UID:sendmail
+[NG] [AN] type:ServiceTask,name:sendmail,UID:sendmail;[ST] outgoing_null;[AN] type:ServiceTask,name:ship goods,UID:ServiceTask_ShipGoods

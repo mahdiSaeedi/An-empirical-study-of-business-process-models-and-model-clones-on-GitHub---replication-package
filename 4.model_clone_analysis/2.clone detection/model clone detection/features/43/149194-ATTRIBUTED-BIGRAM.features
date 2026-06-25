@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:initialization,UID:initialization,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:initialization,UID:initialization,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:get aai ar,UID:GetAAIAR,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:get aai ar,UID:GetAAIAR,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:update aai ar pendingdelete,UID:UpdateAAIARPendingDelete,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess sdnc deactivate,UID:PreProcessSDNCDeactivate,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:sdnc deactivate,UID:SDNCDeactivate
+[NG] [AN] type:CallActivity,name:sdnc deactivate,UID:SDNCDeactivate;[ST] outgoing_null;[AN] type:ScriptTask,name:postprocess sdnc deactivate,UID:PostProcessSDNCDeactivate,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:sdnc deactivate,UID:SDNCDeactivate;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:postprocess sdnc deactivate,UID:PostProcessSDNCDeactivate,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ar find sdnc,UID:ARFoundInSDNC,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:preprocess sdnc delete,UID:PreProcessSDNCDelete,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:sdnc delete,UID:SDNCDelete
+[NG] [AN] type:CallActivity,name:sdnc delete,UID:SDNCDelete;[ST] outgoing_null;[AN] type:ScriptTask,name:postprocess sdnc delete,UID:postProcessSDNCDelete,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:sdnc delete,UID:SDNCDelete;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:postprocess sdnc delete,UID:postProcessSDNCDelete,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess sdnc unassign,UID:PreProcessSDNCUnassign,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess sdnc unassign,UID:PreProcessSDNCUnassign,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:sdnc unassign,UID:SDNCUnassign
+[NG] [AN] type:CallActivity,name:sdnc unassign,UID:SDNCUnassign;[ST] outgoing_null;[AN] type:ScriptTask,name:postprocess sdnc unassign,UID:PostProcessSDNCUnassign,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:sdnc unassign,UID:SDNCUnassign;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:postprocess sdnc unassign,UID:PostProcessSDNCUnassign,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:delete aai ar,UID:DeleteAAIAR,scriptFormat:groovy
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1ibe7qx,containingSubprocess:sub-process unexpected error,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:logprint unexpected error,UID:ProcessError,containingSubprocess:sub-process unexpected error,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:logprint unexpected error,UID:ProcessError,containingSubprocess:sub-process unexpected error,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1fgqhmi,containingSubprocess:sub-process unexpected error
+[NG] [AN] type:ScriptTask,name:delete aai ar,UID:DeleteAAIAR,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:ar find sdnc,UID:ARFoundInSDNC,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:preprocess sdnc delete,UID:PreProcessSDNCDelete,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:ar find sdnc,UID:ARFoundInSDNC,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:delete aai ar,UID:DeleteAAIAR,scriptFormat:groovy
+[NG] [AN] type:IntermediateCatchEvent,name:sdnctask,UID:IntermediateCatchEvent_1lqaeh8,parellelMultiple:false,eventDefinition:linkeventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess sdnc deactivate,UID:PreProcessSDNCDeactivate,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:update aai ar pendingdelete,UID:UpdateAAIARPendingDelete,scriptFormat:groovy;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:sdnctask,UID:IntermediateThrowEvent_0v13nt6,eventDefinition:linkeventdefinitionimpl

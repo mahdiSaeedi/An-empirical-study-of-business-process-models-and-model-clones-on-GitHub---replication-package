@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_0s02ulu,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create shipment,UID:Task_1wd5jh8
+[NG] [AN] type:ServiceTask,name:create shipment,UID:Task_1wd5jh8;[ST] outgoing_null;[AN] type:SendTask,name:create shipping invoice,UID:Task_1i2412y
+[NG] [AN] type:SendTask,name:create shipping invoice,UID:Task_1i2412y;[ST] outgoing_null;[AN] type:SendTask,name:notify payment,UID:Task_0qimgb6
+[NG] [AN] type:ServiceTask,name:send destination,UID:Task_1swq9ir;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_0ttu6hu
+[NG] [AN] type:ExclusiveGateway,name:pay,UID:ExclusiveGateway_0ayfitu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:send destination,UID:Task_1swq9ir
+[NG] [AN] type:ExclusiveGateway,name:pay,UID:ExclusiveGateway_0ayfitu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:IntermediateCatchEvent,name:payment timeout,UID:IntermediateThrowEvent_01z4q4z,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ReceiveTask,name:check payment,UID:Task_1a8gl3z,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pay,UID:ExclusiveGateway_0ayfitu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:notify payment,UID:Task_0qimgb6;[ST] outgoing_null;[AN] type:ReceiveTask,name:check payment,UID:Task_1a8gl3z,instantiate:false
+[NG] [AN] type:IntermediateCatchEvent,name:payment timeout,UID:IntermediateThrowEvent_01z4q4z,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:notify payment,UID:Task_0qimgb6

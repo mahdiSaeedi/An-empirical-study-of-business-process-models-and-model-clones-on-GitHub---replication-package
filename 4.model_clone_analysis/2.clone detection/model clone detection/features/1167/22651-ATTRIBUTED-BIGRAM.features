@@ -1,0 +1,9 @@
+[NG] [AN] type:Task,name:check define due date,UID:Task_0ozv8lz;[ST] outgoing_null;[AN] type:SubProcess,name:batch activity,UID:Task_0z95iaa,triggeredByEvent:false
+[NG] [AN] type:Task,name:check define due date,UID:Task_0ozv8lz;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:roomrequest,UID:DataObjectReference_0vnqhdu
+[NG] [AN] type:Task,name:update room list,UID:Task_0tfwteo;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0r55m0h
+[NG] [AN] type:StartEvent,name:room relabel request receive,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check define due date,UID:Task_0ozv8lz
+[NG] [AN] type:Task,name:prepare printout,UID:Task_1pqdkju,containingSubprocess:batch activity;[ST] outgoing_null;[AN] type:Task,name:hang printout,UID:Task_1byi30v,containingSubprocess:batch activity
+[NG] [AN] type:Task,name:hang printout,UID:Task_1byi30v,containingSubprocess:batch activity;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0m21fbc,containingSubprocess:batch activity
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0fw9gmx,containingSubprocess:batch activity,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:prepare printout,UID:Task_1pqdkju,containingSubprocess:batch activity
+[NG] [AN] type:SubProcess,name:batch activity,UID:Task_0z95iaa,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:update room list,UID:Task_0tfwteo
+[NG] [AN] type:SubProcess,name:batch activity,UID:Task_0z95iaa,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:roomrequest,UID:DataObjectReference_0vnqhdu

@@ -1,0 +1,32 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:external process - material review board,UID:_2
+[NG] [AN] type:UserTask,name:external process - material review board,UID:_2;[ST] outgoing_null;[AN] type:UserTask,name:external process - receive inspection,UID:_3
+[NG] [AN] type:UserTask,name:external process - receive inspection,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:external process - receive inspection use inspection supplier,UID:_4
+[NG] [AN] type:UserTask,name:external process - receive inspection use inspection supplier,UID:_4;[ST] outgoing_null;[AN] type:UserTask,name:external process - evaluate supplier performance,UID:_5
+[NG] [AN] type:UserTask,name:external process - evaluate supplier performance,UID:_5;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_6
+[NG] [AN] type:UserTask,name:quality manager,UID:_6;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_7
+[NG] [AN] type:UserTask,name:quality manager,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_8
+[NG] [AN] type:UserTask,name:quality manager,UID:_8;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_9
+[NG] [AN] type:UserTask,name:quality manager,UID:_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:item need add delete,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:external process - request engineering change,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quality manager,UID:_26,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:quality manager,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quality datum require update,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:quality manager,UID:_14;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_15
+[NG] [AN] type:UserTask,name:quality manager,UID:_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase manager,UID:_27,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:purchase manager,UID:_16;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase order must change cancel,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:external process - change purchase order,UID:_18;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase manager,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:purchase manager,UID:_19;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:supplier maintenance require,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:external process - add supplier,UID:_21;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase manager,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:purchase manager,UID:_22;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_23
+[NG] [AN] type:UserTask,name:purchase manager,UID:_23;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_24
+[NG] [AN] type:UserTask,name:purchase manager,UID:_24;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_25
+[NG] [AN] type:ExclusiveGateway,name:item need add delete,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:external process - request engineering change,UID:_11
+[NG] [AN] type:ExclusiveGateway,name:item need add delete,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quality manager,UID:_26,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:quality datum require update,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:quality datum require update,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase manager,UID:_27,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:purchase order must change cancel,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:external process - change purchase order,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:purchase order must change cancel,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase manager,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:supplier maintenance require,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:external process - add supplier,UID:_21
+[NG] [AN] type:ExclusiveGateway,name:supplier maintenance require,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:purchase manager,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:quality manager,UID:_26,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:quality manager,UID:_12
+[NG] [AN] type:ExclusiveGateway,name:purchase manager,UID:_27,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_16
+[NG] [AN] type:ExclusiveGateway,name:purchase manager,UID:_28,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_19
+[NG] [AN] type:ExclusiveGateway,name:purchase manager,UID:_29,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:purchase manager,UID:_22

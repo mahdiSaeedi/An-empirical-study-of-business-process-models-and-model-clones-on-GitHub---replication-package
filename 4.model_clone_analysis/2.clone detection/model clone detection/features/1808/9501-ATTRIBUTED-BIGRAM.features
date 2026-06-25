@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:receive request,UID:Task_10
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:reject order,UID:Task_12
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:receive order,UID:Task_14
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:send invoice,UID:Task_15
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:ship order,UID:Task_16
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1
+[NG] [AN] type:Task,name:receive request,UID:Task_10;[ST] outgoing_null;[AN] type:Task,name:check request,UID:Task_11
+[NG] [AN] type:Task,name:check request,UID:Task_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:reject order,UID:Task_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:receive order,UID:Task_14;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:send invoice,UID:Task_15;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:ship order,UID:Task_16;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

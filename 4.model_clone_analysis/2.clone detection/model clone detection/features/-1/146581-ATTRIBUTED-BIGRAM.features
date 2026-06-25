@@ -1,0 +1,20 @@
+[NG] [AN] type:Task,name:automatyczna weryfikacja,UID:Task_1jot8wy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12e4yb0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:stwrz konto pracownikowi,UID:Task_041poci;[ST] outgoing_null;[AN] type:Task,name:automatyczna weryfikacja,UID:Task_1jot8wy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12e4yb0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_<= 200zł;[AN] type:Task,name:wystaw zlecenie zapaty,UID:Task_02w6xzb
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12e4yb0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_> 200zł;[AN] type:Task,name:wysanie wniosku przeoonego,UID:Task_1u6e2cc
+[NG] [AN] type:ExclusiveGateway,name:czy pracownik posiada konto,UID:ExclusiveGateway_0i085t1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Nie ma konta;[AN] type:Task,name:stwrz konto pracownikowi,UID:Task_041poci
+[NG] [AN] type:ExclusiveGateway,name:czy pracownik posiada konto,UID:ExclusiveGateway_0i085t1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Ma konto;[AN] type:Task,name:automatyczna weryfikacja,UID:Task_1jot8wy
+[NG] [AN] type:Task,name:wysanie wniosku przeoonego,UID:Task_1u6e2cc;[ST] outgoing_null;[AN] type:Task,name:ocena przeoonego,UID:Task_08g52ol
+[NG] [AN] type:Task,name:ocena przeoonego,UID:Task_08g52ol;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ryc2ay,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ryc2ay,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Brak zgody;[AN] type:SendTask,name:wysanie wiadomocido pracownika braku zgody,UID:Task_0gs0e3f
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ryc2ay,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Zgoda;[AN] type:Task,name:wystaw zlecenie zapaty,UID:Task_02w6xzb
+[NG] [AN] type:Task,name:wystaw zlecenie zapaty,UID:Task_02w6xzb;[ST] outgoing_null;[AN] type:Task,name:dokonanie przelewu,UID:Task_0y5u4uf
+[NG] [AN] type:Task,name:dokonanie przelewu,UID:Task_0y5u4uf;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_084xcc6
+[NG] [AN] type:SendTask,name:wysanie wiadomocido pracownika braku zgody,UID:Task_0gs0e3f;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1p4ep79
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0h1jco2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:otrzymanie owiadczenia,UID:Task_1elpik0
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0h1jco2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:dnus,UID:IntermediateThrowEvent_0cbwbu9,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:otrzymanie owiadczenia,UID:Task_1elpik0;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:czy pracownik posiada konto,UID:ExclusiveGateway_0i085t1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:dnus,UID:IntermediateThrowEvent_0cbwbu9,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:powiadom trwajcej akceptacji,UID:Task_00jg7oa
+[NG] [AN] type:Task,name:poinformuj pracownika zacz od nowa,UID:Task_1xc9w1w;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0owlj7u
+[NG] [AN] type:Task,name:powiadom trwajcej akceptacji,UID:Task_00jg7oa;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:dnus,UID:IntermediateThrowEvent_1j1r50n,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:dnus,UID:IntermediateThrowEvent_1j1r50n,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:poinformuj pracownika zacz od nowa,UID:Task_1xc9w1w

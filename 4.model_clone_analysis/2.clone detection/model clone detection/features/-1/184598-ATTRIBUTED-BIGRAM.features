@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:update status processing,UID:Activity_0mujlk8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0wx88mr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_CPF in Blocklist;[AN] type:UserTask,name:wait manual validation,UID:Activity_1hnhp0f
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0wx88mr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_CPF not in Blocklist;[AN] type:ServiceTask,name:finish register,UID:Activity_0lnew2x
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0jk5bdu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Validation OK;[AN] type:ServiceTask,name:finish register,UID:Activity_0lnew2x
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0jk5bdu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Validation Not OK;[AN] type:ServiceTask,name:finish recuse register,UID:Activity_1j66i2o
+[NG] [AN] type:ServiceTask,name:update status processing,UID:Activity_0mujlk8;[ST] outgoing_null;[AN] type:ServiceTask,name:consult blocklist,UID:Activity_1grsxsr
+[NG] [AN] type:UserTask,name:wait manual validation,UID:Activity_1hnhp0f;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0jk5bdu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:consult blocklist,UID:Activity_1grsxsr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0wx88mr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:finish register,UID:Activity_0lnew2x;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1onm775
+[NG] [AN] type:ServiceTask,name:finish recuse register,UID:Activity_1j66i2o;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1onm775

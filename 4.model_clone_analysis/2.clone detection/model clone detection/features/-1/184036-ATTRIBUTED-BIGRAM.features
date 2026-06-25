@@ -1,0 +1,25 @@
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Know Outage;[AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Recent Order;[AN] type:ScriptTask,name:recent order,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Pending Order;[AN] type:ScriptTask,name:pend order,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Else;[AN] type:EndEvent,name:-,UID:EndEvent_5
+[NG] [AN] type:ScriptTask,name:pend order,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:ScriptTask,name:recent order,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:know outage call activity,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:serviceorder,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:Task,name:serviceorder,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:serviceorder,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:knownoutage,UID:Task_2;[ST] outgoing_;[AN] type:Task,name:serviceorder,UID:Task_3
+[NG] [AN] type:Task,name:knownoutage,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:knownoutage,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:knownoutage,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:knownoutage,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:knownoutage,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set variable,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:Task,name:knownoutage,UID:Task_2
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:set variable,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava

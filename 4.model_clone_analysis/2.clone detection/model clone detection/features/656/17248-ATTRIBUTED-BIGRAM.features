@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:_6-53,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:check availability,UID:_6-66
+[NG] [AN] type:Task,name:check availability,UID:_6-66;[ST] outgoing_;[AN] type:ExclusiveGateway,name:article available,UID:_6-117,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:article available,UID:_6-117,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:CallActivity,name:procurement,UID:_6-143,boundaryEventName:late delivery,boundaryEventType:escalationeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:article available,UID:_6-117,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:ship article,UID:_6-196
+[NG] [AN] type:CallActivity,name:procurement,UID:_6-143,boundaryEventName:late delivery,boundaryEventType:escalationeventdefinitionimpl;[ST] outgoing_;[AN] type:Task,name:ship article,UID:_6-196
+[NG] [AN] type:CallActivity,name:procurement,UID:_6-143,boundaryEventName:late delivery,boundaryEventType:escalationeventdefinitionimpl;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:BoundaryEvent,name:late delivery,UID:_6-251,parellelMultiple:false,eventDefinition:escalationeventdefinitionimpl,cancelActivity:false;[ST] outgoing_;[AN] type:Task,name:inform customer,UID:_6-268
+[NG] [AN] type:BoundaryEvent,name:undeliverable,UID:_6-406,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:Task,name:inform customer,UID:_6-423
+[NG] [AN] type:Task,name:ship article,UID:_6-196;[ST] outgoing_;[AN] type:SubProcess,name:financial settlement,UID:_6-337,triggeredByEvent:false
+[NG] [AN] type:Task,name:inform customer,UID:_6-268;[ST] outgoing_;[AN] type:EndEvent,name:customer inform,UID:_6-319
+[NG] [AN] type:SubProcess,name:financial settlement,UID:_6-337,triggeredByEvent:false;[ST] outgoing_;[AN] type:EndEvent,name:payment receive,UID:_6-388
+[NG] [AN] type:Task,name:inform customer,UID:_6-423;[ST] outgoing_;[AN] type:Task,name:remove article calatogue,UID:_6-474
+[NG] [AN] type:Task,name:remove article calatogue,UID:_6-474;[ST] outgoing_;[AN] type:EndEvent,name:article remove,UID:_6-525
+[NG] [AN] type:StartEvent,name:-,UID:_0-2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:check availability supplier,UID:_0-15
+[NG] [AN] type:Task,name:check availability supplier,UID:_0-15;[ST] outgoing_;[AN] type:ExclusiveGateway,name:deliverable,UID:_0-68,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:deliverable,UID:_0-68,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_> 2 days;[AN] type:IntermediateThrowEvent,name:late delivery,UID:_0-141,eventDefinition:escalationeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:deliverable,UID:_0-68,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_< = 2 days;[AN] type:Task,name:order supplier,UID:_0-107
+[NG] [AN] type:ExclusiveGateway,name:deliverable,UID:_0-68,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_no;[AN] type:EndEvent,name:undeliverable,UID:_0-180,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:late delivery,UID:_0-141,eventDefinition:escalationeventdefinitionimpl;[ST] outgoing_;[AN] type:Task,name:order supplier,UID:_0-107
+[NG] [AN] type:IntermediateCatchEvent,name:article receive,UID:_0-90,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:EndEvent,name:article procure,UID:_0-158
+[NG] [AN] type:Task,name:order supplier,UID:_0-107;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:article receive,UID:_0-90,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:stock level minimum,UID:_1-2,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:CallActivity,name:procurement,UID:_1-15,boundaryEventName:undeliverable,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:CallActivity,name:procurement,UID:_1-15,boundaryEventName:undeliverable,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_;[AN] type:EndEvent,name:article procure,UID:_1-66
+[NG] [AN] type:CallActivity,name:procurement,UID:_1-15,boundaryEventName:undeliverable,boundaryEventType:erroreventdefinitionimpl;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:BoundaryEvent,name:undeliverable,UID:_1-84,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:Task,name:remove article catalogue,UID:_1-101
+[NG] [AN] type:Task,name:remove article catalogue,UID:_1-101;[ST] outgoing_;[AN] type:EndEvent,name:article remove,UID:_1-152

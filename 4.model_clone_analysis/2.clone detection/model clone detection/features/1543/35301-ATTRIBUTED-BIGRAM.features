@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:setup process,UID:setupTask
+[NG] [AN] type:ServiceTask,name:generate vm,UID:vmTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:check vm install,UID:vmInstalledTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:open port vm,UID:vmPortsTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:check vm install,UID:vmInstalledTask
+[NG] [AN] type:ServiceTask,name:open port vm,UID:vmPortsTask;[ST] outgoing_null;[AN] type:ServiceTask,name:add new vm docker swarm,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:deploy docker host,UID:deployOnDockerTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,containingSubprocess:dockerfile image management,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:generate puppet node file,UID:puppetTask,containingSubprocess:dockerfile image management
+[NG] [AN] type:ServiceTask,name:generate dockerfile,UID:dockerTask,containingSubprocess:dockerfile image management;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1,containingSubprocess:dockerfile image management
+[NG] [AN] type:ServiceTask,name:generate puppet node file,UID:puppetTask,containingSubprocess:dockerfile image management;[ST] outgoing_null;[AN] type:ServiceTask,name:generate dockerfile,UID:dockerTask,containingSubprocess:dockerfile image management
+[NG] [AN] type:SubProcess,name:dockerfile image management,UID:subDockerPuppetPrepare,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:run,UID:r10kTask
+[NG] [AN] type:ServiceTask,name:add new vm docker swarm,UID:servicetask1;[ST] outgoing_null;[AN] type:SubProcess,name:dockerfile image management,UID:subDockerPuppetPrepare,triggeredByEvent:false
+[NG] [AN] type:ServiceTask,name:setup process,UID:setupTask;[ST] outgoing_null;[AN] type:ServiceTask,name:generate vm,UID:vmTask
+[NG] [AN] type:ServiceTask,name:build docker image,UID:buildTask,containingSubprocess:build docker container;[ST] outgoing_null;[AN] type:ServiceTask,name:commit dokerimage,UID:commitTask,containingSubprocess:build docker container
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,containingSubprocess:build docker container,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:build docker image,UID:buildTask,containingSubprocess:build docker container
+[NG] [AN] type:ServiceTask,name:commit dokerimage,UID:commitTask,containingSubprocess:build docker container;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,containingSubprocess:build docker container
+[NG] [AN] type:SubProcess,name:build docker container,UID:subDockerBuild,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare docker compose file,UID:taskDockerComposeFile
+[NG] [AN] type:ServiceTask,name:run,UID:r10kTask;[ST] outgoing_null;[AN] type:SubProcess,name:build docker container,UID:subDockerBuild,triggeredByEvent:false
+[NG] [AN] type:ServiceTask,name:prepare docker compose file,UID:taskDockerComposeFile;[ST] outgoing_null;[AN] type:ServiceTask,name:deploy docker host,UID:deployOnDockerTask

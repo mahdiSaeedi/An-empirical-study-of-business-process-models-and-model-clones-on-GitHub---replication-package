@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:write blog,UID:Task_1
+[NG] [AN] type:Task,name:write blog,UID:Task_1;[ST] outgoing_null;[AN] type:Task,name:review,UID:Task_3
+[NG] [AN] type:Task,name:publish,UID:Task_2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1
+[NG] [AN] type:Task,name:review,UID:Task_3;[ST] outgoing_null;[AN] type:Task,name:publish,UID:Task_2
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_2,lane:editor,process:pool process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:write blog,UID:Task_4,lane:editor,process:pool process
+[NG] [AN] type:Task,name:write blog,UID:Task_4,lane:editor,process:pool process;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:submit,UID:IntermediateCatchEvent_1,lane:editor,process:pool process,parellelMultiple:false
+[NG] [AN] type:Task,name:review,UID:Task_5,lane:marketing,process:pool process;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:release,UID:IntermediateCatchEvent_3,lane:marketing,process:pool process,parellelMultiple:false
+[NG] [AN] type:Task,name:publish,UID:Task_6,lane:editor,process:pool process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_2,lane:editor,process:pool process
+[NG] [AN] type:IntermediateCatchEvent,name:submit,UID:IntermediateCatchEvent_1,lane:editor,process:pool process,parellelMultiple:false;[ST] outgoing_null;[AN] type:Task,name:review,UID:Task_5,lane:marketing,process:pool process
+[NG] [AN] type:IntermediateCatchEvent,name:release,UID:IntermediateCatchEvent_3,lane:marketing,process:pool process,parellelMultiple:false;[ST] outgoing_null;[AN] type:Task,name:publish,UID:Task_6,lane:editor,process:pool process

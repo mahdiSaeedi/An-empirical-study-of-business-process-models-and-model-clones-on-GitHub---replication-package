@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:genereate event,UID:generateEventTask
+[NG] [AN] type:UserTask,name:genereate event,UID:generateEventTask;[ST] outgoing_null;[AN] type:ServiceTask,name:get list vendor,UID:getListOfVendors
+[NG] [AN] type:ServiceTask,name:get list vendor,UID:getListOfVendors;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:Task_0jh7cuw,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_07z8nii,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:vendor process,UID:Task_053gur9,containingSubprocess:null
+[NG] [AN] type:CallActivity,name:vendor process,UID:Task_053gur9,containingSubprocess:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0hb8sjb,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:vendor process,UID:Task_053gur9,containingSubprocess:null;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0hb8sjb,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Quote received;[AN] type:ServiceTask,name:add vendor quote,UID:Task_03anx9p,containingSubprocess:null
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0hb8sjb,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Quote not received;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0g5w6fc,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0g5w6fc,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0ajtm82,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:add vendor quote,UID:Task_03anx9p,containingSubprocess:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0g5w6fc,containingSubprocess:null,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SubProcess,name:-,UID:Task_0jh7cuw,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:find minimum,UID:Task_1vxqymx
+[NG] [AN] type:ServiceTask,name:find minimum,UID:Task_1vxqymx;[ST] outgoing_null;[AN] type:ServiceTask,name:approve vendor event,UID:Task_1yxuazj
+[NG] [AN] type:ServiceTask,name:approve vendor event,UID:Task_1yxuazj;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0cp1uvv

@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:customer join queue,UID:StartEvent,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:queue exit,UID:Activity_1ub4usu,instantiate:false
+[NG] [AN] type:ReceiveTask,name:queue exit,UID:Activity_1ub4usu,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:ticket reserve,UID:Activity_15eqo8z,instantiate:false
+[NG] [AN] type:ReceiveTask,name:ticket reserve,UID:Activity_15eqo8z,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:payment send,UID:Activity_18rki64,instantiate:false
+[NG] [AN] type:ReceiveTask,name:payment send,UID:Activity_18rki64,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:payment authorize,UID:PaymentAuthorizedReceiveTask,instantiate:false
+[NG] [AN] type:ReceiveTask,name:payment authorize,UID:PaymentAuthorizedReceiveTask,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:emit ticket,UID:EmitTicketsServiceTask
+[NG] [AN] type:ServiceTask,name:emit ticket,UID:EmitTicketsServiceTask;[ST] outgoing_null;[AN] type:EndEvent,name:ticket purchase,UID:TicketsPurchasedEndEvent

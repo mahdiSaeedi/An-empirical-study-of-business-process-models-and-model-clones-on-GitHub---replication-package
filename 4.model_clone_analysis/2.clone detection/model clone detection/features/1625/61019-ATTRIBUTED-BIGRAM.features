@@ -1,0 +1,9 @@
+[NG] [AN] type:Task,name:evaluation application,UID:Activity_0973sxi;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:customer notify email,UID:Activity_0q5d34u;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:Event_0jc52di
+[NG] [AN] type:Task,name:new bank account create,UID:Activity_19eheb5;[ST] outgoing_null;[AN] type:Task,name:send seperate letter,UID:Activity_0c1jxnb
+[NG] [AN] type:Task,name:reject application,UID:Activity_042je4l;[ST] outgoing_null;[AN] type:Task,name:customer notify email,UID:Activity_0q5d34u
+[NG] [AN] type:Task,name:application approve,UID:Activity_1ew8iap;[ST] outgoing_null;[AN] type:Task,name:new bank account create,UID:Activity_19eheb5
+[NG] [AN] type:Task,name:send seperate letter,UID:Activity_0c1jxnb;[ST] outgoing_null;[AN] type:EndEvent,name:application fullfill,UID:Event_0xk6v1m
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_positive evaluation;[AN] type:Task,name:application approve,UID:Activity_1ew8iap
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_negative evaluation;[AN] type:Task,name:reject application,UID:Activity_042je4l
+[NG] [AN] type:StartEvent,name:application receive,UID:Event_1vhsd5l,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:evaluation application,UID:Activity_0973sxi

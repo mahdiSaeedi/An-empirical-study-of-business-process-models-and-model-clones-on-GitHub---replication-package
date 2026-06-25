@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:startevent,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:usersubmitrequest,UID:_3
+[NG] [AN] type:UserTask,name:usersubmitrequest,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:stepbystepapprove,UID:StepbyStepApprove
+[NG] [AN] type:UserTask,name:stepbystepapprove,UID:StepbyStepApprove;[ST] outgoing_unaprove;[AN] type:EndEvent,name:endevent,UID:_9
+[NG] [AN] type:UserTask,name:stepbystepapprove,UID:StepbyStepApprove;[ST] outgoing_aprove;[AN] type:ExclusiveGateway,name:exclusivegateway,UID:_16,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:cooapprove,UID:CooApprove;[ST] outgoing_aprove;[AN] type:UserTask,name:placetofile,UID:PlaceToFile
+[NG] [AN] type:UserTask,name:cooapprove,UID:CooApprove;[ST] outgoing_unaprove;[AN] type:EndEvent,name:endevent,UID:_9
+[NG] [AN] type:UserTask,name:placetofile,UID:PlaceToFile;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:_9
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_16,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_safeAprove;[AN] type:UserTask,name:placetofile,UID:PlaceToFile
+[NG] [AN] type:ExclusiveGateway,name:exclusivegateway,UID:_16,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_safety;[AN] type:UserTask,name:cooapprove,UID:CooApprove

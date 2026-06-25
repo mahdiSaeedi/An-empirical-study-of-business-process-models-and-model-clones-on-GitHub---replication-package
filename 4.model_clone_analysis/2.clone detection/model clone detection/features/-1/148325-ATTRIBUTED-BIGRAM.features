@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0d300ly,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:extract quantity stock duration,UID:Task_1bjlfvo
+[NG] [AN] type:Task,name:extract quantity stock duration,UID:Task_1bjlfvo;[ST] outgoing_null;[AN] type:Task,name:calculate total cost,UID:Task_07sbb21
+[NG] [AN] type:Task,name:calculate total cost,UID:Task_07sbb21;[ST] outgoing_null;[AN] type:SubProcess,name:score,UID:SubProcess_18s1ce5,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:result score,UID:ExclusiveGateway_0qwl8km,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Good client;[AN] type:Task,name:apply discount,UID:Task_1unrho7
+[NG] [AN] type:ExclusiveGateway,name:result score,UID:ExclusiveGateway_0qwl8km,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Other;[AN] type:Task,name:prepare invoice,UID:Task_16p0a00
+[NG] [AN] type:Task,name:apply discount,UID:Task_1unrho7;[ST] outgoing_null;[AN] type:Task,name:prepare invoice,UID:Task_16p0a00
+[NG] [AN] type:Task,name:prepare invoice,UID:Task_16p0a00;[ST] outgoing_null;[AN] type:SendTask,name:send invoice,UID:Task_1s5k28o
+[NG] [AN] type:SendTask,name:send invoice,UID:Task_1s5k28o;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive payement,UID:Task_1gfonun,instantiate:false
+[NG] [AN] type:SubProcess,name:score,UID:SubProcess_18s1ce5,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:result score,UID:ExclusiveGateway_0qwl8km,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ReceiveTask,name:receive payement,UID:Task_1gfonun,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0076bcu

@@ -1,0 +1,13 @@
+[NG] [AN] type:ServiceTask,name:review offer,UID:ServiceTask_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:accept offer,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:start apply job,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:submit application,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:submit application,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:call interview,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:call interview,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:attend interview,UID:ServiceTask_2
+[NG] [AN] type:ExclusiveGateway,name:call interview,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:reject application,UID:ServiceTask_6
+[NG] [AN] type:ServiceTask,name:attend interview,UID:ServiceTask_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:interview clear,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:interview clear,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:review offer,UID:ServiceTask_3
+[NG] [AN] type:ExclusiveGateway,name:interview clear,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:reject application,UID:ServiceTask_6
+[NG] [AN] type:ExclusiveGateway,name:accept offer,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:submit acceptence form,UID:ServiceTask_4
+[NG] [AN] type:ExclusiveGateway,name:accept offer,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:reject offer,UID:ServiceTask_5
+[NG] [AN] type:ServiceTask,name:submit acceptence form,UID:ServiceTask_4;[ST] outgoing_;[AN] type:EndEvent,name:offer accept,UID:EndEvent_1
+[NG] [AN] type:ServiceTask,name:reject offer,UID:ServiceTask_5;[ST] outgoing_;[AN] type:EndEvent,name:offer reject,UID:EndEvent_3
+[NG] [AN] type:ServiceTask,name:reject application,UID:ServiceTask_6;[ST] outgoing_;[AN] type:EndEvent,name:application reject,UID:EndEvent_4

@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:start hc rep build,UID:StartEvent_1,containingSubprocess:hc rep builder,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:create hc rep,UID:ScriptTask_1,containingSubprocess:hc rep builder,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:create hc rep,UID:ScriptTask_1,containingSubprocess:hc rep builder,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:quehostcpyrepgrp,UID:Task_2,containingSubprocess:hc rep builder
+[NG] [AN] type:ScriptTask,name:end hc rep,UID:ScriptTask_3,containingSubprocess:hc rep builder,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end hc rep build,UID:EndEvent_1,containingSubprocess:hc rep builder
+[NG] [AN] type:Task,name:ishostcpyrep,UID:Task_1,containingSubprocess:hc rep builder;[ST] outgoing_null;[AN] type:ScriptTask,name:end hc rep,UID:ScriptTask_3,containingSubprocess:hc rep builder,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:ishostcpyrep,UID:Task_1,containingSubprocess:hc rep builder;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken
+[NG] [AN] type:Task,name:ishostcpyrep,UID:Task_1,containingSubprocess:hc rep builder;[ST] dataInputAssociations;[AN] type:Property,name:usertoken
+[NG] [AN] type:Task,name:quehostcpyrepgrp,UID:Task_2,containingSubprocess:hc rep builder;[ST] outgoing_null;[AN] type:Task,name:ishostcpyrep,UID:Task_1,containingSubprocess:hc rep builder
+[NG] [AN] type:Task,name:quehostcpyrepgrp,UID:Task_2,containingSubprocess:hc rep builder;[ST] dataInputAssociations;[AN] type:Property,name:usertoken
+[NG] [AN] type:SubProcess,name:hc rep builder,UID:SubProcess_1,triggeredByEvent:false;[ST] outgoing_null;[AN] type:SubProcess,name:suggest next step,UID:SubProcess_3,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start hc rep builder,UID:StartEvent_3,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:hc rep builder,UID:SubProcess_1,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start next step,UID:StartEvent_4,containingSubprocess:suggest next step,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:send detail view,UID:ScriptTask_2,containingSubprocess:suggest next step,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:quenextstepinternshipgrp,UID:Task_4,containingSubprocess:suggest next step;[ST] outgoing_null;[AN] type:EndEvent,name:end next step,UID:EndEvent_3,containingSubprocess:suggest next step
+[NG] [AN] type:Task,name:quenextstepinternshipgrp,UID:Task_4,containingSubprocess:suggest next step;[ST] dataInputAssociations;[AN] type:Property,name:usertoken
+[NG] [AN] type:ScriptTask,name:send detail view,UID:ScriptTask_2,containingSubprocess:suggest next step,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:quenextstepinternshipgrp,UID:Task_4,containingSubprocess:suggest next step
+[NG] [AN] type:SubProcess,name:suggest next step,UID:SubProcess_3,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_4

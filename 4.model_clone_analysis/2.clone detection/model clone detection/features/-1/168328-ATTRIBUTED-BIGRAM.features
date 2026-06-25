@@ -1,0 +1,17 @@
+[NG] [AN] type:SendTask,name:activityenter,UID:activityEnter;[ST] outgoing_null;[AN] type:SendTask,name:activitystart,UID:activityStart
+[NG] [AN] type:StartEvent,name:inbound message,UID:inboundStart,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:queue inbound message,UID:queueInbound
+[NG] [AN] type:ExclusiveGateway,name:-,UID:inboundType,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_flow.take;[AN] type:SendTask,name:activityenter,UID:activityEnter
+[NG] [AN] type:ExclusiveGateway,name:-,UID:inboundType,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_flow.discard;[AN] type:SendTask,name:activitydiscard,UID:activityDiscard
+[NG] [AN] type:ExclusiveGateway,name:-,UID:inboundType,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_pending parallel join;[AN] type:EndEvent,name:wait inbound,UID:pendingJoinEnd
+[NG] [AN] type:SendTask,name:activitystart,UID:activityStart;[ST] outgoing_null;[AN] type:ServiceTask,name:behaviour execute -lrb- -rrb-,UID:behaviourExecute
+[NG] [AN] type:SendTask,name:activityend,UID:activityEnd;[ST] outgoing_null;[AN] type:ServiceTask,name:take outbound,UID:takeOutbound
+[NG] [AN] type:SendTask,name:activityleave,UID:activityLeave;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:queue inbound,UID:hasQueuedInbound,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:queue inbound,UID:hasQueuedInbound,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:wait next inbound,UID:waitForNextInbound
+[NG] [AN] type:ExclusiveGateway,name:queue inbound,UID:hasQueuedInbound,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:get inbound message,UID:getInbound
+[NG] [AN] type:SendTask,name:activitydiscard,UID:activityDiscard;[ST] outgoing_null;[AN] type:ServiceTask,name:discard outbound,UID:discardOutbound
+[NG] [AN] type:ParallelGateway,name:-,UID:pendingLeave,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:activityleave,UID:activityLeave
+[NG] [AN] type:ServiceTask,name:queue inbound message,UID:queueInbound;[ST] outgoing_null;[AN] type:ServiceTask,name:get inbound message,UID:getInbound
+[NG] [AN] type:ServiceTask,name:get inbound message,UID:getInbound;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:inboundType,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:behaviour execute -lrb- -rrb-,UID:behaviourExecute;[ST] outgoing_null;[AN] type:SendTask,name:activityend,UID:activityEnd
+[NG] [AN] type:ServiceTask,name:take outbound,UID:takeOutbound;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:pendingLeave,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:discard outbound,UID:discardOutbound;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:pendingLeave,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

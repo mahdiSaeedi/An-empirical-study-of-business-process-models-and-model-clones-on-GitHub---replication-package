@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:persist,UID:_8
+[NG] [AN] type:Task,name:persist,UID:_8;[ST] outgoing_;[AN] type:Task,name:validate -lrb- rest -rrb-,UID:Task_2
+[NG] [AN] type:Task,name:persist,UID:_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:persist,UID:_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:persist,UID:_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate -lrb- rest -rrb-,UID:Task_2;[ST] outgoing_;[AN] type:ParallelGateway,name:validationresultready,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:validate -lrb- rest -rrb-,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate -lrb- rest -rrb-,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate -lrb- rest -rrb-,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:validationresultready,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:notify client,UID:Task_3
+[NG] [AN] type:IntermediateCatchEvent,name:validationresult,UID:IntermediateCatchEvent_2,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_;[AN] type:Task,name:updatestatus,UID:Task_1
+[NG] [AN] type:Task,name:updatestatus,UID:Task_1;[ST] outgoing_;[AN] type:ParallelGateway,name:validationresultready,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:updatestatus,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:updatestatus,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:updatestatus,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:notify client,UID:Task_3;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:Task,name:notify client,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:notify client,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:notify client,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:-

@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:BusinessRuleTask,name:validate,UID:_2
+[NG] [AN] type:BusinessRuleTask,name:validate,UID:_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_invalid;[AN] type:Task,name:email invalid,UID:_10
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_valid;[AN] type:AdHocSubProcess,name:ad-hoc sub-process,UID:_14,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:Task,name:email invalid,UID:_10;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:_11,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:investigate,UID:_14-2,containingSubprocess:ad-hoc sub-process;[ST] outgoing_;[AN] type:UserTask,name:approve,UID:_14-4,containingSubprocess:ad-hoc sub-process
+[NG] [AN] type:AdHocSubProcess,name:ad-hoc sub-process,UID:_14,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_;[AN] type:ScriptTask,name:log,UID:_7,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:log,UID:_7,scriptFormat:null;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:_8,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:timer,UID:_12,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:UserTask,name:escalation,UID:_13
+[NG] [AN] type:UserTask,name:escalation,UID:_13;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:_15
+[NG] [AN] type:StartEvent,name:failure,UID:StartEvent_1,containingSubprocess:sub process,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:email cancel,UID:_5,containingSubprocess:sub process
+[NG] [AN] type:Task,name:email cancel,UID:_5,containingSubprocess:sub process;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1,containingSubprocess:sub process

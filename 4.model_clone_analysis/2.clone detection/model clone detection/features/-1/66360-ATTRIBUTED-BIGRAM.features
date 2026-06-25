@@ -1,0 +1,35 @@
+[NG] [AN] type:StartEvent,name:process start,UID:StartEventProcessStarted,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:stepcreatramite,UID:Step.CreaTramite
+[NG] [AN] type:ServiceTask,name:stepcreatramite,UID:Step.CreaTramite;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:create ok,UID:ExclusiveGateway_01w17qz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:create ok,UID:ExclusiveGateway_01w17qz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:stepidentificacion,UID:Step.Identificacion
+[NG] [AN] type:ExclusiveGateway,name:create ok,UID:ExclusiveGateway_01w17qz,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:steperror,UID:Step.Error
+[NG] [AN] type:UserTask,name:taskidentificacion,UID:Task.Identificacion;[ST] outgoing_null;[AN] type:ServiceTask,name:steppersonale,UID:Step.Personales
+[NG] [AN] type:UserTask,name:taskerror,UID:Task.Error;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1i626ds
+[NG] [AN] type:UserTask,name:taskpersonale,UID:Task.Personales;[ST] outgoing_null;[AN] type:ServiceTask,name:stepautorizo,UID:Step.Autorizo
+[NG] [AN] type:UserTask,name:taskautorizo,UID:Task.Autorizo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pre-aprobado,UID:ExclusiveGateway_1g4ptyo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:pre-aprobado,UID:ExclusiveGateway_1g4ptyo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:stepmesacontrol,UID:Step.MesaControl
+[NG] [AN] type:ExclusiveGateway,name:pre-aprobado,UID:ExclusiveGateway_1g4ptyo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:-,UID:Step.Rechazado.E1
+[NG] [AN] type:UserTask,name:-,UID:Task.Rechazado.E1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1i626ds
+[NG] [AN] type:UserTask,name:taskreferencia,UID:Task.Referencias;[ST] outgoing_null;[AN] type:ServiceTask,name:stepdoc,UID:Step.Docs
+[NG] [AN] type:UserTask,name:taskdoc,UID:Task.Docs;[ST] outgoing_null;[AN] type:ServiceTask,name:stepresultado,UID:Step.Resultados
+[NG] [AN] type:UserTask,name:taskresultado,UID:Task.Resultados;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:aprobado,UID:ExclusiveGateway_1e3u0ga,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:aprobado,UID:ExclusiveGateway_1e3u0ga,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:stepaprobado,UID:Step.Aprobado
+[NG] [AN] type:ExclusiveGateway,name:aprobado,UID:ExclusiveGateway_1e3u0ga,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:-,UID:Step.Rechazado.E2
+[NG] [AN] type:UserTask,name:-,UID:Task.Rechazado.E2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1i626ds
+[NG] [AN] type:UserTask,name:taskaprobado,UID:Task.Aprobado;[ST] outgoing_null;[AN] type:ServiceTask,name:stepintegra,UID:Task_15zresj
+[NG] [AN] type:UserTask,name:taskmesacontrol,UID:Task_0aineyg;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:aprobado,UID:ExclusiveGateway_0o7dnz7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:aprobado,UID:ExclusiveGateway_0o7dnz7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:stepreferencia,UID:Step.Referencias
+[NG] [AN] type:ExclusiveGateway,name:aprobado,UID:ExclusiveGateway_0o7dnz7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:steprechazadomesa,UID:Step.Rechazado.Mesa
+[NG] [AN] type:UserTask,name:taskrechazadomesa,UID:Task.Rechazado.Mesa;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1i626ds
+[NG] [AN] type:ServiceTask,name:stepidentificacion,UID:Step.Identificacion;[ST] outgoing_null;[AN] type:UserTask,name:taskidentificacion,UID:Task.Identificacion
+[NG] [AN] type:ServiceTask,name:steppersonale,UID:Step.Personales;[ST] outgoing_null;[AN] type:UserTask,name:taskpersonale,UID:Task.Personales
+[NG] [AN] type:ServiceTask,name:stepautorizo,UID:Step.Autorizo;[ST] outgoing_null;[AN] type:UserTask,name:taskautorizo,UID:Task.Autorizo
+[NG] [AN] type:ServiceTask,name:stepmesacontrol,UID:Step.MesaControl;[ST] outgoing_null;[AN] type:UserTask,name:taskmesacontrol,UID:Task_0aineyg
+[NG] [AN] type:ServiceTask,name:stepreferencia,UID:Step.Referencias;[ST] outgoing_null;[AN] type:UserTask,name:taskreferencia,UID:Task.Referencias
+[NG] [AN] type:ServiceTask,name:stepdoc,UID:Step.Docs;[ST] outgoing_null;[AN] type:UserTask,name:taskdoc,UID:Task.Docs
+[NG] [AN] type:ServiceTask,name:stepresultado,UID:Step.Resultados;[ST] outgoing_null;[AN] type:UserTask,name:taskresultado,UID:Task.Resultados
+[NG] [AN] type:ServiceTask,name:stepaprobado,UID:Step.Aprobado;[ST] outgoing_null;[AN] type:UserTask,name:taskaprobado,UID:Task.Aprobado
+[NG] [AN] type:ServiceTask,name:steperror,UID:Step.Error;[ST] outgoing_null;[AN] type:UserTask,name:taskerror,UID:Task.Error
+[NG] [AN] type:ServiceTask,name:-,UID:Step.Rechazado.E1;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:Task.Rechazado.E1
+[NG] [AN] type:ServiceTask,name:steprechazadomesa,UID:Step.Rechazado.Mesa;[ST] outgoing_null;[AN] type:UserTask,name:taskrechazadomesa,UID:Task.Rechazado.Mesa
+[NG] [AN] type:ServiceTask,name:-,UID:Step.Rechazado.E2;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:Task.Rechazado.E2
+[NG] [AN] type:ServiceTask,name:stepintegra,UID:Task_15zresj;[ST] outgoing_null;[AN] type:EndEvent,name:process end,UID:EndEventProcessEnded

@@ -1,0 +1,16 @@
+[NG] [AN] type:ServiceTask,name:create request,UID:IntitiateRequest;[ST] outgoing_null;[AN] type:UserTask,name:submit request,UID:RequestToSubmit
+[NG] [AN] type:UserTask,name:submit request,UID:RequestToSubmit;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:StartEvent,name:account clonn,UID:StartRequestAccountClonningFlow,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create request,UID:IntitiateRequest
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:validate request,UID:ValidateRequest
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:accont clonn request send,UID:SendAccountClonningToBusines
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Request Cancelled;[AN] type:ServiceTask,name:cancel request,UID:CancelRequest
+[NG] [AN] type:UserTask,name:validate request,UID:ValidateRequest;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:accont clonn request send,UID:SendAccountClonningToBusines;[ST] outgoing_null;[AN] type:UserTask,name:close request,UID:usertask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:accont clonn request send,UID:SendAccountClonningToBusines
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:cancel request,UID:CancelRequest
+[NG] [AN] type:ServiceTask,name:cancel request,UID:CancelRequest;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:0,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:reject request,UID:RejectRequest
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:0,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:close request,UID:usertask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:0,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:finaliseclose,UID:ValidateClosing
+[NG] [AN] type:ServiceTask,name:reject request,UID:RejectRequest;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ServiceTask,name:finaliseclose,UID:ValidateClosing;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

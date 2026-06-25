@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start event,UID:startEvent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:form initiate tier shore,UID:formInitiationTask
+[NG] [AN] type:UserTask,name:form initiate tier shore,UID:formInitiationTask;[ST] outgoing_null;[AN] type:UserTask,name:form send ship,UID:formSentToShip
+[NG] [AN] type:UserTask,name:form fill crew member submit,UID:formFilledAndSubmitted;[ST] outgoing_null;[AN] type:UserTask,name:form review master approve,UID:formReviewedAndApproved
+[NG] [AN] type:UserTask,name:form review master approve,UID:formReviewedAndApproved;[ST] outgoing_null;[AN] type:UserTask,name:form send shore,UID:formSentToShore
+[NG] [AN] type:UserTask,name:office detail fill tier shore,UID:fillingOfficeDetailsAtShore;[ST] outgoing_No Escalation;[AN] type:UserTask,name:close,UID:CloseWithoutEscalation
+[NG] [AN] type:UserTask,name:office detail fill tier shore,UID:fillingOfficeDetailsAtShore;[ST] outgoing_Escalation;[AN] type:UserTask,name:escalate select member manager,UID:Escalated
+[NG] [AN] type:UserTask,name:close,UID:CloseWithoutEscalation;[ST] outgoing_null;[AN] type:UserTask,name:send notification manager,UID:SendNotificationToManager
+[NG] [AN] type:UserTask,name:close,UID:CloseWithoutEscalation;[ST] outgoing_null;[AN] type:UserTask,name:export excel,UID:ExportToExcel
+[NG] [AN] type:UserTask,name:close,UID:CloseWithoutEscalation;[ST] outgoing_null;[AN] type:UserTask,name:share via email,UID:ShareViaEmail
+[NG] [AN] type:UserTask,name:escalate select member manager,UID:Escalated;[ST] outgoing_null;[AN] type:UserTask,name:share ship,UID:ShareWithOtherShips
+[NG] [AN] type:UserTask,name:form send ship,UID:formSentToShip;[ST] outgoing_null;[AN] type:UserTask,name:form fill crew member submit,UID:formFilledAndSubmitted
+[NG] [AN] type:UserTask,name:share ship,UID:ShareWithOtherShips;[ST] outgoing_null;[AN] type:UserTask,name:close,UID:CloseWithoutEscalation
+[NG] [AN] type:UserTask,name:form send shore,UID:formSentToShore;[ST] outgoing_null;[AN] type:UserTask,name:office detail fill tier shore,UID:fillingOfficeDetailsAtShore
+[NG] [AN] type:UserTask,name:send notification manager,UID:SendNotificationToManager;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:endEvent
+[NG] [AN] type:UserTask,name:export excel,UID:ExportToExcel;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:endEvent
+[NG] [AN] type:UserTask,name:share via email,UID:ShareViaEmail;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:endEvent

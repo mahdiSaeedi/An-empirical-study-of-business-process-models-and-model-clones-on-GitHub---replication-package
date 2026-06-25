@@ -1,0 +1,33 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:create new payroll,UID:_3
+[NG] [AN] type:UserTask,name:create new payroll,UID:_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:employee already system,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:employee already system,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:employee already system,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:add personal datum,UID:_21
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:assign employee payroll,UID:_8
+[NG] [AN] type:ServiceTask,name:create new employee system,UID:_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:create new employee system,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:assign employee payroll,UID:_8;[ST] outgoing_null;[AN] type:UserTask,name:add work hour,UID:_19
+[NG] [AN] type:UserTask,name:assign employee payroll,UID:_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:request cfo validation,UID:_11;[ST] outgoing_null;[AN] type:UserTask,name:generate payroll,UID:_12
+[NG] [AN] type:UserTask,name:request cfo validation,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:request cfo validation,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:request cfo validation,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:request cfo validation,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:generate payroll,UID:_12;[ST] outgoing_null;[AN] type:SubProcess,name:pay payroll,UID:_13,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:generate payroll,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:generate payroll,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:generate payroll,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:generate payroll,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_13-1,containingSubprocess:pay payroll,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:payment method,UID:_13-3,containingSubprocess:pay payroll,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:payment method,UID:_13-3,containingSubprocess:pay payroll,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_cash;[AN] type:ManualTask,name:pay cash,UID:_13-4,containingSubprocess:pay payroll
+[NG] [AN] type:ExclusiveGateway,name:payment method,UID:_13-3,containingSubprocess:pay payroll,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_electronically;[AN] type:ServiceTask,name:pay eletronically,UID:_13-5,containingSubprocess:pay payroll
+[NG] [AN] type:ManualTask,name:pay cash,UID:_13-4,containingSubprocess:pay payroll;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_13-6,containingSubprocess:pay payroll,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:pay eletronically,UID:_13-5,containingSubprocess:pay payroll;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_13-6,containingSubprocess:pay payroll,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:pay eletronically,UID:_13-5,containingSubprocess:pay payroll;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_13-6,containingSubprocess:pay payroll,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_13-2,containingSubprocess:pay payroll
+[NG] [AN] type:SubProcess,name:pay payroll,UID:_13,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_2,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_14,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:inform cfo,UID:_15
+[NG] [AN] type:Task,name:inform cfo,UID:_15;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_16,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:add work hour,UID:_19;[ST] outgoing_null;[AN] type:ScriptTask,name:calculate salary,UID:_18,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:UserTask,name:add work hour,UID:_19;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:calculate salary,UID:_18,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:UserTask,name:request cfo validation,UID:_11
+[NG] [AN] type:UserTask,name:add personal datum,UID:_21;[ST] outgoing_null;[AN] type:ServiceTask,name:create new employee system,UID:_7

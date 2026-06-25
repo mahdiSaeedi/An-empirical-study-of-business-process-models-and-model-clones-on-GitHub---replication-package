@@ -1,0 +1,10 @@
+[NG] [AN] type:ExclusiveGateway,name:account exist,UID:Gateway_0uc8imk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:send account already exist message,UID:Activity_0a95vll
+[NG] [AN] type:ExclusiveGateway,name:account exist,UID:Gateway_0uc8imk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:review application,UID:Activity_18whhpp
+[NG] [AN] type:SendTask,name:send account already exist message,UID:Activity_0a95vll;[ST] outgoing_null;[AN] type:EndEvent,name:account already exist,UID:Event_043wwhx
+[NG] [AN] type:ServiceTask,name:create account,UID:Activity_09pk0yi;[ST] outgoing_null;[AN] type:SendTask,name:send welcome email user,UID:Activity_1uig2p1
+[NG] [AN] type:ServiceTask,name:create account,UID:Activity_09pk0yi;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_0iwpugo
+[NG] [AN] type:SendTask,name:send welcome email user,UID:Activity_1uig2p1;[ST] outgoing_null;[AN] type:EndEvent,name:new account create,UID:Event_0jluujd
+[NG] [AN] type:StartEvent,name:create new user account,UID:Event_0tgj50p,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check user account exist,UID:Activity_1bentfa
+[NG] [AN] type:UserTask,name:review application,UID:Activity_18whhpp;[ST] outgoing_null;[AN] type:ServiceTask,name:create account,UID:Activity_09pk0yi
+[NG] [AN] type:ServiceTask,name:check user account exist,UID:Activity_1bentfa;[ST] outgoing_null;[AN] type:ServiceTask,name:fetch user info,UID:Activity_1wtybrq
+[NG] [AN] type:ServiceTask,name:fetch user info,UID:Activity_1wtybrq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:account exist,UID:Gateway_0uc8imk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

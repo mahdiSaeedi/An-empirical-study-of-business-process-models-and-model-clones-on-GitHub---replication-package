@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:eim service,UID:eimService
+[NG] [AN] type:ServiceTask,name:eim service,UID:eimService;[ST] outgoing_null;[AN] type:ScriptTask,name:get manager,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:overtime application approval,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:mail service,UID:mailService1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:successEnd
+[NG] [AN] type:ServiceTask,name:mail service,UID:mailService2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:refuseEnd
+[NG] [AN] type:ScriptTask,name:get manager,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:overtime application approval,UID:usertask1
+[NG] [AN] type:ScriptTask,name:success notification,UID:scripttask2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:mail service,UID:mailService1
+[NG] [AN] type:ScriptTask,name:failure notification,UID:scripttask3,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:mail service,UID:mailService2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_agree;[AN] type:ScriptTask,name:success notification,UID:scripttask2,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_refuse;[AN] type:ScriptTask,name:failure notification,UID:scripttask3,scriptFormat:groovy

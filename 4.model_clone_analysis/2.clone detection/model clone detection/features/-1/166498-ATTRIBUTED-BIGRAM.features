@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:activate ce site,UID:Activity_0h20kqw
+[NG] [AN] type:ServiceTask,name:provision,UID:Activity_1wfjphd;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:service provision correctly,UID:Gateway_0izesdt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:new ce provision correctlly,UID:Gateway_0t2equ1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Activate CE on site == Success;[AN] type:ServiceTask,name:provision,UID:Activity_1wfjphd
+[NG] [AN] type:ExclusiveGateway,name:new ce provision correctlly,UID:Gateway_0t2equ1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Activate CE on site == Failed;[AN] type:ServiceTask,name:clean ce,UID:Activity_1gfidgp
+[NG] [AN] type:ExclusiveGateway,name:service provision correctly,UID:Gateway_0izesdt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Provision L3VPN == Success;[AN] type:EndEvent,name:end event,UID:Event_1pzka60
+[NG] [AN] type:ExclusiveGateway,name:service provision correctly,UID:Gateway_0izesdt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Provision L3VPN == Failed;[AN] type:ServiceTask,name:clean,UID:Activity_0wde51v
+[NG] [AN] type:ServiceTask,name:activate ce site,UID:Activity_0h20kqw;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:new ce provision correctlly,UID:Gateway_0t2equ1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:clean,UID:Activity_0wde51v;[ST] outgoing_null;[AN] type:ServiceTask,name:clean ce,UID:Activity_1gfidgp
+[NG] [AN] type:ServiceTask,name:clean ce,UID:Activity_1gfidgp;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:Event_1pzka60

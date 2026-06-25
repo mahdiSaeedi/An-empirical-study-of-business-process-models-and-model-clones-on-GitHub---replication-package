@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:customer apply credit,UID:StartEvent_1o4r4ju,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:customer send request per mail internet,UID:Activity_1dqaziq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0whs3hb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_if the volume of the credit is more than twice customers monthly salary;[AN] type:Task,name:request decline automatically without review,UID:Activity_1b2zy6x
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0whs3hb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_if the requested volume of the credit is below half of the customers monthly salary;[AN] type:Task,name:request accept automatically without review,UID:Activity_07l22yd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0whs3hb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_neither nore;[AN] type:Task,name:request review bank official,UID:Activity_18x5cg6
+[NG] [AN] type:Task,name:request decline automatically without review,UID:Activity_1b2zy6x;[ST] outgoing_null;[AN] type:EndEvent,name:customer inform request put archive,UID:Event_11bje32
+[NG] [AN] type:Task,name:request accept automatically without review,UID:Activity_07l22yd;[ST] outgoing_null;[AN] type:Task,name:request accept,UID:Activity_1yj5gz4
+[NG] [AN] type:Task,name:request review bank official,UID:Activity_18x5cg6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0x6s5c0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:customer send request per mail internet,UID:Activity_1dqaziq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0whs3hb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0x6s5c0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:request decline,UID:Activity_022597n
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0x6s5c0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:request accept,UID:Activity_0r14j5r
+[NG] [AN] type:Task,name:request decline,UID:Activity_022597n;[ST] outgoing_null;[AN] type:EndEvent,name:customer inform request put archive,UID:Event_05pm4mp
+[NG] [AN] type:Task,name:request accept,UID:Activity_0r14j5r;[ST] outgoing_null;[AN] type:Task,name:bank send two copy contract customer,UID:Activity_18sw8at
+[NG] [AN] type:Task,name:bank send two copy contract customer,UID:Activity_18sw8at;[ST] outgoing_null;[AN] type:Task,name:sign one send back bank,UID:Activity_0mjk8t2
+[NG] [AN] type:Task,name:sign one send back bank,UID:Activity_0mjk8t2;[ST] outgoing_null;[AN] type:EndEvent,name:cash sign contract,UID:Event_0d93yom
+[NG] [AN] type:Task,name:request accept,UID:Activity_1yj5gz4;[ST] outgoing_null;[AN] type:Task,name:bank send two copy contract customer,UID:Activity_15p6c6s
+[NG] [AN] type:Task,name:bank send two copy contract customer,UID:Activity_15p6c6s;[ST] outgoing_null;[AN] type:Task,name:sign one send back bank,UID:Activity_1wxoo9c
+[NG] [AN] type:Task,name:sign one send back bank,UID:Activity_1wxoo9c;[ST] outgoing_null;[AN] type:EndEvent,name:cash sign contract,UID:Event_0d93yom

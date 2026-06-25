@@ -1,0 +1,12 @@
+[NG] [AN] type:Task,name:check document status,UID:Activity_1or1j6j;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:document faulty,UID:Gateway_1gcjm3t,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:document faulty,UID:Gateway_1gcjm3t,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:correct error,UID:Activity_0i56wc5
+[NG] [AN] type:ExclusiveGateway,name:document faulty,UID:Gateway_1gcjm3t,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:login -lrb- username password -rrb-,UID:Activity_1rk83r7
+[NG] [AN] type:Task,name:correct error,UID:Activity_0i56wc5;[ST] outgoing_null;[AN] type:Task,name:check document status,UID:Activity_1or1j6j
+[NG] [AN] type:Task,name:correct error,UID:Activity_0i56wc5;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:author,UID:DataObjectReference_1apr9l8
+[NG] [AN] type:StartEvent,name:document submit,UID:Event_0wjif80,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check document status,UID:Activity_1or1j6j
+[NG] [AN] type:Task,name:login -lrb- username password -rrb-,UID:Activity_1rk83r7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1yb5rjs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:login -lrb- username password -rrb-,UID:Activity_1rk83r7;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:username password,UID:DataObjectReference_1elq2nm
+[NG] [AN] type:Task,name:upload server,UID:Activity_0cciky2;[ST] outgoing_null;[AN] type:Task,name:notify author,UID:Activity_1b3i8gi
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1yb5rjs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Correct Input;[AN] type:Task,name:upload server,UID:Activity_0cciky2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1yb5rjs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Wrong Input;[AN] type:Task,name:login -lrb- username password -rrb-,UID:Activity_1rk83r7
+[NG] [AN] type:Task,name:notify author,UID:Activity_1b3i8gi;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1j8p560

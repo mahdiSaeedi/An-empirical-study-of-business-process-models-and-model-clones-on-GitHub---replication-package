@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:write monthly financial report,UID:writeReportTask
+[NG] [AN] type:UserTask,name:write monthly financial report,UID:writeReportTask;[ST] outgoing_null;[AN] type:UserTask,name:verify monthly financial report,UID:verifyReportTask
+[NG] [AN] type:UserTask,name:verify monthly financial report,UID:verifyReportTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:report approve,UID:ReportApprovedTask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:report reject,UID:ReportRejectedTask
+[NG] [AN] type:UserTask,name:report approve,UID:ReportApprovedTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:approveEnd
+[NG] [AN] type:UserTask,name:report reject,UID:ReportRejectedTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:rejectEnd

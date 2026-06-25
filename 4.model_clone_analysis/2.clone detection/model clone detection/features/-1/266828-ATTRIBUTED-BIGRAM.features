@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:create,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:confirm,UID:_3
+[NG] [AN] type:UserTask,name:confirm,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:hand,UID:_5
+[NG] [AN] type:UserTask,name:hand,UID:_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:isresolve,UID:_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:uptofm,UID:_7;[ST] outgoing_null;[AN] type:UserTask,name:recover,UID:_11
+[NG] [AN] type:ExclusiveGateway,name:isresolve,UID:_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_notResolved;[AN] type:UserTask,name:uptofm,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:isresolve,UID:_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_resolved;[AN] type:UserTask,name:recover,UID:_11
+[NG] [AN] type:UserTask,name:recover,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:confirmvcose,UID:_13,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:confirmvcose,UID:_13,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_backToFM;[AN] type:UserTask,name:uptofm,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:confirmvcose,UID:_13,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_backToFirst;[AN] type:UserTask,name:hand,UID:_5
+[NG] [AN] type:ExclusiveGateway,name:confirmvcose,UID:_13,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_finished;[AN] type:UserTask,name:close,UID:_17
+[NG] [AN] type:UserTask,name:close,UID:_17;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:_19

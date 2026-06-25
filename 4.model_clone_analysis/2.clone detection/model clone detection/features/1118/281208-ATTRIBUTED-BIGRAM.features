@@ -1,0 +1,310 @@
+[NG] [AN] type:IntermediateCatchEvent,name:lpsubmitforcredit,UID:_5,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_7
+[NG] [AN] type:CallActivity,name:product status pend,UID:_7;[ST] outgoing_null;[AN] type:Task,name:document checklist rule,UID:_178
+[NG] [AN] type:CallActivity,name:product status pend,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_7;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:createrequest,UID:_10,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:pend - application send,UID:_46
+[NG] [AN] type:CallActivity,name:product status pend,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_21,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:product status pend,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_12;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_12;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_21,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:set portal access key,UID:_16,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_23,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:pend - application open,UID:_24
+[NG] [AN] type:IntermediateCatchEvent,name:resend email,UID:_22,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_21,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_25;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_27
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_25;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_25;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend - application open,UID:_24;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_26
+[NG] [AN] type:Task,name:pend - application open,UID:_24;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save request,UID:_26;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_25
+[NG] [AN] type:Task,name:save request,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:submitforcredit,UID:_28,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:clear portal access key,UID:_30,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:credit submit gateway,UID:_31,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:dedupprocess,UID:_32
+[NG] [AN] type:ScriptTask,name:clear portal access key,UID:_30,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:credit submit gateway,UID:_31,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:determine cre,UID:_147,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:dedupprocess,UID:_32;[ST] outgoing_null;[AN] type:ScriptTask,name:check bureau integration call,UID:_33,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:dedupprocess,UID:_32;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:check bureau integration call,UID:_33,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_LessThan 250K;[AN] type:ScriptTask,name:determine bureau result,UID:_40,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_GreaterThan 250K;[AN] type:ScriptTask,name:manual credit decision,UID:_47,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Call Consumer Bureau;[AN] type:Task,name:consumer bureau integration call,UID:_34
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_36,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Consumer Bureau Call;[AN] type:ExclusiveGateway,name:gateway,UID:_191,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:determine request amount,UID:_37,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:determine customer fico,UID:_42,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Valid Score;[AN] type:ScriptTask,name:check compliance ofac kyc fraud,UID:_44,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_43,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Invalid Score;[AN] type:ScriptTask,name:check forall customer valid bureau datum score,UID:_51,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:determine bureau result,UID:_40,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Bureau Success;[AN] type:ScriptTask,name:determine customer fico,UID:_42,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Bureau Failure;[AN] type:ExclusiveGateway,name:gateway,UID:_55,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:pend - application send,UID:_46;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_12
+[NG] [AN] type:Task,name:pend - application send,UID:_46;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:manual credit decision,UID:_47,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_149,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:check compliance ofac kyc fraud,UID:_44,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Compliance Failed;[AN] type:ExclusiveGateway,name:gateway,UID:_55,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Compliance Success;[AN] type:ExclusiveGateway,name:approve gateway,UID:_70,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:check forall customer valid bureau datum score,UID:_51,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_54,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ScriptTask,name:manual credit decision,UID:_49,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:pend credit review,UID:_61
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_55,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:manual credit decision,UID:_49,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_54,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Pending Credit Review;[AN] type:ExclusiveGateway,name:gateway,UID:_55,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_54,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Decline Score;[AN] type:ScriptTask,name:set decline score,UID:_56,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_54,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Decline No Score;[AN] type:ExclusiveGateway,name:decline score gateway,UID:_71,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:set decline score,UID:_58,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare customer email list,UID:_116,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:set decline score,UID:_56,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare borrower co-borrower email list,UID:_107,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_63;[ST] outgoing_null;[AN] type:ScriptTask,name:determine frozen report,UID:_65,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_63;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_63;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_62;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_64
+[NG] [AN] type:CallActivity,name:product status pend,UID:_62;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_62;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_62;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend credit review,UID:_61;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_62
+[NG] [AN] type:Task,name:pend credit review,UID:_61;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:credit review,UID:_68;[ST] outgoing_null;[AN] type:ScriptTask,name:set manual decision reason,UID:_126,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:credit review,UID:_68;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:credit review,UID:_68;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:credit review outcome,UID:_69,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Resubmit;[AN] type:ExclusiveGateway,name:credit submit gateway,UID:_31,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:credit review outcome,UID:_69,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Approve;[AN] type:ExclusiveGateway,name:approve gateway,UID:_70,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:credit review outcome,UID:_69,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Decline No Score;[AN] type:ExclusiveGateway,name:decline score gateway,UID:_71,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:approve gateway,UID:_70,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:approve,UID:_101
+[NG] [AN] type:ExclusiveGateway,name:decline score gateway,UID:_71,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:set decline score,UID:_58,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:save request,UID:_64;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_63
+[NG] [AN] type:Task,name:save request,UID:_64;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:determine frozen report,UID:_65,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:clear frozen report variable,UID:_67,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:clear frozen report variable,UID:_67,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:credit review,UID:_68
+[NG] [AN] type:Task,name:save request,UID:_76;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_77
+[NG] [AN] type:Task,name:save request,UID:_76;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_77;[ST] outgoing_null;[AN] type:Task,name:assign credit analyst task,UID:_78
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_77;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_77;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:assign credit analyst task,UID:_78;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_150,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:assign credit analyst task,UID:_78;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update exposure,UID:_79;[ST] outgoing_null;[AN] type:Task,name:pend analysis,UID:_80
+[NG] [AN] type:CallActivity,name:update exposure,UID:_79;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update exposure,UID:_79;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:generate rac rule,UID:_72;[ST] outgoing_null;[AN] type:CallActivity,name:update exposure,UID:_73
+[NG] [AN] type:Task,name:generate rac rule,UID:_72;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update exposure,UID:_73;[ST] outgoing_null;[AN] type:Task,name:pend - submit credit,UID:_75
+[NG] [AN] type:CallActivity,name:update exposure,UID:_73;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update exposure,UID:_73;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_74;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_76
+[NG] [AN] type:CallActivity,name:product status pend,UID:_74;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_74;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_74;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend - submit credit,UID:_75;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_74
+[NG] [AN] type:Task,name:pend - submit credit,UID:_75;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_85,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Submit For Decision;[AN] type:Task,name:pend - decision,UID:_86
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_85,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Return to Sales;[AN] type:Task,name:pend - return sale,UID:_128
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_85,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_NOIA;[AN] type:Task,name:pend - noia,UID:_133
+[NG] [AN] type:Task,name:credit analysis task,UID:_84;[ST] outgoing_null;[AN] type:Task,name:covenant setup,UID:_189
+[NG] [AN] type:Task,name:credit analysis task,UID:_84;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_87;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_88
+[NG] [AN] type:CallActivity,name:product status pend,UID:_87;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_87;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_87;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend - decision,UID:_86;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_87
+[NG] [AN] type:Task,name:pend - decision,UID:_86;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_81;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_82
+[NG] [AN] type:CallActivity,name:product status pend,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_81;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend analysis,UID:_80;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_81
+[NG] [AN] type:Task,name:pend analysis,UID:_80;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_83;[ST] outgoing_null;[AN] type:Task,name:credit analysis task,UID:_84
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_83;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_83;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_82;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_83
+[NG] [AN] type:Task,name:save request,UID:_82;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:approve,UID:_93;[ST] outgoing_null;[AN] type:CallActivity,name:product status - approve,UID:_95
+[NG] [AN] type:Task,name:approve,UID:_93;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:Task,name:approve,UID:_93
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Declined;[AN] type:Task,name:decline,UID:_94
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_95;[ST] outgoing_null;[AN] type:ScriptTask,name:set approval expiration date,UID:_97,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_95;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_95;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_95;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:decline,UID:_94;[ST] outgoing_null;[AN] type:CallActivity,name:product status - decline,UID:_96
+[NG] [AN] type:Task,name:decline,UID:_94;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_89;[ST] outgoing_null;[AN] type:ScriptTask,name:initialise approval sub process variable,UID:_90,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_89;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_89;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_88;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_89
+[NG] [AN] type:Task,name:save request,UID:_88;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:approval sub-process,UID:_91;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:approval sub-process,UID:_91;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:approval sub-process,UID:_91;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:approval sub-process,UID:_91;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:initialise approval sub process variable,UID:_90,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:approval sub-process,UID:_91
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:todo document checklist process,UID:_98,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:approve,UID:_101;[ST] outgoing_null;[AN] type:ScriptTask,name:set product decision,UID:_102,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:approve,UID:_101;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:todo document checklist process,UID:_98,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:send reg letter,UID:_99,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:send reg letter,UID:_99,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_96;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare customer email list,UID:_137,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_96;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_96;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_96;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:set approval expiration date,UID:_97,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare customer email list,UID:_134,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:clear customer email list,UID:_110,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_111,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_111,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:decline,UID:_112
+[NG] [AN] type:ScriptTask,name:prepare borrower co-borrower email list,UID:_107,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:clear customer email list,UID:_110,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_121
+[NG] [AN] type:ScriptTask,name:clear customer email list,UID:_118,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_111,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:prepare customer email list,UID:_116,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:clear customer email list,UID:_118,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:setup approval level,UID:_115,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_114;[ST] outgoing_null;[AN] type:ScriptTask,name:setup approval level,UID:_115,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_114;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_114;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - decline,UID:_114;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:set product decision,UID:_113,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:product status - decline,UID:_114
+[NG] [AN] type:Task,name:decline,UID:_112;[ST] outgoing_null;[AN] type:ScriptTask,name:set product decision,UID:_113,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:decline,UID:_112;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set manual decision reason,UID:_126,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:credit review outcome,UID:_69,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:provision customer integration,UID:_125;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_124,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:provision customer integration,UID:_125;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:provision customer integration,UID:_125;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_124,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_39
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_123,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Call Provision Customer Integration;[AN] type:Task,name:provision customer integration,UID:_125
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_123,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Skip Provision Call;[AN] type:ExclusiveGateway,name:gateway,UID:_124,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:determine customer provision,UID:_122,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_123,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:save request,UID:_121;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_120
+[NG] [AN] type:Task,name:save request,UID:_121;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_120;[ST] outgoing_null;[AN] type:ScriptTask,name:determine customer provision,UID:_122,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_120;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_120;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:prepare customer email list,UID:_137,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:clear customer email list,UID:_139,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:clear customer email list,UID:_136,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_187,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:clear customer email list,UID:_139,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:credit writeup,UID:_141;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_142
+[NG] [AN] type:Task,name:credit writeup,UID:_141;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:credit writeup,UID:_141;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:creditwriteup,UID:_140,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:credit writeup,UID:_141
+[NG] [AN] type:IntermediateCatchEvent,name:manual bureau pull,UID:_143,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:bureau integration call -lrb- manual -rrb-,UID:_144
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_129,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_130
+[NG] [AN] type:Task,name:pend - return sale,UID:_128;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_129,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:pend - return sale,UID:_128;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_131;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_132
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_131;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_131;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_130;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_131
+[NG] [AN] type:Task,name:save request,UID:_130;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pend - noia,UID:_133;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_129,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:pend - noia,UID:_133;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:prepare customer email list,UID:_134,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:clear customer email list,UID:_136,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:pend - spread,UID:_152;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_153
+[NG] [AN] type:Task,name:pend - spread,UID:_152;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_153;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_154
+[NG] [AN] type:CallActivity,name:product status pend,UID:_153;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_153;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_153;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_154;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_155
+[NG] [AN] type:Task,name:save request,UID:_154;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_155;[ST] outgoing_null;[AN] type:Task,name:pend spread task,UID:_156
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_155;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_155;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend spread task,UID:_156;[ST] outgoing_null;[AN] type:Task,name:pend - pricing,UID:_157
+[NG] [AN] type:Task,name:pend spread task,UID:_156;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pend - pricing,UID:_157;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_158
+[NG] [AN] type:Task,name:pend - pricing,UID:_157;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_158;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_159
+[NG] [AN] type:CallActivity,name:product status pend,UID:_158;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_158;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_158;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_159;[ST] outgoing_null;[AN] type:CallActivity,name:update request sfdc,UID:_160
+[NG] [AN] type:Task,name:save request,UID:_159;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:bureau integration call -lrb- manual -rrb-,UID:_144;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_145
+[NG] [AN] type:Task,name:bureau integration call -lrb- manual -rrb-,UID:_144;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:bureau integration call -lrb- manual -rrb-,UID:_144;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save request,UID:_145;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_146
+[NG] [AN] type:Task,name:save request,UID:_145;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:determine cre,UID:_147,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_148,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_148,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Non-CRE Flow;[AN] type:ScriptTask,name:determine request amount,UID:_37,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_148,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_CRE Flow;[AN] type:ScriptTask,name:cre flow,UID:_179,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_149,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:generate rac rule,UID:_72
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_150,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_CRE - Flow;[AN] type:Task,name:pend - spread,UID:_152
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_150,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Non-CRE Flow;[AN] type:ExclusiveGateway,name:gateway,UID:_151,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_151,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:CallActivity,name:update exposure,UID:_79
+[NG] [AN] type:Task,name:document checklist rule,UID:_171;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_172
+[NG] [AN] type:Task,name:document checklist rule,UID:_171;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set regb date,UID:_170,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:document checklist rule,UID:_171
+[NG] [AN] type:CallActivity,name:product status pend,UID:_169;[ST] outgoing_null;[AN] type:ScriptTask,name:set regb date,UID:_170,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:product status pend,UID:_169;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_169;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_169;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend - sale,UID:_168;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_169
+[NG] [AN] type:Task,name:pend - sale,UID:_168;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:requestdisclosurehelp,UID:_175,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:disclosure specialist task,UID:_176
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_173;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_174
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_173;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_173;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_172;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_173
+[NG] [AN] type:Task,name:save request,UID:_172;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_163;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_164
+[NG] [AN] type:CallActivity,name:product status pend,UID:_163;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_163;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_163;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend - appraisal,UID:_162;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_163
+[NG] [AN] type:Task,name:pend - appraisal,UID:_162;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pend pricing task,UID:_161;[ST] outgoing_null;[AN] type:Task,name:pend - appraisal,UID:_162
+[NG] [AN] type:Task,name:pend pricing task,UID:_161;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update request sfdc,UID:_160;[ST] outgoing_null;[AN] type:Task,name:pend pricing task,UID:_161
+[NG] [AN] type:CallActivity,name:update request sfdc,UID:_160;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update request sfdc,UID:_160;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:createdocumentchecklist,UID:_167,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:pend - sale,UID:_168
+[NG] [AN] type:Task,name:pend appraisal task,UID:_166;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_151,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:pend appraisal task,UID:_166;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update request sfdc,UID:_165;[ST] outgoing_null;[AN] type:Task,name:pend appraisal task,UID:_166
+[NG] [AN] type:CallActivity,name:update request sfdc,UID:_165;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:update request sfdc,UID:_165;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:save request,UID:_164;[ST] outgoing_null;[AN] type:CallActivity,name:update request sfdc,UID:_165
+[NG] [AN] type:Task,name:save request,UID:_164;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_187,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_187,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_188
+[NG] [AN] type:Task,name:sale support task,UID:_184;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_149,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:sale support task,UID:_184;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:commercial bureau integration call,UID:_190;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:commercial bureau integration call,UID:_190;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:commercial bureau integration call,UID:_190;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_191,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_192,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:covenant setup,UID:_189;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_85,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:covenant setup,UID:_189;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:document checklist rule,UID:_178;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:credit submit gateway,UID:_31,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:document checklist rule,UID:_178;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:cre flow,UID:_179,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:pend - sale support,UID:_180
+[NG] [AN] type:Task,name:disclosure specialist task,UID:_176;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_177
+[NG] [AN] type:Task,name:disclosure specialist task,UID:_176;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save request,UID:_182;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_183
+[NG] [AN] type:Task,name:save request,UID:_182;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_183;[ST] outgoing_null;[AN] type:Task,name:sale support task,UID:_184
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_183;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_183;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:pend - sale support,UID:_180;[ST] outgoing_null;[AN] type:CallActivity,name:product status pend,UID:_181
+[NG] [AN] type:Task,name:pend - sale support,UID:_180;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_181;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_182
+[NG] [AN] type:CallActivity,name:product status pend,UID:_181;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_181;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status pend,UID:_181;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_192,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Commercial Bureau Call ;[AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_192,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Commercial Bureau Call;[AN] type:Task,name:commercial bureau integration call,UID:_190
+[NG] [AN] type:ScriptTask,name:set product decision,UID:_102,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:product status - approve,UID:_103
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_103;[ST] outgoing_null;[AN] type:ScriptTask,name:setup approval level,UID:_57,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_103;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_103;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:product status - approve,UID:_103;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:setup approval level,UID:_57,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare customer email list,UID:_104,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:prepare customer email list,UID:_104,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:clear customer email list,UID:_106,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:clear customer email list,UID:_106,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:request flow wait,UID:_3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:request flow wait,UID:_3
+[NG] [AN] type:ScriptTask,name:set portal access key,UID:_16,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare customer email list,UID:_17,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:prepare customer email list,UID:_17,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:welcome email,UID:_18
+[NG] [AN] type:Task,name:welcome email,UID:_18;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_15
+[NG] [AN] type:Task,name:welcome email,UID:_18;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:welcome email,UID:_18;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save request,UID:_15;[ST] outgoing_null;[AN] type:CallActivity,name:updaterequesttosfdc,UID:_19
+[NG] [AN] type:Task,name:save request,UID:_15;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_19;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_20
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_19;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:updaterequesttosfdc,UID:_19;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:consumer bureau integration call,UID:_34;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_191,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:consumer bureau integration call,UID:_34;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:consumer bureau integration call,UID:_34;[ST] dataInputAssociations;[AN] type:Property,name:-

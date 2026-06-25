@@ -1,0 +1,12 @@
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0h9pj05,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:retrievepaymemt,UID:Task_07gau8d
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0h9pj05,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:reservegood,UID:Task_12m5h6n
+[NG] [AN] type:ReceiveTask,name:goods reserve,UID:Task_131y77o,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0riv3ls,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0riv3ls,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:fetchgood,UID:Task_1eik3mm
+[NG] [AN] type:ReceiveTask,name:goods fetch,UID:Task_1pjwr7h,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:shipgood,UID:Task_17hnfpa
+[NG] [AN] type:ReceiveTask,name:goods ship,UID:Task_1hx2wz2,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:order complete,UID:EndEvent_1bijakr,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:order place,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0h9pj05,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:retrievepaymemt,UID:Task_07gau8d;[ST] outgoing_null;[AN] type:ReceiveTask,name:paymentreceive,UID:Task_1szr2br,instantiate:false
+[NG] [AN] type:ReceiveTask,name:paymentreceive,UID:Task_1szr2br,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0riv3ls,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:reservegood,UID:Task_12m5h6n;[ST] outgoing_null;[AN] type:ReceiveTask,name:goods reserve,UID:Task_131y77o,instantiate:false
+[NG] [AN] type:SendTask,name:shipgood,UID:Task_17hnfpa;[ST] outgoing_null;[AN] type:ReceiveTask,name:goods ship,UID:Task_1hx2wz2,instantiate:false
+[NG] [AN] type:SendTask,name:fetchgood,UID:Task_1eik3mm;[ST] outgoing_null;[AN] type:ReceiveTask,name:goods fetch,UID:Task_1pjwr7h,instantiate:false

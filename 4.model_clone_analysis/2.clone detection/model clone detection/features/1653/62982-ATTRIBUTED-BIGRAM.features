@@ -1,0 +1,10 @@
+[NG] [AN] type:ParallelGateway,name:-,UID:_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:pay exam fee,UID:_4
+[NG] [AN] type:Task,name:pay exam fee,UID:_4;[ST] outgoing_null;[AN] type:Task,name:print exam admission card,UID:_5
+[NG] [AN] type:Task,name:check student admission,UID:_3;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:F1_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:start,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:exam registration request,UID:F1_2
+[NG] [AN] type:ParallelGateway,name:-,UID:F1_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:write exam,UID:F1_4
+[NG] [AN] type:ParallelGateway,name:-,UID:F1_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:lab exam,UID:F1_3
+[NG] [AN] type:Task,name:write exam,UID:F1_4;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:lab exam,UID:F1_3;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:exam registration request,UID:F1_2;[ST] outgoing_null;[AN] type:Task,name:check student admission,UID:_3
+[NG] [AN] type:Task,name:print exam admission card,UID:_5;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_10

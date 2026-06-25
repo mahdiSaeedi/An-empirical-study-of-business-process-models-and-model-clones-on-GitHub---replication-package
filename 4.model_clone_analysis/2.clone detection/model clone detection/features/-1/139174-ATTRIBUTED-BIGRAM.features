@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:lottery start,UID:StartLottery,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:tweet lottery,UID:tweetAboutLottery
+[NG] [AN] type:ServiceTask,name:like tweet,UID:likeTweet,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:participantDone,containingSubprocess:null
+[NG] [AN] type:StartEvent,name:partipant tweet find,UID:participantStart,containingSubprocess:null,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:false;[ST] outgoing_null;[AN] type:ServiceTask,name:store tweet,UID:storeTweet,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:store tweet,UID:storeTweet,containingSubprocess:null;[ST] outgoing_null;[AN] type:ServiceTask,name:like tweet,UID:likeTweet,containingSubprocess:null
+[NG] [AN] type:IntermediateCatchEvent,name:wait lottery finish,UID:lotteryTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:determine winner,UID:determineWinner
+[NG] [AN] type:ServiceTask,name:notify winner,UID:notifyWinner;[ST] outgoing_null;[AN] type:EndEvent,name:lottery end,UID:lotteryEnded
+[NG] [AN] type:ServiceTask,name:determine winner,UID:determineWinner;[ST] outgoing_null;[AN] type:ServiceTask,name:notify winner,UID:notifyWinner
+[NG] [AN] type:ServiceTask,name:tweet lottery,UID:tweetAboutLottery;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait lottery finish,UID:lotteryTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl

@@ -1,0 +1,16 @@
+[NG] [AN] type:Task,name:create busybox container,UID:_3;[ST] outgoing_null;[AN] type:Task,name:extract token container,UID:_4,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:Task,name:extract token container,UID:_4,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:create custom kubeconfig,UID:_8
+[NG] [AN] type:Task,name:extract token container,UID:_4,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:create pod,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:destroy busybox container,UID:_7;[ST] outgoing_null;[AN] type:Task,name:print usage,UID:_31
+[NG] [AN] type:Task,name:create custom kubeconfig,UID:_8;[ST] outgoing_null;[AN] type:Task,name:print usage,UID:_31
+[NG] [AN] type:BoundaryEvent,name:-,UID:_15,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:create pod,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:create pod,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:destroy busybox container,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:create pod,UID:_14,gatewayDirection:diverge,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:print usage,UID:_31
+[NG] [AN] type:UserTask,name:select podsa,UID:_19;[ST] outgoing_null;[AN] type:ComplexGateway,name:create pod,UID:_20,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ComplexGateway,name:create pod,UID:_20,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:extract token container,UID:_4,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ComplexGateway,name:create pod,UID:_20,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:create busybox container,UID:_3
+[NG] [AN] type:Task,name:find pod,UID:_25;[ST] outgoing_null;[AN] type:UserTask,name:select podsa,UID:_19
+[NG] [AN] type:Task,name:find sa,UID:_26;[ST] outgoing_null;[AN] type:UserTask,name:select podsa,UID:_19
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:find pod,UID:_25
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:find sa,UID:_26
+[NG] [AN] type:Task,name:print usage,UID:_31;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_11

@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start,UID:processStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:uw assignment,UID:_25684A4F-B30E-410E-8D1D-2944D3730961
+[NG] [AN] type:UserTask,name:uw approval,UID:_1A232816-DBBC-4A2F-93C6-47D392180861;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_1897E0D1-D895-4567-84AA-D00138F380E0,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_1897E0D1-D895-4567-84AA-D00138F380E0,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Approved;[AN] type:ServiceTask,name:issue policy,UID:_47B15199-1685-4F84-A184-448E5214BBC8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_1897E0D1-D895-4567-84AA-D00138F380E0,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Rejected;[AN] type:EndEvent,name:end,UID:_CD7C2F3F-09B6-4854-9ACA-E8A7D972D173
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_1897E0D1-D895-4567-84AA-D00138F380E0,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Upload Policy Doc;[AN] type:Task,name:notify de user upload support document,UID:_36699F27-2304-4BFF-ABC8-BDBF8787E313
+[NG] [AN] type:ServiceTask,name:issue policy,UID:_47B15199-1685-4F84-A184-448E5214BBC8;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_1212BD8A-1310-4425-B63D-E8AF441DF411
+[NG] [AN] type:ServiceTask,name:issue policy,UID:_47B15199-1685-4F84-A184-448E5214BBC8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ServiceTask,name:issue policy,UID:_47B15199-1685-4F84-A184-448E5214BBC8;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:upload policy document,UID:_ECE4CF93-3A13-4013-B949-A95E573F195A;[ST] outgoing_null;[AN] type:Task,name:acknowledge uw user,UID:_52D8412C-4A34-40CC-9A45-68862F7D73DB
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_ED3645E8-8560-4379-8FC7-E10356A14697,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:uw approval,UID:_1A232816-DBBC-4A2F-93C6-47D392180861
+[NG] [AN] type:Task,name:notify uw user approval,UID:_3B5BEF99-CB0E-4B7D-8F36-646362901302;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_ED3645E8-8560-4379-8FC7-E10356A14697,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:uw assignment,UID:_25684A4F-B30E-410E-8D1D-2944D3730961;[ST] outgoing_null;[AN] type:Task,name:notify uw user approval,UID:_3B5BEF99-CB0E-4B7D-8F36-646362901302
+[NG] [AN] type:BusinessRuleTask,name:uw assignment,UID:_25684A4F-B30E-410E-8D1D-2944D3730961;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:BusinessRuleTask,name:uw assignment,UID:_25684A4F-B30E-410E-8D1D-2944D3730961;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:notify de user upload support document,UID:_36699F27-2304-4BFF-ABC8-BDBF8787E313;[ST] outgoing_null;[AN] type:UserTask,name:upload policy document,UID:_ECE4CF93-3A13-4013-B949-A95E573F195A
+[NG] [AN] type:Task,name:acknowledge uw user,UID:_52D8412C-4A34-40CC-9A45-68862F7D73DB;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_ED3645E8-8560-4379-8FC7-E10356A14697,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

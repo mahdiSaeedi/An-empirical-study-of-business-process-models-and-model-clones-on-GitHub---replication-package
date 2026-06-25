@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:task assign,UID:taskAssigned,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:task analysis,UID:taskAnalysis
+[NG] [AN] type:UserTask,name:task analysis,UID:taskAnalysis;[ST] outgoing_null;[AN] type:UserTask,name:implementation,UID:implementation
+[NG] [AN] type:ExclusiveGateway,name:conflict,UID:itCanBeMerged,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_It does;[AN] type:UserTask,name:resolve conflict,UID:resolveConflicts
+[NG] [AN] type:ExclusiveGateway,name:conflict,UID:itCanBeMerged,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_It doesn't;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1x3ojks,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:work,UID:itWorks,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:create pull request,UID:createPullRequest
+[NG] [AN] type:ExclusiveGateway,name:work,UID:itWorks,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_It doesn't;[AN] type:UserTask,name:implementation,UID:implementation
+[NG] [AN] type:Task,name:merge pull request,UID:mergePullRequest;[ST] outgoing_null;[AN] type:EndEvent,name:task complete,UID:taskCompleted
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1x3ojks,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:merge pull request,UID:mergePullRequest
+[NG] [AN] type:UserTask,name:implementation,UID:implementation;[ST] outgoing_null;[AN] type:ServiceTask,name:service deployment,UID:serviceDeployment
+[NG] [AN] type:UserTask,name:manual testing,UID:manualTesting;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:work,UID:itWorks,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:resolve conflict,UID:resolveConflicts;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1x3ojks,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:service deployment,UID:serviceDeployment;[ST] outgoing_null;[AN] type:UserTask,name:manual testing,UID:manualTesting
+[NG] [AN] type:ServiceTask,name:create pull request,UID:createPullRequest;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:conflict,UID:itCanBeMerged,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

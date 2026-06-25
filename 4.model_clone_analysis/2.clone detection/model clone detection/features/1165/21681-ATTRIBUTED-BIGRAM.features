@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:Task_1
+[NG] [AN] type:UserTask,name:-,UID:Task_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:async,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:async,UID:Task_4
+[NG] [AN] type:Task,name:async,UID:Task_2;[ST] outgoing_null;[AN] type:EventBasedGateway,name:-,UID:Gateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:Task,name:async,UID:Task_4;[ST] outgoing_null;[AN] type:Task,name:-,UID:Task_5
+[NG] [AN] type:Task,name:-,UID:Task_5;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:SignalCatchEvent,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:EventBasedGateway,name:-,UID:Gateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:MessageCatchEvent,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:EventBasedGateway,name:-,UID:Gateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:-,UID:Task_3,instantiate:false
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:MessageCatchEvent,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:ReceiveTask,name:-,UID:Task_3,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:ConditionalCatchEvent,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:timercatchevent,UID:TimerCatchEvent,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:timercatchevent,UID:TimerCatchEvent,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:SignalCatchEvent,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:ConditionalCatchEvent,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl

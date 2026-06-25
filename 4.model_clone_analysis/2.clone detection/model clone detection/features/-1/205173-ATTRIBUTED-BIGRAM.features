@@ -1,0 +1,24 @@
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_68,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:error handle,UID:_66,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:error handle,UID:_66,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Manifest;[AN] type:ExclusiveGateway,name:gateway,UID:_118,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Generate Manifest;[AN] type:Task,name:generate manifest,UID:_158
+[NG] [AN] type:ScriptTask,name:get protect metadata,UID:_152,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_116,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_118,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:encrypt,UID:_123
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_117,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No More;[AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_117,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More to Fetch;[AN] type:Task,name:fetch transcode file,UID:_114
+[NG] [AN] type:StartEvent,name:start,UID:_154,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_159,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_116,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_117,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:configuration task,UID:_156;[ST] outgoing_null;[AN] type:ScriptTask,name:get protect metadata,UID:_152,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:configuration task,UID:_156;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:fetch transcode file,UID:_114;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_116,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:commit point,UID:_157;[ST] outgoing_null;[AN] type:Task,name:delete cp local file,UID:_126
+[NG] [AN] type:Task,name:generate manifest,UID:_158;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_118,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_159,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_68,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_159,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:configuration task,UID:_156
+[NG] [AN] type:Task,name:delete cp local file,UID:_126;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_155,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:upload protect file,UID:_125;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_157
+[NG] [AN] type:Task,name:encrypt,UID:_123;[ST] outgoing_null;[AN] type:Task,name:upload protect file,UID:_125
+[NG] [AN] type:Task,name:encrypt,UID:_123;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:encrypt,UID:_123;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:encrypt,UID:_123;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:encrypt,UID:_123;[ST] dataInputAssociations;[AN] type:Property,name:-

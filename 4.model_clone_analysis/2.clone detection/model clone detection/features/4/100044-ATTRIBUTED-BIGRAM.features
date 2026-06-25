@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:input datum registration,UID:Task_1ohhj2q
+[NG] [AN] type:UserTask,name:input datum registration,UID:Task_1ohhj2q;[ST] outgoing_null;[AN] type:ServiceTask,name:create new user send email,UID:Task_11ymuzt
+[NG] [AN] type:ServiceTask,name:create new user send email,UID:Task_11ymuzt;[ST] outgoing_null;[AN] type:UserTask,name:confirmation identity,UID:Task_0i4zhxs,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ddkmca,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:confirmation recenzent status,UID:Task_1yojlyn
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ddkmca,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0yiomyb
+[NG] [AN] type:BoundaryEvent,name:-,UID:IntermediateThrowEvent_03rvhgy,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:delete datum,UID:Task_1dwrye5
+[NG] [AN] type:ServiceTask,name:delete datum,UID:Task_1dwrye5;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_17sv8p4
+[NG] [AN] type:UserTask,name:confirmation identity,UID:Task_0i4zhxs,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0gy8v9s,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:save recenzent status,UID:Task_0kqsh5k;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0w9s9ke
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0gy8v9s,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_confirmed;[AN] type:ServiceTask,name:save datum,UID:Task_0ln154y
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0gy8v9s,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_did not confirm;[AN] type:ServiceTask,name:delete datum,UID:Task_1dwrye5
+[NG] [AN] type:UserTask,name:confirmation recenzent status,UID:Task_1yojlyn;[ST] outgoing_null;[AN] type:ServiceTask,name:save recenzent status,UID:Task_0kqsh5k
+[NG] [AN] type:ServiceTask,name:save datum,UID:Task_0ln154y;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ddkmca,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

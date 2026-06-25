@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:startuploadfile,UID:startUploadFile,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:uploadfile,UID:uploadFile
+[NG] [AN] type:UserTask,name:uploadfile,UID:uploadFile;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:audit,UID:auditTheFiles;[ST] outgoing_null;[AN] type:ServiceTask,name:sendrejectmessage,UID:sendRejectMail
+[NG] [AN] type:ServiceTask,name:storefile,UID:store;[ST] outgoing_null;[AN] type:EndEvent,name:enduploadfile,UID:endUploadFile
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:audit,UID:auditTheFiles
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:storefile,UID:store
+[NG] [AN] type:ServiceTask,name:sendrejectmessage,UID:sendRejectMail;[ST] outgoing_null;[AN] type:EndEvent,name:enduploadfile,UID:endUploadFile

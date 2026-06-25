@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:approver mail notification,UID:approverMailNotification
+[NG] [AN] type:UserTask,name:manager approval,UID:managerApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision,UID:sid-C69FDB31-C1AF-4775-BE10-A96B0320F495,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:sid-C69FDB31-C1AF-4775-BE10-A96B0320F495,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:rejection mail,UID:rejectedMail
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:sid-C69FDB31-C1AF-4775-BE10-A96B0320F495,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ServiceTask,name:approval mail,UID:approvalMail
+[NG] [AN] type:ServiceTask,name:rejection mail,UID:rejectedMail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-F8558C03-D806-4C36-93FF-B91C8E8659AE
+[NG] [AN] type:ServiceTask,name:approval mail,UID:approvalMail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-5C209FA0-E001-423C-96A7-12C13609ED9E
+[NG] [AN] type:ServiceTask,name:approver mail notification,UID:approverMailNotification;[ST] outgoing_null;[AN] type:UserTask,name:manager approval,UID:managerApproval

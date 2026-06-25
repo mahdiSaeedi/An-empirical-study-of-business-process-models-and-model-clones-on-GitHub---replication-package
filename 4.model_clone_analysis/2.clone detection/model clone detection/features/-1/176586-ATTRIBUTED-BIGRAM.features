@@ -1,0 +1,30 @@
+[NG] [AN] type:Task,name:get book cache,UID:Task_1d3nune;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:book,UID:ExclusiveGateway_1cpxwuy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:check conflict,UID:Task_0ahv3wu;[ST] outgoing_null;[AN] type:Task,name:get book cache,UID:Task_1d3nune
+[NG] [AN] type:StartEvent,name:upsert book,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check conflict,UID:Task_0ahv3wu
+[NG] [AN] type:ExclusiveGateway,name:book,UID:ExclusiveGateway_1cpxwuy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_New;[AN] type:Task,name:update book,UID:Task_1js17uc
+[NG] [AN] type:ExclusiveGateway,name:book,UID:ExclusiveGateway_1cpxwuy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_changed;[AN] type:Task,name:insert book,UID:Task_0jdq3km
+[NG] [AN] type:ExclusiveGateway,name:book,UID:ExclusiveGateway_1cpxwuy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Unchanged;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_07by5ak,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:insert book,UID:Task_0jdq3km;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_07by5ak,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:update book,UID:Task_1js17uc;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_07by5ak,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_07by5ak,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:book upsert,UID:EndEvent_0okfl8d
+[NG] [AN] type:Task,name:activate product,UID:Task_0rjp6a9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_1rszwfy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_1rszwfy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:activate success,UID:Task_1juztrm
+[NG] [AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_1rszwfy,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wh9ows,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:activate success,UID:Task_1juztrm;[ST] outgoing_null;[AN] type:EndEvent,name:activate product ok,UID:EndEvent_0y11xmv
+[NG] [AN] type:Task,name:activate failure,UID:Task_0fr1tl8;[ST] outgoing_null;[AN] type:EndEvent,name:activate product fail,UID:EndEvent_1r30qvg
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wh9ows,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:activate failure,UID:Task_0fr1tl8
+[NG] [AN] type:CallActivity,name:checkstate,UID:Task_1ja3rzf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:conflict,UID:ExclusiveGateway_1yg60vp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:checkstate,UID:Task_1ja3rzf;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:StartEvent,name:activate product,UID:StartEvent_06fqor1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:checkstate,UID:Task_1ja3rzf
+[NG] [AN] type:ExclusiveGateway,name:conflict,UID:ExclusiveGateway_1yg60vp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:activate product,UID:Task_0rjp6a9
+[NG] [AN] type:ExclusiveGateway,name:conflict,UID:ExclusiveGateway_1yg60vp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wh9ows,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:deactivate product,UID:StartEvent_0qnddwt,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:deactivate product,UID:Task_0cpc620
+[NG] [AN] type:Task,name:deactivate product,UID:Task_0cpc620;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_1u2ds80,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_1u2ds80,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:deactivate success,UID:Task_0mtpe5h
+[NG] [AN] type:ExclusiveGateway,name:success,UID:ExclusiveGateway_1u2ds80,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:deactivate failure,UID:Task_0i4xvx2
+[NG] [AN] type:Task,name:deactivate success,UID:Task_0mtpe5h;[ST] outgoing_null;[AN] type:EndEvent,name:deactivate product ok,UID:EndEvent_0st3tik
+[NG] [AN] type:Task,name:deactivate failure,UID:Task_0i4xvx2;[ST] outgoing_null;[AN] type:EndEvent,name:deactivate product fail,UID:EndEvent_0d3lrfh
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0l45l2a,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:select product start,UID:Task_0dgancp
+[NG] [AN] type:CallActivity,name:activate product,UID:Task_0biaaeu;[ST] outgoing_null;[AN] type:EndEvent,name:activation task complete,UID:EndEvent_1x1kgz6
+[NG] [AN] type:CallActivity,name:activate product,UID:Task_0biaaeu;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:Task,name:select product start,UID:Task_0dgancp;[ST] outgoing_null;[AN] type:CallActivity,name:activate product,UID:Task_0biaaeu

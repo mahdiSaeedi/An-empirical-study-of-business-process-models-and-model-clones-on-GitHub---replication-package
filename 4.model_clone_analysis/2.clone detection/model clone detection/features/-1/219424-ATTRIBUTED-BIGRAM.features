@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start event,UID:startevent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:roll user,UID:rolloveruser
+[NG] [AN] type:UserTask,name:roll user,UID:rolloveruser;[ST] outgoing_null;[AN] type:ServiceTask,name:reviewer,UID:reviewer
+[NG] [AN] type:ServiceTask,name:reviewer,UID:reviewer;[ST] outgoing_null;[AN] type:UserTask,name:decision manager,UID:decisionmanager
+[NG] [AN] type:ExclusiveGateway,name:-,UID:approvereject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:process approval,UID:processafterapproval
+[NG] [AN] type:ExclusiveGateway,name:-,UID:approvereject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:reviewer,UID:reviewer
+[NG] [AN] type:ExclusiveGateway,name:-,UID:approvereject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:reviewer,UID:reviewer
+[NG] [AN] type:ExclusiveGateway,name:-,UID:approvereject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Approved;[AN] type:ServiceTask,name:process approval,UID:processafterapproval
+[NG] [AN] type:UserTask,name:decision manager,UID:decisionmanager;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:approvereject,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ServiceTask,name:process approval,UID:processafterapproval;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:endevent

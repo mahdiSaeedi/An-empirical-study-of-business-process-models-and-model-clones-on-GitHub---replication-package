@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:sid-265BA79F-B058-4A6E-9FA5-6B1AB9DAB631,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:geocode,UID:Geocoding
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GatewayGeo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:fulfillment,UID:Fulfillment
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GatewayGeo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_skip fulfillment;[AN] type:EndEvent,name:-,UID:sid-DE11782D-63C8-4ACE-B61E-5D9C5A2C6292
+[NG] [AN] type:ServiceTask,name:geocode,UID:Geocoding;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:GatewayGeo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:fulfillment,UID:Fulfillment;[ST] outgoing_null;[AN] type:ServiceTask,name:shipment,UID:OrderComplete
+[NG] [AN] type:IntermediateCatchEvent,name:shipmentdonecatchevent,UID:ShipmentDoneCatchEvent,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:unasigned qty remain,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:shipment,UID:OrderComplete;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GatewayComplete,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:shipment,UID:OrderComplete
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GatewayComplete,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:fulfillment,UID:Fulfillment
+[NG] [AN] type:ServiceTask,name:unasigned qty remain,UID:servicetask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:GatewayComplete,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:IntermediateCatchEvent,name:shipmentdonecatchevent,UID:ShipmentDoneCatchEvent,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:EndEvent,name:-,UID:sid-DE11782D-63C8-4ACE-B61E-5D9C5A2C6292

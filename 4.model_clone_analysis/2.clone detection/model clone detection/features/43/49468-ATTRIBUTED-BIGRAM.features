@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:init duration,UID:_7,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:init duration,UID:_7,scriptFormat:null;[ST] outgoing_null;[AN] type:SubProcess,name:hello,UID:_2,boundaryEventName:timerevent,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:startsubprocess,UID:_2-1,containingSubprocess:hello,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:task,UID:_2-2,containingSubprocess:hello
+[NG] [AN] type:Task,name:task,UID:_2-2,containingSubprocess:hello;[ST] outgoing_null;[AN] type:EndEvent,name:escalationevent,UID:_2-3,containingSubprocess:hello
+[NG] [AN] type:SubProcess,name:hello,UID:_2,boundaryEventName:timerevent,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:timerevent,UID:_4,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ScriptTask,name:goodbye,UID:_5,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:goodbye,UID:_5,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_6,eventDefinition:terminateeventdefinitionimpl

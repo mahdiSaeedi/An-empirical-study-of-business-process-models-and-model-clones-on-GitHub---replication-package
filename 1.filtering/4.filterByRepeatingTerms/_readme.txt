@@ -1,0 +1,3 @@
+-run filterRepeatingLabels.ipynb to filter models based on repeating terms in their activity node labels
+-removedModels.txt includes models which are filtered out
+-resultModels.txt includes models that are left after the filtering

@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:new portal sign-up receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check ssn,UID:Activity_1b1b9di,boundaryEventName:technical problem,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:Task,name:check ssn,UID:Activity_1b1b9di,boundaryEventName:technical problem,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ssn record find,UID:Gateway_0clrbam,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:ssn record find,UID:Gateway_0clrbam,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:populate portal system,UID:Activity_1ua3e2f
+[NG] [AN] type:ExclusiveGateway,name:ssn record find,UID:Gateway_0clrbam,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:show come back later call,UID:Activity_0nwl6uv
+[NG] [AN] type:Task,name:populate portal system,UID:Activity_1ua3e2f;[ST] outgoing_null;[AN] type:Task,name:send welcome e-mail,UID:Activity_1njj3db
+[NG] [AN] type:Task,name:send welcome e-mail,UID:Activity_1njj3db;[ST] outgoing_null;[AN] type:EndEvent,name:sign-up complete,UID:Event_1njzz89
+[NG] [AN] type:Task,name:show come back later call,UID:Activity_0nwl6uv;[ST] outgoing_null;[AN] type:EndEvent,name:sign-up fail,UID:Event_0560z8g
+[NG] [AN] type:BoundaryEvent,name:technical problem,UID:Event_0uir97i,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:show come back later call,UID:Activity_0nwl6uv

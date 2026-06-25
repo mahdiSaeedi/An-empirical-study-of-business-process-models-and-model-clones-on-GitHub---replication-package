@@ -1,0 +1,23 @@
+[NG] [AN] type:Task,name:generate search,UID:Task_1;[ST] outgoing_null;[AN] type:Task,name:generate ask,UID:Task_2
+[NG] [AN] type:Task,name:generate ask,UID:Task_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:skip theme frame,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:generate ask,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken
+[NG] [AN] type:Task,name:generateframe,UID:Task_3;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:generateframe,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken
+[NG] [AN] type:Task,name:generate tree,UID:Task_4;[ST] outgoing_null;[AN] type:Task,name:generate capability,UID:Task_5
+[NG] [AN] type:Task,name:generate tree,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken
+[NG] [AN] type:Task,name:generate card,UID:Task_12;[ST] outgoing_null;[AN] type:Task,name:run test,UID:Task_6
+[NG] [AN] type:Task,name:generate card,UID:Task_12;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken
+[NG] [AN] type:ScriptTask,name:complete startup,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end project initialisation,UID:EndEvent_2
+[NG] [AN] type:ExclusiveGateway,name:skip theme frame,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No change;[AN] type:InclusiveGateway,name:inclusive gateway,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:skip theme frame,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rules Changed;[AN] type:Task,name:generateframe,UID:Task_3
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:save theme framee answer,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:init,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:definition,UID:Task_7
+[NG] [AN] type:StartEvent,name:init project,UID:StartEvent_1,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:init,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:generate capability,UID:Task_5;[ST] outgoing_null;[AN] type:Task,name:generate card,UID:Task_12
+[NG] [AN] type:Task,name:generate capability,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken
+[NG] [AN] type:Task,name:run test,UID:Task_6;[ST] outgoing_null;[AN] type:ScriptTask,name:complete startup,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:run test,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken
+[NG] [AN] type:ScriptTask,name:save theme framee answer,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:generate tree,UID:Task_4
+[NG] [AN] type:Task,name:definition,UID:Task_7;[ST] outgoing_null;[AN] type:Task,name:generate search,UID:Task_1
+[NG] [AN] type:Task,name:definition,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken
+[NG] [AN] type:Task,name:definition,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:servicetoken

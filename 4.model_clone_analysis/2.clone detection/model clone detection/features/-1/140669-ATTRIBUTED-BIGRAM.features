@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:plan,UID:planning
+[NG] [AN] type:ServiceTask,name:plan,UID:planning;[ST] outgoing_null;[AN] type:UserTask,name:commitment,UID:Commitment
+[NG] [AN] type:UserTask,name:commitment,UID:Commitment;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02cizmj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:develop,UID:Developing;[ST] outgoing_null;[AN] type:ServiceTask,name:testing,UID:Testing
+[NG] [AN] type:ServiceTask,name:testing,UID:Testing;[ST] outgoing_null;[AN] type:UserTask,name:go,UID:go
+[NG] [AN] type:ServiceTask,name:deployment,UID:Deployment;[ST] outgoing_null;[AN] type:ServiceTask,name:review,UID:Review
+[NG] [AN] type:ServiceTask,name:review,UID:Review;[ST] outgoing_null;[AN] type:SubProcess,name:looper,UID:Looper,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:go,UID:go;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1lxddw5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1lxddw5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if go ;[AN] type:ServiceTask,name:deployment,UID:Deployment
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1lxddw5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if no go;[AN] type:ServiceTask,name:develop,UID:Developing
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02cizmj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_team is not committed;[AN] type:ServiceTask,name:plan,UID:planning
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02cizmj,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if committed;[AN] type:ServiceTask,name:develop,UID:Developing
+[NG] [AN] type:ServiceTask,name:retro,UID:Retro,containingSubprocess:looper;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0ivyliy,containingSubprocess:looper
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0al0g0w,containingSubprocess:looper,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:retro,UID:Retro,containingSubprocess:looper
+[NG] [AN] type:SubProcess,name:looper,UID:Looper,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:reset,UID:Reset
+[NG] [AN] type:ServiceTask,name:reset,UID:Reset;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0wxjy79

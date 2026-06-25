@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:everyday,UID:StartEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get current inventory,UID:Activity_1vhjt86
+[NG] [AN] type:ServiceTask,name:get current inventory,UID:Activity_1vhjt86;[ST] outgoing_null;[AN] type:ServiceTask,name:compare inventroy treshold,UID:Activity_1ns19mp
+[NG] [AN] type:ServiceTask,name:get current inventory,UID:Activity_1vhjt86;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:inventory,UID:Flow_1q3fkan
+[NG] [AN] type:ServiceTask,name:compare inventroy treshold,UID:Activity_1ns19mp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reorder need,UID:Gateway_14td8ei,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:reorder need,UID:Gateway_14td8ei,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:SendTask,name:reorder prodcut,UID:Activity_1rxnucu
+[NG] [AN] type:ExclusiveGateway,name:reorder need,UID:Gateway_14td8ei,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0t5132s,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:reorder prodcut,UID:Activity_1rxnucu;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:reoder receive,UID:Event_0otca8x
+[NG] [AN] type:IntermediateThrowEvent,name:reoder receive,UID:Event_0otca8x;[ST] outgoing_null;[AN] type:ServiceTask,name:update inventory,UID:Activity_0ygs7rt
+[NG] [AN] type:ServiceTask,name:update inventory,UID:Activity_0ygs7rt;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0t5132s,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:update inventory,UID:Activity_0ygs7rt;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:inventory,UID:Flow_1q3fkan
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0t5132s,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:inventory update,UID:Event_0w7yzxx

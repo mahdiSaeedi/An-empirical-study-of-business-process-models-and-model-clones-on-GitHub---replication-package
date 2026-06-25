@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:order task request,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:order material user task,UID:Activity_1lbbw1o
+[NG] [AN] type:BoundaryEvent,name:one day,UID:Event_06gelac,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:remind approver,UID:Activity_05ltwh2
+[NG] [AN] type:BoundaryEvent,name:three day,UID:Event_11csxpv,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:escalate senior approver,UID:Activity_03a3nyc
+[NG] [AN] type:ServiceTask,name:escalate senior approver,UID:Activity_03a3nyc;[ST] outgoing_null;[AN] type:EndEvent,name:order task complete,UID:Event_1pfa2yv
+[NG] [AN] type:ServiceTask,name:remind approver,UID:Activity_05ltwh2;[ST] outgoing_null;[AN] type:EndEvent,name:reminder approver send,UID:Event_1gk1ln9
+[NG] [AN] type:UserTask,name:order material user task,UID:Activity_1lbbw1o;[ST] outgoing_null;[AN] type:UserTask,name:approve order,UID:approveOrder,boundaryEventName:one day,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:approve order,UID:approveOrder,boundaryEventName:one day,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:order task complete,UID:Event_0vxyfoz

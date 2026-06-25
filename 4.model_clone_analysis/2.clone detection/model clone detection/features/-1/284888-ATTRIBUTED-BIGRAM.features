@@ -1,0 +1,25 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:start,UID:_6-1,containingSubprocess:analyze market competition,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:identify competition,UID:_6-3,containingSubprocess:analyze market competition
+[NG] [AN] type:ManualTask,name:identify competition,UID:_6-3,containingSubprocess:analyze market competition;[ST] outgoing_null;[AN] type:UserTask,name:identify favourite product,UID:_6-4,containingSubprocess:analyze market competition
+[NG] [AN] type:UserTask,name:identify favourite product,UID:_6-4,containingSubprocess:analyze market competition;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_6-2,containingSubprocess:analyze market competition
+[NG] [AN] type:SubProcess,name:analyze market competition,UID:_6,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:summarize research,UID:_7;[ST] outgoing_null;[AN] type:ManualTask,name:decide product need add offer,UID:_8
+[NG] [AN] type:UserTask,name:summarize research,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:summarize research,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ManualTask,name:decide product need add offer,UID:_8;[ST] outgoing_null;[AN] type:UserTask,name:design new product,UID:_9
+[NG] [AN] type:UserTask,name:design new product,UID:_9;[ST] outgoing_null;[AN] type:SendTask,name:order product supplier,UID:_11
+[NG] [AN] type:UserTask,name:design new product,UID:_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:design new product,UID:_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SendTask,name:order product supplier,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:reorder produt supplier,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ManualTask,name:obtain product supplier,UID:_13;[ST] outgoing_null;[AN] type:ServiceTask,name:add product unigift shop,UID:_14
+[NG] [AN] type:ServiceTask,name:add product unigift shop,UID:_14;[ST] outgoing_null;[AN] type:UserTask,name:add product unigift portfolio,UID:_15
+[NG] [AN] type:ServiceTask,name:add product unigift shop,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:add product unigift portfolio,UID:_15;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_2,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:add product unigift portfolio,UID:_15;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ManualTask,name:obtain product supplier,UID:_13
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_16,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:reorder produt supplier,UID:_12
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:summarize research,UID:_7
+[NG] [AN] type:UserTask,name:identify customer need,UID:_18;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:analyze market competition,UID:_6,triggeredByEvent:false
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_20,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:identify customer need,UID:_18

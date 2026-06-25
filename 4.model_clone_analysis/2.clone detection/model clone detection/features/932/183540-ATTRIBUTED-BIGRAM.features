@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:business trip need,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:write request,UID:UserTask_1
+[NG] [AN] type:UserTask,name:write request,UID:UserTask_1;[ST] outgoing_null;[AN] type:SendTask,name:send request,UID:SendTask_1
+[NG] [AN] type:SendTask,name:send request,UID:SendTask_1;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive answer,UID:ReceiveTask_1,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejected;[AN] type:EndEvent,name:request reject,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:UserTask,name:go bt,UID:UserTask_2
+[NG] [AN] type:UserTask,name:go bt,UID:UserTask_2;[ST] outgoing_null;[AN] type:EndEvent,name:request approve,UID:EndEvent_3
+[NG] [AN] type:ReceiveTask,name:receive answer,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:request receive,UID:StartEvent_2,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:decide trip necessary,UID:UserTask_3
+[NG] [AN] type:UserTask,name:decide trip necessary,UID:UserTask_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:SendTask,name:send rejection,UID:SendTask_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:SendTask,name:send approval,UID:SendTask_3
+[NG] [AN] type:SendTask,name:send rejection,UID:SendTask_2;[ST] outgoing_null;[AN] type:EndEvent,name:request reject,UID:EndEvent_2
+[NG] [AN] type:SendTask,name:send approval,UID:SendTask_3;[ST] outgoing_null;[AN] type:SendTask,name:inform travel agency,UID:SendTask_4
+[NG] [AN] type:SendTask,name:inform travel agency,UID:SendTask_4;[ST] outgoing_null;[AN] type:EndEvent,name:request approve,UID:EndEvent_5

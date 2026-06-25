@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:book request receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:list available area,UID:ServiceTask_15crnoy
+[NG] [AN] type:ServiceTask,name:list available area,UID:ServiceTask_15crnoy;[ST] outgoing_null;[AN] type:UserTask,name:select area,UID:Task_1r5p01g
+[NG] [AN] type:UserTask,name:select area,UID:Task_1r5p01g;[ST] outgoing_null;[AN] type:ServiceTask,name:list available car,UID:ServiceTask_072koxy
+[NG] [AN] type:ServiceTask,name:list available car,UID:ServiceTask_072koxy;[ST] outgoing_null;[AN] type:UserTask,name:select car,UID:Task_0qh4lsj
+[NG] [AN] type:ServiceTask,name:create transaction,UID:ServiceTask_0rhme8u;[ST] outgoing_null;[AN] type:ServiceTask,name:update related car status,UID:ServiceTask_0qz2ied
+[NG] [AN] type:UserTask,name:input book information,UID:UserTask_0mcj0my;[ST] outgoing_null;[AN] type:ServiceTask,name:create transaction,UID:ServiceTask_0rhme8u
+[NG] [AN] type:ServiceTask,name:update transaction status pay,UID:ServiceTask_1q1mh9x;[ST] outgoing_null;[AN] type:UserTask,name:verify car posession,UID:UserTask_0bkcaze
+[NG] [AN] type:UserTask,name:verify car posession,UID:UserTask_0bkcaze;[ST] outgoing_null;[AN] type:ServiceTask,name:check transaction status,UID:ServiceTask_1tb6tyo
+[NG] [AN] type:ServiceTask,name:update transaction status ongoing,UID:ServiceTask_1utkxvw;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0b7dpw6
+[NG] [AN] type:ServiceTask,name:update related car status,UID:ServiceTask_0qz2ied;[ST] outgoing_null;[AN] type:ServiceTask,name:get transaction detail,UID:ServiceTask_1huroke
+[NG] [AN] type:ServiceTask,name:get car information,UID:ServiceTask_07knam7;[ST] outgoing_null;[AN] type:ScriptTask,name:parse car detail,UID:ScriptTask_10swx5i,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:parse car detail,UID:ScriptTask_10swx5i,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ScriptTask,name:process information,UID:ScriptTask_1i6u8d8,scriptFormat:javascript
+[NG] [AN] type:UserTask,name:select car,UID:Task_0qh4lsj;[ST] outgoing_null;[AN] type:ServiceTask,name:get car information,UID:ServiceTask_07knam7
+[NG] [AN] type:ScriptTask,name:process information,UID:ScriptTask_1i6u8d8,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:input book information,UID:UserTask_0mcj0my
+[NG] [AN] type:ExclusiveGateway,name:transaction pay,UID:ExclusiveGateway_1p3at1m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:update transaction status pay,UID:ServiceTask_1q1mh9x
+[NG] [AN] type:ExclusiveGateway,name:transaction pay,UID:ExclusiveGateway_1p3at1m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:notify user book cancel,UID:UserTask_01j9vus
+[NG] [AN] type:UserTask,name:notify user book cancel,UID:UserTask_01j9vus;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1d3r0hg
+[NG] [AN] type:ServiceTask,name:get transaction detail,UID:ServiceTask_1huroke;[ST] outgoing_null;[AN] type:ScriptTask,name:parse transaction,UID:ScriptTask_0j10387,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:parse transaction,UID:ScriptTask_0j10387,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:process verify rental payment,UID:UserTask_0b40fql
+[NG] [AN] type:UserTask,name:process verify rental payment,UID:UserTask_0b40fql;[ST] outgoing_null;[AN] type:ServiceTask,name:check transaction status,UID:ServiceTask_10s2y02
+[NG] [AN] type:ServiceTask,name:check transaction status,UID:ServiceTask_10s2y02;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transaction already cancel,UID:ExclusiveGateway_1nl77yb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:transaction already cancel,UID:ExclusiveGateway_1nl77yb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_18d8h4w
+[NG] [AN] type:ExclusiveGateway,name:transaction already cancel,UID:ExclusiveGateway_1nl77yb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transaction pay,UID:ExclusiveGateway_1p3at1m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:check transaction status,UID:ServiceTask_1tb6tyo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transaction already cancel,UID:ExclusiveGateway_0w6ao8c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:transaction already cancel,UID:ExclusiveGateway_0w6ao8c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:update transaction status ongoing,UID:ServiceTask_1utkxvw
+[NG] [AN] type:ExclusiveGateway,name:transaction already cancel,UID:ExclusiveGateway_0w6ao8c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1f63ld8

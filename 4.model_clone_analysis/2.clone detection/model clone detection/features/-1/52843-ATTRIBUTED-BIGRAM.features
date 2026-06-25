@@ -1,0 +1,17 @@
+[NG] [AN] type:UserTask,name:check application,UID:Task_1j9gj0y;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_175v5o1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_175v5o1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:ask additional information,UID:Task_1l191j1
+[NG] [AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_175v5o1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:register customer datum base,UID:Task_07x0tuz
+[NG] [AN] type:IntermediateCatchEvent,name:receive additional infromation,UID:IntermediateThrowEvent_02dkr22,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:check application,UID:Task_1j9gj0y
+[NG] [AN] type:UserTask,name:ask additional information,UID:Task_1l191j1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receive additional infromation,UID:IntermediateThrowEvent_02dkr22,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0e7i6zc,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:check application,UID:Task_1j9gj0y
+[NG] [AN] type:IntermediateCatchEvent,name:receive questionnaire,UID:IntermediateThrowEvent_1ghmdi6,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:analyse questionnaire,UID:Task_0k7e5zs
+[NG] [AN] type:UserTask,name:register customer datum base,UID:Task_07x0tuz;[ST] outgoing_null;[AN] type:UserTask,name:send application questionnaire,UID:Task_1ogukyy
+[NG] [AN] type:UserTask,name:register customer datum base,UID:Task_07x0tuz;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_07697mz
+[NG] [AN] type:UserTask,name:send application questionnaire,UID:Task_1ogukyy;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receive questionnaire,UID:IntermediateThrowEvent_1ghmdi6,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:acceptance notification receive,UID:IntermediateThrowEvent_1vdbn9a,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:create send policy,UID:Task_1dm41gi
+[NG] [AN] type:UserTask,name:analyse questionnaire,UID:Task_0k7e5zs;[ST] outgoing_null;[AN] type:UserTask,name:evaluate risk,UID:Task_19v9ip6
+[NG] [AN] type:UserTask,name:analyse questionnaire,UID:Task_0k7e5zs;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_07697mz
+[NG] [AN] type:UserTask,name:evaluate risk,UID:Task_19v9ip6;[ST] outgoing_null;[AN] type:UserTask,name:create offer,UID:Task_0zj5265
+[NG] [AN] type:UserTask,name:create offer,UID:Task_0zj5265;[ST] outgoing_null;[AN] type:UserTask,name:send offer,UID:Task_0yybfjr
+[NG] [AN] type:UserTask,name:send offer,UID:Task_0yybfjr;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:acceptance notification receive,UID:IntermediateThrowEvent_1vdbn9a,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:UserTask,name:create send policy,UID:Task_1dm41gi;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_18k551k

@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit article,UID:submitArticle
+[NG] [AN] type:UserTask,name:submit article,UID:submitArticle;[ST] outgoing_null;[AN] type:UserTask,name:review article,UID:reviewArticle
+[NG] [AN] type:UserTask,name:review article,UID:reviewArticle;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision gateway,UID:decisionGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:decision gateway,UID:decisionGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:send rejection email,UID:sendRejectionEmail
+[NG] [AN] type:ExclusiveGateway,name:decision gateway,UID:decisionGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ServiceTask,name:publish article,UID:publishArticle
+[NG] [AN] type:ServiceTask,name:publish article,UID:publishArticle;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-7C366946-B528-496B-B33F-CE2D4A1881F8
+[NG] [AN] type:ServiceTask,name:send rejection email,UID:sendRejectionEmail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-7C366946-B528-496B-B33F-CE2D4A1881F8

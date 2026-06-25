@@ -1,0 +1,6 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:evt_start_order_received,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:pay order,UID:tsk_receive_pay_order,boundaryEventName:null,boundaryEventType:messageeventdefinitionimpl,instantiate:false
+[NG] [AN] type:ReceiveTask,name:pay order,UID:tsk_receive_pay_order,boundaryEventName:null,boundaryEventType:messageeventdefinitionimpl,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:ship order,UID:tsk_receive_ship_order,instantiate:false
+[NG] [AN] type:ReceiveTask,name:ship order,UID:tsk_receive_ship_order,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:order ship,UID:evt_end_order_shipped
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1rw29nf,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:cancel order,UID:Task_1ancqs8
+[NG] [AN] type:Task,name:cancel order,UID:Task_1ancqs8;[ST] outgoing_null;[AN] type:ReceiveTask,name:cancel invoice,UID:Task_1s6c2dj,instantiate:false
+[NG] [AN] type:ReceiveTask,name:cancel invoice,UID:Task_1s6c2dj,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:order cancel,UID:EndEvent_1c7fcoq

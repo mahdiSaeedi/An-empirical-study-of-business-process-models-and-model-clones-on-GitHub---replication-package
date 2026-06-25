@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:log library system,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:search book location,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:book available,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:book available,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:give book location,UID:SendTask_2
+[NG] [AN] type:ExclusiveGateway,name:book available,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:SendTask,name:tell user available,UID:SendTask_3
+[NG] [AN] type:SendTask,name:give book location,UID:SendTask_2;[ST] outgoing_null;[AN] type:UserTask,name:find grab bring book checkout,UID:UserTask_4
+[NG] [AN] type:SendTask,name:tell user available,UID:SendTask_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:quit,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:search book location,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:quit,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:quit,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:find grab bring book checkout,UID:UserTask_4;[ST] outgoing_null;[AN] type:ServiceTask,name:check book,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:check book,UID:ServiceTask_1;[ST] outgoing_null;[AN] type:ScriptTask,name:change book status,UID:ScriptTask_1,scriptFormat:boolean phrase
+[NG] [AN] type:ScriptTask,name:change book status,UID:ScriptTask_1,scriptFormat:boolean phrase;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2
+[NG] [AN] type:ScriptTask,name:change book status,UID:ScriptTask_1,scriptFormat:boolean phrase;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:book status,UID:DataObjectReference_3
+[NG] [AN] type:ScriptTask,name:change book status,UID:ScriptTask_1,scriptFormat:boolean phrase;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:book status,UID:DataObjectReference_3

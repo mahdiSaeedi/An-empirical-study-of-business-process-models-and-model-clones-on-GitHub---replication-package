@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:submit package,UID:submitPackage
+[NG] [AN] type:ServiceTask,name:submit package,UID:submitPackage;[ST] outgoing_null;[AN] type:UserTask,name:manager audit,UID:managerAudit
+[NG] [AN] type:UserTask,name:manager audit,UID:managerAudit;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Pass;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:modify package,UID:usertask1
+[NG] [AN] type:UserTask,name:developer audit,UID:developerAudit;[ST] outgoing_Pass;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:developer audit,UID:developerAudit;[ST] outgoing_Reject;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:modify package,UID:usertask1;[ST] outgoing_null;[AN] type:ServiceTask,name:submit package,UID:submitPackage
+[NG] [AN] type:ServiceTask,name:manager audit pass,UID:servicetask1;[ST] outgoing_null;[AN] type:UserTask,name:developer audit,UID:developerAudit
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:manager audit pass,UID:servicetask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

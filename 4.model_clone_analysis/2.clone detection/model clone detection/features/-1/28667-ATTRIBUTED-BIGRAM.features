@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:patient arrive practice,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check appointment,UID:Activity_1ltapne
+[NG] [AN] type:Task,name:ask patient wait,UID:Activity_07tg6py;[ST] outgoing_null;[AN] type:EndEvent,name:patient wait,UID:Event_076mvkl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0drwiaz,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:ask patient wait,UID:Activity_07tg6py
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0ij63dr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_has appointment;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0drwiaz,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0ij63dr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_has no appointment;[AN] type:SendTask,name:ask symptom,UID:Activity_058yxvj
+[NG] [AN] type:Task,name:check appointment,UID:Activity_1ltapne;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0ij63dr,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check appointment,UID:Activity_1ltapne;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:patient datum,UID:DataObjectReference_0b0va3x
+[NG] [AN] type:Task,name:check appointment,UID:Activity_1ltapne;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:appointment,UID:DataStoreReference_0lokrq0
+[NG] [AN] type:SendTask,name:send appointment,UID:Activity_0sv35e6;[ST] outgoing_null;[AN] type:EndEvent,name:appointment make,UID:Event_0d1a2rk
+[NG] [AN] type:SendTask,name:send appointment,UID:Activity_0sv35e6;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:appointment,UID:DataStoreReference_1axbyuc
+[NG] [AN] type:ReceiveTask,name:receive appointment request,UID:Activity_1wey3sl,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:send appointment,UID:Activity_0sv35e6
+[NG] [AN] type:ReceiveTask,name:receive appointment request,UID:Activity_1wey3sl,instantiate:false;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:appointment,UID:DataStoreReference_1svxyba
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1vkk1r3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_consultation-hour;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0drwiaz,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1vkk1r3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no consultation-hour;[AN] type:ReceiveTask,name:receive appointment request,UID:Activity_1wey3sl,instantiate:false
+[NG] [AN] type:SendTask,name:ask symptom,UID:Activity_058yxvj;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive symptom,UID:Activity_1kdmdi9,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive symptom,UID:Activity_1kdmdi9,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1vkk1r3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ReceiveTask,name:receive symptom,UID:Activity_1kdmdi9,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:medical record,UID:DataStoreReference_1tjm25h

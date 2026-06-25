@@ -1,0 +1,14 @@
+[NG] [AN] type:Task,name:obtain item,UID:Task_0d53x64;[ST] outgoing_null;[AN] type:Task,name:group item,UID:Task_13ibmfh
+[NG] [AN] type:ExclusiveGateway,name:availability,UID:ExclusiveGateway_04mjl51,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:obtain item,UID:Task_0d53x64
+[NG] [AN] type:ExclusiveGateway,name:availability,UID:ExclusiveGateway_04mjl51,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:remove available product,UID:Task_14cmswq
+[NG] [AN] type:Task,name:check product availability,UID:Task_1gl6r8j;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:availability,UID:ExclusiveGateway_04mjl51,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:order arrive,UID:StartEvent_01yguwq,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check product availability,UID:Task_1gl6r8j
+[NG] [AN] type:Task,name:group item,UID:Task_13ibmfh;[ST] outgoing_null;[AN] type:Task,name:record order,UID:Task_0mpbotu
+[NG] [AN] type:Task,name:notify customer,UID:Task_1lgi4pd;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:customer decision,UID:ExclusiveGateway_0apo67f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:remove available product,UID:Task_14cmswq;[ST] outgoing_null;[AN] type:Task,name:notify customer,UID:Task_1lgi4pd
+[NG] [AN] type:Task,name:update order,UID:Task_0qh5909;[ST] outgoing_null;[AN] type:Task,name:check product availability,UID:Task_1gl6r8j
+[NG] [AN] type:ExclusiveGateway,name:customer decision,UID:ExclusiveGateway_0apo67f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Change order;[AN] type:Task,name:update order,UID:Task_0qh5909
+[NG] [AN] type:ExclusiveGateway,name:customer decision,UID:ExclusiveGateway_0apo67f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Cancel;[AN] type:Task,name:cancel order,UID:Task_1yv7vci
+[NG] [AN] type:Task,name:cancel order,UID:Task_1yv7vci;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0vazczl
+[NG] [AN] type:Task,name:record order,UID:Task_0mpbotu;[ST] outgoing_null;[AN] type:Task,name:add ready shipment,UID:Task_0zj5ra8
+[NG] [AN] type:Task,name:add ready shipment,UID:Task_0zj5ra8;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0vazczl

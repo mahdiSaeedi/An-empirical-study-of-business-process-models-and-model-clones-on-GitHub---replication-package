@@ -1,0 +1,17 @@
+[NG] [AN] type:Task,name:rebook student,UID:task_2;[ST] outgoing_null;[AN] type:EndEvent,name:end course election process,UID:intermediateEvent_18
+[NG] [AN] type:Task,name:rebook student,UID:task_2;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:cis,UID:dataStoreReference_17
+[NG] [AN] type:Task,name:collect description,UID:task_3;[ST] outgoing_null;[AN] type:Task,name:enter info,UID:task_5
+[NG] [AN] type:Task,name:assign student,UID:task_4;[ST] outgoing_null;[AN] type:Task,name:rebook student,UID:task_2
+[NG] [AN] type:Task,name:enter info,UID:task_5;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:two week start school year,UID:timerIntermediateEvent_12,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:enter info,UID:task_5;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:cis,UID:dataStoreReference_19
+[NG] [AN] type:Task,name:send list,UID:task_6;[ST] outgoing_null;[AN] type:Task,name:assign student,UID:task_4
+[NG] [AN] type:IntermediateCatchEvent,name:two week start school year,UID:timerIntermediateEvent_12,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:send list,UID:task_6
+[NG] [AN] type:Task,name:choose student,UID:task_0;[ST] outgoing_null;[AN] type:EndEvent,name:send list student,UID:messageIntermediateThrowEvent_13,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:choose student,UID:task_0;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:list student,UID:dataObjectReference_9
+[NG] [AN] type:Task,name:create course,UID:task_1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:month school year start,UID:timerIntermediateEvent_15,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_empty;[AN] type:EndEvent,name:end,UID:endEvent_20,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not empty;[AN] type:Task,name:choose student,UID:task_0
+[NG] [AN] type:StartEvent,name:start,UID:startEvent_8,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:create course,UID:task_1
+[NG] [AN] type:IntermediateCatchEvent,name:receive list,UID:messageIntermediateCatchEvent_16,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:IntermediateCatchEvent,name:month school year start,UID:timerIntermediateEvent_15,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send description,UID:messageIntermediateThrowEvent_10,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:send description,UID:messageIntermediateThrowEvent_10,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receive list,UID:messageIntermediateCatchEvent_16,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl

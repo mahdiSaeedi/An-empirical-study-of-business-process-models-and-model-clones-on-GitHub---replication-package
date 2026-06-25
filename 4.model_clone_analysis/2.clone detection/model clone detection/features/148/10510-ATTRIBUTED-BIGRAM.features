@@ -1,0 +1,45 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:login,UID:Task_1l4v7ux
+[NG] [AN] type:UserTask,name:author choose magazine,UID:Task_014z0lf;[ST] outgoing_null;[AN] type:ServiceTask,name:open access check,UID:Task_0ahjp3b
+[NG] [AN] type:ServiceTask,name:open access check,UID:Task_0ahjp3b;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1edpook,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1edpook,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Open access;[AN] type:ServiceTask,name:membership check,UID:Task_07nf0gz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1edpook,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not open-access;[AN] type:UserTask,name:autor enter text information,UID:Task_0kowxzd
+[NG] [AN] type:ServiceTask,name:membership check,UID:Task_07nf0gz;[ST] outgoing_null;[AN] type:ServiceTask,name:payment membership fee,UID:Task_0wey7l4
+[NG] [AN] type:ServiceTask,name:membership check,UID:Task_07nf0gz;[ST] outgoing_null;[AN] type:UserTask,name:autor enter text information,UID:Task_0kowxzd
+[NG] [AN] type:UserTask,name:autor enter text information,UID:Task_0kowxzd;[ST] outgoing_null;[AN] type:SendTask,name:send email autor editor,UID:Task_0koyl6r
+[NG] [AN] type:SendTask,name:send email autor editor,UID:Task_0koyl6r;[ST] outgoing_null;[AN] type:UserTask,name:editor review text,UID:Task_0pi0ydu
+[NG] [AN] type:UserTask,name:editor review text,UID:Task_0pi0ydu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1deuzei,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:payment membership fee,UID:Task_0wey7l4;[ST] outgoing_null;[AN] type:UserTask,name:autor enter text information,UID:Task_0kowxzd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1deuzei,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Relevant;[AN] type:UserTask,name:review pdf,UID:Task_09cze57
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1deuzei,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not relevant;[AN] type:SendTask,name:text reject,UID:Task_1if7tvi
+[NG] [AN] type:UserTask,name:review pdf,UID:Task_09cze57;[ST] outgoing_Not formatted;[AN] type:SendTask,name:send email author,UID:Task_1xjq93d
+[NG] [AN] type:UserTask,name:review pdf,UID:Task_09cze57;[ST] outgoing_Formatted;[AN] type:ServiceTask,name:system select editor,UID:Task_12j5a32
+[NG] [AN] type:SendTask,name:send email author,UID:Task_1xjq93d;[ST] outgoing_null;[AN] type:UserTask,name:author correct pdf,UID:Task_0tyu57o,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:author correct pdf,UID:Task_0tyu57o,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:send email autor editor,UID:Task_0koyl6r
+[NG] [AN] type:SendTask,name:rejection notification,UID:Task_0el7mqv;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0k7sl4p,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:system select editor,UID:Task_12j5a32;[ST] outgoing_null;[AN] type:SendTask,name:send notification new text,UID:Task_1pod6tb
+[NG] [AN] type:SendTask,name:send notification new text,UID:Task_1pod6tb;[ST] outgoing_null;[AN] type:UserTask,name:number od reviewer,UID:Task_0izb4fy
+[NG] [AN] type:UserTask,name:reviewer review,UID:Task_0dbjzeu,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:editing editor,UID:Task_11m2x8k
+[NG] [AN] type:UserTask,name:editing editor,UID:Task_11m2x8k;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rznuf4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:notification editor,UID:Task_09i6u7p;[ST] outgoing_null;[AN] type:UserTask,name:list reviewer,UID:Task_1mwlb4h
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rznuf4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:SendTask,name:notification author accept,UID:Task_0qi9smy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1rznuf4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted with small or big updates;[AN] type:SendTask,name:notification author correction,UID:Task_08myvxe
+[NG] [AN] type:SendTask,name:notification author accept,UID:Task_0qi9smy;[ST] outgoing_null;[AN] type:ServiceTask,name:assignment doi,UID:Task_0359um7
+[NG] [AN] type:SendTask,name:notification author correction,UID:Task_08myvxe;[ST] outgoing_null;[AN] type:UserTask,name:author correction,UID:Task_1nzgz6y
+[NG] [AN] type:UserTask,name:author correction,UID:Task_1nzgz6y;[ST] outgoing_null;[AN] type:UserTask,name:editor review correction,UID:Task_1bbgrty
+[NG] [AN] type:UserTask,name:author correction,UID:Task_1nzgz6y;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_1mp5dkt,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:editor review correction,UID:Task_1bbgrty;[ST] outgoing_Correction;[AN] type:SendTask,name:notification author correction,UID:Task_08myvxe
+[NG] [AN] type:UserTask,name:editor review correction,UID:Task_1bbgrty;[ST] outgoing_Big updates;[AN] type:UserTask,name:reviewer review,UID:Task_0dbjzeu,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:editor review correction,UID:Task_1bbgrty;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1sco7p9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:notification author rejection,UID:Task_1m5lf4s;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1vncgry,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1sco7p9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejection;[AN] type:SendTask,name:notification author rejection,UID:Task_1m5lf4s
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1sco7p9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:SendTask,name:notification author accept,UID:Task_0qi9smy
+[NG] [AN] type:UserTask,name:list reviewer,UID:Task_1mwlb4h;[ST] outgoing_null;[AN] type:UserTask,name:reviewer review,UID:Task_0dbjzeu,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:assignment doi,UID:Task_0359um7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1vncgry,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BoundaryEvent,name:-,UID:IntermediateThrowEvent_09gronp,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:notification editor,UID:Task_09i6u7p
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1vncgry,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0z1hbd5
+[NG] [AN] type:UserTask,name:login,UID:Task_1l4v7ux;[ST] outgoing_null;[AN] type:UserTask,name:author choose magazine,UID:Task_014z0lf
+[NG] [AN] type:BoundaryEvent,name:-,UID:IntermediateThrowEvent_18lk2hg,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:rejection notification,UID:Task_0el7mqv
+[NG] [AN] type:BoundaryEvent,name:-,UID:IntermediateThrowEvent_18lk2hg,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:rejection notification,UID:Task_0el7mqv
+[NG] [AN] type:UserTask,name:number od reviewer,UID:Task_0izb4fy;[ST] outgoing_null;[AN] type:UserTask,name:list reviewer,UID:Task_1mwlb4h
+[NG] [AN] type:SendTask,name:text reject,UID:Task_1if7tvi;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1oomznw,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_1mp5dkt,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:notification author rejection,UID:Task_1m5lf4s

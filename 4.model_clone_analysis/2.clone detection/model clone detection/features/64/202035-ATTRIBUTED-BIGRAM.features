@@ -1,0 +1,13 @@
+[NG] [AN] type:ScriptTask,name:run script,UID:RunScript,scriptFormat:null;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:add user,UID:AddUser;[ST] outgoing_null;[AN] type:ScriptTask,name:run script,UID:RunScript,scriptFormat:null
+[NG] [AN] type:UserTask,name:add script,UID:AddScript;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:generate report,UID:GenerateReport
+[NG] [AN] type:UserTask,name:generate report,UID:GenerateReport;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:add file,UID:AddFile;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:add db,UID:AddDB;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:inclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:add user,UID:AddUser
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:add script,UID:AddScript
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:add file,UID:AddFile
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:add db,UID:AddDB
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4

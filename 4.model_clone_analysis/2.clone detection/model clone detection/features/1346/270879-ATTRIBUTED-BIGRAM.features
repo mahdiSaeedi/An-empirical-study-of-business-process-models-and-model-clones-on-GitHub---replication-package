@@ -1,0 +1,27 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:create activity instance,UID:Task_7
+[NG] [AN] type:Task,name:create activity instance,UID:Task_7;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:submit parameter value,UID:Task_1;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:submit parameter value,UID:Task_1;[ST] dataInputAssociations;[AN] type:DataObject,name:email,UID:email,isCollection:false
+[NG] [AN] type:Task,name:submit parameter value,UID:Task_1;[ST] dataInputAssociations;[AN] type:DataObject,name:countcutoff,UID:countCutoff,isCollection:false
+[NG] [AN] type:Task,name:submit parameter value,UID:Task_1;[ST] dataInputAssociations;[AN] type:DataObject,name:threshold,UID:threshold,isCollection:false
+[NG] [AN] type:Task,name:submit parameter value,UID:Task_1;[ST] dataInputAssociations;[AN] type:DataObject,name:categoriesinresult,UID:categoriesInResult,isCollection:false
+[NG] [AN] type:Task,name:submit parameter value,UID:Task_1;[ST] dataInputAssociations;[AN] type:DataObject,name:geneidentifiertype,UID:geneIdentifierType,isCollection:false
+[NG] [AN] type:Task,name:submit parameter value,UID:Task_1;[ST] dataInputAssociations;[AN] type:DataObject,name:columnname,UID:columnName,isCollection:false
+[NG] [AN] type:Task,name:submit parameter value,UID:Task_1;[ST] dataInputAssociations;[AN] type:DataObject,name:activityid,UID:activityId,isCollection:false
+[NG] [AN] type:Task,name:submit single file dataset,UID:Task_2;[ST] outgoing_null;[AN] type:InclusiveGateway,name:inclusive gateway,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:submit single file dataset,UID:Task_2;[ST] dataInputAssociations;[AN] type:DataObject,name:activityid,UID:activityId,isCollection:false
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:submit single file dataset,UID:Task_2
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:submit parameter value,UID:Task_1
+[NG] [AN] type:InclusiveGateway,name:inclusive gateway,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:submit activity instance processing,UID:Task_3
+[NG] [AN] type:Task,name:submit activity instance processing,UID:Task_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:submit activity instance processing,UID:Task_3;[ST] dataInputAssociations;[AN] type:DataObject,name:activityid,UID:activityId,isCollection:false
+[NG] [AN] type:Task,name:retrieve single file output dataset,UID:Task_5;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:Task,name:retrieve single file output dataset,UID:Task_5;[ST] dataInputAssociations;[AN] type:DataObject,name:activityid,UID:activityId,isCollection:false
+[NG] [AN] type:Task,name:poll processing state activity instance,UID:Task_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:processing end,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:poll processing state activity instance,UID:Task_6;[ST] dataInputAssociations;[AN] type:DataObject,name:activityid,UID:activityId,isCollection:false
+[NG] [AN] type:Task,name:poll processing state activity instance,UID:Task_6;[ST] dataOutputAssociations;[AN] type:DataObject,name:processingstate,UID:processingState,isCollection:false
+[NG] [AN] type:ExclusiveGateway,name:processing end,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:processing end,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_yes, and suceeded;[AN] type:Task,name:retrieve single file output dataset,UID:Task_5
+[NG] [AN] type:ExclusiveGateway,name:processing end,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_yes, but failed;[AN] type:EndEvent,name:processs fail,UID:EndEvent_2,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:time wait default,UID:Task_4
+[NG] [AN] type:Task,name:time wait default,UID:Task_4;[ST] outgoing_null;[AN] type:Task,name:poll processing state activity instance,UID:Task_6

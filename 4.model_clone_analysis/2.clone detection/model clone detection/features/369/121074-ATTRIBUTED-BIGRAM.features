@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:-,UID:Approvals.Start1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:first approval win,UID:Approvals.First_Approval_Wins
+[NG] [AN] type:CallActivity,name:first approval win,UID:Approvals.First_Approval_Wins;[ST] outgoing_null;[AN] type:ManualTask,name:first approval win,UID:Approvals.First_Approval_Wins_Done
+[NG] [AN] type:CallActivity,name:first approval win,UID:Approvals.First_Approval_Wins;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ManualTask,name:first approval win,UID:Approvals.First_Approval_Wins_Done;[ST] outgoing_On to Parallel Approvals;[AN] type:ParallelGateway,name:-,UID:Approvals.Gateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ManualTask,name:parallel approval,UID:Approvals.Parallel_Approvals_Done;[ST] outgoing_On To Parallel SP;[AN] type:CallActivity,name:parallel sp,UID:Approvals.Parallel_SP
+[NG] [AN] type:CallActivity,name:parallel sp,UID:Approvals.Parallel_SP;[ST] outgoing_null;[AN] type:ManualTask,name:parallel sp,UID:Approvals.Parallel_SP_Done
+[NG] [AN] type:CallActivity,name:parallel sp,UID:Approvals.Parallel_SP;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ManualTask,name:parallel sp,UID:Approvals.Parallel_SP_Done;[ST] outgoing_OK;[AN] type:EndEvent,name:-,UID:Approvals.End1
+[NG] [AN] type:ManualTask,name:supervisor approval -lrb- -rrb-,UID:Approvals.Supervisor_Approval__P_;[ST] outgoing_Approve;[AN] type:ParallelGateway,name:-,UID:Approvals.Gateway5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:Approvals.Gateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ManualTask,name:manager approval -lrb- -rrb-,UID:Approvals.Manager_Approval__P_
+[NG] [AN] type:ParallelGateway,name:-,UID:Approvals.Gateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ManualTask,name:supervisor approval -lrb- -rrb-,UID:Approvals.Supervisor_Approval__P_
+[NG] [AN] type:ParallelGateway,name:-,UID:Approvals.Gateway5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ManualTask,name:parallel approval,UID:Approvals.Parallel_Approvals_Done
+[NG] [AN] type:ManualTask,name:manager approval -lrb- -rrb-,UID:Approvals.Manager_Approval__P_;[ST] outgoing_Approve;[AN] type:ParallelGateway,name:-,UID:Approvals.Gateway5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ManualTask,name:supervisor approval,UID:First_Approval_Wins.Supervisor_Approval;[ST] outgoing_Approve;[AN] type:EndEvent,name:supervisor approve,UID:First_Approval_Wins.Supervisor_Approved,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:-,UID:First_Approval_Wins.Start2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:supervisor approval,UID:First_Approval_Wins.Supervisor_Approval
+[NG] [AN] type:StartEvent,name:-,UID:First_Approval_Wins.Start2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:manager approval,UID:First_Approval_Wins.Manager_Approval
+[NG] [AN] type:ManualTask,name:manager approval,UID:First_Approval_Wins.Manager_Approval;[ST] outgoing_Approve;[AN] type:EndEvent,name:manager approve,UID:First_Approval_Wins.Manager_Approved,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:-,UID:Parallel_Approvals_SP.Start3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:operator approval,UID:Parallel_Approvals_SP.Step1
+[NG] [AN] type:StartEvent,name:-,UID:Parallel_Approvals_SP.Start3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ManualTask,name:manager approval,UID:Parallel_Approvals_SP.Manager_Approval
+[NG] [AN] type:ManualTask,name:supervisor approval,UID:Parallel_Approvals_SP.Supervisor_Approval;[ST] outgoing_Approve;[AN] type:EndEvent,name:-,UID:Parallel_Approvals_SP.End2
+[NG] [AN] type:ManualTask,name:manager approval,UID:Parallel_Approvals_SP.Manager_Approval;[ST] outgoing_Approve;[AN] type:EndEvent,name:-,UID:Parallel_Approvals_SP.End2
+[NG] [AN] type:ManualTask,name:operator approval,UID:Parallel_Approvals_SP.Step1;[ST] outgoing_Approve;[AN] type:ManualTask,name:supervisor approval,UID:Parallel_Approvals_SP.Supervisor_Approval

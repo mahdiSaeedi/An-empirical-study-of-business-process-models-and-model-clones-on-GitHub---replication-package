@@ -1,0 +1,18 @@
+[NG] [AN] type:Task,name:inbound online call,UID:Task_0x819v0;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:clientid agreementid assetid,UID:DataObjectReference_19x8646
+[NG] [AN] type:Task,name:inbound online call,UID:Task_0x819v0;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:sf - service,UID:DataStoreReference_0wta1z5
+[NG] [AN] type:Task,name:service call sign,UID:Task_0hva2hq;[ST] outgoing_null;[AN] type:EndEvent,name:service call sign,UID:EndEvent_072qpq9
+[NG] [AN] type:Task,name:service call sign,UID:Task_0hva2hq;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:employeeid timestamp servicecall -lsb- -rsb-,UID:DataObjectReference_0ttwm7a
+[NG] [AN] type:Task,name:service call sign,UID:Task_0hva2hq;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:sf - service,UID:DataStoreReference_0wta1z5
+[NG] [AN] type:Task,name:service call sign,UID:Task_0hva2hq;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:oren,UID:DataStoreReference_0is103q
+[NG] [AN] type:Task,name:bill material return,UID:Task_1hpq8ci;[ST] outgoing_null;[AN] type:Task,name:service call sign,UID:Task_0hva2hq
+[NG] [AN] type:Task,name:bill material return,UID:Task_1hpq8ci;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:employeeid timestamp billofmaterialsreturn -lsb- -rsb- servicecall -lsb- -rsb- clientsign,UID:DataObjectReference_0ls8roa
+[NG] [AN] type:Task,name:bill material return,UID:Task_1hpq8ci;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:sf - service,UID:DataStoreReference_0wta1z5
+[NG] [AN] type:Task,name:bill material return,UID:Task_1hpq8ci;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:oren,UID:DataStoreReference_0is103q
+[NG] [AN] type:Task,name:shipping sign,UID:Task_0jvd07a;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:employeeid timestamp billofmaterial -lsb- -rsb- clientsign,UID:DataObjectReference_0g0hwto
+[NG] [AN] type:Task,name:shipping sign,UID:Task_0jvd07a;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:sf - service,UID:DataStoreReference_0wta1z5
+[NG] [AN] type:Task,name:shipping sign,UID:Task_0jvd07a;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:oren,UID:DataStoreReference_0is103q
+[NG] [AN] type:Task,name:order,UID:Task_13efwfj;[ST] outgoing_null;[AN] type:Task,name:inbound online call,UID:Task_0x819v0
+[NG] [AN] type:Task,name:order,UID:Task_13efwfj;[ST] outgoing_null;[AN] type:Task,name:shipping sign,UID:Task_0jvd07a
+[NG] [AN] type:Task,name:client site,UID:Task_0eos4wk;[ST] outgoing_null;[AN] type:Task,name:order,UID:Task_13efwfj
+[NG] [AN] type:Task,name:new lead,UID:Task_0rjo6p6;[ST] outgoing_null;[AN] type:Task,name:client site,UID:Task_0eos4wk
+[NG] [AN] type:StartEvent,name:new lead,UID:StartEvent_0q3rh99,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:new lead,UID:Task_0rjo6p6

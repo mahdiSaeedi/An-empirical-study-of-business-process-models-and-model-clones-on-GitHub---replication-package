@@ -1,0 +1,10 @@
+[NG] [AN] type:Task,name:evaluate application,UID:Activity_0973sxi;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:reject application,UID:Activity_0q5d34u;[ST] outgoing_null;[AN] type:Task,name:send projection email,UID:Activity_1ud4ope
+[NG] [AN] type:Task,name:create new bankaccount,UID:Activity_19eheb5;[ST] outgoing_null;[AN] type:Task,name:send welcome package,UID:Activity_0kjmgja
+[NG] [AN] type:Task,name:send welcome package,UID:Activity_0kjmgja;[ST] outgoing_null;[AN] type:Task,name:send bank card,UID:Activity_0row7qw
+[NG] [AN] type:Task,name:send bank card,UID:Activity_0row7qw;[ST] outgoing_null;[AN] type:Task,name:send pin number,UID:Activity_10n8enq
+[NG] [AN] type:Task,name:send pin number,UID:Activity_10n8enq;[ST] outgoing_null;[AN] type:EndEvent,name:bank account open,UID:Event_0shei7g
+[NG] [AN] type:Task,name:send projection email,UID:Activity_1ud4ope;[ST] outgoing_null;[AN] type:EndEvent,name:open bank account prejected,UID:Event_0jc52di
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reject;[AN] type:Task,name:reject application,UID:Activity_0q5d34u
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1owg1nx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approve;[AN] type:Task,name:create new bankaccount,UID:Activity_19eheb5
+[NG] [AN] type:StartEvent,name:receive online application,UID:Event_1vhsd5l,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:evaluate application,UID:Activity_0973sxi

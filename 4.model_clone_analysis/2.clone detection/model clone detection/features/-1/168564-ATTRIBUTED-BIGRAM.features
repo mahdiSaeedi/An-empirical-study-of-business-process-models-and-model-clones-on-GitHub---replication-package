@@ -1,0 +1,49 @@
+[NG] [AN] type:SendTask,name:send student name teacher,UID:SendTask_1;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:SendTask,name:send student name teacher,UID:SendTask_1
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:SendTask,name:send student name secretary,UID:SendTask_2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:SendTask,name:send resit information student,UID:SendTask_3
+[NG] [AN] type:SendTask,name:send student name secretary,UID:SendTask_2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:send resit information student,UID:SendTask_3;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:coffee invitation,UID:ReceiveTask_3,instantiate:false
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:get student choice,UID:ReceiveTask_4,instantiate:false
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:ReceiveTask,name:coffee invitation,UID:ReceiveTask_3,instantiate:false;[ST] outgoing_null;[AN] type:ManualTask,name:take coffee,UID:ManualTask_3
+[NG] [AN] type:ManualTask,name:take coffee,UID:ManualTask_3;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ReceiveTask,name:get student choice,UID:ReceiveTask_4,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_decision == "Yes";[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_decision == "No";[AN] type:ParallelGateway,name:-,UID:ParallelGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:send cancellation teacher,UID:SendTask_5
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:send previous mark secretary,UID:SendTask_6
+[NG] [AN] type:SendTask,name:send cancellation teacher,UID:SendTask_5;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:send previous mark secretary,UID:SendTask_6;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_6,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:coffee invitation,UID:SendTask_4
+[NG] [AN] type:ReceiveTask,name:receive student name,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive student mark,UID:ReceiveTask_2,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive student mark,UID:ReceiveTask_2,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:SendTask,name:coffee invitation,UID:SendTask_4;[ST] outgoing_null;[AN] type:ManualTask,name:take coffee,UID:ManualTask_2
+[NG] [AN] type:ManualTask,name:take coffee,UID:ManualTask_2;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive student name,UID:ReceiveTask_1,instantiate:false
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive resit information,UID:ReceiveTask_6,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive resit information,UID:ReceiveTask_6,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:make decision,UID:UserTask_1
+[NG] [AN] type:UserTask,name:make decision,UID:UserTask_1;[ST] outgoing_null;[AN] type:SendTask,name:inform supervisor decision,UID:SendTask_10
+[NG] [AN] type:SendTask,name:inform supervisor decision,UID:SendTask_10;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_decision == "No";[AN] type:EndEvent,name:-,UID:EndEvent_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_decision == "Yes";[AN] type:SendTask,name:send exam request,UID:SendTask_11
+[NG] [AN] type:SendTask,name:send exam request,UID:SendTask_11;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive material,UID:ReceiveTask_8,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive material,UID:ReceiveTask_8,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive exam,UID:ReceiveTask_11,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive exam,UID:ReceiveTask_11,instantiate:false;[ST] outgoing_null;[AN] type:ManualTask,name:work exam,UID:ManualTask_1
+[NG] [AN] type:ManualTask,name:work exam,UID:ManualTask_1;[ST] outgoing_null;[AN] type:SendTask,name:send answer,UID:SendTask_12
+[NG] [AN] type:SendTask,name:send answer,UID:SendTask_12;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_6
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_4,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive student name,UID:ReceiveTask_7,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive student name,UID:ReceiveTask_7,instantiate:false;[ST] outgoing_null;[AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive exam request,UID:ReceiveTask_9,instantiate:false
+[NG] [AN] type:EventBasedGateway,name:-,UID:EventBasedGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:false;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive cancellation,UID:ReceiveTask_10,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive exam request,UID:ReceiveTask_9,instantiate:false;[ST] outgoing_null;[AN] type:SendTask,name:send material,UID:SendTask_7
+[NG] [AN] type:ReceiveTask,name:receive cancellation,UID:ReceiveTask_10,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:SendTask,name:send material,UID:SendTask_7;[ST] outgoing_null;[AN] type:SendTask,name:send exam,UID:SendTask_8
+[NG] [AN] type:SendTask,name:send exam,UID:SendTask_8;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive answer,UID:ReceiveTask_5,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive answer,UID:ReceiveTask_5,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:correct exam,UID:UserTask_2
+[NG] [AN] type:UserTask,name:correct exam,UID:UserTask_2;[ST] outgoing_null;[AN] type:SendTask,name:send mark,UID:SendTask_9
+[NG] [AN] type:SendTask,name:send mark,UID:SendTask_9;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_4

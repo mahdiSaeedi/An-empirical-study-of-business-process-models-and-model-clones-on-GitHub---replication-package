@@ -1,0 +1,5 @@
+[NG] [AN] type:UserTask,name:verify,UID:UserTask_3;[ST] outgoing_;[AN] type:ServiceTask,name:delete remote document,UID:DeleteDocument
+[NG] [AN] type:ServiceTask,name:delete remote document,UID:DeleteDocument;[ST] outgoing_;[AN] type:UserTask,name:verify result,UID:UserTask_2
+[NG] [AN] type:ServiceTask,name:create remote document,UID:CreateDocument;[ST] outgoing_;[AN] type:UserTask,name:verify,UID:UserTask_3
+[NG] [AN] type:UserTask,name:verify result,UID:UserTask_2;[ST] outgoing_;[AN] type:EndEvent,name:finish,UID:EndEvent_1
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:create remote document,UID:CreateDocument

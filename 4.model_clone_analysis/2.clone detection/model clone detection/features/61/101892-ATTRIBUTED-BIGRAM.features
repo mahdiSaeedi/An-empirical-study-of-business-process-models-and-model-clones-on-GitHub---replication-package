@@ -1,0 +1,46 @@
+[NG] [AN] type:Task,name:generar ticket,UID:Activity_1mxfaai;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1id1qux
+[NG] [AN] type:StartEvent,name:-,UID:Event_1phjjei,parellelMultiple:false,isInterrupting:true;[ST] outgoing_Cliente;[AN] type:SubProcess,name:vender,UID:Activity_1wrixpm,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:existe,UID:Gateway_01rvuvx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:generar ticket,UID:Activity_1mxfaai
+[NG] [AN] type:ExclusiveGateway,name:existe,UID:Gateway_01rvuvx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:desea intentar de nuevo,UID:Gateway_07cd0is,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:desea intentar de nuevo,UID:Gateway_07cd0is,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:SubProcess,name:vender,UID:Activity_1wrixpm,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:desea intentar de nuevo,UID:Gateway_07cd0is,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:Event_1vh2gtd
+[NG] [AN] type:Task,name:verificar stock,UID:Activity_0i2kp12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:existe,UID:Gateway_01rvuvx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:verificar stock,UID:Activity_0i2kp12;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_010gi1y
+[NG] [AN] type:StartEvent,name:-,UID:Event_08wacg3,containingSubprocess:vender,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:validar pedido,UID:Activity_1lsvdlj,containingSubprocess:vender
+[NG] [AN] type:SubProcess,name:vender,UID:Activity_1wrixpm,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:verificar stock,UID:Activity_0i2kp12
+[NG] [AN] type:Task,name:empaquetar,UID:Activity_0wkviiq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:tipo de entrega,UID:Gateway_1laezn5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:comenzar pedido,UID:Activity_0rbnatb;[ST] outgoing_null;[AN] type:Task,name:empaquetar,UID:Activity_0wkviiq
+[NG] [AN] type:Task,name:comenzar pedido,UID:Activity_0rbnatb;[ST] outgoing_null;[AN] type:Task,name:actualizar stock,UID:Activity_0om2yly
+[NG] [AN] type:Task,name:comenzar pedido,UID:Activity_0rbnatb;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1id1qux
+[NG] [AN] type:Task,name:actualizar stock,UID:Activity_0om2yly;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:inventario,UID:DataStoreReference_010gi1y
+[NG] [AN] type:Task,name:entregar,UID:Activity_00sdgzc;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1v6h94t
+[NG] [AN] type:ExclusiveGateway,name:tipo de entrega,UID:Gateway_1laezn5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Entrega;[AN] type:Task,name:entregar,UID:Activity_00sdgzc
+[NG] [AN] type:ExclusiveGateway,name:tipo de entrega,UID:Gateway_1laezn5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Delivery;[AN] type:SubProcess,name:delivery,UID:Activity_0qft3la,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:Event_0ylcg01,containingSubprocess:delivery,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:transportar,UID:Activity_04k6osy,containingSubprocess:delivery
+[NG] [AN] type:Task,name:transportar,UID:Activity_04k6osy,containingSubprocess:delivery;[ST] outgoing_null;[AN] type:Task,name:entregar,UID:Activity_1om1xm7,containingSubprocess:delivery
+[NG] [AN] type:Task,name:entregar,UID:Activity_1om1xm7,containingSubprocess:delivery;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exito,UID:Gateway_0ip190b,containingSubprocess:delivery,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_05eks63,containingSubprocess:delivery,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:EndEvent,name:-,UID:Event_1hk48hk,containingSubprocess:delivery
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_05eks63,containingSubprocess:delivery,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:retornar,UID:Activity_06cix3h,containingSubprocess:delivery
+[NG] [AN] type:Task,name:retornar,UID:Activity_06cix3h,containingSubprocess:delivery;[ST] outgoing_null;[AN] type:Task,name:almacenar,UID:Activity_1vyc13d,containingSubprocess:delivery
+[NG] [AN] type:Task,name:entregar,UID:Activity_10idlw5,containingSubprocess:delivery;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exito,UID:Gateway_05eks63,containingSubprocess:delivery,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_0ip190b,containingSubprocess:delivery,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:entregar,UID:Activity_10idlw5,containingSubprocess:delivery
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_0ip190b,containingSubprocess:delivery,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:EndEvent,name:-,UID:Event_1hk48hk,containingSubprocess:delivery
+[NG] [AN] type:SubProcess,name:delivery,UID:Activity_0qft3la,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1v6h94t
+[NG] [AN] type:SubProcess,name:delivery,UID:Activity_0qft3la,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:entregar,UID:Activity_00sdgzc
+[NG] [AN] type:ExclusiveGateway,name:pago exitoso,UID:Gateway_0hswy2z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:preparar entrega,UID:Activity_1j7o3s8
+[NG] [AN] type:ExclusiveGateway,name:pago exitoso,UID:Gateway_0hswy2z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:Event_0ietqgr
+[NG] [AN] type:Task,name:aguardar pago,UID:Activity_0rjtfx5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pago exitoso,UID:Gateway_0hswy2z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:aguardar pago,UID:Activity_0rjtfx5;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1id1qux
+[NG] [AN] type:Task,name:validar registro de venta,UID:Activity_11z2z2l;[ST] outgoing_Ticket Finalizado;[AN] type:SubProcess,name:-,UID:Activity_15u7yob,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:-,UID:Event_0df7a58,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:registrar venta,UID:Activity_08dw67a,containingSubprocess:null
+[NG] [AN] type:Task,name:registrar venta,UID:Activity_08dw67a,containingSubprocess:null;[ST] outgoing_null;[AN] type:Task,name:marcar finalizado completado,UID:Activity_1e2mgd5,containingSubprocess:null
+[NG] [AN] type:Task,name:registrar venta,UID:Activity_08dw67a,containingSubprocess:null;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_1id1qux
+[NG] [AN] type:Task,name:marcar finalizado completado,UID:Activity_1e2mgd5,containingSubprocess:null;[ST] outgoing_null;[AN] type:Task,name:guardar registro,UID:Activity_1xyp0h2,containingSubprocess:null
+[NG] [AN] type:Task,name:guardar registro,UID:Activity_1xyp0h2,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0xoquwo,containingSubprocess:null
+[NG] [AN] type:Task,name:guardar registro,UID:Activity_1xyp0h2,containingSubprocess:null;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:balance,UID:DataStoreReference_1r9dekb
+[NG] [AN] type:Task,name:reportar diario,UID:Activity_0vcmtr1;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:Activity_043wgpz,triggeredByEvent:false
+[NG] [AN] type:Task,name:reportar diario,UID:Activity_0vcmtr1;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:balance,UID:DataStoreReference_1r9dekb
+[NG] [AN] type:Task,name:reportar mensual,UID:Activity_0tbebn6;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:Activity_043wgpz,triggeredByEvent:false
+[NG] [AN] type:Task,name:reportar mensual,UID:Activity_0tbebn6;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:balance,UID:DataStoreReference_1r9dekb
+[NG] [AN] type:StartEvent,name:-,UID:Event_0f14me9,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:reportar gerencia,UID:Activity_0i299yf,containingSubprocess:null
+[NG] [AN] type:Task,name:reportar gerencia,UID:Activity_0i299yf,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0f7k0z6,containingSubprocess:null

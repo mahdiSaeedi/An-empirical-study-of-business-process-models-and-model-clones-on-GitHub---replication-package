@@ -1,0 +1,60 @@
+[NG] [AN] type:StartEvent,name:start adventure,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:setup game,UID:ServiceTask_1kydgcq
+[NG] [AN] type:ServiceTask,name:setup game,UID:ServiceTask_1kydgcq;[ST] outgoing_null;[AN] type:UserTask,name:create character,UID:UserTask_1lkce2d
+[NG] [AN] type:ExclusiveGateway,name:continue quest,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:continue quest,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:setup story,UID:ServiceTask_02gvrjx
+[NG] [AN] type:CallActivity,name:monster,UID:CallActivity_1;[ST] outgoing_;[AN] type:CallActivity,name:celebrate survival,UID:CallActivity_172k6ls
+[NG] [AN] type:CallActivity,name:monster,UID:CallActivity_1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:CallActivity,name:monster,UID:CallActivity_1
+[NG] [AN] type:ServiceTask,name:setup story,UID:ServiceTask_02gvrjx;[ST] outgoing_null;[AN] type:UserTask,name:read open dialog,UID:UserTask_0s6m7km
+[NG] [AN] type:UserTask,name:read open dialog,UID:UserTask_0s6m7km;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:want help guy,UID:ExclusiveGateway_144er1e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:want help guy,UID:ExclusiveGateway_144er1e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:setup thug fight story,UID:ServiceTask_1t0phgk
+[NG] [AN] type:ExclusiveGateway,name:want help guy,UID:ExclusiveGateway_144er1e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:setup help guy optoin,UID:ServiceTask_0gpimr9
+[NG] [AN] type:ServiceTask,name:setup thug fight story,UID:ServiceTask_1t0phgk;[ST] outgoing_null;[AN] type:UserTask,name:know better,UID:UserTask_0spi0fs
+[NG] [AN] type:CallActivity,name:fight thug,UID:CallActivity_0mdhpb5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:fight go,UID:ExclusiveGateway_1qsb3hq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:fight thug,UID:CallActivity_0mdhpb5;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:setup help guy optoin,UID:ServiceTask_0gpimr9;[ST] outgoing_null;[AN] type:UserTask,name:pick way save guy,UID:UserTask_0bef4c9
+[NG] [AN] type:UserTask,name:pick way save guy,UID:UserTask_0bef4c9;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate result,UID:ServiceTask_025elpq
+[NG] [AN] type:ServiceTask,name:calculate result,UID:ServiceTask_025elpq;[ST] outgoing_null;[AN] type:UserTask,name:view result,UID:UserTask_0t7yyk7
+[NG] [AN] type:UserTask,name:view result,UID:UserTask_0t7yyk7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:save guy,UID:ExclusiveGateway_1bgkt3g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:save guy,UID:ExclusiveGateway_1bgkt3g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:CallActivity,name:celebrate pint,UID:CallActivity_10a3hb9
+[NG] [AN] type:ExclusiveGateway,name:save guy,UID:ExclusiveGateway_1bgkt3g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:CallActivity,name:fight thug,UID:CallActivity_08gc7as
+[NG] [AN] type:CallActivity,name:fight thug,UID:CallActivity_08gc7as;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:fight go,UID:ExclusiveGateway_0kwrt9z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:fight thug,UID:CallActivity_08gc7as;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:fight go,UID:ExclusiveGateway_0kwrt9z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_I won!;[AN] type:CallActivity,name:celebrate pint,UID:CallActivity_10a3hb9
+[NG] [AN] type:ExclusiveGateway,name:fight go,UID:ExclusiveGateway_0kwrt9z,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_I ran away :(;[AN] type:CallActivity,name:make fun,UID:CallActivity_16dg5bw
+[NG] [AN] type:CallActivity,name:celebrate victory,UID:CallActivity_09yj91w;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:celebrate victory,UID:CallActivity_09yj91w;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:celebrate pint,UID:CallActivity_10a3hb9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04dn2ji,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:celebrate pint,UID:CallActivity_10a3hb9;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:make fun,UID:CallActivity_16dg5bw;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04dn2ji,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:make fun,UID:CallActivity_16dg5bw;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:fight go,UID:ExclusiveGateway_1qsb3hq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_I Won!;[AN] type:CallActivity,name:celebrate victory,UID:CallActivity_09yj91w
+[NG] [AN] type:ExclusiveGateway,name:fight go,UID:ExclusiveGateway_1qsb3hq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_I Tried to Hide;[AN] type:CallActivity,name:walk joke,UID:CallActivity_1wthkvt
+[NG] [AN] type:CallActivity,name:walk joke,UID:CallActivity_1wthkvt;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:walk joke,UID:CallActivity_1wthkvt;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:setup game chance,UID:ServiceTask_18fjij5
+[NG] [AN] type:ServiceTask,name:setup game chance,UID:ServiceTask_18fjij5;[ST] outgoing_null;[AN] type:UserTask,name:pick card chard,UID:UserTask_15gpdod
+[NG] [AN] type:UserTask,name:pick card chard,UID:UserTask_15gpdod;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate result game,UID:ServiceTask_035mjtu
+[NG] [AN] type:ServiceTask,name:calculate result game,UID:ServiceTask_035mjtu;[ST] outgoing_null;[AN] type:UserTask,name:game restult,UID:UserTask_1ikgv5w
+[NG] [AN] type:UserTask,name:game restult,UID:UserTask_1ikgv5w;[ST] outgoing_;[AN] type:ExclusiveGateway,name:die,UID:ExclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:celebrate survival,UID:CallActivity_172k6ls;[ST] outgoing_;[AN] type:ExclusiveGateway,name:continue quest,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:celebrate survival,UID:CallActivity_172k6ls;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:die,UID:ExclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:-,UID:EndEvent_1,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:die,UID:ExclusiveGateway_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04dn2ji,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:know better,UID:UserTask_0spi0fs;[ST] outgoing_null;[AN] type:CallActivity,name:fight thug,UID:CallActivity_0mdhpb5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04dn2ji,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:setup boss fight,UID:ServiceTask_0vby387
+[NG] [AN] type:ServiceTask,name:setup boss fight,UID:ServiceTask_0vby387;[ST] outgoing_null;[AN] type:UserTask,name:option fight boss,UID:UserTask_14po56o
+[NG] [AN] type:UserTask,name:option fight boss,UID:UserTask_14po56o;[ST] outgoing_null;[AN] type:ServiceTask,name:workout poss fight,UID:ServiceTask_1xarxa8
+[NG] [AN] type:CallActivity,name:fight boss,UID:CallActivity_1tq7212;[ST] outgoing_;[AN] type:CallActivity,name:finish game,UID:CallActivity_6
+[NG] [AN] type:CallActivity,name:fight boss,UID:CallActivity_1tq7212;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:workout poss fight,UID:ServiceTask_1xarxa8;[ST] outgoing_null;[AN] type:CallActivity,name:fight boss,UID:CallActivity_1tq7212
+[NG] [AN] type:StartEvent,name:player die,UID:StartEvent_2,containingSubprocess:death,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:CallActivity,name:finish game,UID:CallActivity_5,containingSubprocess:death
+[NG] [AN] type:CallActivity,name:finish game,UID:CallActivity_5,containingSubprocess:death;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3,containingSubprocess:death
+[NG] [AN] type:CallActivity,name:finish game,UID:CallActivity_5,containingSubprocess:death;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:enter new world,UID:CallActivity_3;[ST] outgoing_;[AN] type:CallActivity,name:riddle,UID:CallActivity_2
+[NG] [AN] type:CallActivity,name:enter new world,UID:CallActivity_3;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:CallActivity,name:finish game,UID:CallActivity_6;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:CallActivity,name:finish game,UID:CallActivity_6;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:UserTask,name:create character,UID:UserTask_1lkce2d;[ST] outgoing_null;[AN] type:CallActivity,name:enter new world,UID:CallActivity_3
+[NG] [AN] type:CallActivity,name:riddle,UID:CallActivity_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:riddle,UID:CallActivity_2;[ST] calledElementRef;[AN] type:CallableElement,name:-

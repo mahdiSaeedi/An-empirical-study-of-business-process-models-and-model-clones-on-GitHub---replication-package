@@ -1,0 +1,42 @@
+[NG] [AN] type:UserTask,name:kundedaten anzeigen,UID:Activity_1yu9jd9;[ST] outgoing_null;[AN] type:ServiceTask,name:produkt load,UID:Activity_1rrhs6p
+[NG] [AN] type:UserTask,name:kunde auswaehlen,UID:Activity_0l5yc21;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1u78vck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:kunde laden,UID:Activity_0utq2d6;[ST] outgoing_null;[AN] type:UserTask,name:kunde auswaehlen,UID:Activity_0l5yc21
+[NG] [AN] type:ServiceTask,name:kundedaten laden,UID:Activity_1avms6v;[ST] outgoing_null;[AN] type:UserTask,name:kundedaten anzeigen,UID:Activity_1yu9jd9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1u78vck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:kundedaten laden,UID:Activity_1avms6v
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1u78vck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:kunden erstellen,UID:Activity_1aird22
+[NG] [AN] type:ServiceTask,name:kunden erstellen,UID:Activity_1aird22;[ST] outgoing_null;[AN] type:UserTask,name:kundedaten anzeigen,UID:Activity_1yu9jd9
+[NG] [AN] type:ServiceTask,name:produkt load,UID:Activity_1rrhs6p;[ST] outgoing_null;[AN] type:UserTask,name:pordukt auswhlen,UID:Activity_0c46bwv
+[NG] [AN] type:UserTask,name:pordukt auswhlen,UID:Activity_0c46bwv;[ST] outgoing_null;[AN] type:ServiceTask,name:wesentlichen komponenten laden,UID:Activity_014z7kn
+[NG] [AN] type:ServiceTask,name:wesentlichen komponenten laden,UID:Activity_014z7kn;[ST] outgoing_null;[AN] type:ServiceTask,name:variante fuer wesentlichen komponenten laden,UID:Activity_0dncfsh
+[NG] [AN] type:ServiceTask,name:variante fuer wesentlichen komponenten laden,UID:Activity_0dncfsh;[ST] outgoing_null;[AN] type:UserTask,name:fuer wesentlich komponenten variante auswaelen,UID:Activity_0h2lj2z
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_0r73dk1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:angebote entscheiden,UID:Activity_0ll21wo
+[NG] [AN] type:UserTask,name:angebote entscheiden,UID:Activity_0ll21wo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0iqox4m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0iqox4m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ablehnen;[AN] type:ServiceTask,name:konfiguration loesen,UID:Activity_14pkhd1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0iqox4m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_annehmen;[AN] type:ServiceTask,name:bestellung speichern,UID:Activity_0rrozp3
+[NG] [AN] type:SendTask,name:send john,UID:Activity_0idy5za;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:Event_0r73dk1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:kunde laden,UID:Activity_0utq2d6
+[NG] [AN] type:UserTask,name:auftrag nicht mglich,UID:Activity_1wlrlet;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1hwhh6i
+[NG] [AN] type:StartEvent,name:-,UID:Event_1poe7mb,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:auftrag nicht mglich,UID:Activity_1wlrlet
+[NG] [AN] type:ServiceTask,name:konfiguration loesen,UID:Activity_14pkhd1;[ST] outgoing_null;[AN] type:UserTask,name:nicht-baubarkeit,UID:Activity_1uht2ad
+[NG] [AN] type:UserTask,name:nicht-baubarkeit,UID:Activity_1uht2ad;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1tjrrlg
+[NG] [AN] type:ServiceTask,name:bestellung speichern,UID:Activity_0rrozp3;[ST] outgoing_null;[AN] type:UserTask,name:fertigstellung,UID:Activity_0g4wxo4
+[NG] [AN] type:UserTask,name:fertigstellung,UID:Activity_0g4wxo4;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1jnccc7
+[NG] [AN] type:ServiceTask,name:konfiguration speichen,UID:Activity_1y5nss7;[ST] outgoing_null;[AN] type:SendTask,name:send john,UID:Activity_0idy5za
+[NG] [AN] type:UserTask,name:fuer andere komponenten variante auswaelen,UID:Activity_1r747hw;[ST] outgoing_null;[AN] type:ServiceTask,name:konfiguration speichen,UID:Activity_1y5nss7
+[NG] [AN] type:UserTask,name:fuer wesentlich komponenten variante auswaelen,UID:Activity_0h2lj2z;[ST] outgoing_null;[AN] type:ServiceTask,name:variante fuer andere komponenten laden,UID:Activity_1u6cs9f
+[NG] [AN] type:ServiceTask,name:variante fuer andere komponenten laden,UID:Activity_1u6cs9f;[ST] outgoing_null;[AN] type:UserTask,name:fuer andere komponenten variante auswaelen,UID:Activity_1r747hw
+[NG] [AN] type:SendTask,name:send zu kunde,UID:Activity_0m3rwfm;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1v8x2wq
+[NG] [AN] type:StartEvent,name:-,UID:Event_1carkqz,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:konfiguration laden,UID:Activity_0yhtvsn
+[NG] [AN] type:ServiceTask,name:-,UID:Activity_02l4dkm;[ST] outgoing_null;[AN] type:UserTask,name:zusammenkosten,UID:Activity_1mhebfn
+[NG] [AN] type:ServiceTask,name:rechnen,UID:Activity_1c7214o;[ST] outgoing_null;[AN] type:UserTask,name:zusammenkosten,UID:Activity_1mhebfn
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0j4zinv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_zusaetzlisch Wunsch akzeptieren;[AN] type:ServiceTask,name:rechnen,UID:Activity_1c7214o
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0j4zinv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_zusaetzlisch Wunsch ablehnen;[AN] type:ServiceTask,name:-,UID:Activity_02l4dkm
+[NG] [AN] type:UserTask,name:sonderwnsch entscheiden,UID:Activity_1ekc4s4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0j4zinv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:konfiguration laden,UID:Activity_0yhtvsn;[ST] outgoing_null;[AN] type:UserTask,name:sonderwnsch entscheiden,UID:Activity_1ekc4s4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1p1fanh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:send zu kunde,UID:Activity_0m3rwfm
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1p1fanh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:send mary,UID:Activity_0uf14oi
+[NG] [AN] type:UserTask,name:zusammenkosten,UID:Activity_1mhebfn;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1p1fanh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:Event_1t5jt5z,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:angebot entscheiden,UID:Activity_1ielw1s
+[NG] [AN] type:UserTask,name:angebot entscheiden,UID:Activity_1ielw1s;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1y01kqo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1y01kqo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:nicht moeglich,UID:Activity_1gtp1fb
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1y01kqo,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:moeglich,UID:Activity_1g9ynht

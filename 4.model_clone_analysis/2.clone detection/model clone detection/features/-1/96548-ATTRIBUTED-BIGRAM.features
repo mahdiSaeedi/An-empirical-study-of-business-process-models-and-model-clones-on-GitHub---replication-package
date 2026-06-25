@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:ask datum administrator parameter fetch datum,UID:startevent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:insert search parameter,UID:userInitForm
+[NG] [AN] type:ScriptTask,name:send datum cfd api search landsat,UID:scriptMuleSend,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:proceed download,UID:userAccept
+[NG] [AN] type:UserTask,name:proceed download,UID:userAccept;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exGatewayAccept,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exGatewayAccept,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exGatewayAccept,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:insert landsat id,UID:usertask1
+[NG] [AN] type:UserTask,name:insert search parameter,UID:userInitForm;[ST] outgoing_null;[AN] type:ScriptTask,name:send datum cfd api search landsat,UID:scriptMuleSend,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send datum cfd api search landsat,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent
+[NG] [AN] type:UserTask,name:insert landsat id,UID:usertask1;[ST] outgoing_null;[AN] type:ScriptTask,name:send datum cfd api search landsat,UID:scripttask1,scriptFormat:groovy

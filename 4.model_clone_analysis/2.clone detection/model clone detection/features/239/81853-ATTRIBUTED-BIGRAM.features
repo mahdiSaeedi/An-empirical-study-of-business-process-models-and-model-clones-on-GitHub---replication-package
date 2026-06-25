@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:handle quotation,UID:Task_7
+[NG] [AN] type:UserTask,name:approve order,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Approved;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:handle order,UID:Task_6
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:handle shipment,UID:Task_2
+[NG] [AN] type:Task,name:handle order,UID:Task_6;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:review order,UID:UserTask_2
+[NG] [AN] type:UserTask,name:review order,UID:UserTask_2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:Task,name:handle quotation,UID:Task_7;[ST] outgoing_null;[AN] type:UserTask,name:approve order,UID:UserTask_1
+[NG] [AN] type:Task,name:handle shipment,UID:Task_2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

@@ -1,0 +1,18 @@
+[NG] [AN] type:StartEvent,name:start process,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:request,UID:audit
+[NG] [AN] type:UserTask,name:change request,UID:modify;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:sid-5FED02D6-C388-48C6-870E-097DB2131EA0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:request,UID:audit;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve,UID:audit2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:sid-ED46FE41-A0FD-496D-86DC-2C97AF5735F0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-ED46FE41-A0FD-496D-86DC-2C97AF5735F0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_是;[AN] type:UserTask,name:approve,UID:audit3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-ED46FE41-A0FD-496D-86DC-2C97AF5735F0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_否;[AN] type:UserTask,name:change request,UID:modify
+[NG] [AN] type:UserTask,name:approve,UID:audit3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:sid-FE485B2D-9A23-4236-BD0D-D788CA6E30E4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-FE485B2D-9A23-4236-BD0D-D788CA6E30E4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_是;[AN] type:UserTask,name:approve,UID:audit4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-FE485B2D-9A23-4236-BD0D-D788CA6E30E4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_否;[AN] type:UserTask,name:change request,UID:modify
+[NG] [AN] type:UserTask,name:approve,UID:audit4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:sid-3F53B6BD-F8F3-496B-AC08-50630BD11477,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-3F53B6BD-F8F3-496B-AC08-50630BD11477,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_是;[AN] type:UserTask,name:request end,UID:apply_end
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-3F53B6BD-F8F3-496B-AC08-50630BD11477,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_否;[AN] type:UserTask,name:change request,UID:modify
+[NG] [AN] type:UserTask,name:request end,UID:apply_end;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-5FED02D6-C388-48C6-870E-097DB2131EA0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Cancel;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-5FED02D6-C388-48C6-870E-097DB2131EA0,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:approve,UID:audit2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:simple approve,UID:simple-approve
+[NG] [AN] type:UserTask,name:simple approve,UID:simple-approve;[ST] outgoing_null;[AN] type:UserTask,name:request end,UID:apply_end

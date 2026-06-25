@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:one,UID:one
+[NG] [AN] type:UserTask,name:one,UID:one;[ST] outgoing_null;[AN] type:UserTask,name:two,UID:two
+[NG] [AN] type:UserTask,name:two,UID:two;[ST] outgoing_flowbefore;[AN] type:ExclusiveGateway,name:gatewaya,UID:gatewaya,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:five,UID:five;[ST] outgoing_null;[AN] type:UserTask,name:six,UID:six
+[NG] [AN] type:UserTask,name:six,UID:six;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:ExclusiveGateway,name:gatewaya,UID:gatewaya,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flowa;[AN] type:UserTask,name:seven,UID:seven
+[NG] [AN] type:ExclusiveGateway,name:gatewaya,UID:gatewaya,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flowb;[AN] type:UserTask,name:four,UID:four
+[NG] [AN] type:ServiceTask,name:three,UID:three;[ST] outgoing_afterThreeFlow;[AN] type:ServiceTask,name:eight,UID:eight
+[NG] [AN] type:UserTask,name:four,UID:four;[ST] outgoing_null;[AN] type:UserTask,name:five,UID:five
+[NG] [AN] type:UserTask,name:seven,UID:seven;[ST] outgoing_null;[AN] type:ServiceTask,name:three,UID:three
+[NG] [AN] type:ServiceTask,name:eight,UID:eight;[ST] outgoing_null;[AN] type:UserTask,name:six,UID:six

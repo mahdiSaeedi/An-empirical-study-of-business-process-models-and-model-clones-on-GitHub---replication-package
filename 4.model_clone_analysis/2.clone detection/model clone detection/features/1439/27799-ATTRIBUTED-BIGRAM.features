@@ -1,0 +1,9 @@
+[NG] [AN] type:ServiceTask,name:generate username password,UID:Task_1r9bscl;[ST] outgoing_null;[AN] type:ServiceTask,name:create user tenant,UID:CreateUserAndTenantTask
+[NG] [AN] type:ServiceTask,name:generate username password,UID:Task_1r9bscl;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:new user,UID:DataStoreReference_06b3gbj
+[NG] [AN] type:ServiceTask,name:generate username password,UID:Task_1r9bscl;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:create user,UID:DataStoreReference_1uqn45j
+[NG] [AN] type:ServiceTask,name:create user tenant,UID:CreateUserAndTenantTask;[ST] outgoing_null;[AN] type:ServiceTask,name:create authentication,UID:CreateAuthenticationTask
+[NG] [AN] type:ServiceTask,name:create authentication,UID:CreateAuthenticationTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:new user,UID:ExclusiveGateway_035974l,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:send detail user,UID:DisplayUserDetailsTask;[ST] outgoing_null;[AN] type:EndEvent,name:user create,UID:UserCreatedEndEvent
+[NG] [AN] type:ExclusiveGateway,name:new user,UID:ExclusiveGateway_035974l,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:send detail user,UID:DisplayUserDetailsTask
+[NG] [AN] type:ExclusiveGateway,name:new user,UID:ExclusiveGateway_035974l,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:EndEvent_1p11rpv
+[NG] [AN] type:StartEvent,name:user need create,UID:UserNeedsToBeCreatedStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:generate username password,UID:Task_1r9bscl

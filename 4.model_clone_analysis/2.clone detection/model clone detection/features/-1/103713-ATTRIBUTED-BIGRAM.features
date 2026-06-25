@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:email fit domain,UID:_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:email fit domain,UID:_2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:email mygmail domain,UID:_6
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:email myown domain,UID:_7
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:email,UID:_8
+[NG] [AN] type:Task,name:email mygmail domain,UID:_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:email myown domain,UID:_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:email,UID:_8;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_3,eventDefinition:terminateeventdefinitionimpl

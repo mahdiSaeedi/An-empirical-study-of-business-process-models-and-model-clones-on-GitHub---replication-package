@@ -1,0 +1,53 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check type magazine,UID:Task_0w077g5
+[NG] [AN] type:ServiceTask,name:check type magazine,UID:Task_0w077g5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1v5piht,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1v5piht,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Requires payment;[AN] type:ServiceTask,name:check subscription,UID:Task_11r4don
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1v5piht,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Open access;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06qizvu,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06qizvu,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:scientific paper submission,UID:Task_1sblyxf
+[NG] [AN] type:ServiceTask,name:check subscription,UID:Task_11r4don;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ejhf09,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ejhf09,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Subscription already payed;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06qizvu,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ejhf09,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No subscription;[AN] type:ServiceTask,name:pay subscription,UID:Task_1wiopqt
+[NG] [AN] type:UserTask,name:scientific paper submission,UID:Task_1sblyxf;[ST] outgoing_null;[AN] type:SendTask,name:send notification main editor author,UID:Task_10zo20g
+[NG] [AN] type:SendTask,name:send notification main editor author,UID:Task_10zo20g;[ST] outgoing_null;[AN] type:UserTask,name:check scientific paper,UID:Task_1mm13vi
+[NG] [AN] type:UserTask,name:check scientific paper,UID:Task_1mm13vi;[ST] outgoing_Not relevant;[AN] type:SendTask,name:send relevant email,UID:Task_1ohrofk
+[NG] [AN] type:UserTask,name:check scientific paper,UID:Task_1mm13vi;[ST] outgoing_Bad formating;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v365ty,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:check scientific paper,UID:Task_1mm13vi;[ST] outgoing_Paper approved;[AN] type:ServiceTask,name:check reviewer available,UID:Task_1c85csz
+[NG] [AN] type:SendTask,name:send relevant email,UID:Task_1ohrofk;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1ss6vbf
+[NG] [AN] type:SendTask,name:send email author,UID:Task_051y6oi;[ST] outgoing_null;[AN] type:UserTask,name:submit paper,UID:Task_1knxngc,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_0ytpvl8,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:send mail late,UID:Task_1q3ww2i
+[NG] [AN] type:UserTask,name:submit paper,UID:Task_1knxngc,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:increment retry time,UID:Task_1kfzuy5
+[NG] [AN] type:UserTask,name:choose reviewer,UID:Task_0muf684;[ST] outgoing_null;[AN] type:ServiceTask,name:process finish time,UID:Task_069shsu
+[NG] [AN] type:UserTask,name:review process,UID:Task_0nz8gzv,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:author make decision,UID:Task_1ggdged
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_0xdj6b8,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:send email main editor,UID:Task_0bjguwm
+[NG] [AN] type:SendTask,name:send email main editor,UID:Task_0bjguwm;[ST] outgoing_null;[AN] type:ServiceTask,name:check reviewer available,UID:Task_1c85csz
+[NG] [AN] type:UserTask,name:author make decision,UID:Task_1ggdged;[ST] outgoing_Approved;[AN] type:SendTask,name:send notification author paper approve,UID:Task_1pjm9hc
+[NG] [AN] type:UserTask,name:author make decision,UID:Task_1ggdged;[ST] outgoing_Changes requied;[AN] type:SendTask,name:send mail author conditionally approve change,UID:Task_0fz38vt
+[NG] [AN] type:UserTask,name:author make decision,UID:Task_1ggdged;[ST] outgoing_Review again;[AN] type:ServiceTask,name:check reviewer available,UID:Task_1c85csz
+[NG] [AN] type:SendTask,name:send notification author paper approve,UID:Task_1pjm9hc;[ST] outgoing_null;[AN] type:ServiceTask,name:add paper database,UID:Task_13cpy5h
+[NG] [AN] type:SendTask,name:send mail author conditionally approve change,UID:Task_0fz38vt;[ST] outgoing_null;[AN] type:UserTask,name:pdf correction,UID:pdf_correction,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:pdf correction,UID:pdf_correction,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:update pdf text,UID:Task_04qbmd7
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1ny8vxr,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:SendTask,name:send mail late,UID:Task_1txrzyp
+[NG] [AN] type:SendTask,name:send mail late,UID:Task_1txrzyp;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_12im1zi
+[NG] [AN] type:ServiceTask,name:update pdf text,UID:Task_04qbmd7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1qvifsp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1qvifsp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Big changes requied;[AN] type:UserTask,name:review process,UID:Task_0nz8gzv,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1qvifsp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Small changes requied;[AN] type:UserTask,name:final decision,UID:Task_1xb279z
+[NG] [AN] type:UserTask,name:final decision,UID:Task_1xb279z;[ST] outgoing_Correct it a little bit;[AN] type:SendTask,name:send mail small correnction,UID:Task_16knw93
+[NG] [AN] type:UserTask,name:final decision,UID:Task_1xb279z;[ST] outgoing_Rejected;[AN] type:SendTask,name:send reject paper mail,UID:Task_0gypwwn
+[NG] [AN] type:UserTask,name:final decision,UID:Task_1xb279z;[ST] outgoing_Approved;[AN] type:SendTask,name:send accept paper mail,UID:Task_0dvrekr
+[NG] [AN] type:SendTask,name:send reject paper mail,UID:Task_0gypwwn;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0emljx6
+[NG] [AN] type:SendTask,name:send accept paper mail,UID:Task_0dvrekr;[ST] outgoing_null;[AN] type:ServiceTask,name:add paper database,UID:Task_13cpy5h
+[NG] [AN] type:ServiceTask,name:add paper database,UID:Task_13cpy5h;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_08sayp0
+[NG] [AN] type:SendTask,name:send mail small correnction,UID:Task_16knw93;[ST] outgoing_null;[AN] type:UserTask,name:pdf correction,UID:pdf_correction,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:check reviewer available,UID:Task_1c85csz;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0vsqs7x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0vsqs7x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:choose editor scientific field,UID:Task_1o316rb
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0vsqs7x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:set main editor reviewer,UID:Task_1dfteoq
+[NG] [AN] type:ServiceTask,name:set main editor reviewer,UID:Task_1dfteoq;[ST] outgoing_null;[AN] type:SendTask,name:send mail author review,UID:Task_0quemv4
+[NG] [AN] type:ServiceTask,name:increment retry time,UID:Task_1kfzuy5;[ST] outgoing_null;[AN] type:SendTask,name:send notification main editor author,UID:Task_10zo20g
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v365ty,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:send email author,UID:Task_051y6oi
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0v365ty,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:send many time mail,UID:SendTask_1rhka37
+[NG] [AN] type:SendTask,name:send many time mail,UID:SendTask_1rhka37;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0gd6kix
+[NG] [AN] type:SendTask,name:send mail late,UID:Task_1q3ww2i;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1apbqsp
+[NG] [AN] type:ServiceTask,name:process finish time,UID:Task_069shsu;[ST] outgoing_null;[AN] type:UserTask,name:review process,UID:Task_0nz8gzv,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:pay subscription,UID:Task_1wiopqt;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06qizvu,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:choose editor scientific field,UID:Task_1o316rb;[ST] outgoing_null;[AN] type:SendTask,name:send mail chooser,UID:Task_1sriasf
+[NG] [AN] type:SendTask,name:send mail chooser,UID:Task_1sriasf;[ST] outgoing_null;[AN] type:UserTask,name:choose reviewer,UID:Task_0muf684
+[NG] [AN] type:SendTask,name:send mail author review,UID:Task_0quemv4;[ST] outgoing_null;[AN] type:ServiceTask,name:process finish time,UID:Task_069shsu

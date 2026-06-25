@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:node_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:get available day,UID:node_3,scriptFormat:applicationx-php
+[NG] [AN] type:ScriptTask,name:get available day,UID:node_3,scriptFormat:applicationx-php;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:node_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:node_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:fill request,UID:node_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:node_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:available day,UID:node_7
+[NG] [AN] type:Task,name:fill request,UID:node_5;[ST] outgoing_null;[AN] type:Task,name:approval,UID:node_6
+[NG] [AN] type:Task,name:approval,UID:node_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:node_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:available day,UID:node_7;[ST] outgoing_null;[AN] type:EndEvent,name:available day,UID:node_14
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:node_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:hr,UID:node_9
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:node_8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:request reject,UID:node_21
+[NG] [AN] type:Task,name:hr,UID:node_9;[ST] outgoing_null;[AN] type:EndEvent,name:request approve,UID:node_19

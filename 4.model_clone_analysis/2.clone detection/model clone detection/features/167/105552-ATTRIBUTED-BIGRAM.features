@@ -1,0 +1,8 @@
+[NG] [AN] type:ReceiveTask,name:waitget adjustment letter require,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_;[AN] type:ServiceTask,name:create adjustment letter,UID:EAID_03BB7165_E636_46ff_A62F_9DCEDE1F30E9
+[NG] [AN] type:ReceiveTask,name:waitstore adjustment letter,UID:ReceiveTask_3,instantiate:false;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EAID_82A5E647_93EF_42f4_A6E5_25E6822C522E
+[NG] [AN] type:ServiceTask,name:store adjustment letter,UID:EAID_7A866D0D_0A7A_48c4_8FD9_624449D3E6BE;[ST] outgoing_;[AN] type:ReceiveTask,name:waitstore adjustment letter,UID:ReceiveTask_3,instantiate:false
+[NG] [AN] type:ServiceTask,name:send adjustment letter,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ServiceTask,name:store adjustment letter,UID:EAID_7A866D0D_0A7A_48c4_8FD9_624449D3E6BE
+[NG] [AN] type:ServiceTask,name:create adjustment letter,UID:EAID_03BB7165_E636_46ff_A62F_9DCEDE1F30E9;[ST] outgoing_;[AN] type:ReceiveTask,name:waitcreateadjustment letter,UID:ReceiveTask_2,instantiate:false
+[NG] [AN] type:ReceiveTask,name:waitcreateadjustment letter,UID:ReceiveTask_2,instantiate:false;[ST] outgoing_;[AN] type:ServiceTask,name:send adjustment letter,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:get adjustment letter require,UID:EAID_04AD059E_8B1F_44be_A525_CEF11542B80A;[ST] outgoing_;[AN] type:ReceiveTask,name:waitget adjustment letter require,UID:ReceiveTask_1,instantiate:false
+[NG] [AN] type:StartEvent,name:-,UID:EAID_ED6AEB1C_F608_4020_BFEB_58171A9D67B4,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:get adjustment letter require,UID:EAID_04AD059E_8B1F_44be_A525_CEF11542B80A

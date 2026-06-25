@@ -1,0 +1,19 @@
+[NG] [AN] type:UserTask,name:say hello,UID:ACT8857044129987;[ST] outgoing_sf35;[AN] type:BusinessRuleTask,name:reviewneeded,UID:ACT8857178320773
+[NG] [AN] type:UserTask,name:say hello,UID:ACT8857044129987;[ST] dataOutputAssociations;[AN] type:DataObject,name:hello,UID:hello,isCollection:false
+[NG] [AN] type:ServiceTask,name:write hello,UID:ACT8857052774225;[ST] outgoing_sf37;[AN] type:EndEvent,name:end,UID:EVT8857044129851
+[NG] [AN] type:ServiceTask,name:write hello,UID:ACT8857052774225;[ST] dataInputAssociations;[AN] type:DataObject,name:hello,UID:hello,isCollection:false
+[NG] [AN] type:BusinessRuleTask,name:reviewneeded,UID:ACT8857178320773;[ST] outgoing_sf7;[AN] type:ExclusiveGateway,name:-,UID:GTW8857341112757,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:reviewneeded,UID:ACT8857178320773;[ST] dataInputAssociations;[AN] type:DataObject,name:hello,UID:hello,isCollection:false
+[NG] [AN] type:BusinessRuleTask,name:reviewneeded,UID:ACT8857178320773;[ST] dataOutputAssociations;[AN] type:DataObject,name:review,UID:review,isCollection:false
+[NG] [AN] type:UserTask,name:reviewmsg,UID:ACT8857259030274;[ST] outgoing_sf18;[AN] type:ExclusiveGateway,name:-,UID:GTW885734561971,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:reviewmsg,UID:ACT8857259030274;[ST] dataInputAssociations;[AN] type:DataObject,name:hello,UID:hello,isCollection:false
+[NG] [AN] type:UserTask,name:reviewmsg,UID:ACT8857259030274;[ST] dataInputAssociations;[AN] type:DataObject,name:review,UID:review,isCollection:false
+[NG] [AN] type:UserTask,name:reviewmsg,UID:ACT8857259030274;[ST] dataOutputAssociations;[AN] type:DataObject,name:hello,UID:hello,isCollection:false
+[NG] [AN] type:UserTask,name:reviewmsg,UID:ACT8857259030274;[ST] dataOutputAssociations;[AN] type:DataObject,name:reviewresult,UID:reviewResult,isCollection:false
+[NG] [AN] type:ScriptTask,name:initapproval,UID:ACT8857389518712,scriptFormat:null;[ST] outgoing_sf23;[AN] type:ExclusiveGateway,name:-,UID:GTW885734561971,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:initapproval,UID:ACT8857389518712,scriptFormat:null;[ST] dataOutputAssociations;[AN] type:DataObject,name:reviewresult,UID:reviewResult,isCollection:false
+[NG] [AN] type:StartEvent,name:start,UID:EVT8857044129841,parellelMultiple:false,isInterrupting:false;[ST] outgoing_sf34;[AN] type:UserTask,name:say hello,UID:ACT8857044129987
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GTW8857341112757,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf13;[AN] type:ScriptTask,name:initapproval,UID:ACT8857389518712,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GTW8857341112757,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf16;[AN] type:UserTask,name:reviewmsg,UID:ACT8857259030274
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GTW885734561971,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_sf14;[AN] type:ServiceTask,name:write hello,UID:ACT8857052774225
+[NG] [AN] type:ExclusiveGateway,name:-,UID:GTW885734561971,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_sf22;[AN] type:UserTask,name:say hello,UID:ACT8857044129987

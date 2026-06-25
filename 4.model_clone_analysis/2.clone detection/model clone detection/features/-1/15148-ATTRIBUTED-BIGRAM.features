@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:deal card,UID:dealCards
+[NG] [AN] type:ServiceTask,name:deal card,UID:dealCards;[ST] outgoing_null;[AN] type:ServiceTask,name:bid declarer,UID:bidForDeclarer
+[NG] [AN] type:ServiceTask,name:bid declarer,UID:bidForDeclarer;[ST] outgoing_null;[AN] type:ServiceTask,name:look skat,UID:lookIntoSkat
+[NG] [AN] type:ServiceTask,name:look skat,UID:lookIntoSkat;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:look skat,UID:lookedIntoSkat,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:look skat,UID:lookedIntoSkat,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:look skat,UID:lookedIntoSkat,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:discard skat,UID:discardSkat
+[NG] [AN] type:ServiceTask,name:discard skat,UID:discardSkat;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:announce game,UID:announceGame
+[NG] [AN] type:ServiceTask,name:announce game,UID:announceGame;[ST] outgoing_null;[AN] type:ServiceTask,name:play trick,UID:playTricks
+[NG] [AN] type:ServiceTask,name:play trick,UID:playTricks;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate result,UID:calculateResult
+[NG] [AN] type:ServiceTask,name:calculate result,UID:calculateResult;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

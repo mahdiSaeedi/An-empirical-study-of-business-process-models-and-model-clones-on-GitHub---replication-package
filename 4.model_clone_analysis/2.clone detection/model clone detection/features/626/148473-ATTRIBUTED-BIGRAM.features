@@ -1,0 +1,19 @@
+[NG] [AN] type:BusinessRuleTask,name:decide handle change rating,UID:Activity_1wtov1a;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1n27ash,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1n27ash,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_Block;[AN] type:Task,name:block baker,UID:Activity_0l9yhm6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1n27ash,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_Warn;[AN] type:Task,name:show warn baker,UID:Activity_0tn7vsr
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1n27ash,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_Everything is good;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1ij5thw,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1n27ash,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_Rating recovered;[AN] type:Task,name:remove warn,UID:Activity_0tygzzq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1n27ash,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:5;[ST] outgoing_Reward;[AN] type:Task,name:give baker bonus,UID:Activity_0hnmneo
+[NG] [AN] type:Task,name:show warn baker,UID:Activity_0tn7vsr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1ij5thw,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:remove warn,UID:Activity_0tygzzq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1ij5thw,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:give baker bonus,UID:Activity_0hnmneo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1ij5thw,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1ij5thw,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1vql127
+[NG] [AN] type:Task,name:block baker,UID:Activity_0l9yhm6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1ij5thw,gatewayDirection:unspecified,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:customer rate order,UID:Event_1d8jdfa,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:recalculate baker rating,UID:Activity_0eja2zf
+[NG] [AN] type:Task,name:recalculate baker rating,UID:Activity_0eja2zf;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:decide handle change rating,UID:Activity_1wtov1a
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0gwxduw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Less than 7 days passed since order completed;[AN] type:Task,name:store rating database,UID:Activity_00pgqbe
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0gwxduw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Over a week passed since order completed;[AN] type:EndEvent,name:customer rating reject,UID:Event_1vv6qe6
+[NG] [AN] type:StartEvent,name:customer submit rating,UID:Event_0v41ki5,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0gwxduw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:store rating database,UID:Activity_00pgqbe;[ST] outgoing_null;[AN] type:EndEvent,name:customer rate order,UID:Event_1ramcv6
+[NG] [AN] type:Task,name:send please rate email,UID:Activity_0sxbmj9;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_13jgru8
+[NG] [AN] type:StartEvent,name:order complete,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:send please rate email,UID:Activity_0sxbmj9

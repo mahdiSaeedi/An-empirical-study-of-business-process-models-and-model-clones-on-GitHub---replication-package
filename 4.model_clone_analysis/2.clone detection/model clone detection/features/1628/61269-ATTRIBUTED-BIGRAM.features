@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:request compensation,UID:Event_1ezkxw9,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:retrieve file,UID:Activity_14w089r
+[NG] [AN] type:Task,name:retrieve file,UID:Activity_14w089r;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_01cmwhd,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:retrieve file,UID:Activity_14w089r;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:file system,UID:DataStoreReference_106p2zy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_01cmwhd,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:check acceptable compliant,UID:Activity_14uxicv
+[NG] [AN] type:Task,name:check acceptable compliant,UID:Activity_14uxicv;[ST] outgoing_null;[AN] type:Task,name:set date hearing,UID:Activity_1fjmu8d
+[NG] [AN] type:Task,name:check payment fee,UID:Activity_1ld3e5t;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0lybky9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0lybky9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_paid;[AN] type:Task,name:allocate hearing date,UID:Activity_0hzzpiw
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0lybky9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_not paid;[AN] type:Task,name:produce fee notice,UID:Activity_0vxcp8m
+[NG] [AN] type:Task,name:allocate hearing date,UID:Activity_0hzzpiw;[ST] outgoing_null;[AN] type:EndEvent,name:end process,UID:Event_0rqay17
+[NG] [AN] type:Task,name:produce fee notice,UID:Activity_0vxcp8m;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait payment,UID:Event_0qdmwes,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:set date hearing,UID:Activity_1fjmu8d;[ST] outgoing_null;[AN] type:Task,name:check payment fee,UID:Activity_1ld3e5t
+[NG] [AN] type:Task,name:set date hearing,UID:Activity_1fjmu8d;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:calendar,UID:DataStoreReference_02kj8gv
+[NG] [AN] type:IntermediateCatchEvent,name:wait payment,UID:Event_0qdmwes,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_01cmwhd,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

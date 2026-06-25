@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:sw control ii,UID:_15,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:decision generate,UID:_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:decision send,UID:_14
+[NG] [AN] type:ExclusiveGateway,name:gateway - swc ii,UID:_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:decision generate,UID:_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway - admission acceptation check,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_registration;[AN] type:EndEvent,name:end,UID:_2
+[NG] [AN] type:ExclusiveGateway,name:gateway - admission acceptation check,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_appeal;[AN] type:UserTask,name:appeal decision,UID:_11
+[NG] [AN] type:ExclusiveGateway,name:gateway - admission acceptation check,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_rejected;[AN] type:ExclusiveGateway,name:gateway - decision signal,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:accept,UID:_10,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_9,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:UserTask,name:appeal decision,UID:_11;[ST] outgoing_null;[AN] type:UserTask,name:appeal approval,UID:_13
+[NG] [AN] type:UserTask,name:appeal approval,UID:_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - swc ii,UID:_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:decision send,UID:_14;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - admission acceptation check,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ScriptTask,name:sw control ii,UID:_15,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - swc ii,UID:_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_17,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway - decision signal,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway - decision signal,UID:_16,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:accept,UID:_10,scriptFormat:http   wwwjavacomjava

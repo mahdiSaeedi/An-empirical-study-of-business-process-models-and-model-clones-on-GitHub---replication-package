@@ -1,0 +1,7 @@
+[NG] [AN] type:ServiceTask,name:update transaction status close,UID:ServiceTask_04j0fbc;[ST] outgoing_null;[AN] type:ServiceTask,name:update related car status,UID:ServiceTask_0qldkzs
+[NG] [AN] type:StartEvent,name:car retrieval confirm,UID:StartEvent_11fkd00,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get transaction detail,UID:ServiceTask_15zcv3w
+[NG] [AN] type:ServiceTask,name:get transaction detail,UID:ServiceTask_15zcv3w;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:transaction valid,UID:ExclusiveGateway_0r1is1j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:transaction valid,UID:ExclusiveGateway_0r1is1j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:ignore invalid transaction id,UID:EndEvent_0qg1w5l
+[NG] [AN] type:ExclusiveGateway,name:transaction valid,UID:ExclusiveGateway_0r1is1j,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:parse transaction,UID:ScriptTask_0dxtvho,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:parse transaction,UID:ScriptTask_0dxtvho,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ServiceTask,name:update transaction status close,UID:ServiceTask_04j0fbc
+[NG] [AN] type:ServiceTask,name:update related car status,UID:ServiceTask_0qldkzs;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0wbn85s

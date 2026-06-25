@@ -1,0 +1,20 @@
+[NG] [AN] type:Task,name:chargeback approve,UID:_CCA42ECA-F447-4D37-A691-021E2A0258EA;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_9DAC2243-E001-430E-B91A-7C460358DA72,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_AD69B1D6-C31A-4D3A-9509-3C1C0A48542B;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_99F40BD8-E5A2-4154-837C-893C6455130A,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_AD69B1D6-C31A-4D3A-9509-3C1C0A48542B;[ST] dataInputAssociations;[AN] type:Property,name:casefilecreditcardholder
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_AD69B1D6-C31A-4D3A-9509-3C1C0A48542B;[ST] dataInputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_AD69B1D6-C31A-4D3A-9509-3C1C0A48542B;[ST] dataOutputAssociations;[AN] type:Property,name:casefilecreditcardholder
+[NG] [AN] type:BusinessRuleTask,name:check automate chargeback,UID:_AD69B1D6-C31A-4D3A-9509-3C1C0A48542B;[ST] dataOutputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:credit risk evaluation,UID:_315ABD1B-FEDF-4784-B3A8-285C3BEEA1EC;[ST] outgoing_null;[AN] type:UserTask,name:manual approval,UID:_70FBB662-7FED-49C0-BA48-A1F6A5C83091
+[NG] [AN] type:BusinessRuleTask,name:credit risk evaluation,UID:_315ABD1B-FEDF-4784-B3A8-285C3BEEA1EC;[ST] dataInputAssociations;[AN] type:Property,name:casefilecreditcardholder
+[NG] [AN] type:BusinessRuleTask,name:credit risk evaluation,UID:_315ABD1B-FEDF-4784-B3A8-285C3BEEA1EC;[ST] dataInputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:credit risk evaluation,UID:_315ABD1B-FEDF-4784-B3A8-285C3BEEA1EC;[ST] dataOutputAssociations;[AN] type:Property,name:casefilecreditcardholder
+[NG] [AN] type:BusinessRuleTask,name:credit risk evaluation,UID:_315ABD1B-FEDF-4784-B3A8-285C3BEEA1EC;[ST] dataOutputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_99F40BD8-E5A2-4154-837C-893C6455130A,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_automatic;[AN] type:BusinessRuleTask,name:automatic approval,UID:_1DEDF868-726F-48B4-A78D-BC476271E5CA
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_99F40BD8-E5A2-4154-837C-893C6455130A,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_manual;[AN] type:BusinessRuleTask,name:credit risk evaluation,UID:_315ABD1B-FEDF-4784-B3A8-285C3BEEA1EC
+[NG] [AN] type:Task,name:dispute reject,UID:_9CB543D9-B8F7-47F8-AA0B-669605E2406A;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_B79F0B55-813E-4DCC-BAF4-E1D9297878A7,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:log case start,UID:_190A4156-2EB5-4543-81E0-C2353C374EBB,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:dispute receive,UID:_3EA6567B-1854-489B-A102-BD7B5ED4516D,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:automatic approval,UID:_1DEDF868-726F-48B4-A78D-BC476271E5CA;[ST] dataInputAssociations;[AN] type:Property,name:casefilecreditcardholder
+[NG] [AN] type:BusinessRuleTask,name:automatic approval,UID:_1DEDF868-726F-48B4-A78D-BC476271E5CA;[ST] dataInputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:BusinessRuleTask,name:automatic approval,UID:_1DEDF868-726F-48B4-A78D-BC476271E5CA;[ST] dataOutputAssociations;[AN] type:Property,name:casefileapprovedchargeback
+[NG] [AN] type:BusinessRuleTask,name:automatic approval,UID:_1DEDF868-726F-48B4-A78D-BC476271E5CA;[ST] dataOutputAssociations;[AN] type:Property,name:casefilefrauddata
+[NG] [AN] type:Task,name:disputereceived,UID:_E30E2511-76BF-420E-AF14-74AAE034A6BA;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check automate chargeback,UID:_AD69B1D6-C31A-4D3A-9509-3C1C0A48542B

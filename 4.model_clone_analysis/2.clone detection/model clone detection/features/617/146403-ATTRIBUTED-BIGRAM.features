@@ -1,0 +1,33 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:find fill insurance application,UID:Task_0m7kb31
+[NG] [AN] type:UserTask,name:find fill insurance application,UID:Task_0m7kb31;[ST] outgoing_null;[AN] type:ManualTask,name:send information,UID:Task_07mna3f
+[NG] [AN] type:ManualTask,name:send information,UID:Task_07mna3f;[ST] outgoing_null;[AN] type:ManualTask,name:receive application,UID:Task_1w7w86i
+[NG] [AN] type:ManualTask,name:receive application,UID:Task_1w7w86i;[ST] outgoing_null;[AN] type:UserTask,name:check fo miss information,UID:Task_1mz8wtm
+[NG] [AN] type:UserTask,name:check fo miss information,UID:Task_1mz8wtm;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_0nabvlc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_0nabvlc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:request miss information,UID:Task_0aastz6
+[NG] [AN] type:ExclusiveGateway,name:application complete,UID:ExclusiveGateway_0nabvlc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:assess application,UID:Task_11lmnpe
+[NG] [AN] type:UserTask,name:request miss information,UID:Task_0aastz6;[ST] outgoing_null;[AN] type:UserTask,name:receive notice information miss,UID:Task_01tnudu
+[NG] [AN] type:UserTask,name:assess application,UID:Task_11lmnpe;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_1t60xmu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_1t60xmu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Alternative offer;[AN] type:UserTask,name:alternative offer create,UID:Task_0t7hdkx
+[NG] [AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_1t60xmu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Accepted;[AN] type:ManualTask,name:prepare contractual papers,UID:Task_1ahua0n
+[NG] [AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_1t60xmu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_Rejected;[AN] type:ManualTask,name:customer inform rejection,UID:Task_1tzg5l7
+[NG] [AN] type:ExclusiveGateway,name:conclusion assesment,UID:ExclusiveGateway_1t60xmu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_NEW: Needs further checks;[AN] type:UserTask,name:new human need check -lrb- alternative -rrb-,UID:Task_0sz0vas
+[NG] [AN] type:UserTask,name:alternative offer create,UID:Task_0t7hdkx;[ST] outgoing_null;[AN] type:ManualTask,name:customer contace negotation,UID:Task_1q9qvd3
+[NG] [AN] type:ManualTask,name:customer inform rejection,UID:Task_1tzg5l7;[ST] outgoing_null;[AN] type:ManualTask,name:receive rejection,UID:Task_057qtii
+[NG] [AN] type:ManualTask,name:prepare contractual papers,UID:Task_1ahua0n;[ST] outgoing_null;[AN] type:ManualTask,name:send contract customer -lsb- postal service -rsb-,UID:Task_0uh8882
+[NG] [AN] type:UserTask,name:receive notice information miss,UID:Task_01tnudu;[ST] outgoing_null;[AN] type:UserTask,name:fill miss information,UID:Task_0vcca5t
+[NG] [AN] type:UserTask,name:fill miss information,UID:Task_0vcca5t;[ST] outgoing_null;[AN] type:ManualTask,name:send information,UID:Task_07mna3f
+[NG] [AN] type:ManualTask,name:receive rejection,UID:Task_057qtii;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_13ksoys
+[NG] [AN] type:ManualTask,name:customer contace negotation,UID:Task_1q9qvd3;[ST] outgoing_null;[AN] type:UserTask,name:customer receive decide offer,UID:Task_1t4uybr
+[NG] [AN] type:ExclusiveGateway,name:alternative offer accept,UID:ExclusiveGateway_0qn80dl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ManualTask,name:expert informad denial,UID:Task_0k2wjxl
+[NG] [AN] type:ExclusiveGateway,name:alternative offer accept,UID:ExclusiveGateway_0qn80dl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:ManualTask,name:expert inform acceptance,UID:Task_08row2d
+[NG] [AN] type:UserTask,name:customer receive decide offer,UID:Task_1t4uybr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:alternative offer accept,UID:ExclusiveGateway_0qn80dl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ManualTask,name:expert informad denial,UID:Task_0k2wjxl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1myjsz5
+[NG] [AN] type:ManualTask,name:expert informad denial,UID:Task_0k2wjxl;[ST] outgoing_null;[AN] type:ManualTask,name:receive denial-information,UID:Task_0bpy5x6
+[NG] [AN] type:ManualTask,name:expert inform acceptance,UID:Task_08row2d;[ST] outgoing_null;[AN] type:ManualTask,name:prepare contractual papers,UID:Task_1ahua0n
+[NG] [AN] type:ManualTask,name:send contract customer -lsb- postal service -rsb-,UID:Task_0uh8882;[ST] outgoing_null;[AN] type:ManualTask,name:receive papers,UID:Task_0o0bmmx
+[NG] [AN] type:ManualTask,name:receive papers,UID:Task_0o0bmmx;[ST] outgoing_null;[AN] type:UserTask,name:sign send papers back,UID:Task_153vofn
+[NG] [AN] type:ManualTask,name:receive copy,UID:Task_0v9favr;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0afy2l1
+[NG] [AN] type:ManualTask,name:receive papers,UID:Task_0aaocow;[ST] outgoing_null;[AN] type:UserTask,name:sign send copy customer,UID:Task_187crdu
+[NG] [AN] type:UserTask,name:sign send papers back,UID:Task_153vofn;[ST] outgoing_null;[AN] type:ManualTask,name:receive papers,UID:Task_0aaocow
+[NG] [AN] type:UserTask,name:sign send copy customer,UID:Task_187crdu;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_14c1n46
+[NG] [AN] type:UserTask,name:sign send copy customer,UID:Task_187crdu;[ST] outgoing_null;[AN] type:ManualTask,name:receive copy,UID:Task_0v9favr

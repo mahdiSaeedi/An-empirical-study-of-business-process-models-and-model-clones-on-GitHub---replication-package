@@ -1,0 +1,30 @@
+[NG] [AN] type:StartEvent,name:receive order status update,UID:Event_03uh2dg,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter order number,UID:Activity_1ue20oz
+[NG] [AN] type:ServiceTask,name:add pick list information system,UID:Activity_0m7orl8;[ST] outgoing_null;[AN] type:ServiceTask,name:get pick list,UID:Activity_0tvvr33
+[NG] [AN] type:ServiceTask,name:add pick list information system,UID:Activity_0m7orl8;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ServiceTask,name:get pick list,UID:Activity_0tvvr33;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_0xbcmuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:get pick list,UID:Activity_0tvvr33;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:UserTask,name:enter order number,UID:Activity_1ue20oz;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:create pick list,UID:Activity_0phopzu
+[NG] [AN] type:BusinessRuleTask,name:create pick list,UID:Activity_0phopzu;[ST] outgoing_null;[AN] type:ServiceTask,name:add pick list information system,UID:Activity_0m7orl8
+[NG] [AN] type:BusinessRuleTask,name:create pick list,UID:Activity_0phopzu;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:pick list,UID:Flow_1oikd5b
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0xbcmuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:pick pack product,UID:Activity_0vraq4a
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0xbcmuv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1akx2se
+[NG] [AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1akx2se;[ST] outgoing_null;[AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_06vn4fr
+[NG] [AN] type:ServiceTask,name:add order delivery detail system,UID:Activity_1akx2se;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_06vn4fr;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_068gv5h,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:get order send detail delivery note,UID:Activity_06vn4fr;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_068gv5h,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait fulfilment,UID:Event_03alp55,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:wait fulfilment,UID:Event_03alp55,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:print label delivery note,UID:Activity_0f430vi
+[NG] [AN] type:CallActivity,name:pick pack product,UID:Activity_0vraq4a;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_068gv5h,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:pick pack product,UID:Activity_0vraq4a;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:pick list,UID:Flow_1oikd5b
+[NG] [AN] type:IntermediateThrowEvent,name:inform shipping company,UID:Event_182pjlp,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ManualTask,name:handover order shipping comany,UID:Activity_1m12jwl
+[NG] [AN] type:ManualTask,name:handover order shipping comany,UID:Activity_1m12jwl;[ST] outgoing_null;[AN] type:EndEvent,name:send shipping confirmation customer,UID:Event_15fn2sj,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:UserTask,name:print label delivery note,UID:Activity_0f430vi;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:inform shipping company,UID:Event_182pjlp,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:receive order,UID:Event_07ittq1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter order detail,UID:Activity_005bz6e
+[NG] [AN] type:ServiceTask,name:get order detail fulfillment,UID:Activity_1aiav8u;[ST] outgoing_null;[AN] type:EndEvent,name:send order status ready send id,UID:Event_0afcqws,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:get order detail fulfillment,UID:Activity_1aiav8u;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ServiceTask,name:add order detail system,UID:Activity_117pukh;[ST] outgoing_null;[AN] type:ServiceTask,name:get order detail fulfillment,UID:Activity_1aiav8u
+[NG] [AN] type:ServiceTask,name:add order detail system,UID:Activity_117pukh;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ecommerce dwh,UID:Flow_03vb5ne
+[NG] [AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_110o2ph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:send bad response,UID:Event_0ovturr,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_110o2ph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:add order detail system,UID:Activity_117pukh
+[NG] [AN] type:UserTask,name:enter order detail,UID:Activity_005bz6e;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check order integrity,UID:Activity_1jag3yk
+[NG] [AN] type:BusinessRuleTask,name:check order integrity,UID:Activity_1jag3yk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:order integrity good,UID:Gateway_110o2ph,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

@@ -1,0 +1,31 @@
+[NG] [AN] type:UserTask,name:initiate contract,UID:ACT12827908675786;[ST] outgoing_sf12827941750285;[AN] type:UserTask,name:finance team contract,UID:ACT12827926924769
+[NG] [AN] type:UserTask,name:initiate contract,UID:ACT12827908675786;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:initiate contract,UID:ACT12827908675786;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:initiate contract,UID:ACT12827908675786;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:finance team contract,UID:ACT12827926924769;[ST] outgoing_sf12827948425354;[AN] type:ExclusiveGateway,name:approve,UID:GTW12827958976245,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:finance team contract,UID:ACT12827926924769;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:legal team contract,UID:ACT12827943911615;[ST] outgoing_sf12828239714732;[AN] type:ExclusiveGateway,name:approve,UID:GTW12828234752798,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:legal team contract,UID:ACT12827943911615;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:review reject contract,UID:ACT12828215948122;[ST] outgoing_sf12828230774829;[AN] type:ExclusiveGateway,name:resubmit,UID:GTW12828244787878,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:review reject contract,UID:ACT12828215948122;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:review reject contract,UID:ACT12828215948122;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:review reject contract,UID:ACT12828215948122;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:review reject contract,UID:ACT12828215948122;[ST] dataOutputAssociations;[AN] type:DataObject,name:purchasingteamoutcome,UID:purchasingTeamoutcome,isCollection:false
+[NG] [AN] type:UserTask,name:review reject contract,UID:ACT12828215948122;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:user notification,UID:ACT12828696848350;[ST] outgoing_sf12828710263576;[AN] type:EndEvent,name:end,UID:EVT12828707249027
+[NG] [AN] type:ServiceTask,name:supervisor notification,UID:ACT12828699120618;[ST] outgoing_sf12828713735644;[AN] type:EndEvent,name:end,UID:EVT12828711932917
+[NG] [AN] type:ServiceTask,name:user notification,UID:ACT12828738254058;[ST] outgoing_sf12828756171095;[AN] type:EndEvent,name:end,UID:EVT12828753206244
+[NG] [AN] type:ServiceTask,name:supervisor notification,UID:ACT12828744822760;[ST] outgoing_sf12828755592913;[AN] type:EndEvent,name:end,UID:EVT12828754324733
+[NG] [AN] type:ServiceTask,name:getp,UID:ACT12879239205010;[ST] outgoing_sf12879240862946;[AN] type:UserTask,name:initiate contract,UID:ACT12827908675786
+[NG] [AN] type:ServiceTask,name:getp,UID:ACT12879239205010;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:StartEvent,name:start,UID:EVT12827908675645,parellelMultiple:false,isInterrupting:false;[ST] outgoing_sf12827908675755;[AN] type:ServiceTask,name:getp,UID:ACT12879239205010
+[NG] [AN] type:BoundaryEvent,name:user esclation,UID:EVT12828687171265,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_sf12828702460562;[AN] type:ServiceTask,name:user notification,UID:ACT12828696848350
+[NG] [AN] type:BoundaryEvent,name:supervisor esclation,UID:EVT12828691583169,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_sf12828705496879;[AN] type:ServiceTask,name:supervisor notification,UID:ACT12828699120618
+[NG] [AN] type:BoundaryEvent,name:user esclation,UID:EVT12828730001386,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_sf12828743897611;[AN] type:ServiceTask,name:user notification,UID:ACT12828738254058
+[NG] [AN] type:BoundaryEvent,name:supervisor esclation,UID:EVT12828734316317,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_sf12828749519218;[AN] type:ServiceTask,name:supervisor notification,UID:ACT12828744822760
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW12827958976245,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf1282796029639;[AN] type:UserTask,name:legal team contract,UID:ACT12827943911615
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW12827958976245,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf12828227829042;[AN] type:UserTask,name:review reject contract,UID:ACT12828215948122
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW12828234752798,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf1282824180751;[AN] type:UserTask,name:review reject contract,UID:ACT12828215948122
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:GTW12828234752798,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf12828255692217;[AN] type:EndEvent,name:end,UID:EVT12827949405896
+[NG] [AN] type:ExclusiveGateway,name:resubmit,UID:GTW12828244787878,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf12828246028870;[AN] type:EndEvent,name:end,UID:EVT12827908675739
+[NG] [AN] type:ExclusiveGateway,name:resubmit,UID:GTW12828244787878,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf12828247378596;[AN] type:UserTask,name:finance team contract,UID:ACT12827926924769

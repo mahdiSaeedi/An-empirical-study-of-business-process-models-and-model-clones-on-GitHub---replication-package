@@ -1,0 +1,30 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit application,UID:submitApplication
+[NG] [AN] type:UserTask,name:submit application,UID:submitApplication;[ST] outgoing_null;[AN] type:UserTask,name:add income detail,UID:IncomeDetails
+[NG] [AN] type:UserTask,name:add income detail,UID:IncomeDetails;[ST] outgoing_null;[AN] type:UserTask,name:qualify loan,UID:loanResult
+[NG] [AN] type:UserTask,name:qualify loan,UID:loanResult;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:send email,UID:emailTask;[ST] outgoing_null;[AN] type:UserTask,name:nai walaa,UID:newusertask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Loan Accepted;[AN] type:ServiceTask,name:send email,UID:emailTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Loan Rejected;[AN] type:ServiceTask,name:send email rejection,UID:LoanRejectedEMAIL
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_might be;[AN] type:UserTask,name:send email,UID:SendEmailUSERTASK
+[NG] [AN] type:ServiceTask,name:send email rejection,UID:LoanRejectedEMAIL;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:send email,UID:SendEmailUSERTASK;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent4
+[NG] [AN] type:UserTask,name:confirm final selection,UID:CONFIRMUSERTASK;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:usertaskFINALWALA
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:fill name,UID:FillName
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:fill contact,UID:FillCONTACT
+[NG] [AN] type:UserTask,name:fill name,UID:FillName;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:fill contact,UID:FillCONTACT;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:lastUserTask
+[NG] [AN] type:UserTask,name:user task,UID:lastUserTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:UserTask,name:user task,UID:usertaskFINALWALA;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:fill info,UID:fillInfo;[ST] outgoing_null;[AN] type:UserTask,name:fill address,UID:address
+[NG] [AN] type:UserTask,name:fill address,UID:address;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:user task parallel,UID:usertask1paralle
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:usertask2parallel
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:fill info,UID:fillInfo
+[NG] [AN] type:UserTask,name:user task parallel,UID:usertask1paralle;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:user task,UID:usertask2parallel;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:nai walaa,UID:newusertask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:new service,UID:newservice;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:new service,UID:newservice
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:secondusertasknew
+[NG] [AN] type:UserTask,name:user task,UID:secondusertasknew;[ST] outgoing_null;[AN] type:UserTask,name:confirm final selection,UID:CONFIRMUSERTASK

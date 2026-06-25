@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:incident management start,UID:IncidentManagementStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:persist incident,UID:PersistIncident
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Without Automation Job;[AN] type:UserTask,name:resolve cloud incident,UID:ResolveCloudIncident
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_With Automation Job;[AN] type:ServiceTask,name:run automation job,UID:RunAutomationJob
+[NG] [AN] type:ServiceTask,name:run automation job,UID:RunAutomationJob;[ST] outgoing_;[AN] type:EndEvent,name:incident management end,UID:IncidentManagementEnd
+[NG] [AN] type:UserTask,name:resolve cloud incident,UID:ResolveCloudIncident;[ST] outgoing_;[AN] type:EndEvent,name:incident management end,UID:IncidentManagementEnd
+[NG] [AN] type:ServiceTask,name:persist incident,UID:PersistIncident;[ST] outgoing_;[AN] type:ServiceTask,name:analyse incident,UID:AnalyzeIncident
+[NG] [AN] type:ServiceTask,name:analyse incident,UID:AnalyzeIncident;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

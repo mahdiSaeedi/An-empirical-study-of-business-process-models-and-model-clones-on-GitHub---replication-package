@@ -1,0 +1,10 @@
+[NG] [AN] type:IntermediateCatchEvent,name:every,UID:schedule-fetch,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:fetch stock price,UID:fetch-stock-price
+[NG] [AN] type:IntermediateCatchEvent,name:every,UID:schedule-fetch,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:every,UID:schedule-fetch,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:fetch stock price,UID:fetch-stock-price;[ST] outgoing_null;[AN] type:ServiceTask,name:analyze trend,UID:trend-analyser
+[NG] [AN] type:ServiceTask,name:analyze trend,UID:trend-analyser;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:trend,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:trend,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_trend increasing;[AN] type:ServiceTask,name:buy position,UID:buy-position
+[NG] [AN] type:ExclusiveGateway,name:-,UID:trend,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_trend decreasing;[AN] type:ServiceTask,name:sell position,UID:sell-position
+[NG] [AN] type:ExclusiveGateway,name:-,UID:trend,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_do nothing;[AN] type:EndEvent,name:-,UID:WorkflowFinishedTask
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0klxo6o,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:every,UID:schedule-fetch,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:buy position,UID:buy-position;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:WorkflowFinishedTask
+[NG] [AN] type:ServiceTask,name:sell position,UID:sell-position;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:WorkflowFinishedTask

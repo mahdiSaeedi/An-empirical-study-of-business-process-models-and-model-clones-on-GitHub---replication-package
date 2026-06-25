@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:create vacancy,UID:vacancyStartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:save vacancy assign,UID:saveVacancyAndAssign
+[NG] [AN] type:ServiceTask,name:save vacancy assign,UID:saveVacancyAndAssign;[ST] outgoing_null;[AN] type:UserTask,name:find employee,UID:findEmployees,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl
+[NG] [AN] type:UserTask,name:find employee,UID:findEmployees,boundaryEventName:null,boundaryEventType:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:vacancy close,UID:vacancyProcessEnd
+[NG] [AN] type:BoundaryEvent,name:-,UID:launchSubprocess,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:SubProcess,name:-,UID:candidateSubProcess,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start,UID:candidateSubProcessStart,containingSubprocess:null,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:add candidate,UID:addCandidate,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:add candidate,UID:addCandidate,containingSubprocess:null;[ST] outgoing_null;[AN] type:UserTask,name:employ employee,UID:approveCandidate,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:add candidate,UID:addCandidate,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:candidateSubprocessEnd,containingSubprocess:null
+[NG] [AN] type:UserTask,name:employ employee,UID:approveCandidate,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:candidateSubprocessEnd,containingSubprocess:null

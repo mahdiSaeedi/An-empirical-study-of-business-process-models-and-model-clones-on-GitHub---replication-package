@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:pre process request,UID:Task_1i432ud,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:call rest aai query cloud region,UID:Task_06u1lr0,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:call rest aai query volume group,UID:Task_1woqfjw,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:call rest aai query volume group,UID:Task_1woqfjw,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare vnf adapter delete,UID:Task_0yjx0p2,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare vnf adapter delete,UID:Task_0yjx0p2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call rest vnf adapter delete,UID:Task_14fsstq
+[NG] [AN] type:CallActivity,name:call rest vnf adapter delete,UID:Task_14fsstq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:vnf adapter rest call success,UID:ExclusiveGateway_0o3lxtf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:call rest vnf adapter delete,UID:Task_14fsstq;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:call rest aai delete volume group,UID:Task_17q1roq,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:post process,UID:Task_018w43g,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:pre process request,UID:Task_1i432ud,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:call rest aai query cloud region,UID:Task_06u1lr0,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:vnf adapter rest call success,UID:ExclusiveGateway_0o3lxtf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:call rest aai delete volume group,UID:Task_17q1roq,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:vnf adapter rest call success,UID:ExclusiveGateway_0o3lxtf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:throw msoexception,UID:EndEvent_00cohim,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:post process,UID:Task_018w43g,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:stop,UID:EndEvent_0fw1gkf

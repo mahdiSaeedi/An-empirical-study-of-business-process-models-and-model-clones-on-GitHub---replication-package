@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:START,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:form,UID:FORM_1
+[NG] [AN] type:Task,name:form,UID:FORM_1;[ST] outgoing_null;[AN] type:Task,name:form,UID:FORM_2
+[NG] [AN] type:Task,name:form,UID:FORM_2;[ST] outgoing_null;[AN] type:Task,name:form,UID:FORM_3
+[NG] [AN] type:Task,name:form,UID:FORM_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision,UID:DECISION_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:DECISION_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:underwriting,UID:UNDERWRING
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:DECISION_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision,UID:DECISION_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:underwriting,UID:UNDERWRING;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision,UID:DECISION_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:DECISION_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:DONE

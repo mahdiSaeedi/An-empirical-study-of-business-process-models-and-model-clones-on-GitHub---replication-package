@@ -1,0 +1,10 @@
+[NG] [AN] type:ManualTask,name:twitter work,UID:twitter;[ST] outgoing_null;[AN] type:ManualTask,name:facebook task,UID:facebook
+[NG] [AN] type:ManualTask,name:facebook task,UID:facebook;[ST] outgoing_null;[AN] type:UserTask,name:back log task,UID:backlog
+[NG] [AN] type:UserTask,name:back log task,UID:backlog;[ST] outgoing_null;[AN] type:ParallelGateway,name:inclusive gateway,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:timercatchevent,UID:coffeebreak,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:work,UID:dowork
+[NG] [AN] type:UserTask,name:work,UID:dowork;[ST] outgoing_null;[AN] type:ParallelGateway,name:inclusive gateway,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ManualTask,name:twitter work,UID:twitter
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:timercatchevent,UID:coffeebreak,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:end day task,UID:endtask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:inclusive gateway,UID:join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:end day task,UID:endtask

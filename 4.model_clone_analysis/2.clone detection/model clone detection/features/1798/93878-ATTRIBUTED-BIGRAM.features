@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start reimbursement entrustment process,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:build info,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:build info,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:send request,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:send request,UID:servicetask1;[ST] outgoing_null;[AN] type:ScriptTask,name:result analysis,UID:scripttask3,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:change trustee cancel,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_cancel;[AN] type:ScriptTask,name:build delete info,UID:scripttask2,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_change trustee;[AN] type:ScriptTask,name:build info,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:build delete info,UID:scripttask2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:send delete request,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:send delete request,UID:servicetask2;[ST] outgoing_null;[AN] type:ScriptTask,name:result analysis,UID:scripttask4,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:result analysis,UID:scripttask3,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:change trustee cancel,UID:usertask1
+[NG] [AN] type:ScriptTask,name:result analysis,UID:scripttask4,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

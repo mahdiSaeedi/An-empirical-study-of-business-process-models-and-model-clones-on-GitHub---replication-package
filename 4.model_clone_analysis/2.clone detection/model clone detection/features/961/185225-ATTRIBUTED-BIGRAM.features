@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:assign deo,UID:Activity_13wwfm7
+[NG] [AN] type:ServiceTask,name:assign deo,UID:Activity_13wwfm7;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait deo register claim,UID:Activity_0pzo353,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait deo register claim,UID:Activity_0pzo353,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:mark deo task complete,UID:Activity_07pcuwq
+[NG] [AN] type:ServiceTask,name:mark deo task complete,UID:Activity_07pcuwq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1gk6pfp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:assign medical adjudication,UID:Activity_0akl44y;[ST] outgoing_null;[AN] type:ServiceTask,name:mark medical adjudication task complete,UID:Activity_0iohbpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1gk6pfp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if approved;[AN] type:ServiceTask,name:assign medical adjudication,UID:Activity_0akl44y
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1gk6pfp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_if rejected;[AN] type:EndEvent,name:-,UID:Event_0re5qsc
+[NG] [AN] type:ServiceTask,name:mark medical adjudication task complete,UID:Activity_0iohbpl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0re5qsc

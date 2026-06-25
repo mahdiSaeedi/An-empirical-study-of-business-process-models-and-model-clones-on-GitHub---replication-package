@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:open connection,UID:Task_0a0j4mt
+[NG] [AN] type:Task,name:open connection,UID:Task_0a0j4mt;[ST] outgoing_null;[AN] type:Task,name:parse http request,UID:Task_165luv5
+[NG] [AN] type:Task,name:parse http request,UID:Task_165luv5;[ST] outgoing_null;[AN] type:Task,name:handle http request,UID:Task_1tctd9f
+[NG] [AN] type:Task,name:handle http request,UID:Task_1tctd9f;[ST] outgoing_null;[AN] type:Task,name:check keep alive header,UID:Task_1rv4hb7
+[NG] [AN] type:Task,name:check keep alive header,UID:Task_1rv4hb7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01cyyy9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01cyyy9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Connection: keep-alive;[AN] type:Task,name:wait new datum,UID:Task_1iookv4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01cyyy9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Connection: close;[AN] type:Task,name:close connection,UID:Task_0jc5mrd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01cyyy9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_No Connection header;[AN] type:Task,name:close connection,UID:Task_0jc5mrd
+[NG] [AN] type:Task,name:wait new datum,UID:Task_1iookv4;[ST] outgoing_null;[AN] type:Task,name:parse http request,UID:Task_165luv5
+[NG] [AN] type:Task,name:close connection,UID:Task_0jc5mrd;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_076iioo

@@ -1,0 +1,17 @@
+[NG] [AN] type:UserTask,name:upload brd,UID:ACT11617375497661;[ST] outgoing_sf20;[AN] type:UserTask,name:high level cost,UID:ACT11634714631688
+[NG] [AN] type:UserTask,name:upload brd,UID:ACT11617375497661;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:upload brd,UID:ACT11617375497661;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:high level cost,UID:ACT11634714631688;[ST] outgoing_sf13;[AN] type:BusinessRuleTask,name:approvalruletask,UID:ACT11660103309694
+[NG] [AN] type:UserTask,name:high level cost,UID:ACT11634714631688;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:sponsorapproval,UID:ACT11635411651337;[ST] outgoing_sf47;[AN] type:ExclusiveGateway,name:check approval state,UID:GTW11647380560357,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:sponsorapproval,UID:ACT11635411651337;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:sponsorapproval,UID:ACT11635411651337;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:UserTask,name:sponsorapproval,UID:ACT11635411651337;[ST] dataOutputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:BusinessRuleTask,name:approvalruletask,UID:ACT11660103309694;[ST] outgoing_sf16;[AN] type:ExclusiveGateway,name:require approval,UID:GTW11635466143057,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:approvalruletask,UID:ACT11660103309694;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:BusinessRuleTask,name:approvalruletask,UID:ACT11660103309694;[ST] dataOutputAssociations;[AN] type:DataOutput,name:approval,isCollection:false
+[NG] [AN] type:StartEvent,name:start,UID:EVT1161737549752,parellelMultiple:false,isInterrupting:false;[ST] outgoing_sf19;[AN] type:UserTask,name:upload brd,UID:ACT11617375497661
+[NG] [AN] type:ExclusiveGateway,name:require approval,UID:GTW11635466143057,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf54;[AN] type:EndEvent,name:end,UID:EVT11617375497693
+[NG] [AN] type:ExclusiveGateway,name:require approval,UID:GTW11635466143057,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf56;[AN] type:UserTask,name:sponsorapproval,UID:ACT11635411651337
+[NG] [AN] type:ExclusiveGateway,name:check approval state,UID:GTW11647380560357,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf11;[AN] type:EndEvent,name:end,UID:EVT11617375497693
+[NG] [AN] type:ExclusiveGateway,name:check approval state,UID:GTW11647380560357,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_sf14;[AN] type:UserTask,name:upload brd,UID:ACT11617375497661

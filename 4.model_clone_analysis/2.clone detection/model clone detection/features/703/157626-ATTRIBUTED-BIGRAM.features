@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:pull information client,UID:Activity_0pjau8f
+[NG] [AN] type:ServiceTask,name:calculate eligibility,UID:Task_18dxdnu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:eligible,UID:ExclusiveGateway_0vxkood,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve head department,UID:Task_11c1n6d;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0odmpb2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve hr,UID:Task_0rduhvd;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0bz5o6b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve credit department,UID:Task_1dugacn;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_08s6pav,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:eligible,UID:ExclusiveGateway_0vxkood,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:approve head department,UID:Task_11c1n6d
+[NG] [AN] type:ExclusiveGateway,name:eligible,UID:ExclusiveGateway_0vxkood,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:notify applicant,UID:Task_16psplz
+[NG] [AN] type:ServiceTask,name:notify applicant,UID:Task_16psplz;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1ijyg3t
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0odmpb2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:approve hr,UID:Task_0rduhvd
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0odmpb2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:notify applicant,UID:Task_1t7hs62
+[NG] [AN] type:ServiceTask,name:notify applicant,UID:Task_1t7hs62;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1nkbvxl
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0bz5o6b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:approve credit department,UID:Task_1dugacn
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0bz5o6b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:notify manager,UID:Task_12u72bs
+[NG] [AN] type:UserTask,name:notify manager,UID:Task_12u72bs;[ST] outgoing_null;[AN] type:ServiceTask,name:notify applicant,UID:Task_1t7hs62
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_08s6pav,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:effect loan application flexcube,UID:Activity_0hcabf0
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_08s6pav,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ParallelGateway,name:-,UID:Gateway_1t5ovlq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:notify applicant,UID:Task_150y08w;[ST] outgoing_null;[AN] type:UserTask,name:review loan application,UID:Activity_03al305
+[NG] [AN] type:UserTask,name:review loan application,UID:Activity_03al305;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1anunc4
+[NG] [AN] type:ServiceTask,name:pull information client,UID:Activity_0pjau8f;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate eligibility,UID:Task_18dxdnu
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1t5ovlq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:notify manager,UID:Task_1hlwc7l
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1t5ovlq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:notify hr,UID:Task_16rqyud
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1t5ovlq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:notify applicant,UID:Task_150y08w
+[NG] [AN] type:ServiceTask,name:effect loan application flexcube,UID:Activity_0hcabf0;[ST] outgoing_null;[AN] type:ServiceTask,name:notify applicant,UID:Task_150y08w

@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:status check,UID:ServiceTask_1hm43nl
+[NG] [AN] type:ServiceTask,name:status check,UID:ServiceTask_1hm43nl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:status receive,UID:IntermediateCatchEvent_0rcsgay,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:status receive,UID:IntermediateCatchEvent_0rcsgay,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_07fxpt2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_07fxpt2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Status != 90;[AN] type:ServiceTask,name:exception stage,UID:ServiceTask_14rod46
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_07fxpt2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Status == 90;[AN] type:ServiceTask,name:provision system check,UID:ServiceTask_0mxjxrq
+[NG] [AN] type:ServiceTask,name:white list check lwm,UID:ServiceTask_0cd85h6;[ST] outgoing_null;[AN] type:ServiceTask,name:process white list check com,UID:ServiceTask_17awi1p
+[NG] [AN] type:ServiceTask,name:exception stage,UID:ServiceTask_14rod46;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_03tsigw
+[NG] [AN] type:ServiceTask,name:process white list check com,UID:ServiceTask_17awi1p;[ST] outgoing_null;[AN] type:ServiceTask,name:request creation check,UID:ServiceTask_1mew7sm
+[NG] [AN] type:ServiceTask,name:provision system check,UID:ServiceTask_0mxjxrq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_195ns38,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_195ns38,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_CRNSR;[AN] type:ServiceTask,name:white list check lwm,UID:ServiceTask_0cd85h6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_195ns38,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_RTF;[AN] type:ServiceTask,name:white list check rtf,UID:ServiceTask_0y6fmec
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_195ns38,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_SYSTEM;[AN] type:ServiceTask,name:white list check system,UID:ServiceTask_0i64xd1
+[NG] [AN] type:ServiceTask,name:white list check rtf,UID:ServiceTask_0y6fmec;[ST] outgoing_null;[AN] type:ServiceTask,name:request creation check,UID:ServiceTask_1mew7sm
+[NG] [AN] type:ServiceTask,name:white list check system,UID:ServiceTask_0i64xd1;[ST] outgoing_null;[AN] type:ServiceTask,name:request creation check,UID:ServiceTask_1mew7sm
+[NG] [AN] type:ServiceTask,name:request creation check,UID:ServiceTask_1mew7sm;[ST] outgoing_null;[AN] type:ServiceTask,name:sub req creation check,UID:ServiceTask_01pjxwx
+[NG] [AN] type:ServiceTask,name:sub req creation check,UID:ServiceTask_01pjxwx;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1595z96,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1595z96,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_count <> 0 ? Yes;[AN] type:ServiceTask,name:network provision check,UID:ServiceTask_05nx6qw
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1595z96,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_count == 0 ?;[AN] type:ServiceTask,name:resource allocation check,UID:ServiceTask_14y0int
+[NG] [AN] type:ServiceTask,name:network provision check,UID:ServiceTask_05nx6qw;[ST] outgoing_null;[AN] type:ServiceTask,name:resource allocation check,UID:ServiceTask_14y0int
+[NG] [AN] type:ServiceTask,name:resource allocation check,UID:ServiceTask_14y0int;[ST] outgoing_null;[AN] type:ServiceTask,name:sr request closure check,UID:ServiceTask_1a5zkbf
+[NG] [AN] type:ServiceTask,name:sr request closure check,UID:ServiceTask_1a5zkbf;[ST] outgoing_null;[AN] type:ServiceTask,name:sr sub req closure check,UID:ServiceTask_0uke6hs
+[NG] [AN] type:ServiceTask,name:sr sub req closure check,UID:ServiceTask_0uke6hs;[ST] outgoing_null;[AN] type:ServiceTask,name:cbcm bsc message check,UID:ServiceTask_18et5ke
+[NG] [AN] type:ServiceTask,name:cbcm bsc message check,UID:ServiceTask_18et5ke;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_03tsigw

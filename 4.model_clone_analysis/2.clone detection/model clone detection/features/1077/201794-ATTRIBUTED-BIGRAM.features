@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:service task,UID:servicetask1
+[NG] [AN] type:UserTask,name:seed,UID:seed;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:harvest,UID:harvest;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask1;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:seed season,UID:businessruletask1
+[NG] [AN] type:BusinessRuleTask,name:seed season,UID:businessruletask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:mulching,UID:usertask1;[ST] outgoing_null;[AN] type:SubProcess,name:sub process,UID:subprocess1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:seed,UID:seed
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:abort seed notification,UID:mailtask1
+[NG] [AN] type:ServiceTask,name:abort seed notification,UID:mailtask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:sub process,UID:subprocess1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:mulching,UID:usertask1
+[NG] [AN] type:UserTask,name:water,UID:water,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,containingSubprocess:sub process
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,containingSubprocess:sub process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:water,UID:water,containingSubprocess:sub process
+[NG] [AN] type:SubProcess,name:sub process,UID:subprocess1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:UserTask,name:harvest,UID:harvest
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ScriptTask,name:automatic water,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:automatic water,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:harvest,UID:harvest

@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:application start,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:application start,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:credit eligibility api,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:pass credit check,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:csr override,UID:UserTask_1
+[NG] [AN] type:ExclusiveGateway,name:pass credit check,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:csr override,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:override successful,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:register application approval,UID:Task_1
+[NG] [AN] type:ExclusiveGateway,name:override successful,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:override successful,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:Task,name:register application approval,UID:Task_1;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2
+[NG] [AN] type:Task,name:credit eligibility api,UID:Task_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pass credit check,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:credit eligibility api,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:applicantname
+[NG] [AN] type:Task,name:credit eligibility api,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:income
+[NG] [AN] type:Task,name:credit eligibility api,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:creditpass

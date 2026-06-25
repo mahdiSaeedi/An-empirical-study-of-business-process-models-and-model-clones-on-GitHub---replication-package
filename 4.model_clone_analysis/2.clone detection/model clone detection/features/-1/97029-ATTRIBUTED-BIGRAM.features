@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:consultar valdiacion correo,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:consultar valdiacion correo,UID:servicetask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:preguntar si ya est avaldiado,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:preguntar si ya est avaldiado,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:preguntar si ya est avaldiado,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:llamar ejb coreo,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:llamar ejb coreo,UID:servicetask2;[ST] outgoing_null;[AN] type:UserTask,name:valdia ro correo,UID:usertask1
+[NG] [AN] type:UserTask,name:valdia ro correo,UID:usertask1;[ST] outgoing_null;[AN] type:ServiceTask,name:consultar valdiacion correo,UID:servicetask1
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:consultar si celualr validado,UID:servicetask3
+[NG] [AN] type:ServiceTask,name:consultar si celualr validado,UID:servicetask3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:vlaidado elualr,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:vlaidado elualr,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ExclusiveGateway,name:vlaidado elualr,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No valdiado;[AN] type:ServiceTask,name:service task,UID:servicetask4
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask4;[ST] outgoing_null;[AN] type:UserTask,name:ingresar pin,UID:usertask2
+[NG] [AN] type:UserTask,name:ingresar pin,UID:usertask2;[ST] outgoing_null;[AN] type:ServiceTask,name:consultar si celualr validado,UID:servicetask3
+[NG] [AN] type:ServiceTask,name:se ha asignado contrasea,UID:servicetask5;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:asignar contrasea,UID:usertask3;[ST] outgoing_null;[AN] type:ServiceTask,name:inactivar boton usuario,UID:servicetask6
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:asignar contrasea,UID:usertask3
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:inactivar boton usuario,UID:servicetask6
+[NG] [AN] type:ServiceTask,name:inactivar boton usuario,UID:servicetask6;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:StartEvent,name:start,UID:startevent3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:ingresar entidad correo,UID:usertask4
+[NG] [AN] type:UserTask,name:ingresar entidad correo,UID:usertask4;[ST] outgoing_null;[AN] type:CallActivity,name:sub proceo correo,UID:callactivity1
+[NG] [AN] type:CallActivity,name:sub proceo correo,UID:callactivity1;[ST] outgoing_null;[AN] type:ServiceTask,name:consultar celulare,UID:servicetask7
+[NG] [AN] type:ServiceTask,name:consultar celulare,UID:servicetask7;[ST] outgoing_null;[AN] type:CallActivity,name:sub proceso celulare,UID:callactivity2
+[NG] [AN] type:CallActivity,name:sub proceso celulare,UID:callactivity2;[ST] outgoing_null;[AN] type:ServiceTask,name:se ha asignado contrasea,UID:servicetask5

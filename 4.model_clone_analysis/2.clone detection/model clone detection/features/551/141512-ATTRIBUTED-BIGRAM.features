@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:create buy start,UID:createBuyStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create buy start service,UID:createBuyStartService
+[NG] [AN] type:UserTask,name:create buy general,UID:createBuyGeneral;[ST] outgoing_null;[AN] type:ServiceTask,name:create buy general service,UID:createBuyGeneralService
+[NG] [AN] type:UserTask,name:buy fbo,UID:createBuyFBO;[ST] outgoing_null;[AN] type:ServiceTask,name:create buy fbo service,UID:createBuyFBOService
+[NG] [AN] type:ServiceTask,name:create buy start service,UID:createBuyStartService;[ST] outgoing_null;[AN] type:UserTask,name:create buy general,UID:createBuyGeneral
+[NG] [AN] type:ServiceTask,name:create buy general service,UID:createBuyGeneralService;[ST] outgoing_null;[AN] type:UserTask,name:buy fbo,UID:createBuyFBO
+[NG] [AN] type:ServiceTask,name:create buy fbo service,UID:createBuyFBOService;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:create buy general,UID:createBuyGeneral
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:product category,UID:productCategory
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:naic page,UID:naicsPage
+[NG] [AN] type:UserTask,name:product category,UID:productCategory;[ST] outgoing_null;[AN] type:ServiceTask,name:product category service,UID:productCategoryService
+[NG] [AN] type:UserTask,name:naic page,UID:naicsPage;[ST] outgoing_null;[AN] type:ServiceTask,name:naic service,UID:naicsService
+[NG] [AN] type:ServiceTask,name:product category service,UID:productCategoryService;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:naic service,UID:naicsService;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:buy fbo,UID:createBuyFBO

@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:invoice overview,UID:Task_0dfv74n
+[NG] [AN] type:Task,name:book,UID:Activity_1dt8joh;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:Task,name:signoff,UID:Activity_079g6ls;[ST] outgoing_null;[AN] type:Task,name:book,UID:Activity_1dt8joh
+[NG] [AN] type:Task,name:signoff,UID:Activity_1ss3b11;[ST] outgoing_null;[AN] type:Task,name:signoff,UID:Activity_079g6ls
+[NG] [AN] type:Task,name:approve,UID:Activity_013mdf9;[ST] outgoing_null;[AN] type:Task,name:signoff,UID:Activity_1ss3b11
+[NG] [AN] type:Task,name:invoice overview,UID:Task_0dfv74n;[ST] outgoing_null;[AN] type:Task,name:approve,UID:Activity_013mdf9
+[NG] [AN] type:ServiceTask,name:import invoice,UID:Activity_0o92pua,containingSubprocess:readcollectionofinvoices;[ST] outgoing_null;[AN] type:ServiceTask,name:mark invoice import,UID:Activity_00hy6wc,containingSubprocess:readcollectionofinvoices
+[NG] [AN] type:StartEvent,name:-,UID:Event_0dhnjgm,containingSubprocess:readcollectionofinvoices,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:import invoice,UID:Activity_0o92pua,containingSubprocess:readcollectionofinvoices
+[NG] [AN] type:ServiceTask,name:mark invoice import,UID:Activity_00hy6wc,containingSubprocess:readcollectionofinvoices;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1rpr67p,containingSubprocess:readcollectionofinvoices
+[NG] [AN] type:SubProcess,name:readcollectionofinvoice,UID:Read_Collection_Of_Invoices,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0x4lm9i
+[NG] [AN] type:StartEvent,name:-,UID:Event_1idcp10,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:readcollectionofinvoice,UID:Read_Collection_Of_Invoices,triggeredByEvent:false

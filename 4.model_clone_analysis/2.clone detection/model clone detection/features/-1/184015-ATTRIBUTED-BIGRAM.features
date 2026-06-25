@@ -1,0 +1,59 @@
+[NG] [AN] type:StartEvent,name:-,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:firm update,UID:ScriptTask_1,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:firm update,UID:ScriptTask_1,scriptFormat:null;[ST] outgoing_;[AN] type:Task,name:modemstatus,UID:Task_1
+[NG] [AN] type:Task,name:modemstatus,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:modemstatus,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:modemstatus,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:ask customer heshe would like perform firmware update,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:ask customer heshe use ctl cpe,UID:Task_7
+[NG] [AN] type:UserTask,name:ask customer heshe would like perform firmware update,UID:Task_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Customer Updates;[AN] type:UserTask,name:advise customer update firmware,UID:Task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Update Later;[AN] type:UserTask,name:schedule firmware update maintenance window,UID:Task_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Update Now;[AN] type:Task,name:modemfirmwareupdatenow,UID:Task_12
+[NG] [AN] type:UserTask,name:schedule firmware update maintenance window,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:ask customer heshe use ctl cpe,UID:Task_7;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:ask customer heshe would like purchase ctl cpe,UID:Task_8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:ask customer able surf ctlhelp,UID:Task_9
+[NG] [AN] type:UserTask,name:ask customer able surf ctlhelp,UID:Task_9;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:ask customer heshe would like purchase ctl cpe,UID:Task_8;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:refer device oem,UID:Task_10;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:determine ctl cpe affect customer billing,UID:Task_11;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:refer device oem,UID:Task_10
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:determine ctl cpe affect customer billing,UID:Task_11
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] outgoing_;[AN] type:ScriptTask,name:ticket node,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:instruct customer surf ctlhelp download install recent firmware,UID:Task_13
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:CallActivity,name:call rma,UID:CallActivity_1
+[NG] [AN] type:UserTask,name:instruct customer surf ctlhelp download install recent firmware,UID:Task_13;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_7
+[NG] [AN] type:ScriptTask,name:ticket node,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_6
+[NG] [AN] type:UserTask,name:advise customer update firmware,UID:Task_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ScriptTask,name:set ticket node,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_2;[ST] outgoing_;[AN] type:ScriptTask,name:ticket node,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:call rma,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:CallActivity,name:call rma,UID:CallActivity_2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:ask customer would like continue troubleshoot original issue,UID:Task_14
+[NG] [AN] type:UserTask,name:ask customer would like continue troubleshoot original issue,UID:Task_14;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:ticket node,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_4
+[NG] [AN] type:Task,name:check modem firmware date,UID:Task_15;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check modem firmware date,UID:Task_15;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:BusinessRuleTask,name:firmwareupdate ticket node,UID:BusinessRuleTask_1
+[NG] [AN] type:BusinessRuleTask,name:firmwareupdate ticket node,UID:BusinessRuleTask_1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:ScriptTask,name:set ticket node,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:Task,name:modemfirmwareupdatenow,UID:Task_12;[ST] outgoing_;[AN] type:Task,name:check modem firmware date,UID:Task_15
+[NG] [AN] type:Task,name:modemfirmwareupdatenow,UID:Task_12;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:modemfirmwareupdatenow,UID:Task_12;[ST] dataOutputAssociations;[AN] type:Property,name:-

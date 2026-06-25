@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_062ggb8" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="2.2.4">
+  <bpmn:process id="test-BROETJE-UR10-2-SEALING" name="test-BROETJE-UR10-2-SEALING" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1oa94k6">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="count" label="Count" type="long" defaultValue="3" />
+          <camunda:formField id="sector" label="Sector" type="enum">
+            <camunda:value id="LEFT" name="LEFT" />
+            <camunda:value id="RIGHT" name="RIGHT" />
+            <camunda:value id="CENTER" name="CENTER" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:outgoing>SequenceFlow_1rvnokn</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_1rvnokn" sourceRef="StartEvent_1oa94k6" targetRef="ServiceTask_1yqtp5q" />
+    <bpmn:serviceTask id="ServiceTask_1yqtp5q" name="Reset UR10-2" camunda:type="external" camunda:topic="BasysTask">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="assignee">_oSS_kC91EemDsYHPQ-MfMA</camunda:inputParameter>
+          <camunda:inputParameter name="command">{
+    "eClass" : "http://www.dfki.de/iui/basys/model/component#//CommandRequest",
+    "controlCommand" : "RESET"
+  }</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1rvnokn</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0dl7dbn</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ServiceTask_026b93u" name="UR10-2 Goto Home Position From Safe" camunda:type="external" camunda:topic="BasysTask">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="assignee">_oSS_kC91EemDsYHPQ-MfMA</camunda:inputParameter>
+          <camunda:inputParameter name="command">{
+    "eClass" : "http://www.dfki.de/iui/basys/model/component#//CapabilityRequest",
+    "capabilityVariant" : {
+      "eClass" : "http://www.dfki.de/iui/basys/model/resourceinstance#//GeneralCapabilityVariant",
+      "id" : "_Pe9ygzBqEem8P9knmM6g-Q",
+      "name" : "Goto Home From Safe Position",
+      "capability" : {
+        "eClass" : "http://www.dfki.de/iui/basys/model/capability#//MoveToLocation",
+        "id" : "_QwedyDBqEem8P9knmM6g-Q",
+        "name" : "SAFE_HOME_POSE"
+      }
+    }
+  }</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_1rvvri9">
+      <bpmn:incoming>SequenceFlow_15qzqw0</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="ServiceTask_0rlutdl" name="UR10-2 Goto Safe Position" camunda:type="external" camunda:topic="BasysTask">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="assignee">_oSS_kC91EemDsYHPQ-MfMA</camunda:inputParameter>
+          <camunda:inputParameter name="command">{
+    "eClass" : "http://www.dfki.de/iui/basys/model/component#//CapabilityRequest",
+    "capabilityVariant" : {
+      "eClass" : "http://www.dfki.de/iui/basys/model/resourceinstance#//GeneralCapabilityVariant",
+      "id" : "_cKKSwzBqEem8P9knmM6g-Q",
+      "name" : "Goto Safe Position",
+      "capability" : {
+        "eClass" : "http://www.dfki.de/iui/basys/model/capability#//MoveToLocation",
+        "id" : "_ciFqqDBqEem8P9knmM6g-Q",
+        "name" : "SAFE_POSE"
+      }
+    }
+  }</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="ServiceTask_0bn7eyn" name="UR10-2 Perform Sealing" camunda:type="external" camunda:topic="BasysTask">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="assignee">_oSS_kC91EemDsYHPQ-MfMA</camunda:inputParameter>
+          <camunda:inputParameter name="command">
+            <camunda:script scriptFormat="freemarker">{
+    "eClass" : "http://www.dfki.de/iui/basys/model/component#//CapabilityRequest",
+    "inputParameters" : [ {
+      "name" : "count",
+      "value" : "${count}",
+      "type" : "INTEGER"
+    }, {
+      "name" : "sector",
+      "value" : "${sector}",
+      "type" : "STRING"
+    } ],
+    "capabilityVariant" : {
+      "eClass" : "http://www.dfki.de/iui/basys/model/resourceinstance#//ManufacturingCapabilityVariant",
+      "id" : "_EJNbMTBqEem8P9knmM6g-Q",
+      "name" : "Perform Sealing",
+      "capability" : {
+        "eClass" : "http://www.dfki.de/iui/basys/model/capability#//Beschichten",
+        "id" : "_E3kWCjBqEem8P9knmM6g-Q"
+      }
+    }
+  }</camunda:script>
+          </camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1rapqvo</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_15qzqw0</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0dl7dbn" sourceRef="ServiceTask_1yqtp5q" targetRef="ServiceTask_1267v8e" />
+    <bpmn:sequenceFlow id="SequenceFlow_15qzqw0" sourceRef="ServiceTask_0bn7eyn" targetRef="EndEvent_1rvvri9" />
+    <bpmn:serviceTask id="ServiceTask_1267v8e" name="WAIT" camunda:type="external" camunda:topic="BasysTask">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="assignee">WAIT</camunda:inputParameter>
+          <camunda:inputParameter name="command">5000</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0dl7dbn</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1rapqvo</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:sequenceFlow id="SequenceFlow_1rapqvo" sourceRef="ServiceTask_1267v8e" targetRef="ServiceTask_0bn7eyn" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="test-BROETJE-UR10-2-SEALING">
+      <bpmndi:BPMNShape id="StartEvent_1oa94k6_di" bpmnElement="StartEvent_1oa94k6">
+        <dc:Bounds x="218" y="142" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="106" y="195" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1rvnokn_di" bpmnElement="SequenceFlow_1rvnokn">
+        <di:waypoint x="254" y="160" />
+        <di:waypoint x="325" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_1yqtp5q_di" bpmnElement="ServiceTask_1yqtp5q">
+        <dc:Bounds x="325" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_026b93u_di" bpmnElement="ServiceTask_026b93u">
+        <dc:Bounds x="468" y="-129" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1rvvri9_di" bpmnElement="EndEvent_1rvvri9">
+        <dc:Bounds x="915" y="142" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_0rlutdl_di" bpmnElement="ServiceTask_0rlutdl">
+        <dc:Bounds x="713" y="-129" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_0bn7eyn_di" bpmnElement="ServiceTask_0bn7eyn">
+        <dc:Bounds x="713" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0dl7dbn_di" bpmnElement="SequenceFlow_0dl7dbn">
+        <di:waypoint x="425" y="160" />
+        <di:waypoint x="520" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_15qzqw0_di" bpmnElement="SequenceFlow_15qzqw0">
+        <di:waypoint x="813" y="160" />
+        <di:waypoint x="915" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ServiceTask_1267v8e_di" bpmnElement="ServiceTask_1267v8e">
+        <dc:Bounds x="520" y="120" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1rapqvo_di" bpmnElement="SequenceFlow_1rapqvo">
+        <di:waypoint x="620" y="160" />
+        <di:waypoint x="713" y="160" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

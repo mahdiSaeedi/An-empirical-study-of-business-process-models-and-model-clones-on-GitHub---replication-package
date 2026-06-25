@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:get address,UID:getAddress
+[NG] [AN] type:UserTask,name:get address,UID:getAddress;[ST] outgoing_;[AN] type:SubProcess,name:address validation,UID:addressValidation,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start,UID:startAddressValidation,containingSubprocess:address validation,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:validate address,UID:validateAddress,containingSubprocess:address validation
+[NG] [AN] type:ServiceTask,name:validate address,UID:validateAddress,containingSubprocess:address validation;[ST] outgoing_valid address;[AN] type:EndEvent,name:end,UID:endAddressValidation,containingSubprocess:address validation
+[NG] [AN] type:ServiceTask,name:validate address,UID:validateAddress,containingSubprocess:address validation;[ST] outgoing_invalid address;[AN] type:EndEvent,name:errorend,UID:errorAddressValidation,containingSubprocess:address validation,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:SubProcess,name:address validation,UID:addressValidation,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_;[AN] type:ScriptTask,name:script task,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:BoundaryEvent,name:-,UID:boundaryerror1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:ScriptTask,name:validation error,UID:validationError,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:validation error,UID:validationError,scriptFormat:groovy;[ST] outgoing_;[AN] type:UserTask,name:get address,UID:getAddress
+[NG] [AN] type:ScriptTask,name:script task,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:end

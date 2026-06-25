@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_14gset1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="4.5.0">
+  <bpmn:message id="Message_0qupckj" name="Message_2idgnte" />
+  <bpmn:signal id="Signal_0kwkfs0" name="Signal_37qf2bu" />
+  <bpmn:message id="Message_1m4gnzz" name="Message_32i2014" />
+  <bpmn:signal id="Signal_1k6drra" name="Signal_05anprp" />
+  <bpmn:message id="Message_1ukqcm4" name="Message_00c96e9" />
+  <bpmn:message id="Message_049h2vi" name="Message_0t4v24u" />
+  <bpmn:signal id="Signal_070tjf4" name="Signal_14fs0q3" />
+  <bpmn:collaboration id="Collaboration_1cd15be">
+    <bpmn:participant id="Participant_1d44z2p" name="Internet connection application" processRef="Process_1jwvmt4" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_1jwvmt4" name="User" isExecutable="true">
+    <bpmn:laneSet id="LaneSet_087jxb6" />
+    <bpmn:sequenceFlow id="Flow_09ds5ts" sourceRef="Activity_0lyz6to" targetRef="Activity_1cern1e" />
+    <bpmn:sequenceFlow id="Flow_0qb1nkn" sourceRef="Activity_1ucy8tf" targetRef="Activity_0lyz6to" />
+    <bpmn:sequenceFlow id="Flow_0168vp6" sourceRef="StartEvent_1" targetRef="Activity_1ucy8tf" />
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>Flow_0168vp6</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="Activity_1ucy8tf" name="FIO data" camunda:class="org.camunda.bpm.getstarted.loanapproval.CalculateInterestService">
+      <bpmn:incoming>Flow_0168vp6</bpmn:incoming>
+      <bpmn:outgoing>Flow_0qb1nkn</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Activity_0lyz6to" name="Client" camunda:assignee="demo">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="FIO" label="FIO" type="string" />
+          <camunda:formField id="Address" label="Address" type="string" />
+          <camunda:formField id="Age" label="Age" type="long" />
+          <camunda:formField id="Selected_tariff" label="Selected tariff" type="enum">
+            <camunda:value id="STANDARD" name="STANDARD" />
+            <camunda:value id="FULL" name="FULL" />
+            <camunda:value id="NOT_STANDARD" name="NOT_STANDARD" />
+          </camunda:formField>
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0qb1nkn</bpmn:incoming>
+      <bpmn:outgoing>Flow_09ds5ts</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Activity_1cern1e" name="Check client age" camunda:class="org.camunda.bpm.getstarted.loanapproval.Gateway">
+      <bpmn:incoming>Flow_09ds5ts</bpmn:incoming>
+      <bpmn:outgoing>Flow_1yfbbu4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Gateway_0h4amdk" name="is the client under 18?">
+      <bpmn:incoming>Flow_1yfbbu4</bpmn:incoming>
+      <bpmn:outgoing>Flow_1q0e1pf</bpmn:outgoing>
+      <bpmn:outgoing>Flow_0gmoo4g</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_1yfbbu4" sourceRef="Activity_1cern1e" targetRef="Gateway_0h4amdk" />
+    <bpmn:endEvent id="Event_0jsc7dd">
+      <bpmn:incoming>Flow_1q0e1pf</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1q0e1pf" name="yes" sourceRef="Gateway_0h4amdk" targetRef="Event_0jsc7dd">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{!ageStatus}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="Flow_0gmoo4g" name="no" sourceRef="Gateway_0h4amdk" targetRef="Activity_16uay5j">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">#{ageStatus}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:callActivity id="Activity_16uay5j" name="Reject the application" calledElement="Process_approval">
+      <bpmn:incoming>Flow_0gmoo4g</bpmn:incoming>
+      <bpmn:outgoing>Flow_0fa3vz7</bpmn:outgoing>
+    </bpmn:callActivity>
+    <bpmn:boundaryEvent id="Event_03mj22x" attachedToRef="Activity_16uay5j">
+      <bpmn:outgoing>Flow_0oon3gt</bpmn:outgoing>
+      <bpmn:signalEventDefinition id="SignalEventDefinition_0layi73" signalRef="Signal_090rn9c" />
+    </bpmn:boundaryEvent>
+    <bpmn:sequenceFlow id="Flow_0oon3gt" sourceRef="Event_03mj22x" targetRef="Event_1dzgj6a" />
+    <bpmn:endEvent id="Event_1dzgj6a">
+      <bpmn:incoming>Flow_0oon3gt</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_1qx1e41" sourceRef="Activity_1tj6p7u" targetRef="Event_0nim2ri" />
+    <bpmn:sequenceFlow id="Flow_0co6kku" sourceRef="Activity_14hl8tz" targetRef="Activity_1tj6p7u" />
+    <bpmn:sequenceFlow id="Flow_0ivev1b" sourceRef="Activity_1jukeem" targetRef="Activity_14hl8tz" />
+    <bpmn:serviceTask id="Activity_1jukeem" name="Number of application" camunda:class="org.camunda.bpm.getstarted.loanapproval.ManagerService">
+      <bpmn:incoming>Flow_1hocidd</bpmn:incoming>
+      <bpmn:outgoing>Flow_0ivev1b</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Activity_14hl8tz" name="Manager" camunda:assignee="demo">
+      <bpmn:extensionElements>
+        <camunda:formData>
+          <camunda:formField id="Client" label="Client" type="string" defaultValue="${FIO}" />
+          <camunda:formField id="Client_Age" label="Client age" type="long" defaultValue="${Age}" />
+          <camunda:formField id="Selected_Tariff_Of_Client" label="Selected tariff of client" type="string" defaultValue="${Selected_tariff}" />
+          <camunda:formField id="Number_Of_Application" label="Number of application" type="string" />
+        </camunda:formData>
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_0ivev1b</bpmn:incoming>
+      <bpmn:outgoing>Flow_0co6kku</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Activity_1tj6p7u" name="Registration of the application" camunda:class="org.camunda.bpm.getstarted.loanapproval.CalculateInterestService">
+      <bpmn:incoming>Flow_0co6kku</bpmn:incoming>
+      <bpmn:outgoing>Flow_1qx1e41</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="Event_0nim2ri">
+      <bpmn:incoming>Flow_1qx1e41</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:intermediateCatchEvent id="Event_1hn2lwx">
+      <bpmn:incoming>Flow_0fa3vz7</bpmn:incoming>
+      <bpmn:outgoing>Flow_1hocidd</bpmn:outgoing>
+      <bpmn:messageEventDefinition id="MessageEventDefinition_1hau5y9" messageRef="Message_1cw0g5v" camunda:class="org.camunda.bpm.getstarted.loanapproval.MessageForManagerForm" />
+    </bpmn:intermediateCatchEvent>
+    <bpmn:sequenceFlow id="Flow_1hocidd" sourceRef="Event_1hn2lwx" targetRef="Activity_1jukeem" />
+    <bpmn:sequenceFlow id="Flow_0fa3vz7" sourceRef="Activity_16uay5j" targetRef="Event_1hn2lwx" />
+  </bpmn:process>
+  <bpmn:signal id="Signal_10dsqu1" name="Signal_0036mem" />
+  <bpmn:message id="Message_1cngga3" name="Message_1rbsqvl" />
+  <bpmn:message id="Message_1cw0g5v" name="Wait" />
+  <bpmn:signal id="Signal_1ooeuad" name="Signal_3gjdggl" />
+  <bpmn:signal id="Signal_090rn9c" name="End" />
+  <bpmn:signal id="Signal_14m07hk" name="Wait" />
+  <bpmn:message id="Message_1kxfugk" name="Message_0ec6ar7" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1cd15be">
+      <bpmndi:BPMNShape id="Participant_1d44z2p_di" bpmnElement="Participant_1d44z2p" isHorizontal="true">
+        <dc:Bounds x="160" y="80" width="1590" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_0168vp6_di" bpmnElement="Flow_0168vp6">
+        <di:waypoint x="258" y="265" />
+        <di:waypoint x="310" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1yfbbu4_di" bpmnElement="Flow_1yfbbu4">
+        <di:waypoint x="730" y="265" />
+        <di:waypoint x="765" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0gmoo4g_di" bpmnElement="Flow_0gmoo4g">
+        <di:waypoint x="815" y="265" />
+        <di:waypoint x="910" y="265" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="843" y="248" width="13" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1q0e1pf_di" bpmnElement="Flow_1q0e1pf">
+        <di:waypoint x="790" y="240" />
+        <di:waypoint x="790" y="175" />
+        <di:waypoint x="812" y="175" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="796" y="212" width="18" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0qb1nkn_di" bpmnElement="Flow_0qb1nkn">
+        <di:waypoint x="410" y="265" />
+        <di:waypoint x="470" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_09ds5ts_di" bpmnElement="Flow_09ds5ts">
+        <di:waypoint x="570" y="265" />
+        <di:waypoint x="630" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0ivev1b_di" bpmnElement="Flow_0ivev1b">
+        <di:waypoint x="1280" y="265" />
+        <di:waypoint x="1340" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0co6kku_di" bpmnElement="Flow_0co6kku">
+        <di:waypoint x="1440" y="265" />
+        <di:waypoint x="1490" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1qx1e41_di" bpmnElement="Flow_1qx1e41">
+        <di:waypoint x="1590" y="265" />
+        <di:waypoint x="1632" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0oon3gt_di" bpmnElement="Flow_0oon3gt">
+        <di:waypoint x="960" y="207" />
+        <di:waypoint x="960" y="158" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_1hocidd_di" bpmnElement="Flow_1hocidd">
+        <di:waypoint x="1128" y="265" />
+        <di:waypoint x="1180" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_0fa3vz7_di" bpmnElement="Flow_0fa3vz7">
+        <di:waypoint x="1010" y="265" />
+        <di:waypoint x="1092" y="265" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Event_0jsc7dd_di" bpmnElement="Event_0jsc7dd">
+        <dc:Bounds x="812" y="157" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_0h4amdk_di" bpmnElement="Gateway_0h4amdk" isMarkerVisible="true">
+        <dc:Bounds x="765" y="240" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="746.5" y="299.5" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0sn4ftl_di" bpmnElement="Activity_1cern1e">
+        <dc:Bounds x="630" y="225" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0oremkt_di" bpmnElement="Activity_0lyz6to">
+        <dc:Bounds x="470" y="225" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_05qx1q8_di" bpmnElement="Activity_1ucy8tf">
+        <dc:Bounds x="310" y="225" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="222" y="247" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0oi5ols_di" bpmnElement="Activity_16uay5j">
+        <dc:Bounds x="910" y="225" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_1dzgj6a_di" bpmnElement="Event_1dzgj6a">
+        <dc:Bounds x="942" y="122" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_10hu2ah_di" bpmnElement="Activity_1jukeem">
+        <dc:Bounds x="1180" y="225" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_0dlt02y_di" bpmnElement="Activity_14hl8tz">
+        <dc:Bounds x="1340" y="225" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_13bwimd_di" bpmnElement="Activity_1tj6p7u">
+        <dc:Bounds x="1490" y="225" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0nim2ri_di" bpmnElement="Event_0nim2ri">
+        <dc:Bounds x="1632" y="247" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_198249p_di" bpmnElement="Event_1hn2lwx">
+        <dc:Bounds x="1092" y="247" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Event_0gq7tnx_di" bpmnElement="Event_03mj22x">
+        <dc:Bounds x="942" y="207" width="36" height="36" />
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

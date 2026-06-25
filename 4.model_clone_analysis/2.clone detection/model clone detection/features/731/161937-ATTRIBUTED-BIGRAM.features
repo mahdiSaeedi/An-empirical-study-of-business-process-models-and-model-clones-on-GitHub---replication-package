@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create ppap document -lrb- datum adapter -rrb-,UID:CreatePpapDocument
+[NG] [AN] type:ServiceTask,name:create ppap document -lrb- datum adapter -rrb-,UID:CreatePpapDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:process ppap document -lrb- datum processor -rrb-,UID:ProcessPpapDocument
+[NG] [AN] type:ServiceTask,name:process ppap document -lrb- datum processor -rrb-,UID:ProcessPpapDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:send ppap document seller -lrb- datum channel -rrb-,UID:SendPpapDocumentToSeller
+[NG] [AN] type:ServiceTask,name:send ppap document seller -lrb- datum channel -rrb-,UID:SendPpapDocumentToSeller;[ST] outgoing_null;[AN] type:UserTask,name:wait ppap response,UID:WaitPpapResponse
+[NG] [AN] type:UserTask,name:wait ppap response,UID:WaitPpapResponse;[ST] outgoing_null;[AN] type:ServiceTask,name:create ppap response document -lrb- datum adapter -rrb-,UID:CreatePpapResponseDocument
+[NG] [AN] type:ServiceTask,name:create ppap response document -lrb- datum adapter -rrb-,UID:CreatePpapResponseDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:process ppap response -lrb- datum processor -rrb-,UID:ProcessPpapResponseDocument
+[NG] [AN] type:ServiceTask,name:process ppap response -lrb- datum processor -rrb-,UID:ProcessPpapResponseDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:send order response buyer -lrb- datum channel -rrb-,UID:SendPpapResponseToBuyer
+[NG] [AN] type:ServiceTask,name:send order response buyer -lrb- datum channel -rrb-,UID:SendPpapResponseToBuyer;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndOfEvent

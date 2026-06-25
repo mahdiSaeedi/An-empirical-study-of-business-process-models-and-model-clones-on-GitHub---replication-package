@@ -1,0 +1,5 @@
+[NG] [AN] type:ServiceTask,name:step,UID:STEP_2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:END
+[NG] [AN] type:ServiceTask,name:step,UID:STEP_1;[ST] outgoing_null;[AN] type:ServiceTask,name:step,UID:STEP_2
+[NG] [AN] type:StartEvent,name:start,UID:START,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:step,UID:STEP_1
+[NG] [AN] type:ServiceTask,name:cleanup,UID:CLEAN_UP,containingSubprocess:cancel process;[ST] outgoing_null;[AN] type:EndEvent,name:process terminate,UID:PROCESS_TERMINATED,containingSubprocess:cancel process
+[NG] [AN] type:StartEvent,name:cancel process message,UID:CANCEL_PROCESS_MSG,containingSubprocess:cancel process,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:cleanup,UID:CLEAN_UP,containingSubprocess:cancel process

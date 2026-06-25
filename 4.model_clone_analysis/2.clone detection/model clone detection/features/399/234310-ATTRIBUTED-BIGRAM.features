@@ -1,0 +1,28 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:get customer coordinate,UID:task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:prepare document,UID:task_9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:identify customer account selection,UID:task_12
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:build customer profile,UID:task_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:retrieve customer information,UID:task_15
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:register deposit,UID:task_8
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:confirm customer identifier,UID:task_2
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:review account status,UID:task_13
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:open banking account,UID:task_4
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:Task,name:record customer information,UID:task_11
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:Task,name:propose account open,UID:task_7
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:Task,name:schedule status review,UID:task_10
+[NG] [AN] type:Task,name:analyze customer relation,UID:task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:confirm customer identifier,UID:task_2;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:build customer profile,UID:task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:open banking account,UID:task_4;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:endEvent_1
+[NG] [AN] type:Task,name:get customer coordinate,UID:task_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check deposit,UID:task_6;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:propose account open,UID:task_7;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:register deposit,UID:task_8;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:prepare document,UID:task_9;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:schedule status review,UID:task_10;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:record customer information,UID:task_11;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:identify customer account selection,UID:task_12;[ST] outgoing_;[AN] type:Task,name:select account type,UID:task_14
+[NG] [AN] type:Task,name:review account status,UID:task_13;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:select account type,UID:task_14;[ST] outgoing_;[AN] type:Task,name:check deposit,UID:task_6
+[NG] [AN] type:Task,name:retrieve customer information,UID:task_15;[ST] outgoing_;[AN] type:Task,name:analyze customer relation,UID:task_1

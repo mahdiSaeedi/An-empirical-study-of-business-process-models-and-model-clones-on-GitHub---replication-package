@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:approverequest,UID:approveTask
+[NG] [AN] type:UserTask,name:approverequest,UID:approveTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_faile;[AN] type:ServiceTask,name:faileservice,UID:sendRejectionMail
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:ServiceTask,name:successservice,UID:externalSystemCall
+[NG] [AN] type:ServiceTask,name:successservice,UID:externalSystemCall;[ST] outgoing_null;[AN] type:UserTask,name:firstapprovedtask,UID:firstApprovedTask
+[NG] [AN] type:ServiceTask,name:faileservice,UID:sendRejectionMail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:rejectEnd
+[NG] [AN] type:UserTask,name:firstapprovedtask,UID:firstApprovedTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:firstDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:firstDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:UserTask,name:secenedapprovedtask,UID:secenedApprovedTask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:firstDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_faile;[AN] type:ServiceTask,name:faileservice,UID:sendRejectionMail
+[NG] [AN] type:UserTask,name:secenedapprovedtask,UID:secenedApprovedTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:secenedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:secenedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_faile;[AN] type:ServiceTask,name:faileservice,UID:sendRejectionMail
+[NG] [AN] type:ExclusiveGateway,name:-,UID:secenedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:UserTask,name:bossapprovedtask,UID:bossApprovedTask
+[NG] [AN] type:UserTask,name:bossapprovedtask,UID:bossApprovedTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:approveEnd

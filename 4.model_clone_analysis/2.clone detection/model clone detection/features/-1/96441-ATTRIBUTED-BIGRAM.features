@@ -1,0 +1,10 @@
+[NG] [AN] type:ServiceTask,name:rezerwuj lot,UID:_3,containingSubprocess:przygotuj tras koncertow;[ST] outgoing_null;[AN] type:ServiceTask,name:rezerwuj hotel,UID:_12,containingSubprocess:przygotuj tras koncertow
+[NG] [AN] type:ServiceTask,name:rezerwuj hotel,UID:_12,containingSubprocess:przygotuj tras koncertow;[ST] outgoing_null;[AN] type:SubProcess,name:zapa,UID:_24,containingSubprocess:przygotuj tras koncertow,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:rezerwuj sal koncertow,UID:_11,containingSubprocess:przygotuj tras koncertow;[ST] outgoing_null;[AN] type:ServiceTask,name:rezerwuj lot,UID:_3,containingSubprocess:przygotuj tras koncertow
+[NG] [AN] type:StartEvent,name:-,UID:_5,containingSubprocess:przygotuj tras koncertow,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:rezerwuj sal koncertow,UID:_11,containingSubprocess:przygotuj tras koncertow
+[NG] [AN] type:SubProcess,name:zapa,UID:_24,containingSubprocess:przygotuj tras koncertow,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:przygotowana,UID:_18,containingSubprocess:przygotuj tras koncertow
+[NG] [AN] type:SubProcess,name:przygotuj tra koncertow,UID:_7,triggeredByEvent:false;[ST] outgoing_null;[AN] type:SubProcess,name:uruchom przedsprzeda biletw,UID:_9,boundaryEventName:miesic,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:uruchom przedsprzeda biletw,UID:_9,boundaryEventName:miesic,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:sukce,UID:_17
+[NG] [AN] type:BoundaryEvent,name:miesic,UID:_13,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:trasa anulowana,UID:_14
+[NG] [AN] type:StartEvent,name:-,UID:_20,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:opracuj tra koncertow,UID:_23
+[NG] [AN] type:Task,name:opracuj tra koncertow,UID:_23;[ST] outgoing_null;[AN] type:SubProcess,name:przygotuj tra koncertow,UID:_7,triggeredByEvent:false

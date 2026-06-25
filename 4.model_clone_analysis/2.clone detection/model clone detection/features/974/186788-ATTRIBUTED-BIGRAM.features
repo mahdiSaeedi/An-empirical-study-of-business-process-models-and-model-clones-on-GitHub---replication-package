@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:startgame,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:startgateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:startgateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:set userid,UID:setuserid,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:set userid,UID:setuserid,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:send invite,UID:sendinvite,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send invite,UID:sendinvite,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:game invite,UID:acceptreject
+[NG] [AN] type:UserTask,name:game invite,UID:acceptreject;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accept reject,UID:acceptrejectgateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:accept reject,UID:acceptrejectgateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:EndEvent,name:end,UID:endgame
+[NG] [AN] type:ExclusiveGateway,name:accept reject,UID:acceptrejectgateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:create game,UID:creategame,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:create game,UID:creategame,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:notify player,UID:notifyplayers,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:notify player,UID:notifyplayers,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ParallelGateway,name:create user turn task,UID:createturnsgateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:create user turn task,UID:createturnsgateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:game,UID:user2turn
+[NG] [AN] type:ParallelGateway,name:create user turn task,UID:createturnsgateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:game,UID:user1turn
+[NG] [AN] type:UserTask,name:game,UID:user2turn;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endgame
+[NG] [AN] type:UserTask,name:game,UID:user1turn;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endgame

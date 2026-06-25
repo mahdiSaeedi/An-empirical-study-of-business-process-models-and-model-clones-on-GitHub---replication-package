@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start react cube,UID:StartEvent_ReactOnCube,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:log wait,UID:Task_LogWaiting
+[NG] [AN] type:ExclusiveGateway,name:cube rack,UID:ExclusiveGateway_IsCubeInRack,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:log start,UID:Task_LogStarting
+[NG] [AN] type:ExclusiveGateway,name:cube rack,UID:ExclusiveGateway_IsCubeInRack,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:check distance,UID:ServiceTask_CheckDistance
+[NG] [AN] type:ServiceTask,name:check distance,UID:ServiceTask_CheckDistance;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:cube rack,UID:ExclusiveGateway_IsCubeInRack,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:wait three seconds,UID:Task_WaitThreeSeconds;[ST] outgoing_null;[AN] type:EndEvent,name:end react cube,UID:EndEvent_ReactOnCube
+[NG] [AN] type:ServiceTask,name:log start,UID:Task_LogStarting;[ST] outgoing_null;[AN] type:ServiceTask,name:wait three seconds,UID:Task_WaitThreeSeconds
+[NG] [AN] type:ServiceTask,name:log wait,UID:Task_LogWaiting;[ST] outgoing_null;[AN] type:ServiceTask,name:check distance,UID:ServiceTask_CheckDistance

@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:retrieve police report,UID:Task_1rwwcyd
+[NG] [AN] type:SendTask,name:notify report,UID:Task_021y9v5;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:min,UID:IntermediateThrowEvent_1hqy3qf,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:min,UID:IntermediateThrowEvent_1hqy3qf,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:retrieve police report,UID:Task_1rwwcyd
+[NG] [AN] type:ServiceTask,name:retrieve police report,UID:Task_1rwwcyd;[ST] outgoing_null;[AN] type:SendTask,name:notify report,UID:Task_021y9v5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_124r19g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:notify report,UID:Task_021y9v5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_124r19g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_empty report list;[AN] type:IntermediateCatchEvent,name:min,UID:IntermediateThrowEvent_1hqy3qf,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:filter police report,UID:Task_1hg9pim;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_124r19g,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0foepbz,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:retrieve weather report,UID:Task_1ci9lto
+[NG] [AN] type:ServiceTask,name:retrieve weather report,UID:Task_1ci9lto;[ST] outgoing_null;[AN] type:ServiceTask,name:enrich information,UID:Task_11fm76u
+[NG] [AN] type:ServiceTask,name:enrich information,UID:Task_11fm76u;[ST] outgoing_null;[AN] type:ServiceTask,name:generate document,UID:Task_0u0n8fk
+[NG] [AN] type:ServiceTask,name:generate document,UID:Task_0u0n8fk;[ST] outgoing_null;[AN] type:SendTask,name:distribute document,UID:Task_0jaefrg
+[NG] [AN] type:SendTask,name:distribute document,UID:Task_0jaefrg;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0dqioir

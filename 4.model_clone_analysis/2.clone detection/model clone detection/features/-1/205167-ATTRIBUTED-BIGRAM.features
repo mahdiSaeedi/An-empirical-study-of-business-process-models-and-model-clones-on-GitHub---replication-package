@@ -1,0 +1,41 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:prepare createupdate,UID:_50,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-100010,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_69,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_70,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_70,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More to Publish;[AN] type:Task,name:publish,UID:_jbpm-unique-10007
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_70,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_All Published;[AN] type:Task,name:mark publish,UID:_jbpm-unique-7
+[NG] [AN] type:ScriptTask,name:parse slot group channel-day,UID:_67,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:commit,UID:_77;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_69,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:prepare publish,UID:_72,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_69,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:link channel etc,UID:_jbpm-unique-10000;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare publish,UID:_72,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:link channel etc,UID:_jbpm-unique-10000;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:publish,UID:_jbpm-unique-10007;[ST] outgoing_null;[AN] type:Task,name:commit,UID:_77
+[NG] [AN] type:Task,name:publish,UID:_jbpm-unique-10007;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-100010,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-100010,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:create,UID:_jbpm-unique-10002;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-10,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:create,UID:_jbpm-unique-10002;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-10001,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:get new slot id,UID:_jbpm-unique-8
+[NG] [AN] type:Task,name:update,UID:_jbpm-unique-100013;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:update,UID:_jbpm-unique-100013;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:mark publish,UID:_jbpm-unique-7;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_34,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:mark publish,UID:_jbpm-unique-7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_New;[AN] type:Task,name:create,UID:_jbpm-unique-10002
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-10,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:read exist slot,UID:_jbpm-unique-6;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare createupdate,UID:_50,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:read exist slot,UID:_jbpm-unique-6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Existing;[AN] type:Task,name:update,UID:_jbpm-unique-100013
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:get new slot id,UID:_jbpm-unique-8;[ST] outgoing_null;[AN] type:Task,name:link channel etc,UID:_jbpm-unique-10000
+[NG] [AN] type:Task,name:get new slot id,UID:_jbpm-unique-8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-10001,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-10,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-10001,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:set workflow context,UID:_jbpm-unique-14
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_jbpm-unique-15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:catch error signal,UID:_jbpm-unique-16,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:Task,name:set workflow context,UID:_jbpm-unique-14;[ST] outgoing_null;[AN] type:ScriptTask,name:parse slot group channel-day,UID:_67,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:log error,UID:_jbpm-unique-17,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_jbpm-unique-18,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:catch error signal,UID:_jbpm-unique-16,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:log error,UID:_jbpm-unique-17,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_EPG in The Past;[AN] type:ScriptTask,name:log warn,UID:_jbpm-unique-006,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:read exist slot,UID:_jbpm-unique-6
+[NG] [AN] type:ScriptTask,name:log warn,UID:_jbpm-unique-006,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:change status,UID:_jbpm-unique-008
+[NG] [AN] type:Task,name:change status,UID:_jbpm-unique-008;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

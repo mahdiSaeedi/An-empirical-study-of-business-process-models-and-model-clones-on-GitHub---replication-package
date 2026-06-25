@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0zf3543,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:apply credit via internet,UID:Activity_1ai2z7h
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0zf3543,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:apply credit via mail,UID:Activity_0ybyajs
+[NG] [AN] type:Task,name:apply credit via internet,UID:Activity_1ai2z7h;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:Gateway_02ihb6i,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:apply credit via mail,UID:Activity_0ybyajs;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:Gateway_02ihb6i,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_11xm7so,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Vol.Credit < 0.5 x CMS;[AN] type:Task,name:accept application,UID:Activity_0ir1cmz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_11xm7so,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Vol.Credit > 2x CMS;[AN] type:Task,name:deny application,UID:Activity_172txig
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_11xm7so,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:review bank,UID:Activity_17u3u3c
+[NG] [AN] type:Task,name:deny application,UID:Activity_172txig;[ST] outgoing_null;[AN] type:Task,name:inform customer,UID:Activity_1p717im
+[NG] [AN] type:Task,name:accept application,UID:Activity_0ir1cmz;[ST] outgoing_null;[AN] type:Task,name:bank send copy contract customer,UID:Activity_0j5b4x0
+[NG] [AN] type:Task,name:review bank,UID:Activity_17u3u3c;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0jpy0h3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0jpy0h3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Deny;[AN] type:Task,name:inform customer,UID:Activity_1p717im
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0jpy0h3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accept;[AN] type:Task,name:bank send copy contract customer,UID:Activity_0j5b4x0
+[NG] [AN] type:Task,name:inform customer,UID:Activity_1p717im;[ST] outgoing_null;[AN] type:Task,name:archive request,UID:Activity_0fopmwu
+[NG] [AN] type:Task,name:archive request,UID:Activity_0fopmwu;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0eflwv4
+[NG] [AN] type:Task,name:bank send copy contract customer,UID:Activity_0j5b4x0;[ST] outgoing_null;[AN] type:Task,name:customer sign one contract,UID:Activity_0tgwwqn
+[NG] [AN] type:InclusiveGateway,name:-,UID:Gateway_02ihb6i,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_11xm7so,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:customer sign one contract,UID:Activity_0tgwwqn;[ST] outgoing_null;[AN] type:Task,name:customer send sign contract bank,UID:Activity_0j1ayt9
+[NG] [AN] type:Task,name:customer send sign contract bank,UID:Activity_0j1ayt9;[ST] outgoing_null;[AN] type:Task,name:receive contract,UID:Activity_1fjqany
+[NG] [AN] type:Task,name:receive contract,UID:Activity_1fjqany;[ST] outgoing_null;[AN] type:Task,name:customer get money,UID:Activity_0jfoadf
+[NG] [AN] type:Task,name:customer get money,UID:Activity_0jfoadf;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1bxpbfx

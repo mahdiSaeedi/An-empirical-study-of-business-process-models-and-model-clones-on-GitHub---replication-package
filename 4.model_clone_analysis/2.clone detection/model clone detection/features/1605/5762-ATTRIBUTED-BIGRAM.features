@@ -1,0 +1,23 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:get email config list,UID:getConfigDetails,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:mail hr dl list,UID:mailToHRDL;[ST] outgoing_null;[AN] type:UserTask,name:get dl list hr,UID:GetDLListFromHR
+[NG] [AN] type:UserTask,name:get dl list hr,UID:GetDLListFromHR;[ST] outgoing_null;[AN] type:ServiceTask,name:mail ad creation,UID:MailToITForADCreation
+[NG] [AN] type:UserTask,name:get emp info team,UID:GetInfoFromIT;[ST] outgoing_null;[AN] type:ServiceTask,name:mail admin seat info,UID:mailToAdminForSeatInfo
+[NG] [AN] type:ServiceTask,name:update emp info db,UID:UpdateEmpInfoToDB,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:mail pmo project creation,UID:MailToPMO
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:mail employee cc admin,UID:MailToEmployee
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:mail hr,UID:MailToHR
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:mail supervisor,UID:MailToRM
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:mail finance,UID:MailToFinance
+[NG] [AN] type:ServiceTask,name:mail employee cc admin,UID:MailToEmployee;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:mail supervisor,UID:MailToRM;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:get email config list,UID:getConfigDetails,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare mail content service task,UID:prepareMailContentServicetask,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error mail admin,UID:mailtask1
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror2,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error mail admin,UID:mailtask1
+[NG] [AN] type:ServiceTask,name:error mail admin,UID:mailtask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:prepare mail content service task,UID:prepareMailContentServicetask,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:mail hr dl list,UID:mailToHRDL
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror3,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error mail admin,UID:mailtask1
+[NG] [AN] type:ServiceTask,name:mail pmo project creation,UID:MailToPMO;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ServiceTask,name:mail hr,UID:MailToHR;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:mail finance,UID:MailToFinance;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:mail ad creation,UID:MailToITForADCreation;[ST] outgoing_null;[AN] type:UserTask,name:get emp info team,UID:GetInfoFromIT
+[NG] [AN] type:UserTask,name:get seat info admin,UID:getSeatInfoFromAdmin;[ST] outgoing_null;[AN] type:ServiceTask,name:update emp info db,UID:UpdateEmpInfoToDB,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:mail admin seat info,UID:mailToAdminForSeatInfo;[ST] outgoing_null;[AN] type:UserTask,name:get seat info admin,UID:getSeatInfoFromAdmin

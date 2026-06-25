@@ -1,0 +1,12 @@
+[NG] [AN] type:ScriptTask,name:finish,UID:_28A316D0-5437-4A2B-BC4B-E910F871A2B9,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_CF4B0ECC-5BEE-47DC-A261-187414157FBA
+[NG] [AN] type:UserTask,name:manual approval,UID:_D703EC45-FC74-40B6-8F3D-CF5635AF8772;[ST] outgoing_null;[AN] type:ScriptTask,name:finish,UID:_28A316D0-5437-4A2B-BC4B-E910F871A2B9,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ServiceTask,name:growup,UID:_F3336EAE-105E-4072-A40F-C63AC655993C;[ST] outgoing_null;[AN] type:UserTask,name:manual approval,UID:_D703EC45-FC74-40B6-8F3D-CF5635AF8772
+[NG] [AN] type:ServiceTask,name:growup,UID:_F3336EAE-105E-4072-A40F-C63AC655993C;[ST] dataInputAssociations;[AN] type:Property,name:person
+[NG] [AN] type:ScriptTask,name:kid,UID:_85E0E416-15AB-439D-A963-E6304EDB27F5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ServiceTask,name:growup,UID:_F3336EAE-105E-4072-A40F-C63AC655993C
+[NG] [AN] type:ScriptTask,name:adult,UID:_3470C7D8-7402-494B-8E73-42ABE0030ABB,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_68EB3B68-0184-4113-ADA7-B63C25CE717D
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_3CD042D0-E43C-4908-B884-2816E5E7034E,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_age &lt 10;[AN] type:ScriptTask,name:kid,UID:_85E0E416-15AB-439D-A963-E6304EDB27F5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_3CD042D0-E43C-4908-B884-2816E5E7034E,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:adult,UID:_3470C7D8-7402-494B-8E73-42ABE0030ABB,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ServiceTask,name:log,UID:_6BEB476C-3012-4841-A4B7-C216F06355BB;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_3CD042D0-E43C-4908-B884-2816E5E7034E,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:log,UID:_6BEB476C-3012-4841-A4B7-C216F06355BB;[ST] dataInputAssociations;[AN] type:Property,name:person
+[NG] [AN] type:ServiceTask,name:log,UID:_6BEB476C-3012-4841-A4B7-C216F06355BB;[ST] dataOutputAssociations;[AN] type:Property,name:person
+[NG] [AN] type:StartEvent,name:-,UID:_022D48E3-7E63-4D62-8F77-E60BECA773C6,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:log,UID:_6BEB476C-3012-4841-A4B7-C216F06355BB

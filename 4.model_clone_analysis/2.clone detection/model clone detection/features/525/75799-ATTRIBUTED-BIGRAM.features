@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:application recieve electronically,UID:StartElectronically,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:check duplicate application,UID:checkDuplicates,boundaryEventName:,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:StartEvent,name:application recieve paper,UID:StartPaper,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:enter application datum,UID:enterApplicationData
+[NG] [AN] type:ServiceTask,name:check duplicate application,UID:checkDuplicates,boundaryEventName:,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:review clarifiy datum fund admin,UID:reviewData
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:EndEvent,name:reject application duplicate,UID:EndDuplicate
+[NG] [AN] type:UserTask,name:review clarifiy datum fund admin,UID:reviewData;[ST] outgoing_;[AN] type:BusinessRuleTask,name:assign underwriter,UID:assignUnderwriter
+[NG] [AN] type:BusinessRuleTask,name:assign underwriter,UID:assignUnderwriter;[ST] outgoing_;[AN] type:CallActivity,name:underwrite application,UID:underwriteApplication
+[NG] [AN] type:CallActivity,name:underwrite application,UID:underwriteApplication;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:CallActivity,name:underwrite application,UID:underwriteApplication;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:UserTask,name:enter application datum,UID:enterApplicationData;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

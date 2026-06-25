@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:user land page specify research intercept,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:load generic config,UID:Activity_0wmr9jp
+[NG] [AN] type:UserTask,name:questionnaire step,UID:Activity_08rjnej;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:evaluate answer,UID:Activity_1fdcm7p
+[NG] [AN] type:ExclusiveGateway,name:team interested,UID:Gateway_0k4dvm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:show thank -lrb- interested -rrb-,UID:Activity_0vgu4f7
+[NG] [AN] type:ExclusiveGateway,name:team interested,UID:Gateway_0k4dvm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:show calendly widget,UID:Activity_1qcl1hx
+[NG] [AN] type:ExclusiveGateway,name:recruit,UID:Gateway_1eoo0lq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:questionnaire step,UID:Activity_08rjnej
+[NG] [AN] type:ExclusiveGateway,name:recruit,UID:Gateway_1eoo0lq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:recruit,UID:Event_112cn5x
+[NG] [AN] type:BusinessRuleTask,name:load generic config,UID:Activity_0wmr9jp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:recruit,UID:Gateway_1eoo0lq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:show thanks scheduling,UID:Activity_18jp2s2;[ST] outgoing_null;[AN] type:EndEvent,name:meeting schedule,UID:Event_0bhsooi
+[NG] [AN] type:BusinessRuleTask,name:evaluate answer,UID:Activity_1fdcm7p;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:team interested,UID:Gateway_0k4dvm1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:show calendly widget,UID:Activity_1qcl1hx;[ST] outgoing_null;[AN] type:UserTask,name:show thanks scheduling,UID:Activity_18jp2s2
+[NG] [AN] type:UserTask,name:show thank -lrb- interested -rrb-,UID:Activity_0vgu4f7;[ST] outgoing_null;[AN] type:EndEvent,name:ask save later,UID:Event_18pfzgs
+[NG] [AN] type:StartEvent,name:hour,UID:Event_1xqx0o3,containingSubprocess:stop process session time,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:EndEvent,name:session time,UID:Event_0gzoshj,containingSubprocess:stop process session time

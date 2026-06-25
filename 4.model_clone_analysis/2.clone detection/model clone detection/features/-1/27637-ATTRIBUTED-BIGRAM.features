@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:StartEvent_0frpkhz,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:send order restaurant,UID:Task_00h21q0
+[NG] [AN] type:SendTask,name:send order restaurant,UID:Task_00h21q0;[ST] outgoing_null;[AN] type:EndEvent,name:order process,UID:EndEvent_12wjtep
+[NG] [AN] type:StartEvent,name:order receive,UID:StartEvent_18jjq1z,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:cook order,UID:Task_0o92r00,scriptFormat:groovy
+[NG] [AN] type:SendTask,name:send sm delivery driver,UID:Task_1sexgjz;[ST] outgoing_null;[AN] type:ScriptTask,name:put pizza heated rack pickup,UID:Task_01vztva,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:cook order,UID:Task_0o92r00,scriptFormat:groovy;[ST] outgoing_null;[AN] type:SendTask,name:send sm delivery driver,UID:Task_1sexgjz
+[NG] [AN] type:ScriptTask,name:put pizza heated rack pickup,UID:Task_01vztva,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:order complete,UID:EndEvent_1d88gpt
+[NG] [AN] type:ScriptTask,name:pickup pizza rack,UID:Task_1hzywfj,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:deliver pizza,UID:Task_1wu24km,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:deliver pizza,UID:Task_1wu24km,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:pizza deliver,UID:EndEvent_07tkjln
+[NG] [AN] type:StartEvent,name:text receive,UID:StartEvent_0hbiq1t,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:pickup pizza rack,UID:Task_1hzywfj,scriptFormat:groovy

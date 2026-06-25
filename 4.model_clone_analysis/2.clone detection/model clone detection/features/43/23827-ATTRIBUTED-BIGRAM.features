@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:write document,UID:_8
+[NG] [AN] type:UserTask,name:write document,UID:_8;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:translate document,UID:_9;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:translate document,UID:_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:review document,UID:_10;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:review document,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:translate document,UID:_9
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:review document,UID:_10
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:report,UID:_14
+[NG] [AN] type:Task,name:report,UID:_14;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_7,eventDefinition:terminateeventdefinitionimpl

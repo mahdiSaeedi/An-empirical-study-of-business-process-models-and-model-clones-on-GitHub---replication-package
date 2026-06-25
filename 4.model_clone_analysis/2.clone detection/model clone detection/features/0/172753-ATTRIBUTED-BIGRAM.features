@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:approve request,UID:usertask1
+[NG] [AN] type:UserTask,name:approve request,UID:usertask1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:travel aproval gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:travel aproval gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:book ticket,UID:usertask2
+[NG] [AN] type:ExclusiveGateway,name:travel aproval gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:travel reject mail,UID:mailtask1
+[NG] [AN] type:UserTask,name:book ticket,UID:usertask2;[ST] outgoing_;[AN] type:UserTask,name:enter expense,UID:enterExpenses,boundaryEventName:expense time limit,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:travel reject mail,UID:mailtask1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:enter expense,UID:enterExpenses,boundaryEventName:expense time limit,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_;[AN] type:UserTask,name:approve expense,UID:approveExpenses
+[NG] [AN] type:UserTask,name:approve expense,UID:approveExpenses;[ST] outgoing_;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:enter expense,UID:enterExpenses,boundaryEventName:expense time limit,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:UserTask,name:payout expense,UID:payout
+[NG] [AN] type:BoundaryEvent,name:expense time limit,UID:expenseTimeLimit,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:UserTask,name:payout expense,UID:payout;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent2

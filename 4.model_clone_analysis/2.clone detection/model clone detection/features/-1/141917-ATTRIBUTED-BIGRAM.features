@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:pollution cycle start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:generate pollution datum,UID:Activity_188a7qh
+[NG] [AN] type:ServiceTask,name:generate pollution datum,UID:Activity_188a7qh;[ST] outgoing_null;[AN] type:ServiceTask,name:send pollution datum central,UID:Activity_07bkcus
+[NG] [AN] type:ServiceTask,name:process pollution,UID:Activity_15jmbr2;[ST] outgoing_null;[AN] type:ServiceTask,name:send pollution datum client,UID:Activity_0ti9yto
+[NG] [AN] type:ServiceTask,name:send pollution datum client,UID:Activity_0ti9yto;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:high pollution,UID:Gateway_1a3mna1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:send pollution datum central,UID:Activity_07bkcus;[ST] outgoing_null;[AN] type:ServiceTask,name:process pollution,UID:Activity_15jmbr2
+[NG] [AN] type:ExclusiveGateway,name:high pollution,UID:Gateway_1a3mna1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_>= 150ppm;[AN] type:ServiceTask,name:send high pollution notification,UID:Activity_1s5nvyk
+[NG] [AN] type:ExclusiveGateway,name:high pollution,UID:Gateway_1a3mna1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:pollution cycle end,UID:Event_0dy59fp
+[NG] [AN] type:ServiceTask,name:send high pollution notification,UID:Activity_1s5nvyk;[ST] outgoing_null;[AN] type:EndEvent,name:pollution cycle end,UID:Event_0dy59fp

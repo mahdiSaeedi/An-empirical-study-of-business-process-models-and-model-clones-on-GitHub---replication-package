@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_17893bf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:new magazine form,UID:new_magazine_form;[ST] outgoing_null;[AN] type:ServiceTask,name:process form datum,UID:process_form_data
+[NG] [AN] type:UserTask,name:add editor reviewer,UID:add_editor_and_reviewer;[ST] outgoing_null;[AN] type:ServiceTask,name:process editor reviwer add,UID:process_edit_rev_adding
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:is_valid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Invalid;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_17893bf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:is_valid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Valiid;[AN] type:UserTask,name:add kp,UID:add_magazine_to_kp
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_17893bf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:new magazine form,UID:new_magazine_form
+[NG] [AN] type:UserTask,name:check datum -lsb- admin -rsb-,UID:check_data;[ST] outgoing_null;[AN] type:ServiceTask,name:process check datum,UID:proccess_checking_data
+[NG] [AN] type:ServiceTask,name:process editor reviwer add,UID:process_edit_rev_adding;[ST] outgoing_null;[AN] type:UserTask,name:check datum -lsb- admin -rsb-,UID:check_data
+[NG] [AN] type:ServiceTask,name:process check datum,UID:proccess_checking_data;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid,UID:is_valid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:process form datum,UID:process_form_data;[ST] outgoing_null;[AN] type:UserTask,name:add editor reviewer,UID:add_editor_and_reviewer
+[NG] [AN] type:ServiceTask,name:activatemagazine,UID:activate_magazine;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_18fnd0y
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_02ap3uh,containingSubprocess:null,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error handler,UID:ServiceTask_13tenrn,containingSubprocess:null
+[NG] [AN] type:ServiceTask,name:error handler,UID:ServiceTask_13tenrn,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1vo67d7,containingSubprocess:null
+[NG] [AN] type:UserTask,name:add kp,UID:add_magazine_to_kp;[ST] outgoing_null;[AN] type:ServiceTask,name:activatemagazine,UID:activate_magazine

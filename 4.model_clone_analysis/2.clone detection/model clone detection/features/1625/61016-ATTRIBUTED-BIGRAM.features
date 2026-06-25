@@ -1,0 +1,13 @@
+[NG] [AN] type:Task,name:evaluat application,UID:Activity_1c8m98k;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0clwav1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:create new bank account,UID:Activity_03jb9un;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1o9pto8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:send welcome pack,UID:Activity_1dksnwu;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_14f1joo,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send bank card,UID:Activity_05m7j5u;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_14f1joo,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send pin,UID:Activity_0ra76fw;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_14f1joo,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:notify customer,UID:Activity_164obrf;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:Event_0h7s8b4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0clwav1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:create new bank account,UID:Activity_03jb9un
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0clwav1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:notify customer,UID:Activity_164obrf
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1o9pto8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send welcome pack,UID:Activity_1dksnwu
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1o9pto8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send bank card,UID:Activity_05m7j5u
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1o9pto8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send pin,UID:Activity_0ra76fw
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_14f1joo,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:bank account finish,UID:Event_0v710s5
+[NG] [AN] type:StartEvent,name:receive bank account open,UID:Event_04ww2tn,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:evaluat application,UID:Activity_1c8m98k

@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:user server,UID:Activity_0i9mx7h
+[NG] [AN] type:ExclusiveGateway,name:balance sufficient,UID:Gateway_1k0ucck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:pay small amount,UID:Gateway_11cwvrt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:balance sufficient,UID:Gateway_1k0ucck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end,UID:Event_1ioyj2v
+[NG] [AN] type:ExclusiveGateway,name:pay small amount,UID:Gateway_11cwvrt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_amount>100;[AN] type:UserTask,name:enter pay password,UID:Activity_12z0993
+[NG] [AN] type:ExclusiveGateway,name:pay small amount,UID:Gateway_11cwvrt,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_amount=<100;[AN] type:ServiceTask,name:pay server,UID:Activity_0d3aguc
+[NG] [AN] type:ServiceTask,name:user server,UID:Activity_0i9mx7h;[ST] outgoing_null;[AN] type:ServiceTask,name:account server,UID:Activity_10v4r6n
+[NG] [AN] type:ServiceTask,name:account server,UID:Activity_10v4r6n;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:balance sufficient,UID:Gateway_1k0ucck,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:enter pay password,UID:Activity_12z0993;[ST] outgoing_null;[AN] type:ServiceTask,name:certify server,UID:Activity_14sqwg7
+[NG] [AN] type:ServiceTask,name:certify server,UID:Activity_14sqwg7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pass,UID:Gateway_12nyfnx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:pass,UID:Gateway_12nyfnx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end,UID:Event_1b2p194
+[NG] [AN] type:ExclusiveGateway,name:pass,UID:Gateway_12nyfnx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:pay server,UID:Activity_0d3aguc
+[NG] [AN] type:ServiceTask,name:pay server,UID:Activity_0d3aguc;[ST] outgoing_null;[AN] type:SendTask,name:message server,UID:Activity_15a1j0v
+[NG] [AN] type:SendTask,name:message server,UID:Activity_15a1j0v;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:Event_0zskalx

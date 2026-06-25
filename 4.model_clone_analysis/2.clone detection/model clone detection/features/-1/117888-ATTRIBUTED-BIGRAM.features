@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:job request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate feasibility,UID:calculate_feasibility
+[NG] [AN] type:ServiceTask,name:calculate feasibility,UID:calculate_feasibility;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:job feasible,UID:isJobFeasible,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:job feasible,UID:isJobFeasible,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_This job can be done;[AN] type:ServiceTask,name:create job,UID:create_job
+[NG] [AN] type:ExclusiveGateway,name:job feasible,UID:isJobFeasible,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_This job can't be done  ;[AN] type:ServiceTask,name:tell user even,UID:job_cannot_be_done
+[NG] [AN] type:ServiceTask,name:create job,UID:create_job;[ST] outgoing_null;[AN] type:ServiceTask,name:start job,UID:start_job_yo
+[NG] [AN] type:ServiceTask,name:tell user even,UID:job_cannot_be_done;[ST] outgoing_null;[AN] type:EndEvent,name:job start,UID:EndEvent_1fh2szw
+[NG] [AN] type:ServiceTask,name:tell user job,UID:job_start_comms;[ST] outgoing_null;[AN] type:EndEvent,name:job start,UID:EndEvent_1565xn5
+[NG] [AN] type:ServiceTask,name:start job,UID:start_job_yo;[ST] outgoing_null;[AN] type:ServiceTask,name:tell user job,UID:job_start_comms

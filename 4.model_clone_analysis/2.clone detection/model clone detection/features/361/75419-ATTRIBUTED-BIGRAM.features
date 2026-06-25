@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:_jbpm-unique-55,parellelMultiple:false,isInterrupting:false;[ST] outgoing_null;[AN] type:InclusiveGateway,name:split,UID:_jbpm-unique-58,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:InclusiveGateway,name:split,UID:_jbpm-unique-58,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_to_award;[AN] type:BusinessRuleTask,name:awardpunish,UID:_jbpm-unique-61
+[NG] [AN] type:InclusiveGateway,name:split,UID:_jbpm-unique-58,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_to_bonus;[AN] type:BusinessRuleTask,name:bonussalary,UID:_jbpm-unique-63
+[NG] [AN] type:InclusiveGateway,name:split,UID:_jbpm-unique-58,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_to_basic;[AN] type:BusinessRuleTask,name:basicsalary,UID:_jbpm-unique-65
+[NG] [AN] type:InclusiveGateway,name:split,UID:_jbpm-unique-58,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_to_duty;[AN] type:BusinessRuleTask,name:dutysalary,UID:_jbpm-unique-66
+[NG] [AN] type:BusinessRuleTask,name:awardpunish,UID:_jbpm-unique-61;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:_jbpm-unique-67,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:bonussalary,UID:_jbpm-unique-63;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:_jbpm-unique-67,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:basicsalary,UID:_jbpm-unique-65;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:_jbpm-unique-67,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:dutysalary,UID:_jbpm-unique-66;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:_jbpm-unique-67,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:join,UID:_jbpm-unique-67,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:sumsalary,UID:_jbpm-unique-69
+[NG] [AN] type:BusinessRuleTask,name:sumsalary,UID:_jbpm-unique-69;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_jbpm-unique-70,eventDefinition:terminateeventdefinitionimpl

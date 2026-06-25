@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:process start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:generate number,UID:Task_0dfv74n
+[NG] [AN] type:ServiceTask,name:generate number,UID:Task_0dfv74n;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check low,UID:Task_104w5vv
+[NG] [AN] type:ExclusiveGateway,name:even,UID:ExclusiveGateway_0j73atl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:even number process,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:even,UID:ExclusiveGateway_0j73atl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:accept odd,UID:Task_0uje77a,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:accept odd,UID:Task_0uje77a,boundaryEventName:null,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accept,UID:ExclusiveGateway_1bxa674,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:accept,UID:ExclusiveGateway_1bxa674,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:EndEvent,name:odd number process,UID:EndEvent_1ddhb3p
+[NG] [AN] type:ExclusiveGateway,name:accept,UID:ExclusiveGateway_1bxa674,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:generate number,UID:Task_0dfv74n
+[NG] [AN] type:BusinessRuleTask,name:check low,UID:Task_104w5vv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:even,UID:ExclusiveGateway_0j73atl,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:check low,UID:Task_104w5vv;[ST] outgoing_null;[AN] type:EndEvent,name:low number process,UID:EndEvent_19zz1kg
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1f3qbo0,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:send information,UID:ServiceTask_0emi0kp
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1cmdcsp,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:send reminder,UID:Task_0bzov2d
+[NG] [AN] type:ServiceTask,name:send reminder,UID:Task_0bzov2d;[ST] outgoing_null;[AN] type:EndEvent,name:reminder send,UID:EndEvent_02nolwq
+[NG] [AN] type:ServiceTask,name:send information,UID:ServiceTask_0emi0kp;[ST] outgoing_null;[AN] type:EndEvent,name:number process,UID:EndEvent_01uf61m

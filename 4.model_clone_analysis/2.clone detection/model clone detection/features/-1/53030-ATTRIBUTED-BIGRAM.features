@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:candidate application receive,UID:StartEvent_1,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait seconds,UID:Event_1g1qnn2,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:meet criterion,UID:Gateway_18520yx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:prepare inspection date,UID:Activity_0v4vfq9
+[NG] [AN] type:ExclusiveGateway,name:meet criterion,UID:Gateway_18520yx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:send rejection mail,UID:Activity_14uwh6v
+[NG] [AN] type:ServiceTask,name:send rejection mail,UID:Activity_14uwh6v;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_13ftf1b
+[NG] [AN] type:UserTask,name:prepare inspection date,UID:Activity_0v4vfq9;[ST] outgoing_null;[AN] type:ServiceTask,name:send information candidate,UID:Activity_0unvipz
+[NG] [AN] type:IntermediateCatchEvent,name:wait seconds,UID:Event_1g1qnn2,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:get information chatbot,UID:Activity_0iqn0wa
+[NG] [AN] type:ServiceTask,name:get information chatbot,UID:Activity_0iqn0wa;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:evaluate candidate,UID:Activity_0gv6hwl
+[NG] [AN] type:BusinessRuleTask,name:evaluate candidate,UID:Activity_0gv6hwl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:meet criterion,UID:Gateway_18520yx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ManualTask,name:carry inspection,UID:Activity_1sbiom9;[ST] outgoing_null;[AN] type:UserTask,name:receive answer flat,UID:Activity_0yfupmt
+[NG] [AN] type:UserTask,name:receive answer flat,UID:Activity_0yfupmt;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:candidate accept,UID:Gateway_0wze92h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:candidate accept,UID:Gateway_0wze92h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:prepare contract,UID:Activity_0ejx3on
+[NG] [AN] type:ExclusiveGateway,name:candidate accept,UID:Gateway_0wze92h,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:send rejection mail,UID:Activity_01q314p
+[NG] [AN] type:ServiceTask,name:send rejection mail,UID:Activity_01q314p;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_11bhdi4
+[NG] [AN] type:ServiceTask,name:send information candidate,UID:Activity_0unvipz;[ST] outgoing_null;[AN] type:ManualTask,name:carry inspection,UID:Activity_1sbiom9
+[NG] [AN] type:UserTask,name:prepare contract,UID:Activity_0ejx3on;[ST] outgoing_null;[AN] type:UserTask,name:send contract candidate,UID:Activity_1hrjh2f
+[NG] [AN] type:UserTask,name:send contract candidate,UID:Activity_1hrjh2f;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_18obgrk

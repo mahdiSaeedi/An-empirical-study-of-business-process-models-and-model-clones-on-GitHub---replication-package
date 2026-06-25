@@ -1,0 +1,18 @@
+[NG] [AN] type:CallActivity,name:approval sub-process,UID:_34;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:approval sub-process,UID:_34;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:approval sub-process,UID:_34;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:approval sub-process,UID:_34;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:script,UID:_29,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:Task,name:approve,UID:_36
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Declined;[AN] type:Task,name:decline,UID:_37
+[NG] [AN] type:Task,name:pend decision,UID:_32;[ST] outgoing_null;[AN] type:ScriptTask,name:initialize approval,UID:_33,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:pend decision,UID:_32;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:initialize approval,UID:_33,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:approval sub-process,UID:_34
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_39
+[NG] [AN] type:Task,name:approve,UID:_36;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:approve,UID:_36;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:decline,UID:_37;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:decline,UID:_37;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:script,UID:_29,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:wait state,UID:_30
+[NG] [AN] type:IntermediateCatchEvent,name:programsubmit,UID:_31,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:pend decision,UID:_32
+[NG] [AN] type:Task,name:wait state,UID:_30;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_28,eventDefinition:terminateeventdefinitionimpl

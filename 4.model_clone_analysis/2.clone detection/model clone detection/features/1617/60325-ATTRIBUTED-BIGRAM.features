@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:initial set,UID:_jbpm-unique-1
+[NG] [AN] type:BusinessRuleTask,name:initial set,UID:_jbpm-unique-1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:retro premium,UID:_jbpm-unique-2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:determine plan code,UID:_jbpm-unique-3;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:prem life cycle,UID:_jbpm-unique-4
+[NG] [AN] type:BusinessRuleTask,name:prem life cycle,UID:_jbpm-unique-4;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:premium amount,UID:_jbpm-unique-5
+[NG] [AN] type:BusinessRuleTask,name:premium amount,UID:_jbpm-unique-5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Retro Premium;[AN] type:BusinessRuleTask,name:retro premium,UID:_jbpm-unique-2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Regular;[AN] type:BusinessRuleTask,name:determine plan code,UID:_jbpm-unique-3
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-7,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_jbpm-unique-0,eventDefinition:terminateeventdefinitionimpl

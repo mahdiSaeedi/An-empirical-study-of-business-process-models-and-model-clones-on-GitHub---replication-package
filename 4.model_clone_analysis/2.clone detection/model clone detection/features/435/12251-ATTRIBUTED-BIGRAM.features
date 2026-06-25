@@ -1,0 +1,30 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:assess application,UID:obj.27830
+[NG] [AN] type:UserTask,name:assess application,UID:obj.27830;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reject application,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:assess application,UID:obj.27830;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_1,isCollection:false
+[NG] [AN] type:UserTask,name:send communication non-admissible instance,UID:obj.27812;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:send communication non-admissible instance,UID:obj.27812;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_2,isCollection:false
+[NG] [AN] type:UserTask,name:check application,UID:obj.27782;[ST] outgoing_null;[AN] type:UserTask,name:activate service conference,UID:obj.27987
+[NG] [AN] type:UserTask,name:check application,UID:obj.27782;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_3,isCollection:false
+[NG] [AN] type:UserTask,name:send instance third party,UID:obj.27921;[ST] outgoing_null;[AN] type:UserTask,name:activate service conference,UID:obj.27987
+[NG] [AN] type:UserTask,name:send instance third party,UID:obj.27921;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_4,isCollection:false
+[NG] [AN] type:UserTask,name:activate service conference,UID:obj.27987;[ST] outgoing_null;[AN] type:UserTask,name:receive confirmation,UID:obj.27990
+[NG] [AN] type:UserTask,name:activate service conference,UID:obj.27987;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_5,isCollection:false
+[NG] [AN] type:UserTask,name:receive confirmation,UID:obj.27990;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:integration necessary,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:receive confirmation,UID:obj.27990;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_6,isCollection:false
+[NG] [AN] type:UserTask,name:request amendment,UID:obj.29013;[ST] outgoing_null;[AN] type:UserTask,name:check amendment,UID:obj.27833
+[NG] [AN] type:UserTask,name:request amendment,UID:obj.29013;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_7,isCollection:false
+[NG] [AN] type:UserTask,name:check amendment,UID:obj.27833;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:inhibition application,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:check amendment,UID:obj.27833;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_8,isCollection:false
+[NG] [AN] type:UserTask,name:send authorization document,UID:obj.27788;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent
+[NG] [AN] type:UserTask,name:send authorization document,UID:obj.27788;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_9,isCollection:false
+[NG] [AN] type:UserTask,name:manage inhibition,UID:obj.27839;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent
+[NG] [AN] type:UserTask,name:manage inhibition,UID:obj.27839;[ST] dataOutputAssociations;[AN] type:DataObject,name:-,UID:DataObject_10,isCollection:false
+[NG] [AN] type:ExclusiveGateway,name:reject application,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_[yes];[AN] type:UserTask,name:send communication non-admissible instance,UID:obj.27812
+[NG] [AN] type:ExclusiveGateway,name:reject application,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_[no];[AN] type:UserTask,name:check application,UID:obj.27782
+[NG] [AN] type:ExclusiveGateway,name:integration necessary,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_[yes];[AN] type:UserTask,name:request amendment,UID:obj.29013
+[NG] [AN] type:ExclusiveGateway,name:integration necessary,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_[no];[AN] type:ExclusiveGateway,name:inhibition application,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:inhibition application,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3;[ST] outgoing_[no];[AN] type:UserTask,name:send authorization document,UID:obj.27788
+[NG] [AN] type:ExclusiveGateway,name:inhibition application,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3;[ST] outgoing_[yes];[AN] type:UserTask,name:manage inhibition,UID:obj.27839
+[NG] [AN] type:ExclusiveGateway,name:inhibition application,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:UserTask,name:activate service conference,UID:obj.27987
+[NG] [AN] type:EndEvent,name:-,UID:usertask1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:usertask2
+[NG] [AN] type:EndEvent,name:-,UID:usertask3;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:usertask4

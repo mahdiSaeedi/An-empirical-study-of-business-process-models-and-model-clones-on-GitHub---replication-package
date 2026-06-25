@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1-start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:write document,UID:_2-task
+[NG] [AN] type:UserTask,name:write document,UID:_2-task;[ST] outgoing_null;[AN] type:ParallelGateway,name:review translate,UID:_3-gateway,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:review translate,UID:_3-gateway,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:translate document,UID:_4-task
+[NG] [AN] type:ParallelGateway,name:review translate,UID:_3-gateway,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:review document,UID:_5-task
+[NG] [AN] type:UserTask,name:translate document,UID:_4-task;[ST] outgoing_null;[AN] type:ParallelGateway,name:review translate,UID:_6-gateway,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:review document,UID:_5-task;[ST] outgoing_null;[AN] type:ParallelGateway,name:review translate,UID:_6-gateway,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:review translate,UID:_6-gateway,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:report,UID:_7-script,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:report,UID:_7-script,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_8-end,eventDefinition:terminateeventdefinitionimpl

@@ -1,0 +1,9 @@
+[NG] [AN] type:UserTask,name:check datum,UID:Task_1gc07ev;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:permission accept,UID:ExclusiveGateway_0i8b1r7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:permission accept,UID:ExclusiveGateway_0i8b1r7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:SendTask,name:send reject permission,UID:Task_0vizyc0
+[NG] [AN] type:ExclusiveGateway,name:permission accept,UID:ExclusiveGateway_0i8b1r7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:send permission,UID:Task_1jzpokr
+[NG] [AN] type:BusinessRuleTask,name:determine permission,UID:Task_1yfdyuz;[ST] outgoing_null;[AN] type:UserTask,name:check datum,UID:Task_1gc07ev
+[NG] [AN] type:UserTask,name:put employee datum,UID:Task_0ekujwa;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:determine permission,UID:Task_1yfdyuz
+[NG] [AN] type:StartEvent,name:request permission accept,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:put employee datum,UID:Task_0ekujwa
+[NG] [AN] type:SendTask,name:send permission,UID:Task_1jzpokr;[ST] outgoing_null;[AN] type:ServiceTask,name:confirm permission,UID:Task_1kkmotu
+[NG] [AN] type:SendTask,name:send reject permission,UID:Task_0vizyc0;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0kduh5s
+[NG] [AN] type:ServiceTask,name:confirm permission,UID:Task_1kkmotu;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_11e5ul4

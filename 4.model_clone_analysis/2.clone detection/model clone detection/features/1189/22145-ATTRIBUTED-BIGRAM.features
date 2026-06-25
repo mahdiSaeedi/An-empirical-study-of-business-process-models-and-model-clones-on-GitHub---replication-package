@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:servicedesk newincident,UID:new_incident,parellelMultiple:false,isInterrupting:true;[ST] outgoing_assign_to_firstline;[AN] type:UserTask,name:firstline acceptincident,UID:first_line_accept_incident
+[NG] [AN] type:UserTask,name:firstline processincident,UID:process_incident;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:resolve,UID:resolved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:servicedesk close incident,UID:close_incident;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:end
+[NG] [AN] type:ExclusiveGateway,name:resolve,UID:resolved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:secondline acceptincident,UID:second_line_accpet_incident
+[NG] [AN] type:ExclusiveGateway,name:resolve,UID:resolved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:servicedesk close incident,UID:close_incident
+[NG] [AN] type:UserTask,name:firstline acceptincident,UID:first_line_accept_incident;[ST] outgoing_null;[AN] type:UserTask,name:firstline analysisincident,UID:firstline-analysis_incident
+[NG] [AN] type:UserTask,name:firstline analysisincident,UID:firstline-analysis_incident;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:canprocess,UID:can_process,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:canprocess,UID:can_process,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:firstline processincident,UID:process_incident
+[NG] [AN] type:ExclusiveGateway,name:canprocess,UID:can_process,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:secondline acceptincident,UID:second_line_accpet_incident
+[NG] [AN] type:UserTask,name:secondline acceptincident,UID:second_line_accpet_incident;[ST] outgoing_null;[AN] type:UserTask,name:secondline analysisincident,UID:secondline-analysis-incident
+[NG] [AN] type:UserTask,name:secondline analysisincident,UID:secondline-analysis-incident;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:hardwareerror,UID:hardware,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:hardwareerror,UID:hardware,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:call-msp,UID:secondline-call-msp
+[NG] [AN] type:ExclusiveGateway,name:hardwareerror,UID:hardware,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:secondline processincident,UID:secondline-process-incident
+[NG] [AN] type:UserTask,name:secondline processincident,UID:secondline-process-incident;[ST] outgoing_null;[AN] type:UserTask,name:servicedesk close incident,UID:close_incident
+[NG] [AN] type:UserTask,name:call-msp,UID:secondline-call-msp;[ST] outgoing_null;[AN] type:UserTask,name:servicedesk close incident,UID:close_incident

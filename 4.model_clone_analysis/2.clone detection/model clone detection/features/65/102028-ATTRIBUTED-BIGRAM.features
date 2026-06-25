@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:register customer want borrow book,UID:Event_Lib_Process_Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter login info,UID:Activity_Enter_Login_Info
+[NG] [AN] type:UserTask,name:enter login info,UID:Activity_Enter_Login_Info;[ST] outgoing_null;[AN] type:ServiceTask,name:check login datum,UID:Activity_Check_Login_Data
+[NG] [AN] type:ServiceTask,name:check login datum,UID:Activity_Check_Login_Data;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:correct,UID:Gateway_Correct_Password,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:BusinessRuleTask,name:due,UID:Activity_Check_For_Due_Books;[ST] outgoing_null;[AN] type:ServiceTask,name:dueinfo,UID:Activity_Due_Info
+[NG] [AN] type:ExclusiveGateway,name:correct,UID:Gateway_Correct_Password,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:BusinessRuleTask,name:due,UID:Activity_Check_For_Due_Books
+[NG] [AN] type:ExclusiveGateway,name:correct,UID:Gateway_Correct_Password,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:enter login info,UID:Activity_Enter_Login_Info
+[NG] [AN] type:ServiceTask,name:dueinfo,UID:Activity_Due_Info;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_May_Lend_More_Books,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_May_Lend_More_Books,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_can continue;[AN] type:CallActivity,name:browse book,UID:Activity_Subprocess_Browse_Books
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_May_Lend_More_Books,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_user not allowed;[AN] type:UserTask,name:enter login info,UID:Activity_Enter_Login_Info
+[NG] [AN] type:CallActivity,name:browse book,UID:Activity_Subprocess_Browse_Books;[ST] outgoing_null;[AN] type:ServiceTask,name:amount calculation,UID:Activity_Amount_Calculation
+[NG] [AN] type:CallActivity,name:browse book,UID:Activity_Subprocess_Browse_Books;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:amount calculation,UID:Activity_Amount_Calculation;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:calc delivery cost,UID:Activity_Calc_Delivery_Costs
+[NG] [AN] type:BusinessRuleTask,name:calc delivery cost,UID:Activity_Calc_Delivery_Costs;[ST] outgoing_null;[AN] type:ServiceTask,name:print delivery note,UID:Activity_Print_Delivery_Note
+[NG] [AN] type:ServiceTask,name:print delivery note,UID:Activity_Print_Delivery_Note;[ST] outgoing_null;[AN] type:ManualTask,name:send book,UID:Activity_Send_Books
+[NG] [AN] type:ManualTask,name:send book,UID:Activity_Send_Books;[ST] outgoing_null;[AN] type:ServiceTask,name:send confirmation email,UID:Activity_Send_Email_Confirmation
+[NG] [AN] type:ServiceTask,name:send confirmation email,UID:Activity_Send_Email_Confirmation;[ST] outgoing_null;[AN] type:EndEvent,name:end book lending process,UID:Event_Lib_Process_End

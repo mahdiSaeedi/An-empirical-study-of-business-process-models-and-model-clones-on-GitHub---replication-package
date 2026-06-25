@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:customer request,UID:customerRequest,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:seller check,UID:sellerCheck
+[NG] [AN] type:UserTask,name:seller check,UID:sellerCheck;[ST] outgoing_null;[AN] type:ServiceTask,name:send email,UID:sendEmail
+[NG] [AN] type:ServiceTask,name:send email,UID:sendEmail;[ST] outgoing_null;[AN] type:UserTask,name:bill confirm,UID:billConfirm
+[NG] [AN] type:UserTask,name:bill confirm,UID:billConfirm;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:confirm,UID:isConfirmed,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:confirm,UID:isConfirmed,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:EndEvent1
+[NG] [AN] type:ExclusiveGateway,name:confirm,UID:isConfirmed,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:accounting approval,UID:accountingApproval
+[NG] [AN] type:UserTask,name:accounting approval,UID:accountingApproval;[ST] outgoing_null;[AN] type:ServiceTask,name:node create,UID:nodeCreating
+[NG] [AN] type:ServiceTask,name:node create,UID:nodeCreating;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:EndEvent1

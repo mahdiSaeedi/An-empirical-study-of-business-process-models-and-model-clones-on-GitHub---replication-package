@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:invoice incoming,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:complex piece work,UID:SubProcess_00ev57d,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:file invoice,UID:Task_0afnn83,containingSubprocess:complex piece work;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:invoice store,UID:DataStoreReference_1kh68rz
+[NG] [AN] type:ServiceTask,name:inspect invoice,UID:Task_0rh7k2g,containingSubprocess:complex piece work;[ST] outgoing_null;[AN] type:UserTask,name:file invoice,UID:Task_0afnn83,containingSubprocess:complex piece work
+[NG] [AN] type:StartEvent,name:new invoice,UID:StartEvent_1g12bxd,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:need additional automate check,UID:ExclusiveGateway_0q1l0i4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:need additional automate check,UID:ExclusiveGateway_0q1l0i4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:check,UID:Task_1gdwkjg
+[NG] [AN] type:ExclusiveGateway,name:need additional automate check,UID:ExclusiveGateway_0q1l0i4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No check needed;[AN] type:EndEvent,name:-,UID:EndEvent_055dyzc
+[NG] [AN] type:ServiceTask,name:check,UID:Task_1gdwkjg;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_055dyzc

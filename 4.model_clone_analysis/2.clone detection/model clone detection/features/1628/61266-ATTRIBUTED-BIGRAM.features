@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:request receive,UID:Event_196pjc9,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:retrieve file,UID:Activity_1o6tdzk
+[NG] [AN] type:Task,name:retrieve file,UID:Activity_1o6tdzk;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1awb89w,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:retrieve file,UID:Activity_1o6tdzk;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:file premise,UID:DataObjectReference_0qzobxn
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1awb89w,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:check compliance premise,UID:Activity_0zn7i9l
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1awb89w,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:check acceptance filing,UID:Activity_02toxzu
+[NG] [AN] type:Task,name:check compliance premise,UID:Activity_0zn7i9l;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1ty1sve,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check compliance premise,UID:Activity_0zn7i9l;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:file premise,UID:DataObjectReference_0qzobxn
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1ty1sve,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1l1duj2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check acceptance filing,UID:Activity_02toxzu;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1ty1sve,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check acceptance filing,UID:Activity_02toxzu;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:request,UID:DataObjectReference_0tjdxmr
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1l1duj2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_fees paid;[AN] type:Task,name:allocate hearing date,UID:Activity_0xcsjqc
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1l1duj2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_fees not paid;[AN] type:Task,name:produce fee notice,UID:Activity_0hghrmn
+[NG] [AN] type:Task,name:allocate hearing date,UID:Activity_0xcsjqc;[ST] outgoing_null;[AN] type:EndEvent,name:process complete,UID:Event_05lnij7
+[NG] [AN] type:Task,name:produce fee notice,UID:Activity_0hghrmn;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:fee notice,UID:DataObjectReference_19s90gd
+[NG] [AN] type:StartEvent,name:fee pay,UID:Event_0b2512p,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1awb89w,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2

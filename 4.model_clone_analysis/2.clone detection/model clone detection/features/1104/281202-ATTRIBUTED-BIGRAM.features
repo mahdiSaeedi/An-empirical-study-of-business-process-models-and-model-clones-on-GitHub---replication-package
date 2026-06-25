@@ -1,0 +1,26 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:covenant task,UID:_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:covenant task,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:covenant task,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:clear status,UID:_5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Clear Action;[AN] type:ScriptTask,name:clear status,UID:_5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Fail Action;[AN] type:ScriptTask,name:fail status,UID:_8,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Waive Action;[AN] type:ScriptTask,name:waive status,UID:_9,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_4,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:fail status,UID:_8,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:waive status,UID:_9,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Event Type - Task;[AN] type:Task,name:covenant task,UID:_3
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Event Type - Range Test;[AN] type:Task,name:covenant range test task,UID:_11
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Event Type - Upload Document;[AN] type:ScriptTask,name:create upload document,UID:_13,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:covenant range test task,UID:_11;[ST] outgoing_null;[AN] type:ScriptTask,name:range test,UID:_12,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:covenant range test task,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:covenant range test task,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:range test,UID:_12,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:create upload document,UID:_13,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ScriptTask,name:set request,UID:_17,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:covenant document upload task,UID:_14;[ST] outgoing_null;[AN] type:ScriptTask,name:set status,UID:_15,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:covenant document upload task,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:covenant document upload task,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set status,UID:_15,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_7,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:set request,UID:_17,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:save request,UID:_16
+[NG] [AN] type:Task,name:save request,UID:_16;[ST] outgoing_null;[AN] type:Task,name:covenant document upload task,UID:_14
+[NG] [AN] type:Task,name:save request,UID:_16;[ST] dataInputAssociations;[AN] type:Property,name:-

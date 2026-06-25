@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:-,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:EventBasedGateway,name:split,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:true;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:event,UID:_3,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:EventBasedGateway,name:split,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:true;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:-,UID:_4,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:event,UID:_3,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_;[AN] type:ScriptTask,name:script,UID:_9,scriptFormat:null
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:_4,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_;[AN] type:ScriptTask,name:script,UID:_10,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:join,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ScriptTask,name:script,UID:_6,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:script,UID:_6,scriptFormat:null;[ST] outgoing_;[AN] type:Task,name:-,UID:_7
+[NG] [AN] type:Task,name:-,UID:_7;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:_8,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:script,UID:_9,scriptFormat:null;[ST] outgoing_;[AN] type:ExclusiveGateway,name:join,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:script,UID:_10,scriptFormat:null;[ST] outgoing_;[AN] type:ExclusiveGateway,name:join,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:-,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:EventBasedGateway,name:split,UID:_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2,eventGatewayType:exclusive,instantiate:true

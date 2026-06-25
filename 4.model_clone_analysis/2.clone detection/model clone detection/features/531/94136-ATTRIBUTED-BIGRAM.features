@@ -1,0 +1,31 @@
+[NG] [AN] type:StartEvent,name:request support,UID:_6-864,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ManualTask,name:examine problem,UID:_6-877
+[NG] [AN] type:ManualTask,name:examine problem,UID:_6-877;[ST] outgoing_;[AN] type:ManualTask,name:provide feedback level support,UID:_6-928
+[NG] [AN] type:ManualTask,name:provide feedback level support,UID:_6-928;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:_6-979
+[NG] [AN] type:StartEvent,name:issue receive,UID:_6-81,lane:level support,process:null,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:open ticket,UID:_6-94,lane:level support,process:null,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:open ticket,UID:_6-94,lane:level support,process:null,scriptFormat:null;[ST] outgoing_;[AN] type:UserTask,name:edit level ticket,UID:_6-145,lane:level support,process:null
+[NG] [AN] type:UserTask,name:edit level ticket,UID:_6-145,lane:level support,process:null;[ST] outgoing_;[AN] type:ExclusiveGateway,name:result,UID:_6-196,lane:level support,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:result,UID:_6-196,lane:level support,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Issue resolved;[AN] type:SendTask,name:send mail account manager,UID:_6-218,lane:level support,process:null
+[NG] [AN] type:ExclusiveGateway,name:result,UID:_6-196,lane:level support,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_2nd level issue;[AN] type:UserTask,name:edit level ticket,UID:_6-333,lane:level support,process:null
+[NG] [AN] type:SendTask,name:send mail account manager,UID:_6-218,lane:level support,process:null;[ST] outgoing_;[AN] type:ScriptTask,name:close ticket,UID:_6-269,lane:level support,process:null,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:close ticket,UID:_6-269,lane:level support,process:null,scriptFormat:null;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:_6-320,lane:level support,process:null
+[NG] [AN] type:UserTask,name:edit level ticket,UID:_6-333,lane:level support,process:null;[ST] outgoing_;[AN] type:ExclusiveGateway,name:result,UID:_6-384,lane:level support,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:result,UID:_6-384,lane:level support,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Issue resolved;[AN] type:SendTask,name:send mail account manager,UID:_6-218,lane:level support,process:null
+[NG] [AN] type:ExclusiveGateway,name:result,UID:_6-384,lane:level support,process:null,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fix in Next release;[AN] type:ServiceTask,name:insert issue product backlog,UID:_6-406,lane:level support,process:null
+[NG] [AN] type:ServiceTask,name:insert issue product backlog,UID:_6-406,lane:level support,process:null;[ST] outgoing_;[AN] type:SendTask,name:send mail account manager,UID:_6-218,lane:level support,process:null
+[NG] [AN] type:StartEvent,name:ticket receive,UID:_6-465,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ManualTask,name:classify ticket,UID:_6-478
+[NG] [AN] type:ManualTask,name:classify ticket,UID:_6-478;[ST] outgoing_;[AN] type:ManualTask,name:handle level issue,UID:_6-529
+[NG] [AN] type:ManualTask,name:handle level issue,UID:_6-529;[ST] outgoing_;[AN] type:ManualTask,name:document level result,UID:_6-580
+[NG] [AN] type:ManualTask,name:document level result,UID:_6-580;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:_6-631
+[NG] [AN] type:StartEvent,name:customer problem,UID:_6-1049,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ManualTask,name:get problem description,UID:_6-1062
+[NG] [AN] type:ManualTask,name:get problem description,UID:_6-1062;[ST] outgoing_;[AN] type:ExclusiveGateway,name:handle,UID:_6-1113,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:handle,UID:_6-1113,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ManualTask,name:send mail support system,UID:_6-1186
+[NG] [AN] type:ExclusiveGateway,name:handle,UID:_6-1113,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ManualTask,name:explain solution,UID:_6-1135
+[NG] [AN] type:ManualTask,name:explain solution,UID:_6-1135;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:_6-1337
+[NG] [AN] type:ManualTask,name:send mail support system,UID:_6-1186;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:answer receive,UID:_6-1237,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:answer receive,UID:_6-1237,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:ManualTask,name:explain solution,UID:_6-1135
+[NG] [AN] type:StartEvent,name:ticket receive,UID:_6-654,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ManualTask,name:handle level issue,UID:_6-667
+[NG] [AN] type:ManualTask,name:handle level issue,UID:_6-667;[ST] outgoing_;[AN] type:ExclusiveGateway,name:unsure,UID:_6-718,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:unsure,UID:_6-718,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ManualTask,name:document level result,UID:_6-740
+[NG] [AN] type:ExclusiveGateway,name:unsure,UID:_6-718,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ManualTask,name:ask developer,UID:_6-791
+[NG] [AN] type:ManualTask,name:document level result,UID:_6-740;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:_6-842
+[NG] [AN] type:ManualTask,name:ask developer,UID:_6-791;[ST] outgoing_;[AN] type:ManualTask,name:document level result,UID:_6-740

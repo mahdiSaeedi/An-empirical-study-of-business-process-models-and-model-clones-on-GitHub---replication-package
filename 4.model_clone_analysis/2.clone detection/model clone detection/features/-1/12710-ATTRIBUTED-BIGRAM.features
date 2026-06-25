@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start apply leave,UID:startApplyLeave,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:hrd approval,UID:hrdApproval,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:hrd approval,UID:hrdApproval,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:reject leave hrd,UID:rejectLeaveHRD
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:accept leave hrd,UID:acceptLeaveHRD
+[NG] [AN] type:ServiceTask,name:reject leave hrd,UID:rejectLeaveHRD;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endApplyLeave
+[NG] [AN] type:ServiceTask,name:accept leave hrd,UID:acceptLeaveHRD;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endApplyLeave
+[NG] [AN] type:ServiceTask,name:accept leave sup,UID:acceptLeaveSUP;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endApplyLeave
+[NG] [AN] type:ServiceTask,name:reject leave sup,UID:rejectLeaveSUP;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endApplyLeave
+[NG] [AN] type:BoundaryEvent,name:timer,UID:escalationTimerHRD,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:sup approval,UID:supApproval
+[NG] [AN] type:UserTask,name:sup approval,UID:supApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:accept leave sup,UID:acceptLeaveSUP
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:reject leave sup,UID:rejectLeaveSUP

@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:random number task,UID:randomNumberTask,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:random number task,UID:randomNumberTask,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:application number service,UID:applicationNoService
+[NG] [AN] type:ServiceTask,name:application number service,UID:applicationNoService;[ST] outgoing_null;[AN] type:UserTask,name:fill application form,UID:fillVisaForm
+[NG] [AN] type:UserTask,name:fill application form,UID:fillVisaForm;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:apply visa rule,UID:Task_0nxlt8d
+[NG] [AN] type:BusinessRuleTask,name:apply visa rule,UID:Task_0nxlt8d;[ST] outgoing_null;[AN] type:ScriptTask,name:business result,UID:Task_1nfgnos,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1pjc1rg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Visa Rejected;[AN] type:EndEvent,name:-,UID:EndEvent_0qjnp0u
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1pjc1rg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Visa Approved;[AN] type:EndEvent,name:-,UID:EndEvent_0p0w3k7,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:flight book,UID:Task_0vxfnws,containingSubprocess:null;[ST] outgoing_null;[AN] type:SendTask,name:initiate mail task,UID:Task_0j928is,containingSubprocess:null
+[NG] [AN] type:CallActivity,name:flight book,UID:Task_0vxfnws,containingSubprocess:null;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:SendTask,name:initiate mail task,UID:Task_0j928is,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_01nh86t,containingSubprocess:null
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1wqygxu,containingSubprocess:null,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:flight book,UID:Task_0vxfnws,containingSubprocess:null
+[NG] [AN] type:ScriptTask,name:business result,UID:Task_1nfgnos,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1pjc1rg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

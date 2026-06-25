@@ -1,0 +1,6 @@
+[NG] [AN] type:ServiceTask,name:execute report,UID:EAID_4AA3165E_D931_4da9_B2A9_108BC44115BE;[ST] outgoing_;[AN] type:ReceiveTask,name:wait execute report,UID:ReceiveTask_1,instantiate:false
+[NG] [AN] type:StartEvent,name:start report,UID:EAID_95BC91FB_D34B_49f5_8053_6E1859C92DC7,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:execute report,UID:EAID_4AA3165E_D931_4da9_B2A9_108BC44115BE
+[NG] [AN] type:ServiceTask,name:copyreportfile,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ServiceTask,name:store report documentum,UID:EAID_643D230F_97F5_4311_B31B_DD7720F5616F
+[NG] [AN] type:ServiceTask,name:store report documentum,UID:EAID_643D230F_97F5_4311_B31B_DD7720F5616F;[ST] outgoing_;[AN] type:ReceiveTask,name:waitstorereport documentum,UID:ReceiveTask_2,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait execute report,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_;[AN] type:ServiceTask,name:copyreportfile,UID:ServiceTask_1
+[NG] [AN] type:ReceiveTask,name:waitstorereport documentum,UID:ReceiveTask_2,instantiate:false;[ST] outgoing_;[AN] type:EndEvent,name:end report,UID:EAID_9C0B1AD2_92E3_45ca_B27D_E4108D479EB2

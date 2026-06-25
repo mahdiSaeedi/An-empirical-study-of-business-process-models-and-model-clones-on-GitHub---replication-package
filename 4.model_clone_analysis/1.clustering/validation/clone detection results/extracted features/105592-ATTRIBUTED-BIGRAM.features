@@ -1,0 +1,5 @@
+[NG] [AN] type:ServiceTask,name:unpackage listing metadata,UID:EAID_07EB9EB6_4CD8_423c_9F88_2E15C16765D8;[ST] outgoing_;[AN] type:ReceiveTask,name:waitunpackagelist,UID:WaitUnpackageListing,instantiate:false
+[NG] [AN] type:ServiceTask,name:storelist,UID:StoreListing;[ST] outgoing_;[AN] type:ReceiveTask,name:waitstorelist,UID:WaitStoreListing,instantiate:false
+[NG] [AN] type:ReceiveTask,name:waitstorelist,UID:WaitStoreListing,instantiate:false;[ST] outgoing_;[AN] type:EndEvent,name:listing processing end,UID:EndEvent_1
+[NG] [AN] type:StartEvent,name:listing processing start,UID:EAID_900F739F_5149_4685_8DC2_1232D0246C2C,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:unpackage listing metadata,UID:EAID_07EB9EB6_4CD8_423c_9F88_2E15C16765D8
+[NG] [AN] type:ReceiveTask,name:waitunpackagelist,UID:WaitUnpackageListing,instantiate:false;[ST] outgoing_;[AN] type:ServiceTask,name:storelist,UID:StoreListing

@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:create order,UID:createOrder
+[NG] [AN] type:UserTask,name:client confirm order,UID:clientConfirmedOrder;[ST] outgoing_null;[AN] type:UserTask,name:document upload,UID:documentUpload
+[NG] [AN] type:UserTask,name:document upload,UID:documentUpload;[ST] outgoing_null;[AN] type:UserTask,name:ready collect,UID:readyForCollecting
+[NG] [AN] type:ServiceTask,name:notification create order,UID:notificationCreateOrder;[ST] outgoing_null;[AN] type:UserTask,name:client confirm order,UID:clientConfirmedOrder
+[NG] [AN] type:UserTask,name:create order,UID:createOrder;[ST] outgoing_null;[AN] type:ServiceTask,name:notification create order,UID:notificationCreateOrder
+[NG] [AN] type:UserTask,name:ready collect,UID:readyForCollecting;[ST] outgoing_null;[AN] type:UserTask,name:ready shipment,UID:readyForShipment
+[NG] [AN] type:UserTask,name:ready shipment,UID:readyForShipment;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:ship,UID:shipped;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_done;[AN] type:UserTask,name:ship,UID:shipped
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_back;[AN] type:UserTask,name:document upload,UID:documentUpload

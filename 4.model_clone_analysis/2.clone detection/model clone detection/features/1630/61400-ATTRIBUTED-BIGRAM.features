@@ -1,0 +1,17 @@
+[NG] [AN] type:Task,name:create report,UID:Activity_1xkhwhk;[ST] outgoing_null;[AN] type:EndEvent,name:case handle,UID:Event_0neuard
+[NG] [AN] type:Task,name:create report,UID:Activity_1xkhwhk;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:expertise,UID:DataObjectReference_1dwuyaj
+[NG] [AN] type:Task,name:create report,UID:Activity_1xkhwhk;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:result,UID:DataObjectReference_15su5e9
+[NG] [AN] type:Task,name:create report,UID:Activity_1xkhwhk;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:report,UID:DataObjectReference_1u9rxr7
+[NG] [AN] type:Task,name:file result,UID:Activity_116975w;[ST] outgoing_null;[AN] type:Task,name:create report,UID:Activity_1xkhwhk
+[NG] [AN] type:Task,name:file result,UID:Activity_116975w;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:result,UID:DataObjectReference_15su5e9
+[NG] [AN] type:SubProcess,name:interview patient,UID:Activity_0qajb1a,triggeredByEvent:false;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:expertise receive,UID:Event_1i3oppw,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:SubProcess,name:interview patient,UID:Activity_0qajb1a,triggeredByEvent:false;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:result,UID:DataObjectReference_15su5e9
+[NG] [AN] type:IntermediateCatchEvent,name:expertise receive,UID:Event_1i3oppw,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:file result,UID:Activity_116975w
+[NG] [AN] type:StartEvent,name:new case start,UID:Event_1vuxygl,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:interview patient,UID:Activity_0qajb1a,triggeredByEvent:false
+[NG] [AN] type:Task,name:fill cheque,UID:Activity_1jbpou2;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:Event_1d99adp,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:Task,name:fill cheque,UID:Activity_1jbpou2;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:cheque,UID:DataObjectReference_04xj5mq
+[NG] [AN] type:Task,name:ask external expert review work,UID:Activity_1f5fdi5;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:expertise receive,UID:Event_0nmo7bz,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:expertise receive,UID:Event_0nmo7bz,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:expertise forward,UID:Event_015v40w,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:expertise forward,UID:Event_015v40w,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:fill cheque,UID:Activity_1jbpou2
+[NG] [AN] type:StartEvent,name:new case start,UID:Event_1a7mxtb,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:ask external expert review work,UID:Activity_1f5fdi5
+[NG] [AN] type:IntermediateThrowEvent,name:-,UID:Event_1d99adp,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:case handle,UID:Event_11tjn6d

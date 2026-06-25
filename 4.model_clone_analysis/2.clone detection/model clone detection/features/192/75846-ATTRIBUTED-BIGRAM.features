@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:retrieve datum,UID:Task_0m60snr,scriptFormat:javascript
+[NG] [AN] type:UserTask,name:approve datum,UID:Task_077xpif;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_016k98o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_016k98o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:order item,UID:Task_04omgpq,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_016k98o,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:send rejection mail,UID:Task_01t3uzg,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:retrieve datum,UID:Task_0m60snr,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:approve datum,UID:Task_077xpif
+[NG] [AN] type:ScriptTask,name:order item,UID:Task_04omgpq,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:order process,UID:EndEvent_0de2sxt
+[NG] [AN] type:ScriptTask,name:send rejection mail,UID:Task_01t3uzg,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0mw89pt

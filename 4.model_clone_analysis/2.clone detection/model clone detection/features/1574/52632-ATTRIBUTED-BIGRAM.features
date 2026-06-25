@@ -1,0 +1,24 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:execute script,UID:receiveOrder,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:execute script,UID:receiveOrder,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:check availibility,UID:CheckAv
+[NG] [AN] type:ServiceTask,name:check availibility,UID:CheckAv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:XOR0,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:XOR0,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Available;[AN] type:ExclusiveGateway,name:-,UID:XOR0Join,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:XOR0,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NotAvailable;[AN] type:ServiceTask,name:choose supplier,UID:ChooseSupplier
+[NG] [AN] type:ServiceTask,name:choose supplier,UID:ChooseSupplier;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:XOR1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:XOR1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:contact supplier,UID:supp1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:XOR1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:contact supplier,UID:supp2
+[NG] [AN] type:ServiceTask,name:contact supplier,UID:supp1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:XOR1Join,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:contact supplier,UID:supp2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:XOR1Join,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:XOR1Join,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:receive product,UID:ReceiveTask
+[NG] [AN] type:ServiceTask,name:receive product,UID:ReceiveTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:XOR0Join,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:XOR0Join,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:AND,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:AND,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:choose shipper,UID:ChooseShipper
+[NG] [AN] type:ParallelGateway,name:-,UID:AND,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:compute initial price,UID:ComputeInitial
+[NG] [AN] type:ParallelGateway,name:-,UID:ANDJoin,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:compute total price,UID:ComputeTotal
+[NG] [AN] type:ServiceTask,name:choose shipper,UID:ChooseShipper;[ST] outgoing_;[AN] type:ServiceTask,name:computeshipp,UID:ComputeShipping
+[NG] [AN] type:ServiceTask,name:computeshipp,UID:ComputeShipping;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ANDJoin,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:compute initial price,UID:ComputeInitial;[ST] outgoing_;[AN] type:ServiceTask,name:compute retouch price,UID:ComputeRetouch
+[NG] [AN] type:ServiceTask,name:compute retouch price,UID:ComputeRetouch;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:ANDJoin,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:compute total price,UID:ComputeTotal;[ST] outgoing_null;[AN] type:ServiceTask,name:send order invoice,UID:SendOp
+[NG] [AN] type:ServiceTask,name:send order invoice,UID:SendOp;[ST] outgoing_null;[AN] type:ServiceTask,name:receive delievry notification,UID:DeliveryOp
+[NG] [AN] type:ServiceTask,name:receive delievry notification,UID:DeliveryOp;[ST] outgoing_null;[AN] type:ScriptTask,name:resultat,UID:script2,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:resultat,UID:script2,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-32CFE67A-D31F-4E03-BEF7-F0FC7788B2D9

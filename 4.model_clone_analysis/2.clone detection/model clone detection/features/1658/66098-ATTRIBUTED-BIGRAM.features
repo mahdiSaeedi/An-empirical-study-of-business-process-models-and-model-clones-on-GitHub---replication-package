@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:sid-32EC8F3C-B015-49EC-BDC1-E535AD9C5EB5,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:ask invoice date,UID:sid-F7975620-5929-4DE2-8038-E8043BE30D96
+[NG] [AN] type:UserTask,name:ask invoice date,UID:sid-F7975620-5929-4DE2-8038-E8043BE30D96;[ST] outgoing_null;[AN] type:ScriptTask,name:verify ambiguous date,UID:sid-74D8C4B6-CA68-4260-A8A4-1D0C712EA1AC,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:verify ambiguous date,UID:sid-74D8C4B6-CA68-4260-A8A4-1D0C712EA1AC,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:verify -lcb- isdateambiguous -rcb-,UID:sid-150C3720-B697-4230-8F1D-9C4E66C2C9F9
+[NG] [AN] type:UserTask,name:ask whether date -lcb- datename -rcb-,UID:sid-6F20A4AB-B82E-43DC-BF09-EBF7A322D893;[ST] outgoing_no;[AN] type:ScriptTask,name:flip date,UID:sid-5E34FDB2-C510-47D3-B235-0DBF2075BE88,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:ask whether date -lcb- datename -rcb-,UID:sid-6F20A4AB-B82E-43DC-BF09-EBF7A322D893;[ST] outgoing_yes;[AN] type:EndEvent,name:-,UID:sid-0B97BDF5-F9A8-4F83-B870-15E52375AE70
+[NG] [AN] type:UserTask,name:verify -lcb- isdateambiguous -rcb-,UID:sid-150C3720-B697-4230-8F1D-9C4E66C2C9F9;[ST] outgoing_yes;[AN] type:UserTask,name:ask whether date -lcb- datename -rcb-,UID:sid-6F20A4AB-B82E-43DC-BF09-EBF7A322D893
+[NG] [AN] type:UserTask,name:verify -lcb- isdateambiguous -rcb-,UID:sid-150C3720-B697-4230-8F1D-9C4E66C2C9F9;[ST] outgoing_no;[AN] type:EndEvent,name:-,UID:sid-0B97BDF5-F9A8-4F83-B870-15E52375AE70
+[NG] [AN] type:ScriptTask,name:flip date,UID:sid-5E34FDB2-C510-47D3-B235-0DBF2075BE88,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-0B97BDF5-F9A8-4F83-B870-15E52375AE70

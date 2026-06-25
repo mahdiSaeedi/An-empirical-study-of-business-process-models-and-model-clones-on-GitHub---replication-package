@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:order_received,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait postident,UID:wait_for_postident,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait postident,UID:wait_for_postident,instantiate:false;[ST] outgoing_null;[AN] type:UserTask,name:check document,UID:check_documents
+[NG] [AN] type:UserTask,name:check document,UID:check_documents;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:document approve,UID:documents_approved_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:document approve,UID:documents_approved_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:inform customer,UID:inform_customer
+[NG] [AN] type:ExclusiveGateway,name:document approve,UID:documents_approved_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ServiceTask,name:set account,UID:set_up_account
+[NG] [AN] type:ServiceTask,name:inform customer,UID:inform_customer;[ST] outgoing_null;[AN] type:EndEvent,name:account reject,UID:order_rejected
+[NG] [AN] type:ServiceTask,name:set account,UID:set_up_account;[ST] outgoing_;[AN] type:EndEvent,name:account create,UID:order_processed

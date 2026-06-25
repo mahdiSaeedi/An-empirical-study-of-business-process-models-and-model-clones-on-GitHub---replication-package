@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:registration,UID:Task_058mh1g
+[NG] [AN] type:UserTask,name:registration,UID:Task_058mh1g;[ST] outgoing_null;[AN] type:ServiceTask,name:validate user,UID:Task_1gipajx
+[NG] [AN] type:ServiceTask,name:save new user,UID:Task_0i0t73g;[ST] outgoing_null;[AN] type:ServiceTask,name:send mail,UID:Task_1bhk6qu
+[NG] [AN] type:UserTask,name:approverevisor,UID:Task_0e7o0hj;[ST] outgoing_null;[AN] type:ServiceTask,name:save confirmation,UID:Task_0i1bjbq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1jq0j2d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No need for approving;[AN] type:EndEvent,name:-,UID:EndEvent_11cv0j0
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1jq0j2d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Need approving;[AN] type:UserTask,name:approverevisor,UID:Task_0e7o0hj
+[NG] [AN] type:ServiceTask,name:validate user,UID:Task_1gipajx;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0asggm2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0asggm2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Successful validation;[AN] type:ServiceTask,name:save new user,UID:Task_0i0t73g
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0asggm2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Validation failed;[AN] type:UserTask,name:registration,UID:Task_058mh1g
+[NG] [AN] type:ServiceTask,name:clearing datum,UID:Task_0xfcmk6;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0sncaui
+[NG] [AN] type:ServiceTask,name:save confirmation,UID:Task_0i1bjbq;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_11cv0j0
+[NG] [AN] type:ServiceTask,name:send mail,UID:Task_1bhk6qu;[ST] outgoing_null;[AN] type:UserTask,name:activatation,UID:Task_1hsboz0,boundaryEventName:time,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:time,UID:IntermediateThrowEvent_092pqu6,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:clearing datum,UID:Task_0xfcmk6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13gdr29,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Activated;[AN] type:ServiceTask,name:clearing datum,UID:Task_0xfcmk6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13gdr29,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Active user;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1jq0j2d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:activatation,UID:Task_1hsboz0,boundaryEventName:time,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_13gdr29,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

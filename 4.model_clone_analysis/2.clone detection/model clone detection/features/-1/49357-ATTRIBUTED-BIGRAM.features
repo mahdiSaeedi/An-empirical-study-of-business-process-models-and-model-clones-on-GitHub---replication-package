@@ -1,0 +1,11 @@
+[NG] [AN] type:UserTask,name:review durch kunden-verantwortlichen,UID:Task_2;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:review durch kunden-verantwortlichen,UID:Task_2;[ST] outgoing_;[AN] type:ComplexGateway,name:erste ereignis,UID:ComplexGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:review durch teamleiter,UID:Task_3;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:review durch teamleiter,UID:Task_3;[ST] outgoing_;[AN] type:ComplexGateway,name:erste ereignis,UID:ComplexGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:review durch kunden-verantwortlichen,UID:Task_2
+[NG] [AN] type:ParallelGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:review durch teamleiter,UID:Task_3
+[NG] [AN] type:Task,name:angebot erstellen,UID:Task_1;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:angebot angefordert,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:angebot erstellen,UID:Task_1
+[NG] [AN] type:ComplexGateway,name:erste ereignis,UID:ComplexGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:review,UID:Task_5
+[NG] [AN] type:ParallelGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:angebot fertig,UID:EndEvent_1
+[NG] [AN] type:UserTask,name:review,UID:Task_5;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:InclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1

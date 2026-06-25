@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess incoming request,UID:Task_1vste9s,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare decompose service,UID:Task_1m8upus,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:call decompose service,UID:Task_1giechg
+[NG] [AN] type:CallActivity,name:call decompose service,UID:Task_1giechg;[ST] outgoing_null;[AN] type:ScriptTask,name:processdecomposition,UID:Task_15ut397,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:call decompose service,UID:Task_1giechg;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:processdecomposition,UID:Task_15ut397,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:send request nssmf,UID:Task_0vi4ijv,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:send request nssmf,UID:Task_0vi4ijv,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare queryjobstatus request,UID:Task_1vt5xaa,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:deallocate finish,UID:ExclusiveGateway_0nhfsui,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ScriptTask,name:delete slice profile aai,UID:Task_13vaezk,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:deallocate finish,UID:ExclusiveGateway_0nhfsui,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:-,UID:Event_11u9vp2,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:delete slice profile aai,UID:Task_13vaezk,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:delete slice profile service aai,UID:Task_0ocemjg,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess incoming request,UID:Task_1vste9s,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare decompose service,UID:Task_1m8upus,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:update service operation status,UID:Task_0amt4hu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:deallocate finish,UID:ExclusiveGateway_0nhfsui,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:prepare update operation status,UID:Task_1renmzf,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:update service operation status,UID:Task_0amt4hu
+[NG] [AN] type:CallActivity,name:query job status,UID:Task_1x3et9h;[ST] outgoing_null;[AN] type:ScriptTask,name:handle job status,UID:Task_1v3sdzq,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:query job status,UID:Task_1x3et9h;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:handle job status,UID:Task_1v3sdzq,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare update operation status,UID:Task_1renmzf,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare queryjobstatus request,UID:Task_1vt5xaa,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:query job status,UID:Task_1x3et9h
+[NG] [AN] type:ScriptTask,name:delete slice profile service aai,UID:Task_0ocemjg,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1f579t4

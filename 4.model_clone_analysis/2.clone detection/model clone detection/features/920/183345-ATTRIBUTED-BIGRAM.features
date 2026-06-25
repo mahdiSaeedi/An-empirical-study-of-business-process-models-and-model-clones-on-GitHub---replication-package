@@ -1,0 +1,41 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gatewaystartproc,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:ifconfigok,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Repeat Config;[AN] type:ExclusiveGateway,name:gatewaystartproc,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:ifconfigok,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Start Simulation;[AN] type:ScriptTask,name:start simulation,UID:_14,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:ifconfigok,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Cancelled;[AN] type:ScriptTask,name:analysis cancel,UID:_15,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:gatewaystartproc,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:application config,UID:_25
+[NG] [AN] type:ScriptTask,name:start simulation,UID:_14,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:SubProcess,name:scalability-analysis-workflow,UID:_20,triggeredByEvent:false
+[NG] [AN] type:ScriptTask,name:analysis cancel,UID:_15,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_10,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:start,UID:_20-1,containingSubprocess:scalability-analysis-workflow,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:create system manager,UID:_20-7,containingSubprocess:scalability-analysis-workflow
+[NG] [AN] type:StartEvent,name:start,UID:_20-4-2-1,containingSubprocess:submit experiment loop,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:instrument code,UID:_20-4-2-7,containingSubprocess:submit experiment loop
+[NG] [AN] type:Task,name:run experiment,UID:_20-4-2-6,containingSubprocess:submit experiment loop;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_20-4-2-2,containingSubprocess:submit experiment loop
+[NG] [AN] type:Task,name:run experiment,UID:_20-4-2-6,containingSubprocess:submit experiment loop;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_20-4-2-6,containingSubprocess:submit experiment loop;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:instrument code,UID:_20-4-2-7,containingSubprocess:submit experiment loop;[ST] outgoing_null;[AN] type:Task,name:run experiment,UID:_20-4-2-6,containingSubprocess:submit experiment loop
+[NG] [AN] type:Task,name:instrument code,UID:_20-4-2-7,containingSubprocess:submit experiment loop;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:instrument code,UID:_20-4-2-7,containingSubprocess:submit experiment loop;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SubProcess,name:submit experiment loop,UID:_20-4,containingSubprocess:scalability-analysis-workflow,triggeredByEvent:false;[ST] outgoing_null;[AN] type:SubProcess,name:get result experiment,UID:_20-9,containingSubprocess:scalability-analysis-workflow,triggeredByEvent:false
+[NG] [AN] type:SubProcess,name:submit experiment loop,UID:_20-4,containingSubprocess:scalability-analysis-workflow,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:close batch system manager,UID:_20-6,containingSubprocess:scalability-analysis-workflow,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_20-5,containingSubprocess:scalability-analysis-workflow
+[NG] [AN] type:Task,name:create system manager,UID:_20-7,containingSubprocess:scalability-analysis-workflow;[ST] outgoing_null;[AN] type:SubProcess,name:submit experiment loop,UID:_20-4,containingSubprocess:scalability-analysis-workflow,triggeredByEvent:false
+[NG] [AN] type:Task,name:create system manager,UID:_20-7,containingSubprocess:scalability-analysis-workflow;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create system manager,UID:_20-7,containingSubprocess:scalability-analysis-workflow;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create system manager,UID:_20-7,containingSubprocess:scalability-analysis-workflow;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:get experiment store db,UID:_20-9-2-1,containingSubprocess:get result experiment,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_20-9-2-3,containingSubprocess:get result experiment
+[NG] [AN] type:StartEvent,name:start,UID:_20-9-2-2,containingSubprocess:get result experiment,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:get experiment store db,UID:_20-9-2-1,containingSubprocess:get result experiment,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:SubProcess,name:get result experiment,UID:_20-9,containingSubprocess:scalability-analysis-workflow,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ScriptTask,name:close batch system manager,UID:_20-6,containingSubprocess:scalability-analysis-workflow,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:SubProcess,name:get result experiment,UID:_20-9,containingSubprocess:scalability-analysis-workflow,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:SubProcess,name:scalability-analysis-workflow,UID:_20,triggeredByEvent:false;[ST] outgoing_null;[AN] type:EndEvent,name:startsimulation,UID:_13,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:target hpc system,UID:_23;[ST] outgoing_null;[AN] type:Task,name:perf tool,UID:_24
+[NG] [AN] type:Task,name:target hpc system,UID:_23;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:application config,UID:_25;[ST] outgoing_null;[AN] type:Task,name:mpi proc,UID:_27
+[NG] [AN] type:Task,name:application config,UID:_25;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:perf tool,UID:_24;[ST] outgoing_null;[AN] type:Task,name:create experiment,UID:_26
+[NG] [AN] type:Task,name:perf tool,UID:_24;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:mpi proc,UID:_27;[ST] outgoing_null;[AN] type:Task,name:openmp thread,UID:_28
+[NG] [AN] type:Task,name:create experiment,UID:_26;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ifconfigok,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:create experiment,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:openmp thread,UID:_28;[ST] outgoing_null;[AN] type:Task,name:target hpc system,UID:_23

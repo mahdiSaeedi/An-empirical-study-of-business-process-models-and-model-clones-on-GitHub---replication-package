@@ -1,0 +1,33 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:content modifier,UID:CallActivity_1
+[NG] [AN] type:CallActivity,name:content modifier,UID:CallActivity_1;[ST] outgoing_null;[AN] type:CallActivity,name:get,UID:CallActivity_2
+[NG] [AN] type:CallActivity,name:get,UID:CallActivity_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_TokenExists;[AN] type:CallActivity,name:process call,UID:CallActivity_3
+[NG] [AN] type:ExclusiveGateway,name:router,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_TokenDoesnotExists;[AN] type:CallActivity,name:process call,UID:CallActivity_4
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_4;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:error start,UID:StartEvent_5,containingSubprocess:exception subprocess,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_14,containingSubprocess:exception subprocess
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_14,containingSubprocess:exception subprocess;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_6,containingSubprocess:exception subprocess,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:content modifier,UID:CallActivity_5
+[NG] [AN] type:CallActivity,name:content modifier,UID:CallActivity_5;[ST] outgoing_null;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_1;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_6
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_6;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_3
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:content modifier,UID:CallActivity_7
+[NG] [AN] type:CallActivity,name:content modifier,UID:CallActivity_7;[ST] outgoing_null;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_2
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_2;[ST] outgoing_null;[AN] type:CallActivity,name:script,UID:CallActivity_11
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_8;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_4
+[NG] [AN] type:CallActivity,name:script,UID:CallActivity_11;[ST] outgoing_null;[AN] type:CallActivity,name:json xml converter,UID:CallActivity_12
+[NG] [AN] type:CallActivity,name:json xml converter,UID:CallActivity_12;[ST] outgoing_null;[AN] type:CallActivity,name:write,UID:CallActivity_17
+[NG] [AN] type:CallActivity,name:write,UID:CallActivity_17;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_8
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_4,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:script,UID:CallActivity_19
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_3;[ST] outgoing_null;[AN] type:CallActivity,name:content modifier,UID:CallActivity_18
+[NG] [AN] type:CallActivity,name:content modifier,UID:CallActivity_10;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_5
+[NG] [AN] type:CallActivity,name:script,UID:CallActivity_19;[ST] outgoing_null;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_3
+[NG] [AN] type:CallActivity,name:content modifier,UID:CallActivity_18;[ST] outgoing_null;[AN] type:CallActivity,name:content modifier,UID:CallActivity_10
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_6,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:settokenheader,UID:CallActivity_13
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_22;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_9
+[NG] [AN] type:ServiceTask,name:request-reply,UID:ServiceTask_8;[ST] outgoing_null;[AN] type:CallActivity,name:script,UID:CallActivity_15
+[NG] [AN] type:CallActivity,name:settokenheader,UID:CallActivity_13;[ST] outgoing_null;[AN] type:ServiceTask,name:request-reply,UID:ServiceTask_8
+[NG] [AN] type:StartEvent,name:error start,UID:StartEvent_7,containingSubprocess:exception,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_9,containingSubprocess:exception
+[NG] [AN] type:CallActivity,name:process call,UID:CallActivity_9,containingSubprocess:exception;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_8,containingSubprocess:exception,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:script,UID:CallActivity_15;[ST] outgoing_null;[AN] type:CallActivity,name:json xml converter,UID:CallActivity_23
+[NG] [AN] type:CallActivity,name:json xml converter,UID:CallActivity_23;[ST] outgoing_null;[AN] type:CallActivity,name:process call,UID:CallActivity_22

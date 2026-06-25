@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,lane:null,process:,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:portal step,UID:usertask1,lane:null,process:
+[NG] [AN] type:UserTask,name:portal step,UID:usertask1,lane:null,process:;[ST] outgoing_null;[AN] type:ServiceTask,name:start simulation,UID:servicetask8,lane:null,process:
+[NG] [AN] type:UserTask,name:portal step,UID:usertask2,lane:null,process:;[ST] outgoing_null;[AN] type:ServiceTask,name:aufruf simulation,UID:servicetask7,lane:null,process:
+[NG] [AN] type:ServiceTask,name:aufruf simulation,UID:servicetask7,lane:null,process:;[ST] outgoing_null;[AN] type:UserTask,name:portal step,UID:usertask5,lane:null,process:
+[NG] [AN] type:UserTask,name:portal step,UID:usertask5,lane:null,process:;[ST] outgoing_null;[AN] type:UserTask,name:portal step,UID:usertask2,lane:null,process:
+[NG] [AN] type:UserTask,name:portal step,UID:usertask5,lane:null,process:;[ST] outgoing_null;[AN] type:ServiceTask,name:beenden,UID:servicetask12,lane:null,process:
+[NG] [AN] type:ServiceTask,name:start simulation,UID:servicetask8,lane:null,process:;[ST] outgoing_null;[AN] type:UserTask,name:portal step,UID:usertask2,lane:null,process:
+[NG] [AN] type:ServiceTask,name:beenden,UID:servicetask12,lane:null,process:;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2,lane:null,process:
+[NG] [AN] type:ServiceTask,name:simulation erffnen,UID:servicetask2,lane:null,process:;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,lane:null,process:,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:start,UID:messagestartevent1,lane:null,process:,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:simulation erffnen,UID:servicetask2,lane:null,process:
+[NG] [AN] type:ServiceTask,name:usr-berechnung,UID:servicetask3,lane:null,process:;[ST] outgoing_null;[AN] type:ServiceTask,name:ausweis,UID:servicetask4,lane:null,process:
+[NG] [AN] type:ServiceTask,name:ausweis,UID:servicetask4,lane:null,process:;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:messagecatchevent,UID:messageintermediatecatchevent1,lane:null,process:,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:berechnen,UID:servicetask9,lane:null,process:;[ST] outgoing_null;[AN] type:ServiceTask,name:ausweis json,UID:servicetask6,lane:null,process:
+[NG] [AN] type:ServiceTask,name:berechnung zurcksetzen,UID:servicetask10,lane:null,process:;[ST] outgoing_null;[AN] type:ServiceTask,name:einlage buchen,UID:servicetask11,lane:null,process:
+[NG] [AN] type:ServiceTask,name:einlage buchen,UID:servicetask11,lane:null,process:;[ST] outgoing_null;[AN] type:ServiceTask,name:berechnen,UID:servicetask9,lane:null,process:
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,lane:null,process:,gatewayDirection:unspecified,gatewayInFlowSize:0,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:messagecatchevent,UID:messageintermediatecatchevent1,lane:null,process:,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:ausweis pdf,UID:mailtask1,lane:null,process:;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1,lane:null,process:
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,lane:null,process:,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:usr-berechnung,UID:servicetask3,lane:null,process:
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,lane:null,process:,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Betrag vorhanden;[AN] type:ServiceTask,name:einlage buchen,UID:servicetask11,lane:null,process:

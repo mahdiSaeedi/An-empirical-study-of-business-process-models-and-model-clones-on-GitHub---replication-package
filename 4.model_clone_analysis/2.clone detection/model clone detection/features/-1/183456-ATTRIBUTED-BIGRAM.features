@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartBookFlight,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create book,UID:TaskReserveSeat
+[NG] [AN] type:SendTask,name:notify payment gateway,UID:TaskNotifyPaymentGateway;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_0m4bx4b,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateCatchEvent_0m4bx4b,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:check payment status,UID:TaskCheckPaymentStatus
+[NG] [AN] type:ServiceTask,name:issue ticket,UID:TaskIssueTicket;[ST] outgoing_null;[AN] type:ServiceTask,name:finish book,UID:TaskFinishBooking
+[NG] [AN] type:ServiceTask,name:cancel book,UID:TaskCancelBooking;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_172dgka
+[NG] [AN] type:ServiceTask,name:finish book,UID:TaskFinishBooking;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ux9590,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:create book,UID:TaskReserveSeat;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0x3143b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0x3143b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Created;[AN] type:EndEvent,name:-,UID:EndEvent_050fuux
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0x3143b,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Created;[AN] type:ServiceTask,name:create invoice,UID:TaskCreateInvoice
+[NG] [AN] type:ServiceTask,name:create invoice,UID:TaskCreateInvoice;[ST] outgoing_null;[AN] type:SendTask,name:notify payment gateway,UID:TaskNotifyPaymentGateway
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ph3fu2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Paid;[AN] type:ServiceTask,name:issue ticket,UID:TaskIssueTicket
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ph3fu2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not paid;[AN] type:ServiceTask,name:cancel book,UID:TaskCancelBooking
+[NG] [AN] type:SendTask,name:check payment status,UID:TaskCheckPaymentStatus;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ph3fu2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ux9590,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no event;[AN] type:EndEvent,name:-,UID:EndEvent_0d7djxs
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ux9590,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_event exist;[AN] type:SendTask,name:book event,UID:TaskBookEvent
+[NG] [AN] type:SendTask,name:book event,UID:TaskBookEvent;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1drd1ex

@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:user task,UID:usertask,boundaryEventName:message,boundaryEventType:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:manage boundary message,UID:servicetask_manage_boundary_message;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent_fin_parent_event
+[NG] [AN] type:UserTask,name:user task,UID:usertask,boundaryEventName:message,boundaryEventType:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:manage complete task,UID:servicetask_manage_complete_task
+[NG] [AN] type:BoundaryEvent,name:message,UID:boundarymessage2,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:manage boundary message,UID:servicetask_manage_boundary_message
+[NG] [AN] type:ServiceTask,name:manage complete task,UID:servicetask_manage_complete_task;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent_fin_parent_normal
+[NG] [AN] type:BoundaryEvent,name:message,UID:boundarymessage3,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:manage interrupt message,UID:servicetask_manage_interrupt_message
+[NG] [AN] type:ServiceTask,name:manage interrupt message,UID:servicetask_manage_interrupt_message;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent_fin_parent_interrupt

@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:startevent,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:employee apply holiday,UID:_3
+[NG] [AN] type:UserTask,name:employee apply holiday,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:dept manager check,UID:_4
+[NG] [AN] type:UserTask,name:dept manager check,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check holiday length,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:check holiday length,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:boss check,UID:_6
+[NG] [AN] type:ExclusiveGateway,name:check holiday length,UID:_5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:hr log,UID:_7
+[NG] [AN] type:UserTask,name:boss check,UID:_6;[ST] outgoing_null;[AN] type:UserTask,name:hr log,UID:_7
+[NG] [AN] type:UserTask,name:hr log,UID:_7;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallelgateway,UID:_9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:finance record,UID:_8;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallelgateway,UID:_13,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallelgateway,UID:_9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:finance record,UID:_8
+[NG] [AN] type:ParallelGateway,name:parallelgateway,UID:_9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:kaoqin record,UID:_10
+[NG] [AN] type:UserTask,name:kaoqin record,UID:_10;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallelgateway,UID:_13,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:notice employee,UID:_11;[ST] outgoing_null;[AN] type:EndEvent,name:endevent,UID:_12
+[NG] [AN] type:ParallelGateway,name:parallelgateway,UID:_13,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:notice employee,UID:_11

@@ -1,0 +1,14 @@
+[NG] [AN] type:Task,name:confirm order,UID:Activity_0rec7ei;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0e4rnld,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:confirm order,UID:Activity_0rec7ei;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:order managenent system,UID:DataStoreReference_0q2buy0
+[NG] [AN] type:Task,name:confirm order,UID:Activity_0rec7ei;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:order con-fir-mation,UID:DataObjectReference_0lvn1ju
+[NG] [AN] type:Task,name:write order note,UID:Activity_14jtsbv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1hs81bf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:write order note,UID:Activity_14jtsbv;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:order note,UID:DataObjectReference_0bpr61t
+[NG] [AN] type:Task,name:print order,UID:Activity_0ok2tf7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1hs81bf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:print order,UID:Activity_0ok2tf7;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:order note,UID:DataObjectReference_0bpr61t
+[NG] [AN] type:Task,name:attach order -lrb- note -rrb- pinboard,UID:Activity_15xujrw;[ST] outgoing_null;[AN] type:EndEvent,name:order process,UID:Event_0f7cii5
+[NG] [AN] type:StartEvent,name:order receive,UID:Event_0ojxu2x,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1t1zfoc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1t1zfoc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_received by phone call;[AN] type:Task,name:write order note,UID:Activity_14jtsbv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1t1zfoc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_received by website;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0e4rnld,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1t1zfoc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_received by Lieferando;[AN] type:Task,name:confirm order,UID:Activity_0rec7ei
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1hs81bf,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:attach order -lrb- note -rrb- pinboard,UID:Activity_15xujrw
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0e4rnld,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:print order,UID:Activity_0ok2tf7

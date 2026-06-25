@@ -1,0 +1,62 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:encryptpassword,UID:Task_1
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decrypt success,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:isnextstep
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:isnextstep
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:encryptpassword,UID:Task_1;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:ExclusiveGateway,name:decrypt success,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:processdecryptfailure,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:decrypt success,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:validatecredential,UID:Task_3
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_1
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:isnextstep
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:Task,name:processdecryptfailure,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:credentials correct,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:isnextstep
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:isnextstep
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:validatecredential,UID:Task_3;[ST] dataOutputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:ExclusiveGateway,name:credentials correct,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:processfailedlogin,UID:Task_4
+[NG] [AN] type:ExclusiveGateway,name:credentials correct,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:processsuccesslogin,UID:Task_5
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_2
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:isnextstep
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:processfailedlogin,UID:Task_4;[ST] dataOutputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_3
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:url
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:operation
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:mediatype
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:payloadjson
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:customobj
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:isnextstep
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:result
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:nextstep
+[NG] [AN] type:Task,name:processsuccesslogin,UID:Task_5;[ST] dataOutputAssociations;[AN] type:Property,name:customobj

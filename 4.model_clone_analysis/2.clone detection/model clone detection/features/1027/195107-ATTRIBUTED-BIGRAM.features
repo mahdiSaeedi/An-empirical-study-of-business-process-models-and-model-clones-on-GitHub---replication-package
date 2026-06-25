@@ -1,0 +1,18 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:transform tei learn corpus work format,UID:xslLearn
+[NG] [AN] type:ParallelGateway,name:-,UID:fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:transform tei evaluation corpus work format,UID:xslEvaluation
+[NG] [AN] type:ServiceTask,name:transform tei learn corpus work format,UID:xslLearn;[ST] outgoing_null;[AN] type:ServiceTask,name:extract context learn,UID:learnExtractor
+[NG] [AN] type:ServiceTask,name:transform tei evaluation corpus work format,UID:xslEvaluation;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:joinEvaluation,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:extract context learn,UID:learnExtractor;[ST] outgoing_null;[AN] type:ServiceTask,name:remove context one type profile,UID:heuristicFilter
+[NG] [AN] type:ServiceTask,name:extract context learn,UID:learnExtractor;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:forkLearn,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:remove context one type profile,UID:heuristicFilter;[ST] outgoing_null;[AN] type:ServiceTask,name:transform tei learn corpus work format,UID:RServe
+[NG] [AN] type:ServiceTask,name:transform tei learn corpus work format,UID:RServe;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:forkLearn,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:forkLearn,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:clean common po,UID:posCleaner
+[NG] [AN] type:ParallelGateway,name:-,UID:forkLearn,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:remove non relevant occurence frequence,UID:thresholdCleaner
+[NG] [AN] type:ServiceTask,name:clean common po,UID:posCleaner;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:joinEvaluation,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:remove non relevant occurence frequence,UID:thresholdCleaner;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:joinEvaluation,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:joinEvaluation,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:extract context evaluation corpus,UID:evaluationExtractor
+[NG] [AN] type:ServiceTask,name:extract context evaluation corpus,UID:evaluationExtractor;[ST] outgoing_null;[AN] type:ServiceTask,name:comparaison lexicon profile,UID:evaluation
+[NG] [AN] type:ServiceTask,name:comparaison lexicon profile,UID:evaluation;[ST] outgoing_null;[AN] type:ServiceTask,name:export result tei,UID:exporter
+[NG] [AN] type:ServiceTask,name:export result tei,UID:exporter;[ST] outgoing_null;[AN] type:ServiceTask,name:clean work directory,UID:cleaner
+[NG] [AN] type:ServiceTask,name:clean work directory,UID:cleaner;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent

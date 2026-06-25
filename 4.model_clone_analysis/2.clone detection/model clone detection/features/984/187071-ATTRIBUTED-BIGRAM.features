@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:email receive attach bill,UID:startevent1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:service task,UID:servicetask1
+[NG] [AN] type:BusinessRuleTask,name:business rule task,UID:businessruletask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask1;[ST] outgoing_null;[AN] type:ServiceTask,name:service task,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:business rule task,UID:businessruletask1
+[NG] [AN] type:ServiceTask,name:parse bill,UID:servicetask3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:parse bill,UID:servicetask3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:run ocr,UID:servicetask4
+[NG] [AN] type:ServiceTask,name:run ocr,UID:servicetask4;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

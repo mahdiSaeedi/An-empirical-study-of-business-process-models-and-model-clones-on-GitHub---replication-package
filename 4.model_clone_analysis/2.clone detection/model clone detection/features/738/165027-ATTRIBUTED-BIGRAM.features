@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:order message receive,UID:3,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ParallelGateway,name:start processing,UID:4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:start processing,UID:4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:initiate shipping,UID:10
+[NG] [AN] type:ParallelGateway,name:start processing,UID:4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ServiceTask,name:initiate price calculation,UID:14
+[NG] [AN] type:ServiceTask,name:initiate shipping,UID:10;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:wait shipping schedule price,UID:12,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:wait shipping schedule price,UID:12,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:IntermediateThrowEvent,name:shipping info arrive,UID:16,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:initiate price calculation,UID:14;[ST] outgoing_;[AN] type:IntermediateCatchEvent,name:shipping price arrive,UID:18,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:shipping info arrive,UID:16,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:ServiceTask,name:calculate schedule,UID:21
+[NG] [AN] type:IntermediateCatchEvent,name:shipping price arrive,UID:18,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_;[AN] type:UserTask,name:caculate invoice,UID:22
+[NG] [AN] type:ServiceTask,name:calculate schedule,UID:21;[ST] outgoing_;[AN] type:ParallelGateway,name:wait info,UID:24,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:caculate invoice,UID:22;[ST] outgoing_;[AN] type:ParallelGateway,name:wait info,UID:24,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:wait info,UID:24,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ServiceTask,name:prepare purchase confirmation email,UID:27
+[NG] [AN] type:ServiceTask,name:prepare purchase confirmation email,UID:27;[ST] outgoing_;[AN] type:EndEvent,name:send po confirmation,UID:35,eventDefinition:messageeventdefinitionimpl

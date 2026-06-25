@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:make request twitter ebird,UID:Task_1i5dwuq
+[NG] [AN] type:Task,name:make request twitter ebird,UID:Task_1i5dwuq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12d2bfu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12d2bfu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Response;[AN] type:Task,name:stop request,UID:Task_16s0co8
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_12d2bfu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Response is received;[AN] type:Task,name:retrieve response,UID:Task_0q4s9yx
+[NG] [AN] type:Task,name:stop request,UID:Task_16s0co8;[ST] outgoing_null;[AN] type:EndEvent,name:stop collection process,UID:EndEvent_0pbwq7k
+[NG] [AN] type:Task,name:retrieve response,UID:Task_0q4s9yx;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06wtlus,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06wtlus,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Twitter Response;[AN] type:Task,name:extract information tweet,UID:Task_0qrvr88
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06wtlus,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_eBirds Response;[AN] type:Task,name:validate ebird datum,UID:Task_0yqvc0u
+[NG] [AN] type:Task,name:validate ebird datum,UID:Task_0yqvc0u;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0fwlujg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:extract information tweet,UID:Task_0qrvr88;[ST] outgoing_null;[AN] type:Task,name:validate twitter datum,UID:Task_0lcaimx
+[NG] [AN] type:Task,name:validate twitter datum,UID:Task_0lcaimx;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0fwlujg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0fwlujg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Data is Valid;[AN] type:Task,name:save datum database,UID:Task_10vcwjg
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0fwlujg,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_Data is not valid;[AN] type:Task,name:dispose datum,UID:Task_1enmqat
+[NG] [AN] type:Task,name:save datum database,UID:Task_10vcwjg;[ST] outgoing_null;[AN] type:EndEvent,name:stop collection process,UID:EndEvent_0pbwq7k
+[NG] [AN] type:Task,name:dispose datum,UID:Task_1enmqat;[ST] outgoing_null;[AN] type:EndEvent,name:stop collection process,UID:EndEvent_0pbwq7k

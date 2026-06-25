@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:request,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:processIntegration-fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:processIntegration-fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:send integration administration charge,UID:sendIntegrationToAdministrationInCharge
+[NG] [AN] type:ParallelGateway,name:-,UID:processIntegration-fork,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:check,UID:doChecks
+[NG] [AN] type:UserTask,name:send integration administration charge,UID:sendIntegrationToAdministrationInCharge;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:processIntegration-join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:check,UID:doChecks;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:processIntegration-join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:processIntegration-join,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:decide whether integration valid,UID:validateIntegration
+[NG] [AN] type:UserTask,name:decide whether integration valid,UID:validateIntegration;[ST] outgoing_null;[AN] type:UserTask,name:send authorization document,UID:sendAuthorizationDocuments
+[NG] [AN] type:UserTask,name:decide whether integration valid,UID:validateIntegration;[ST] outgoing_null;[AN] type:UserTask,name:send inhibition,UID:sendInhibition
+[NG] [AN] type:UserTask,name:send authorization document,UID:sendAuthorizationDocuments;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:validatedEnd
+[NG] [AN] type:UserTask,name:send inhibition,UID:sendInhibition;[ST] outgoing_null;[AN] type:UserTask,name:reply comment,UID:replyToComment
+[NG] [AN] type:UserTask,name:reply comment,UID:replyToComment;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:invalidatedEnd

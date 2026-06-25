@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start process,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:print temperature,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ScriptTask,name:temp low threshold,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ScriptTask,name:temp threshold,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:print temperature,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:temp low threshold,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:rabbitmq task,UID:Task_1
+[NG] [AN] type:ScriptTask,name:temp threshold,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:Task,name:service task,UID:ServiceTask_1
+[NG] [AN] type:Task,name:service task,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ScriptTask,name:script task,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:script task,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:rabbitmq task,UID:Task_1;[ST] outgoing_null;[AN] type:InclusiveGateway,name:-,UID:InclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

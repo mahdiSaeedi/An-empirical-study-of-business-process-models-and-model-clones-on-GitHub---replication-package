@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:materialize monster,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:materialize monster,UID:ServiceTask_1;[ST] outgoing_;[AN] type:UserTask,name:encounter monster,UID:UserTask_1
+[NG] [AN] type:UserTask,name:encounter monster,UID:UserTask_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:fight,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:fight,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:monster avoid,UID:EndEvent_1
+[NG] [AN] type:ExclusiveGateway,name:fight,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:fight monster,UID:ServiceTask_2
+[NG] [AN] type:ServiceTask,name:fight monster,UID:ServiceTask_2;[ST] outgoing_;[AN] type:UserTask,name:review fight,UID:UserTask_2
+[NG] [AN] type:UserTask,name:review fight,UID:UserTask_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:fight outcome,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:fight outcome,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:EndEvent,name:player survive,UID:EndEvent_2
+[NG] [AN] type:ExclusiveGateway,name:fight outcome,UID:ExclusiveGateway_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:EndEvent,name:player die,UID:EndEvent_3,eventDefinition:erroreventdefinitionimpl

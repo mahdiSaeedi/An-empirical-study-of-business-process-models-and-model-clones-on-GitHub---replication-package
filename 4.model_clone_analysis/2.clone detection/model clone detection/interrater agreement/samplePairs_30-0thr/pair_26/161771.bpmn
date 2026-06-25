@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="Definitions_1su34at" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="2.0.3">
+  <bpmn:collaboration id="Collaboration_0iwxh23">
+    <bpmn:participant id="Participant_045trez" name="Payment Service" processRef="PaymentVA" />
+    <bpmn:participant id="Participant_0rurwqw" name="Client" processRef="Process_03iumja" />
+    <bpmn:participant id="Participant_0loyycx" name="Bank" processRef="Process_1ondhxa" />
+    <bpmn:messageFlow id="MessageFlow_09swfg1" sourceRef="SendTask_0tq77se" targetRef="Participant_0rurwqw" />
+    <bpmn:messageFlow id="MessageFlow_17bxmdx" sourceRef="Task_0d7ude0" targetRef="Participant_0loyycx" />
+    <bpmn:messageFlow id="MessageFlow_0fdjgkb" sourceRef="Task_0uem9r6" targetRef="Participant_0rurwqw" />
+    <bpmn:messageFlow id="MessageFlow_0epxza2" sourceRef="Participant_0loyycx" targetRef="Task_0qk8gzv" />
+    <bpmn:messageFlow id="MessageFlow_0cr9j7l" sourceRef="SendTask_01lo7c8" targetRef="Participant_0rurwqw" />
+  </bpmn:collaboration>
+  <bpmn:process id="PaymentVA" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_1">
+      <bpmn:outgoing>SequenceFlow_0fljtsa</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_0fljtsa" sourceRef="StartEvent_1" targetRef="Task_0d7ude0" />
+    <bpmn:sequenceFlow id="SequenceFlow_0eqjtog" sourceRef="SendTask_0tq77se" targetRef="EndEvent_0gi07dr" />
+    <bpmn:sequenceFlow id="SequenceFlow_1hvtnq6" sourceRef="Task_0d7ude0" targetRef="Task_0uem9r6" />
+    <bpmn:sendTask id="Task_0d7ude0" name="Begin VA payment request" camunda:expression="${vaToolkit.beginPayment(execution)}">
+      <bpmn:incoming>SequenceFlow_0fljtsa</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1hvtnq6</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="Task_0uem9r6" name="Send account number" camunda:expression="${paymentToolkit.pushEvent(execution)}">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="eventType">ACCOUNT_NUMBER_AVAILABLE</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1hvtnq6</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1fvuogm</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sequenceFlow id="SequenceFlow_1fvuogm" sourceRef="Task_0uem9r6" targetRef="Task_0qk8gzv" />
+    <bpmn:sequenceFlow id="SequenceFlow_0uyi6ho" sourceRef="Task_0qk8gzv" targetRef="SendTask_0tq77se" />
+    <bpmn:receiveTask id="Task_0qk8gzv" name="Waiting for payment" messageRef="Message_1m3xqka">
+      <bpmn:incoming>SequenceFlow_1fvuogm</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0uyi6ho</bpmn:outgoing>
+    </bpmn:receiveTask>
+    <bpmn:sequenceFlow id="SequenceFlow_08b830f" sourceRef="BoundaryEvent_1vbp9ts" targetRef="SendTask_01lo7c8" />
+    <bpmn:sequenceFlow id="SequenceFlow_06epfvh" sourceRef="SendTask_01lo7c8" targetRef="EndEvent_0gi07dr" />
+    <bpmn:sendTask id="SendTask_0tq77se" name="Send payment success notification" camunda:expression="${paymentToolkit.pushEvent(execution)}">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="eventType">SUCCESS</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_0uyi6ho</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0eqjtog</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:sendTask id="SendTask_01lo7c8" name="Send timeout notification" camunda:expression="${paymentToolkit.pushEvent(execution)}">
+      <bpmn:extensionElements>
+        <camunda:inputOutput>
+          <camunda:inputParameter name="eventType">FAILURE</camunda:inputParameter>
+          <camunda:inputParameter name="reason">Timeout</camunda:inputParameter>
+        </camunda:inputOutput>
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_08b830f</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_06epfvh</bpmn:outgoing>
+    </bpmn:sendTask>
+    <bpmn:endEvent id="EndEvent_0gi07dr">
+      <bpmn:incoming>SequenceFlow_0eqjtog</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_06epfvh</bpmn:incoming>
+      <bpmn:terminateEventDefinition />
+    </bpmn:endEvent>
+    <bpmn:boundaryEvent id="BoundaryEvent_1vbp9ts" attachedToRef="Task_0qk8gzv">
+      <bpmn:outgoing>SequenceFlow_08b830f</bpmn:outgoing>
+      <bpmn:timerEventDefinition>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT1M</bpmn:timeDuration>
+      </bpmn:timerEventDefinition>
+    </bpmn:boundaryEvent>
+  </bpmn:process>
+  <bpmn:process id="Process_03iumja" isExecutable="false" />
+  <bpmn:message id="Message_1m3xqka" name="va-paid" />
+  <bpmn:process id="Process_1ondhxa" isExecutable="false" />
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_0iwxh23">
+      <bpmndi:BPMNShape id="Participant_045trez_di" bpmnElement="Participant_045trez">
+        <dc:Bounds x="95" y="-5" width="789" height="305" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="173" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="SendTask_0tq77se_di" bpmnElement="SendTask_0tq77se">
+        <dc:Bounds x="624" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0fljtsa_di" bpmnElement="SequenceFlow_0fljtsa">
+        <di:waypoint x="209" y="120" />
+        <di:waypoint x="227" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0eqjtog_di" bpmnElement="SequenceFlow_0eqjtog">
+        <di:waypoint x="724" y="120" />
+        <di:waypoint x="804" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Participant_0rurwqw_di" bpmnElement="Participant_0rurwqw">
+        <dc:Bounds x="95" y="-152" width="788" height="107" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_09swfg1_di" bpmnElement="MessageFlow_09swfg1">
+        <di:waypoint x="685" y="80" />
+        <di:waypoint x="685" y="-45" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1hvtnq6_di" bpmnElement="SequenceFlow_1hvtnq6">
+        <di:waypoint x="327" y="120" />
+        <di:waypoint x="370" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_1klqnwl_di" bpmnElement="Task_0d7ude0">
+        <dc:Bounds x="227" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Participant_0loyycx_di" bpmnElement="Participant_0loyycx">
+        <dc:Bounds x="95" y="341" width="789" height="96" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_17bxmdx_di" bpmnElement="MessageFlow_17bxmdx">
+        <di:waypoint x="295" y="160" />
+        <di:waypoint x="295" y="341" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_1mdx3q3_di" bpmnElement="Task_0uem9r6">
+        <dc:Bounds x="370" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_0fdjgkb_di" bpmnElement="MessageFlow_0fdjgkb">
+        <di:waypoint x="434" y="80" />
+        <di:waypoint x="434" y="-45" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="SendTask_01lo7c8_di" bpmnElement="SendTask_01lo7c8">
+        <dc:Bounds x="673" y="187" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1fvuogm_di" bpmnElement="SequenceFlow_1fvuogm">
+        <di:waypoint x="470" y="120" />
+        <di:waypoint x="497" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0uyi6ho_di" bpmnElement="SequenceFlow_0uyi6ho">
+        <di:waypoint x="597" y="120" />
+        <di:waypoint x="624" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ReceiveTask_1txeene_di" bpmnElement="Task_0qk8gzv">
+        <dc:Bounds x="497" y="80" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_08b830f_di" bpmnElement="SequenceFlow_08b830f">
+        <di:waypoint x="570" y="178" />
+        <di:waypoint x="570" y="227" />
+        <di:waypoint x="673" y="227" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_06epfvh_di" bpmnElement="SequenceFlow_06epfvh">
+        <di:waypoint x="773" y="227" />
+        <di:waypoint x="822" y="227" />
+        <di:waypoint x="822" y="138" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="BoundaryEvent_1i50jlf_di" bpmnElement="BoundaryEvent_1vbp9ts">
+        <dc:Bounds x="552" y="142" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_0epxza2_di" bpmnElement="MessageFlow_0epxza2">
+        <di:waypoint x="520" y="341" />
+        <di:waypoint x="520" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="EndEvent_1fd0nn3_di" bpmnElement="EndEvent_0gi07dr">
+        <dc:Bounds x="804" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="MessageFlow_0cr9j7l_di" bpmnElement="MessageFlow_0cr9j7l">
+        <di:waypoint x="749" y="187" />
+        <di:waypoint x="749" y="-45" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

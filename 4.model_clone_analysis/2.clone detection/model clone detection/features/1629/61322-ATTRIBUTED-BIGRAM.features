@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:receive order lieferando,UID:Event_0ojxu2x,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:confirm order,UID:Activity_0rec7ei
+[NG] [AN] type:Task,name:confirm order,UID:Activity_0rec7ei;[ST] outgoing_null;[AN] type:Task,name:print order,UID:Activity_0ok2tf7
+[NG] [AN] type:Task,name:confirm order,UID:Activity_0rec7ei;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:order -lrb- online -rrb-,UID:DataObjectReference_05zywue
+[NG] [AN] type:Task,name:write order note,UID:Activity_14jtsbv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_00zms6g,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:write order note,UID:Activity_14jtsbv;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:order node,UID:DataObjectReference_08sjrra
+[NG] [AN] type:Task,name:print order,UID:Activity_0ok2tf7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_00zms6g,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:print order,UID:Activity_0ok2tf7;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:order -lrb- online -rrb-,UID:DataObjectReference_05zywue
+[NG] [AN] type:Task,name:print order,UID:Activity_0ok2tf7;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:order node,UID:DataObjectReference_08sjrra
+[NG] [AN] type:Task,name:attach order note pinboard,UID:Activity_15xujrw;[ST] outgoing_null;[AN] type:EndEvent,name:attach order note pinboard,UID:Event_0f7cii5
+[NG] [AN] type:Task,name:attach order note pinboard,UID:Activity_15xujrw;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:order node,UID:DataObjectReference_08sjrra
+[NG] [AN] type:Task,name:attach order note pinboard,UID:Activity_15xujrw;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:pinboard,UID:DataStoreReference_1xmgrdq
+[NG] [AN] type:StartEvent,name:receive order website,UID:Event_13u6kfy,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:print order,UID:Activity_0ok2tf7
+[NG] [AN] type:StartEvent,name:receive phone call order,UID:Event_08gmsi2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:write order note,UID:Activity_14jtsbv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_00zms6g,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:attach order note pinboard,UID:Activity_15xujrw

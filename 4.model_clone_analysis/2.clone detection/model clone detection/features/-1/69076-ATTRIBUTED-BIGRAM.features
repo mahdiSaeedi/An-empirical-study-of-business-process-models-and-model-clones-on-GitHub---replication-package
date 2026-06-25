@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:-,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:team leader,UID:usertask3
+[NG] [AN] type:UserTask,name:refuse,UID:usertask1;[ST] outgoing_${end == 'false'};[AN] type:UserTask,name:team leader,UID:usertask3
+[NG] [AN] type:UserTask,name:refuse,UID:usertask1;[ST] outgoing_${end == 'true'};[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:team leader,UID:usertask3;[ST] outgoing_${approval == 'true' && num_of_days >= 3};[AN] type:UserTask,name:department leader,UID:usertask4
+[NG] [AN] type:UserTask,name:team leader,UID:usertask3;[ST] outgoing_${approval == 'true' && num_of_days < 3};[AN] type:ServiceTask,name:mail,UID:mailtask1
+[NG] [AN] type:UserTask,name:team leader,UID:usertask3;[ST] outgoing_${approval == 'false'};[AN] type:UserTask,name:refuse,UID:usertask1
+[NG] [AN] type:UserTask,name:department leader,UID:usertask4;[ST] outgoing_${approval == 'true'};[AN] type:ServiceTask,name:mail,UID:mailtask1
+[NG] [AN] type:UserTask,name:department leader,UID:usertask4;[ST] outgoing_${approval == 'false'};[AN] type:UserTask,name:refuse,UID:usertask1
+[NG] [AN] type:ServiceTask,name:mail,UID:mailtask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

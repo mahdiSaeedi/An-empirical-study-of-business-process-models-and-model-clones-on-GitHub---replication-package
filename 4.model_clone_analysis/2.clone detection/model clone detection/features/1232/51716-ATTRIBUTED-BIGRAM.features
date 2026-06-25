@@ -1,0 +1,24 @@
+[NG] [AN] type:StartEvent,name:start process,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:evaluate picture,UID:eval_pic
+[NG] [AN] type:ExclusiveGateway,name:-,UID:rateChoices,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Terrible Costume;[AN] type:ScriptTask,name:add,UID:badCostume,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:rateChoices,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_ok costume;[AN] type:ScriptTask,name:add,UID:okCostume,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:rateChoices,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Great Costume;[AN] type:ScriptTask,name:add,UID:greatCostume,scriptFormat:javascript
+[NG] [AN] type:UserTask,name:rate costume,UID:rateCostume;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:rateChoices,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1l7fdby,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_<= 5yo;[AN] type:ScriptTask,name:add,UID:littles,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1l7fdby,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_6-10yo;[AN] type:ScriptTask,name:add,UID:kids,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1l7fdby,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_> 15yo;[AN] type:Task,name:candy,UID:noCandy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1l7fdby,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_11 - 15 yo;[AN] type:ScriptTask,name:add,UID:tweens,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:candyCollector2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:dispense candy via mqtt,UID:dispense_candy
+[NG] [AN] type:ServiceTask,name:dispense candy via mqtt,UID:dispense_candy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endProcess
+[NG] [AN] type:ExclusiveGateway,name:-,UID:candyCollector1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:estimate age,UID:estimateAge
+[NG] [AN] type:Task,name:candy,UID:noCandy;[ST] outgoing_null;[AN] type:EndEvent,name:end evaluation,UID:EndNoCandy
+[NG] [AN] type:ScriptTask,name:add,UID:addCandy1,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:rate costume,UID:rateCostume
+[NG] [AN] type:ScriptTask,name:add,UID:badCostume,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:candyCollector1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:add,UID:okCostume,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:candyCollector1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:add,UID:greatCostume,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:candyCollector1,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:add,UID:littles,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:candyCollector2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:add,UID:kids,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:candyCollector2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:add,UID:tweens,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:candyCollector2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:evaluate picture,UID:eval_pic;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0t1k1ll,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0t1k1ll,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Wearing Costume;[AN] type:ScriptTask,name:add,UID:addCandy1,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0t1k1ll,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Costume;[AN] type:Task,name:candy,UID:noCandy
+[NG] [AN] type:UserTask,name:estimate age,UID:estimateAge;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1l7fdby,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4

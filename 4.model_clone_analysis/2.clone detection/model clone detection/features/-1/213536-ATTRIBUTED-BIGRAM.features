@@ -1,0 +1,30 @@
+[NG] [AN] type:StartEvent,name:start event,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:set return status publish,UID:setStatusToPublished
+[NG] [AN] type:ServiceTask,name:set return status publish,UID:setStatusToPublished;[ST] outgoing_null;[AN] type:ServiceTask,name:get account detail,UID:getAccountDetails
+[NG] [AN] type:ServiceTask,name:set return status publish,UID:setStatusToPublished;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:set return status publish,UID:setStatusToPublished;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:org,UID:dor_org
+[NG] [AN] type:CallActivity,name:record publication account,UID:recordPublication;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:joinGateway,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:0
+[NG] [AN] type:CallActivity,name:record publication account,UID:recordPublication;[ST] dataInputAssociations;[AN] type:DataObject,name:org,UID:org,isCollection:false
+[NG] [AN] type:CallActivity,name:record publication account,UID:recordPublication;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:request new year return,UID:requestNewYearReturn;[ST] outgoing_null;[AN] type:ServiceTask,name:import previous return,UID:importPreviousReturn
+[NG] [AN] type:ServiceTask,name:request new year return,UID:requestNewYearReturn;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:request new year return,UID:requestNewYearReturn;[ST] dataInputAssociations;[AN] type:DataObject,name:org,UID:org,isCollection:false
+[NG] [AN] type:ServiceTask,name:import previous return,UID:importPreviousReturn;[ST] outgoing_null;[AN] type:CallActivity,name:alert return publication,UID:alertNewReturn
+[NG] [AN] type:ServiceTask,name:import previous return,UID:importPreviousReturn;[ST] outgoing_null;[AN] type:ServiceTask,name:set org type new return,UID:setReturnOrgType
+[NG] [AN] type:ServiceTask,name:import previous return,UID:importPreviousReturn;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:import previous return,UID:importPreviousReturn;[ST] dataInputAssociations;[AN] type:DataObject,name:org,UID:org,isCollection:false
+[NG] [AN] type:ServiceTask,name:import previous return,UID:importPreviousReturn;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:newreturn,UID:newReturn
+[NG] [AN] type:ServiceTask,name:perform calculation,UID:performCalculations;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:joinGateway,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:0
+[NG] [AN] type:ServiceTask,name:perform calculation,UID:performCalculations;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:ServiceTask,name:perform calculation,UID:performCalculations;[ST] dataInputAssociations;[AN] type:DataObject,name:org,UID:org,isCollection:false
+[NG] [AN] type:CallActivity,name:alert return publication,UID:alertNewReturn;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:endEvent
+[NG] [AN] type:CallActivity,name:alert return publication,UID:alertNewReturn;[ST] outgoing_null;[AN] type:ParallelGateway,name:join,UID:joinGateway,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:0
+[NG] [AN] type:CallActivity,name:alert return publication,UID:alertNewReturn;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:CallActivity,name:alert return publication,UID:alertNewReturn;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:CallActivity,name:alert return publication,UID:alertNewReturn;[ST] dataInputAssociations;[AN] type:DataObject,name:org,UID:org,isCollection:false
+[NG] [AN] type:CallActivity,name:alert return publication,UID:alertNewReturn;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:get account detail,UID:getAccountDetails;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:parallelGatewaySplit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:get account detail,UID:getAccountDetails;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:org,UID:dor_org
+[NG] [AN] type:ParallelGateway,name:-,UID:parallelGatewaySplit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:request new year return,UID:requestNewYearReturn
+[NG] [AN] type:ParallelGateway,name:-,UID:parallelGatewaySplit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:record publication account,UID:recordPublication
+[NG] [AN] type:ServiceTask,name:set org type new return,UID:setReturnOrgType;[ST] outgoing_null;[AN] type:ServiceTask,name:perform calculation,UID:performCalculations
+[NG] [AN] type:ServiceTask,name:set org type new return,UID:setReturnOrgType;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:newreturn,UID:newReturn

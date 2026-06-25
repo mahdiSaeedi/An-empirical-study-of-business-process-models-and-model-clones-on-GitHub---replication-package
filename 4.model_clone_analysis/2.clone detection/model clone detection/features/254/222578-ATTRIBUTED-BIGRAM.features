@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:check credit,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:check credit,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:create application,UID:createApplicationTask
+[NG] [AN] type:ServiceTask,name:create application,UID:createApplicationTask;[ST] outgoing_null;[AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequestTask,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequestTask,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:evaluate request manager,UID:evaluateRequestByManagerTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:inform customer denial,UID:informCustomerOfDenialTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:process request,UID:processRequestTask
+[NG] [AN] type:ServiceTask,name:inform customer denial,UID:informCustomerOfDenialTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:process request,UID:processRequestTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:evaluate request manager,UID:evaluateRequestByManagerTask

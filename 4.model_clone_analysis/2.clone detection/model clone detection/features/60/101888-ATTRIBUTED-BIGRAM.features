@@ -1,0 +1,23 @@
+[NG] [AN] type:Task,name:ofrecer orientacion,UID:Activity_0bx4f94;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exito,UID:Gateway_07qwbkm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_07qwbkm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:ofrecer orientacion,UID:Activity_0bx4f94
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_07qwbkm,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:indicar zona de producto,UID:Activity_05gijeh
+[NG] [AN] type:Task,name:validar pago,UID:Activity_0p5yyoa;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exito,UID:Gateway_1bu4m7v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:generar ticket,UID:Activity_1qb73eo;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_0u2toi1
+[NG] [AN] type:Task,name:revisar compra,UID:Activity_0hbi8rs;[ST] outgoing_null;[AN] type:Task,name:generar ticket,UID:Activity_1qb73eo
+[NG] [AN] type:Task,name:validar venta,UID:Activity_1lzrt0d;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:venta,UID:DataStoreReference_0qne9yl
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_1bu4m7v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:validar venta,UID:Activity_1lzrt0d
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_1bu4m7v,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:anular venta,UID:Activity_0n0e5zr
+[NG] [AN] type:Task,name:anular venta,UID:Activity_0n0e5zr;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_19s83mb
+[NG] [AN] type:Task,name:renovar stock,UID:Activity_0tbpfbt;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_0u2toi1
+[NG] [AN] type:Task,name:retornar producto,UID:Activity_0jhmkjh;[ST] outgoing_null;[AN] type:Task,name:renovar stock,UID:Activity_0tbpfbt
+[NG] [AN] type:Task,name:aguardar validacion,UID:Activity_14xg5d5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exito,UID:Gateway_00i8ppe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_00i8ppe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:emitir boletafactura,UID:Activity_0zdv5w4
+[NG] [AN] type:ExclusiveGateway,name:exito,UID:Gateway_00i8ppe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:eliminar boletafactura temporal,UID:Activity_1jrzfwl
+[NG] [AN] type:Task,name:emitir boletafactura,UID:Activity_0zdv5w4;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:venta,UID:DataStoreReference_0qne9yl
+[NG] [AN] type:Task,name:preparar boletafactura,UID:Activity_1bq97zf;[ST] outgoing_null;[AN] type:Task,name:aguardar validacion,UID:Activity_14xg5d5
+[NG] [AN] type:Task,name:preparar boletafactura,UID:Activity_1bq97zf;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:ticket,UID:DataStoreReference_0u2toi1
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:necesita ayuda,UID:Gateway_0ch8l0c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:necesita ayuda,UID:Gateway_0ch8l0c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Si;[AN] type:Task,name:buscar ayuda,UID:Activity_1tueopw
+[NG] [AN] type:ExclusiveGateway,name:necesita ayuda,UID:Gateway_0ch8l0c,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:buscar producto,UID:Activity_0xkdu10
+[NG] [AN] type:Task,name:recepcionar boleta producto,UID:Activity_0dr4p3f;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0mk7ont
+[NG] [AN] type:Task,name:embolsarpreparar producto,UID:Activity_0h1cfqe;[ST] outgoing_null;[AN] type:Task,name:recepcionar boleta producto,UID:Activity_0dr4p3f

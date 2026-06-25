@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:START_ORDER,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:book ticket,UID:TASK_BOOK_TICKET
+[NG] [AN] type:ParallelGateway,name:-,UID:PARALLEL_START_PAY,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SendTask,name:pay,UID:TASK_PAYMENT
+[NG] [AN] type:ParallelGateway,name:-,UID:PARALLEL_START_PAY,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ReceiveTask,name:payment callback,UID:MSG_PAYMENT_ANSWER,instantiate:false
+[NG] [AN] type:ReceiveTask,name:payment callback,UID:MSG_PAYMENT_ANSWER,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:PARALLEL_END_PAY,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:pay,UID:TASK_PAYMENT;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:PARALLEL_END_PAY,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:PARALLEL_END_PAY,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:finish order,UID:TASK_FINISH_ORDER
+[NG] [AN] type:ServiceTask,name:book ticket,UID:TASK_BOOK_TICKET;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:PARALLEL_START_PAY,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:finish order,UID:TASK_FINISH_ORDER;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:END_ORDER

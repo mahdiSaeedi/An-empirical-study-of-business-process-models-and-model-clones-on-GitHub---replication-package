@@ -1,0 +1,16 @@
+[NG] [AN] type:UserTask,name:commit scm,UID:UserTask_2;[ST] outgoing_null;[AN] type:ServiceTask,name:deploy devqe,UID:ServiceTask_1
+[NG] [AN] type:UserTask,name:work software,UID:UserTask_4;[ST] outgoing_null;[AN] type:UserTask,name:commit scm,UID:UserTask_2
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:work software,UID:UserTask_4
+[NG] [AN] type:ServiceTask,name:run ci test,UID:ServiceTask_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:test ok,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:test ok,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:label prod,UID:UserTask_3
+[NG] [AN] type:ExclusiveGateway,name:test ok,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:run ci test,UID:ServiceTask_5
+[NG] [AN] type:ServiceTask,name:roll deployment,UID:ServiceTask_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:recreate deployment,UID:ServiceTask_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:blue green deployment,UID:ServiceTask_13;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:ab deployment,UID:ServiceTask_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:blue green deployment,UID:ServiceTask_13
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:recreate deployment,UID:ServiceTask_11
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:roll deployment,UID:ServiceTask_9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:ab deployment,UID:ServiceTask_15
+[NG] [AN] type:UserTask,name:choose deployment method,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4

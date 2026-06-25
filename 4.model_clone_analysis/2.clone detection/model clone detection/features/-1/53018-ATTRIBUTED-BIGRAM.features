@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:Event_07z3g29,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:identify sample requirement,UID:shipping_information
+[NG] [AN] type:BusinessRuleTask,name:identify sample requirement,UID:shipping_information;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:calculate price,UID:Activity_1rlny8w
+[NG] [AN] type:BusinessRuleTask,name:identify sample requirement,UID:shipping_information;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_1datr1w
+[NG] [AN] type:BusinessRuleTask,name:calculate price,UID:Activity_1rlny8w;[ST] outgoing_null;[AN] type:ServiceTask,name:store order,UID:store_order
+[NG] [AN] type:ServiceTask,name:send confirmation mail,UID:send_confirmation;[ST] outgoing_null;[AN] type:EndEvent,name:confirmation send,UID:confirm_order,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:store order,UID:store_order;[ST] outgoing_null;[AN] type:ServiceTask,name:send confirmation mail,UID:send_confirmation
+[NG] [AN] type:ServiceTask,name:store order,UID:store_order;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_1datr1w

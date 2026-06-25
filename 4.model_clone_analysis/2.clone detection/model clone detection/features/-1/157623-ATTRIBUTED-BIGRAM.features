@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:new book order,UID:newBookOrder
+[NG] [AN] type:ServiceTask,name:new book order,UID:newBookOrder;[ST] outgoing_null;[AN] type:ServiceTask,name:check need approval,UID:checkNeedApproval
+[NG] [AN] type:UserTask,name:validate manager,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:submit order,UID:submitOrder;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Need For Approval;[AN] type:ServiceTask,name:submit order,UID:submitOrder
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:validate manager,UID:usertask1
+[NG] [AN] type:ServiceTask,name:check need approval,UID:checkNeedApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:ServiceTask,name:submit order,UID:submitOrder
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:ServiceTask,name:reject order,UID:rejectOrder
+[NG] [AN] type:ServiceTask,name:reject order,UID:rejectOrder;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

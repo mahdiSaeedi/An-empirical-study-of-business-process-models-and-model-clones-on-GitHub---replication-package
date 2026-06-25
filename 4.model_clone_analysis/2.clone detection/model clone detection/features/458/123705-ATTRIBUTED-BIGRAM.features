@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:set process parameter,UID:Activity_088zt91,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:enter customer new address,UID:Activity_1jedmqv;[ST] outgoing_null;[AN] type:ScriptTask,name:check address availability,UID:Activity_06c6pzs,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:check address availability,UID:Activity_06c6pzs,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:address available,UID:Gateway_1r173xe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:address unavailable,UID:Activity_1pk04of;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0h6vbg6
+[NG] [AN] type:UserTask,name:installation,UID:Activity_1u3vwq1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:change plan,UID:Gateway_1rbghmq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:address available,UID:Gateway_1r173xe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:address unavailable,UID:Activity_1pk04of
+[NG] [AN] type:ExclusiveGateway,name:address available,UID:Gateway_1r173xe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:installation,UID:Activity_1u3vwq1
+[NG] [AN] type:ScriptTask,name:set process parameter,UID:Activity_088zt91,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:enter customer new address,UID:Activity_1jedmqv
+[NG] [AN] type:ScriptTask,name:save datum,UID:Activity_00magse,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_1obs8hs
+[NG] [AN] type:UserTask,name:choose new plan,UID:Activity_08wwoqp;[ST] outgoing_null;[AN] type:UserTask,name:confirmation,UID:Activity_0dhj8f6
+[NG] [AN] type:UserTask,name:confirmation,UID:Activity_0dhj8f6;[ST] outgoing_null;[AN] type:ScriptTask,name:save datum,UID:Activity_00magse,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:change plan,UID:Gateway_1rbghmq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:choose new plan,UID:Activity_08wwoqp
+[NG] [AN] type:ExclusiveGateway,name:change plan,UID:Gateway_1rbghmq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:confirmation,UID:Activity_0dhj8f6

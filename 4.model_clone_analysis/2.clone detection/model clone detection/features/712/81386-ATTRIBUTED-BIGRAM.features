@@ -1,0 +1,42 @@
+[NG] [AN] type:Task,name:hotel prebook,UID:_2087CF93-E5E5-42F4-BF45-3FFBFCF20847;[ST] outgoing_null;[AN] type:ScriptTask,name:process response,UID:_E61F0EDC-B05C-4D2D-808F-7346A93413FD,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:process response,UID:_E61F0EDC-B05C-4D2D-808F-7346A93413FD,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_93FD0279-B762-4237-9934-D53E62994224,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:process response,UID:_D632955B-B401-4A1B-9B82-C75B10EDB1FE,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_93FD0279-B762-4237-9934-D53E62994224,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:_EE791BDE-2362-475E-B8C3-980BEE05A149,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:flight prebook,UID:_22948989-8DED-4CFF-9DB1-A9A6E3A7420C
+[NG] [AN] type:ParallelGateway,name:-,UID:_EE791BDE-2362-475E-B8C3-980BEE05A149,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:hotel prebook,UID:_2087CF93-E5E5-42F4-BF45-3FFBFCF20847
+[NG] [AN] type:Task,name:hotel book,UID:_254C82B1-5180-4F9A-996C-9A3835AD55D2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_59E9CC19-5C59-4571-A187-480018725EF5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:-,UID:_29D58929-4212-44DE-AF77-0B5590E27D4A,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:log entry,UID:_710CA6DC-EC99-4CAB-B4A7-CC2FC7376176,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:-,UID:_E5651FBA-C243-4EC5-A0A9-CE6D9AF9CA4F,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:flight book,UID:_DF7EC7B0-CA48-4EAC-9F23-AEE40FC752B9
+[NG] [AN] type:ParallelGateway,name:-,UID:_E5651FBA-C243-4EC5-A0A9-CE6D9AF9CA4F,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:hotel book,UID:_254C82B1-5180-4F9A-996C-9A3835AD55D2
+[NG] [AN] type:ParallelGateway,name:-,UID:_59E9CC19-5C59-4571-A187-480018725EF5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:log finish,UID:_4586A41D-219F-4378-AB57-8B69BD4F469D,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_EE791BDE-2362-475E-B8C3-980BEE05A149,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:applicantname
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:flightcarrier
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:flightflightnr
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:hotelid
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:hotellocation
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:hotelroomtype
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:hotelcheckin
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:hotelcheckout
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:ccname
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:ccnumber
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:ccexpiry
+[NG] [AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B;[ST] dataInputAssociations;[AN] type:Property,name:ccamount
+[NG] [AN] type:ScriptTask,name:log finish,UID:_4586A41D-219F-4378-AB57-8B69BD4F469D,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_4FABDF11-42F3-4DB5-84CF-DBABDD07E7A0
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_E5651FBA-C243-4EC5-A0A9-CE6D9AF9CA4F,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:applicantname
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:flightcarrier
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:flightflightnr
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:flighttravelclass
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:flightbookingid
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:hotelid
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:hotellocation
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:hotelroomtype
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:hotelcheckin
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:hotelcheckout
+[NG] [AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC;[ST] dataInputAssociations;[AN] type:Property,name:hotelbookingid
+[NG] [AN] type:Task,name:payment service,UID:_EE481C88-3264-4302-8EB7-7CB883872387;[ST] outgoing_null;[AN] type:CallActivity,name:book model,UID:_90E346B7-A108-4BEA-ABF1-1218A72D69AC
+[NG] [AN] type:Task,name:payment service,UID:_EE481C88-3264-4302-8EB7-7CB883872387;[ST] dataInputAssociations;[AN] type:Property,name:payment
+[NG] [AN] type:Task,name:flight book,UID:_DF7EC7B0-CA48-4EAC-9F23-AEE40FC752B9;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:_59E9CC19-5C59-4571-A187-480018725EF5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:flight prebook,UID:_22948989-8DED-4CFF-9DB1-A9A6E3A7420C;[ST] outgoing_null;[AN] type:ScriptTask,name:process response,UID:_D632955B-B401-4A1B-9B82-C75B10EDB1FE,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:-,UID:_93FD0279-B762-4237-9934-D53E62994224,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:payment service,UID:_EE481C88-3264-4302-8EB7-7CB883872387
+[NG] [AN] type:ScriptTask,name:log entry,UID:_710CA6DC-EC99-4CAB-B4A7-CC2FC7376176,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:CallActivity,name:prebook model,UID:_F87134FA-BF51-47EE-A8A8-CD763041E47B

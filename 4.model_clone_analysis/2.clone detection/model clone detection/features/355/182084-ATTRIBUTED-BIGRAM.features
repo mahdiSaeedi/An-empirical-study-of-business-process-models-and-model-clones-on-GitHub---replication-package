@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:update offer,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:update offer,UID:servicetask1;[ST] outgoing_null;[AN] type:UserTask,name:offer acceptance,UID:offerAcceptanceTask
+[NG] [AN] type:UserTask,name:offer acceptance,UID:offerAcceptanceTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Offer Rejected;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Offer Accepted;[AN] type:UserTask,name:order inspection,UID:inspectionTask
+[NG] [AN] type:UserTask,name:order inspection,UID:inspectionTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Inspection Success;[AN] type:UserTask,name:order review,UID:usertask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Inspection Reject;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:UserTask,name:order review,UID:usertask1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Review Rejection;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Review Confirmation;[AN] type:ServiceTask,name:order greet,UID:orderConfirmationGreeting
+[NG] [AN] type:ServiceTask,name:order greet,UID:orderConfirmationGreeting;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent4

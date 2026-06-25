@@ -1,0 +1,10 @@
+[NG] [AN] type:Task,name:fill request,UID:request;[ST] outgoing_null;[AN] type:Task,name:request approval,UID:approve
+[NG] [AN] type:Task,name:request approval,UID:approve;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:registration hr,UID:validate;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_8
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:registration hr,UID:validate
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_10
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:get available day,UID:_12,scriptFormat:applicationx-php
+[NG] [AN] type:ScriptTask,name:get available day,UID:_12,scriptFormat:applicationx-php;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:fill request,UID:request
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:available day,UID:notavailable
+[NG] [AN] type:Task,name:available day,UID:notavailable;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_18

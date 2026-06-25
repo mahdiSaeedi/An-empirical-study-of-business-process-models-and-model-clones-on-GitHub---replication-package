@@ -1,0 +1,160 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:validate trade,UID:Task_1
+[NG] [AN] type:Task,name:validate trade,UID:Task_1;[ST] outgoing_;[AN] type:ScriptTask,name:validate usus,UID:ScriptTask_9,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:validate trade,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save trade,UID:Task_2;[ST] outgoing_;[AN] type:Task,name:save trade message id,UID:Task_4
+[NG] [AN] type:Task,name:get principal party,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:check dfaeligible,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:check dfaeligible,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:EndEvent,name:end -lrb- dfa eligible -rrb-,UID:EndEvent_2
+[NG] [AN] type:ExclusiveGateway,name:check dfaeligible,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:Task,name:retrieve report already send,UID:Task_8
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] outgoing_;[AN] type:Task,name:save sdr report message id,UID:Task_5
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:retrieve report already send,UID:Task_8;[ST] outgoing_;[AN] type:ExclusiveGateway,name:reportingpurpose snapshot,UID:ExclusiveGateway_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:reform send report trade,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:CallActivity,name:determine report party,UID:CallActivity_4
+[NG] [AN] type:ExclusiveGateway,name:reform send report trade,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:ExclusiveGateway,name:converge fx swap,UID:ExclusiveGateway_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:determine report party,UID:CallActivity_4;[ST] outgoing_;[AN] type:ExclusiveGateway,name:principal report party,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:determine report party,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:determine report party,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:determine report party,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:determine report party,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:determine report party,UID:CallActivity_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:determine report party,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:determine report party,UID:CallActivity_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:principal report party,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ExclusiveGateway,name:reportingpartynotification true,UID:ExclusiveGateway_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:principal report party,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:ExclusiveGateway,name:usus provide,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:generate usus,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:converge,UID:ExclusiveGateway_14,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:usus provide,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:usus provide,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:ExclusiveGateway,name:converge,UID:ExclusiveGateway_14,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:usus confirm,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:message post event message,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:usus provide trade message,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True, non-FX Swap ;[AN] type:ExclusiveGateway,name:conver consistent usus,UID:ExclusiveGateway_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:usus provide trade message,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Flase;[AN] type:ExclusiveGateway,name:usus confirm,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:message post event message,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:EndEvent,name:end -lrb- post event message -rrb-,UID:EndEvent_4
+[NG] [AN] type:ExclusiveGateway,name:message post event message,UID:ExclusiveGateway_10,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fasle;[AN] type:ScriptTask,name:set financial transaction list,UID:ScriptTask_8,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:retrieve usus exist report,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:usus provide trade message,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:usus consistent exist incoming message,UID:ExclusiveGateway_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_True, non-FX Swap ;[AN] type:ExclusiveGateway,name:usus confirm,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:usus consistent exist incoming message,UID:ExclusiveGateway_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_False;[AN] type:CallActivity,name:throw exception usus consistent,UID:CallActivity_7
+[NG] [AN] type:ExclusiveGateway,name:usus consistent exist incoming message,UID:ExclusiveGateway_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_True, FX Swap ;[AN] type:ExclusiveGateway,name:conver split fx swap,UID:ExclusiveGateway_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:ScriptTask,name:retrieve usis linkid exist report,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ScriptTask,name:retrieve usus exist report,UID:ScriptTask_4,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:retrieve usis linkid exist report,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:usus provide trade message,UID:ExclusiveGateway_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:usus confirm,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ScriptTask,name:generate usus,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:ScriptTask,name:generate linkid,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:generate linkid,UID:ScriptTask_5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ScriptTask,name:generate two usis,UID:ScriptTask_6,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:generate two usis,UID:ScriptTask_6,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:converge,UID:ExclusiveGateway_14,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ScriptTask,name:set financial transaction,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:financial transaction message confirm,UID:ExclusiveGateway_11,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:financial transaction message,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:EndEvent_3
+[NG] [AN] type:ExclusiveGateway,name:financial transaction message,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:set financial transaction,UID:ScriptTask_3,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:financial transaction message confirm,UID:ExclusiveGateway_11,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:CallActivity,name:generate send sdr report,UID:CallActivity_3
+[NG] [AN] type:ScriptTask,name:set financial transaction list,UID:ScriptTask_8,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:financial transaction message confirm,UID:ExclusiveGateway_11,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:validate usus,UID:ScriptTask_9,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:ExclusiveGateway,name:validate trade success,UID:ExclusiveGateway_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6;[ST] outgoing_;[AN] type:ExclusiveGateway,name:conver fx swap trade,UID:ExclusiveGateway_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:reportingpartynotification true,UID:ExclusiveGateway_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_6
+[NG] [AN] type:ExclusiveGateway,name:reportingpartynotification true,UID:ExclusiveGateway_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ExclusiveGateway,name:conver fx swap trade,UID:ExclusiveGateway_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:converge,UID:ExclusiveGateway_14,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:reportingpartynotification true,UID:ExclusiveGateway_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:reportingpartynotification true,UID:ExclusiveGateway_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5
+[NG] [AN] type:ExclusiveGateway,name:reportingpartynotification true,UID:ExclusiveGateway_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ExclusiveGateway,name:converge,UID:ExclusiveGateway_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:converge,UID:ExclusiveGateway_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:send reportingpartynotification,UID:CallActivity_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:throw exception usus consistent,UID:CallActivity_7;[ST] outgoing_null;[AN] type:EndEvent,name:end -lrb- usus consistent -rrb-,UID:EndEvent_6
+[NG] [AN] type:CallActivity,name:throw exception usus consistent,UID:CallActivity_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:throw exception usus consistent,UID:CallActivity_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:throw exception usus consistent,UID:CallActivity_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:throw exception usus consistent,UID:CallActivity_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save trade message id,UID:Task_4;[ST] outgoing_;[AN] type:ExclusiveGateway,name:inreplyto null originatingeventsubtype repair,UID:ExclusiveGateway_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:save trade message id,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:save sdr report message id,UID:Task_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:financial transaction message,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:save sdr report message id,UID:Task_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:reportingpurpose snapshot,UID:ExclusiveGateway_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ExclusiveGateway,name:reform send report trade,UID:ExclusiveGateway_6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:reportingpurpose snapshot,UID:ExclusiveGateway_16,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:ExclusiveGateway,name:converge fx swap,UID:ExclusiveGateway_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:converge fx swap,UID:ExclusiveGateway_17,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:usus provide trade message,UID:ExclusiveGateway_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ExclusiveGateway,name:conver split fx swap,UID:ExclusiveGateway_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:usus provide trade message,UID:ExclusiveGateway_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True, FX Swap ;[AN] type:ExclusiveGateway,name:conver consistent usus,UID:ExclusiveGateway_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:conver split fx swap,UID:ExclusiveGateway_19,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_1
+[NG] [AN] type:ExclusiveGateway,name:conver consistent usus,UID:ExclusiveGateway_20,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:usus consistent exist incoming message,UID:ExclusiveGateway_12,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:set correspond activity original message obsolete,UID:Task_6;[ST] outgoing_;[AN] type:ExclusiveGateway,name:combine,UID:ExclusiveGateway_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:inreplyto null originatingeventsubtype repair,UID:ExclusiveGateway_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:Task,name:set correspond activity original message obsolete,UID:Task_6
+[NG] [AN] type:ExclusiveGateway,name:inreplyto null originatingeventsubtype repair,UID:ExclusiveGateway_21,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ExclusiveGateway,name:combine,UID:ExclusiveGateway_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:combine,UID:ExclusiveGateway_22,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:get principal party,UID:Task_3
+[NG] [AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:Task,name:upsertdfaidxref -lrb- na -rrb-,UID:Task_11
+[NG] [AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8
+[NG] [AN] type:Task,name:upsertdfaidxref -lrb- na -rrb-,UID:Task_11;[ST] outgoing_;[AN] type:EndEvent,name:end -lrb- principal report party -rrb-,UID:EndEvent_1
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] outgoing_;[AN] type:Task,name:upsertdfaidxref -lrb- near -rrb-,UID:Task_14
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:split fx swap trade,UID:CallActivity_8;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:conver fx swap trade,UID:ExclusiveGateway_24,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:fx swap trade,UID:ExclusiveGateway_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:upsertdfaidxref -lrb- near -rrb-,UID:Task_14;[ST] outgoing_;[AN] type:Task,name:upsertdfaidxref -lrb- far -rrb-,UID:Task_7
+[NG] [AN] type:Task,name:upsertdfaidxref -lrb- far -rrb-,UID:Task_7;[ST] outgoing_;[AN] type:EndEvent,name:end -lrb- principal report party -rrb-,UID:EndEvent_10
+[NG] [AN] type:ExclusiveGateway,name:converge,UID:ExclusiveGateway_25,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] outgoing_;[AN] type:ExclusiveGateway,name:usus confirm,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:upsertdfaidxref,UID:CallActivity_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:validate trade success,UID:ExclusiveGateway_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:CallActivity,name:exception validate trade fail,UID:CallActivity_10
+[NG] [AN] type:ExclusiveGateway,name:validate trade success,UID:ExclusiveGateway_26,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:Task,name:save trade,UID:Task_2
+[NG] [AN] type:CallActivity,name:exception validate trade fail,UID:CallActivity_10;[ST] outgoing_;[AN] type:EndEvent,name:validate trade fail end,UID:EndEvent_5
+[NG] [AN] type:CallActivity,name:exception validate trade fail,UID:CallActivity_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:exception validate trade fail,UID:CallActivity_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:exception validate trade fail,UID:CallActivity_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:exception validate trade fail,UID:CallActivity_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:exception validate trade fail,UID:CallActivity_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:exception validate trade fail,UID:CallActivity_10;[ST] dataInputAssociations;[AN] type:Property,name:-

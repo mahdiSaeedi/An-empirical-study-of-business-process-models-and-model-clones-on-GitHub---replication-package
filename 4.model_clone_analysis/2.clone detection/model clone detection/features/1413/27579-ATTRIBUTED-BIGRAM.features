@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:process start,UID:StartEventProcessStarted,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter media detail,UID:Task_0nivffq
+[NG] [AN] type:UserTask,name:enter media detail,UID:Task_0nivffq;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:assign user,UID:Task_0q6qsn7
+[NG] [AN] type:BusinessRuleTask,name:assign user,UID:Task_0q6qsn7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:match user,UID:ExclusiveGateway_1244vx1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:send rejection mail,UID:Task_05dif1e;[ST] outgoing_null;[AN] type:EndEvent,name:qualify analyst,UID:EndEvent_0kbvuqk
+[NG] [AN] type:UserTask,name:process media,UID:Task_0rh2tua;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:decide viral rating,UID:Task_0zeut6n
+[NG] [AN] type:ExclusiveGateway,name:match user,UID:ExclusiveGateway_1244vx1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:SendTask,name:send rejection mail,UID:Task_05dif1e
+[NG] [AN] type:ExclusiveGateway,name:match user,UID:ExclusiveGateway_1244vx1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:process media,UID:Task_0rh2tua
+[NG] [AN] type:BusinessRuleTask,name:decide viral rating,UID:Task_0zeut6n;[ST] outgoing_null;[AN] type:UserTask,name:decide publication,UID:Task_1ja7147
+[NG] [AN] type:UserTask,name:decide publication,UID:Task_1ja7147;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:item publish,UID:ExclusiveGateway_0rzzhok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:item publish,UID:ExclusiveGateway_0rzzhok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:publish media,UID:Task_0vu5yqs
+[NG] [AN] type:ExclusiveGateway,name:item publish,UID:ExclusiveGateway_0rzzhok,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:media publish,UID:EndEvent_0ucevpt
+[NG] [AN] type:ServiceTask,name:publish media,UID:Task_0vu5yqs;[ST] outgoing_null;[AN] type:EndEvent,name:process end,UID:EndEventProcessEnded

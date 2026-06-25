@@ -1,0 +1,18 @@
+[NG] [AN] type:CallActivity,name:shipping service,UID:Task_7;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1oeeqw0
+[NG] [AN] type:CallActivity,name:shipping service,UID:Task_7;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ExclusiveGateway,name:shipping need,UID:ExclusiveGateway_0xicw1a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:CallActivity,name:shipping service,UID:Task_7
+[NG] [AN] type:ExclusiveGateway,name:shipping need,UID:ExclusiveGateway_0xicw1a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:IntermediateCatchEvent,name:storage end period,UID:IntermediateThrowEvent_2,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:UserTask,name:place goods warehouse,UID:Task_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:shipping need,UID:ExclusiveGateway_0xicw1a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:pay,UID:ExclusiveGateway_17bpt5y,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:IntermediateCatchEvent,name:payment timeout,UID:IntermediateThrowEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:pay,UID:ExclusiveGateway_17bpt5y,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:place goods warehouse,UID:Task_6
+[NG] [AN] type:ReceiveTask,name:check payment,UID:Task_5,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pay,UID:ExclusiveGateway_17bpt5y,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:notify payment,UID:Task_4;[ST] outgoing_null;[AN] type:ReceiveTask,name:check payment,UID:Task_5,instantiate:false
+[NG] [AN] type:SendTask,name:create warehousing invoice,UID:Task_3;[ST] outgoing_null;[AN] type:SendTask,name:notify payment,UID:Task_4
+[NG] [AN] type:IntermediateCatchEvent,name:storage end period,UID:IntermediateThrowEvent_2,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:want renew store,UID:ExclusiveGateway_0cm8iri,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:want renew store,UID:ExclusiveGateway_0cm8iri,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:return goods customer,UID:Task_8
+[NG] [AN] type:ExclusiveGateway,name:want renew store,UID:ExclusiveGateway_0cm8iri,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:create warehousing request,UID:Task_1
+[NG] [AN] type:UserTask,name:return goods customer,UID:Task_8;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1oeeqw0
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create warehousing request,UID:Task_1
+[NG] [AN] type:ServiceTask,name:create warehousing request,UID:Task_1;[ST] outgoing_null;[AN] type:ServiceTask,name:book warehouse,UID:Task_2
+[NG] [AN] type:ServiceTask,name:book warehouse,UID:Task_2;[ST] outgoing_null;[AN] type:SendTask,name:create warehousing invoice,UID:Task_3
+[NG] [AN] type:IntermediateCatchEvent,name:payment timeout,UID:IntermediateThrowEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:SendTask,name:notify payment,UID:Task_4

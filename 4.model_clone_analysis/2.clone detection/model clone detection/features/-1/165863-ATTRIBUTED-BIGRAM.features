@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:go,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:initialize sub process call,UID:ServiceTask_1
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_2,containingSubprocess:event scope interrupted signal,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:task,UID:taskA,containingSubprocess:event scope interrupted signal
+[NG] [AN] type:UserTask,name:task,UID:taskA,containingSubprocess:event scope interrupted signal;[ST] outgoing_;[AN] type:UserTask,name:task,UID:taskB,containingSubprocess:event scope interrupted signal
+[NG] [AN] type:UserTask,name:task,UID:taskB,containingSubprocess:event scope interrupted signal;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2,containingSubprocess:event scope interrupted signal
+[NG] [AN] type:SubProcess,name:event scope interrupted signal,UID:SubProcess_1,boundaryEventName:,boundaryEventType:signaleventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_;[AN] type:IntermediateThrowEvent,name:checkpoint sub process reach,UID:checkpoint1
+[NG] [AN] type:ServiceTask,name:initialize sub process call,UID:ServiceTask_1;[ST] outgoing_;[AN] type:SubProcess,name:event scope interrupted signal,UID:SubProcess_1,boundaryEventName:,boundaryEventType:signaleventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:task,UID:taskC;[ST] outgoing_;[AN] type:EndEvent,name:make,UID:EndEvent_1
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_;[AN] type:UserTask,name:task,UID:taskD
+[NG] [AN] type:UserTask,name:task,UID:taskD;[ST] outgoing_;[AN] type:SubProcess,name:event scope interrupted signal,UID:SubProcess_1,boundaryEventName:,boundaryEventType:signaleventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_2,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,cancelActivity:false;[ST] outgoing_;[AN] type:ServiceTask,name:store info process variable,UID:ServiceTask_2
+[NG] [AN] type:ServiceTask,name:store info process variable,UID:ServiceTask_2;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3
+[NG] [AN] type:IntermediateThrowEvent,name:checkpoint sub process reach,UID:checkpoint1;[ST] outgoing_;[AN] type:UserTask,name:task,UID:taskC

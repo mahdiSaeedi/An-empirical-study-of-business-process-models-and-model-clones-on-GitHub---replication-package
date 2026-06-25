@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_Start;[AN] type:UserTask,name:createcase,UID:CreateCaseTask
+[NG] [AN] type:UserTask,name:createcase,UID:CreateCaseTask;[ST] outgoing_AllocateForDraft;[AN] type:UserTask,name:initialdraft,UID:InitialDraftTask
+[NG] [AN] type:UserTask,name:createcase,UID:CreateCaseTask;[ST] outgoing_null;[AN] type:ServiceTask,name:complete workflow,UID:completeWorkflowScript
+[NG] [AN] type:UserTask,name:initialdraft,UID:InitialDraftTask;[ST] outgoing_Send Draft To QA Review;[AN] type:UserTask,name:qa review,UID:QAReview
+[NG] [AN] type:UserTask,name:initialdraft,UID:InitialDraftTask;[ST] outgoing_null;[AN] type:ServiceTask,name:complete workflow,UID:completeWorkflowScript
+[NG] [AN] type:UserTask,name:qa review,UID:QAReview;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:qa review gateway,UID:QAReviewGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:qa review gateway,UID:QAReviewGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Return QA Review To Draft;[AN] type:UserTask,name:initialdraft,UID:InitialDraftTask
+[NG] [AN] type:ExclusiveGateway,name:qa review gateway,UID:QAReviewGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:sc approval,UID:SCSApproval
+[NG] [AN] type:UserTask,name:sc approval,UID:SCSApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:sc approval gateway,UID:SCSApprovalGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:sc approval gateway,UID:SCSApprovalGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:initialdraft,UID:InitialDraftTask
+[NG] [AN] type:ExclusiveGateway,name:sc approval gateway,UID:SCSApprovalGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:dispatch,UID:Dispatch
+[NG] [AN] type:UserTask,name:dispatch,UID:Dispatch;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:dispatch gateway,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:dispatch gateway,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Return Dispatch To Draft;[AN] type:UserTask,name:initialdraft,UID:InitialDraftTask
+[NG] [AN] type:ExclusiveGateway,name:dispatch gateway,UID:DispatchGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_End;[AN] type:ServiceTask,name:complete workflow,UID:completeWorkflowScript
+[NG] [AN] type:ServiceTask,name:complete workflow,UID:completeWorkflowScript;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

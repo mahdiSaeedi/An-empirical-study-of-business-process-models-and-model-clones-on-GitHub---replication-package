@@ -1,0 +1,20 @@
+[NG] [AN] type:UserTask,name:assign lead salesperson,UID:Activity_0ca9nqg;[ST] outgoing_null;[AN] type:UserTask,name:check test drive request,UID:Activity_1eyzfys
+[NG] [AN] type:UserTask,name:check test drive request,UID:Activity_1eyzfys;[ST] outgoing_null;[AN] type:UserTask,name:ask driver license,UID:Activity_0aoep9r
+[NG] [AN] type:ExclusiveGateway,name:test drive request,UID:Gateway_0r73vtq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:conduct detail requirement analysis,UID:Activity_1dmsvsz
+[NG] [AN] type:ExclusiveGateway,name:test drive request,UID:Gateway_0r73vtq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:schedule test drive,UID:Activity_1xqa8i9
+[NG] [AN] type:ExclusiveGateway,name:test drive,UID:Gateway_0m9j5xb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:create offer,UID:Activity_05m4qaf
+[NG] [AN] type:ExclusiveGateway,name:test drive,UID:Gateway_0m9j5xb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:schedule test drive,UID:Activity_17x1ybc
+[NG] [AN] type:ExclusiveGateway,name:accept,UID:Gateway_0mwwfxs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:request new offer,UID:Activity_0lwwk1z
+[NG] [AN] type:ExclusiveGateway,name:accept,UID:Gateway_0mwwfxs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:perform face recognition authentication,UID:Activity_1h1piru
+[NG] [AN] type:ExclusiveGateway,name:new offer,UID:Gateway_0fcyuca,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:-,UID:Event_0w5uytg
+[NG] [AN] type:ExclusiveGateway,name:new offer,UID:Gateway_0fcyuca,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:create offer,UID:Activity_05m4qaf
+[NG] [AN] type:UserTask,name:conduct detail requirement analysis,UID:Activity_1dmsvsz;[ST] outgoing_null;[AN] type:UserTask,name:ask test drive desire,UID:Activity_1f1fm2o
+[NG] [AN] type:UserTask,name:schedule test drive,UID:Activity_1xqa8i9;[ST] outgoing_null;[AN] type:UserTask,name:conduct detail requirement analysis,UID:Activity_1dmsvsz
+[NG] [AN] type:UserTask,name:ask test drive desire,UID:Activity_1f1fm2o;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:test drive,UID:Gateway_0m9j5xb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:create offer,UID:Activity_05m4qaf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accept,UID:Gateway_0mwwfxs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:schedule test drive,UID:Activity_17x1ybc;[ST] outgoing_null;[AN] type:UserTask,name:create offer,UID:Activity_05m4qaf
+[NG] [AN] type:UserTask,name:request new offer,UID:Activity_0lwwk1z;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:new offer,UID:Gateway_0fcyuca,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:perform face recognition authentication,UID:Activity_1h1piru;[ST] outgoing_null;[AN] type:UserTask,name:car delivery,UID:Activity_1xft674
+[NG] [AN] type:UserTask,name:car delivery,UID:Activity_1xft674;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_10z4mof
+[NG] [AN] type:UserTask,name:ask driver license,UID:Activity_0aoep9r;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:test drive request,UID:Gateway_0r73vtq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:Event_0tixwe7,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:assign lead salesperson,UID:Activity_0ca9nqg

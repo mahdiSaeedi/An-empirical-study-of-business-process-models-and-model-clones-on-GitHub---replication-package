@@ -1,0 +1,17 @@
+[NG] [AN] type:ServiceTask,name:generate nda,UID:ServiceTask_0mkuk0k;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_09deokd,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0dn13wc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Business;[AN] type:ServiceTask,name:read template google drive,UID:Task_1qdiki1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0dn13wc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Employee;[AN] type:ServiceTask,name:generate nda base html template,UID:Task_19eptko
+[NG] [AN] type:ServiceTask,name:generate nda base html template,UID:Task_19eptko;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_09deokd,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:send email requester,UID:Task_1b79qc7;[ST] outgoing_null;[AN] type:UserTask,name:check nda status,UID:Task_0mykg3v
+[NG] [AN] type:UserTask,name:check nda status,UID:Task_0mykg3v;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06lnooa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06lnooa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_signed;[AN] type:ServiceTask,name:add file name mark sign,UID:Task_05g0avv
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06lnooa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Unsigned;[AN] type:ServiceTask,name:add file name mark unsigned,UID:ServiceTask_05sy3xw
+[NG] [AN] type:ServiceTask,name:set permission,UID:ServiceTask_1x7cudp;[ST] outgoing_null;[AN] type:ServiceTask,name:send email requester,UID:Task_1b79qc7
+[NG] [AN] type:ServiceTask,name:add file name mark sign,UID:Task_05g0avv;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1vo33gw
+[NG] [AN] type:ServiceTask,name:add file name mark unsigned,UID:ServiceTask_05sy3xw;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1vo33gw
+[NG] [AN] type:StartEvent,name:nda request,UID:StartEvent_1tw2w9k,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0dn13wc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:read template google drive,UID:Task_1qdiki1;[ST] outgoing_null;[AN] type:ServiceTask,name:generate nda,UID:ServiceTask_0mkuk0k
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_09deokd,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:upload generate nda google drive,UID:Task_08e6fcg
+[NG] [AN] type:ServiceTask,name:upload generate nda google drive,UID:Task_08e6fcg;[ST] outgoing_null;[AN] type:ServiceTask,name:set permission,UID:ServiceTask_1x7cudp
+[NG] [AN] type:StartEvent,name:nda form request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:google form request send,UID:StartEvent_0k1d9oy,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:google form request send,UID:StartEvent_0k1d9oy,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1gn47r9

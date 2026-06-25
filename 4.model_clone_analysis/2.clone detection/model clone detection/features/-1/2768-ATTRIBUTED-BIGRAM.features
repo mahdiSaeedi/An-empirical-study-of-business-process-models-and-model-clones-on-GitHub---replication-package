@@ -1,0 +1,15 @@
+[NG] [AN] type:StartEvent,name:parent bpn,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:set variable authenticate true,UID:Task_0xryciz
+[NG] [AN] type:ScriptTask,name:prepare button order account set chat agent,UID:Task_1w03frd,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:ask help,UID:Task_13yqylk
+[NG] [AN] type:UserTask,name:ask help,UID:Task_13yqylk;[ST] outgoing_Order;[AN] type:UserTask,name:run workflow parentbpnorder,UID:Task_1buhdwt
+[NG] [AN] type:UserTask,name:ask help,UID:Task_13yqylk;[ST] outgoing_Account;[AN] type:UserTask,name:run workflow parentbpnaccount,UID:Task_1og2rl4
+[NG] [AN] type:UserTask,name:ask help,UID:Task_13yqylk;[ST] outgoing_Settings;[AN] type:UserTask,name:run workflow parentsetting,UID:Task_1ehl2qk
+[NG] [AN] type:UserTask,name:ask help,UID:Task_13yqylk;[ST] outgoing_Chat with an agent;[AN] type:UserTask,name:run workflow escalation,UID:Task_0rdi8f5
+[NG] [AN] type:UserTask,name:run workflow parentbpnorder,UID:Task_1buhdwt;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:goback,UID:ExclusiveGateway_190ejps,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:run workflow parentbpnaccount,UID:Task_1og2rl4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:goback,UID:ExclusiveGateway_190ejps,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:run workflow parentsetting,UID:Task_1ehl2qk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:goback,UID:ExclusiveGateway_190ejps,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:run workflow escalation,UID:Task_0rdi8f5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:goback,UID:ExclusiveGateway_190ejps,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:set variable goback,UID:Task_1j6uir4;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare button order account set chat agent,UID:Task_1w03frd,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:goback,UID:ExclusiveGateway_190ejps,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:2;[ST] outgoing_previous or start;[AN] type:UserTask,name:set variable goback,UID:Task_15hrieo
+[NG] [AN] type:ExclusiveGateway,name:goback,UID:ExclusiveGateway_190ejps,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0xo1uqj
+[NG] [AN] type:UserTask,name:set variable goback,UID:Task_15hrieo;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare button order account set chat agent,UID:Task_1w03frd,scriptFormat:groovy
+[NG] [AN] type:UserTask,name:set variable authenticate true,UID:Task_0xryciz;[ST] outgoing_null;[AN] type:UserTask,name:set variable goback,UID:Task_1j6uir4

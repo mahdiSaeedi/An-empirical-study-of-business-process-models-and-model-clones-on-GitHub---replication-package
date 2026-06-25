@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare task,UID:readUserData,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:prepare task,UID:readUserData,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:access status check,UID:managerApproval
+[NG] [AN] type:UserTask,name:access status check,UID:managerApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:manager decision make,UID:managerDecisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:manager decision make,UID:managerDecisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:access status check,UID:administratorApproval
+[NG] [AN] type:ExclusiveGateway,name:manager decision make,UID:managerDecisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:UserTask,name:access status check,UID:administratorApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:administrator decision make,UID:adminDecisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:administrator decision make,UID:adminDecisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:patchManagedUser,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:administrator decision make,UID:adminDecisionMadeGateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:sendDenyNotification,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:-,UID:patchManagedUser,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:sendAcceptNotification,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:-,UID:sendAcceptNotification,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ScriptTask,name:-,UID:sendDenyNotification,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

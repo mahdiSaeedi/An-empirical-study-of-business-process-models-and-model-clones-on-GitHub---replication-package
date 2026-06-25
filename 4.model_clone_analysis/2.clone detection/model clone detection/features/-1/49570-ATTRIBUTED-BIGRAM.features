@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:start-flows,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:messagetype,UID:Gateway_10piael,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:get tax,UID:getTaxes;[ST] outgoing_null;[AN] type:ServiceTask,name:accounting record tax,UID:accountingRecordTaxes
+[NG] [AN] type:ServiceTask,name:deposit money,UID:depositMoney;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endFlow1
+[NG] [AN] type:ServiceTask,name:accounting record tariff,UID:accountingRecordTariff;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endFlow2
+[NG] [AN] type:ExclusiveGateway,name:messagetype,UID:Gateway_10piael,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_With Holdings And Deposits;[AN] type:ServiceTask,name:get tax,UID:getTaxes
+[NG] [AN] type:ExclusiveGateway,name:messagetype,UID:Gateway_10piael,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Accounting Records;[AN] type:ServiceTask,name:accounting record tariff,UID:accountingRecordTariff
+[NG] [AN] type:ExclusiveGateway,name:messagetype,UID:Gateway_10piael,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:EndEvent,name:unexpected message type,UID:unexpectedMessageType
+[NG] [AN] type:ServiceTask,name:accounting record tax,UID:accountingRecordTaxes;[ST] outgoing_null;[AN] type:ServiceTask,name:deposit money,UID:depositMoney

@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:order approval,UID:orderApproval
+[NG] [AN] type:UserTask,name:order approval,UID:orderApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Stock Avaliable;[AN] type:ScriptTask,name:order processing,UID:orderProcessing,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Stock Not Avaliable;[AN] type:ScriptTask,name:mail insufficient stock,UID:scripttask1,scriptFormat:null
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:notification,UID:notification,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:order processing,UID:orderProcessing,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:invoice process,UID:invoiceProcess,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:invoice process,UID:invoiceProcess,scriptFormat:null;[ST] outgoing_null;[AN] type:UserTask,name:payment task,UID:paymentTask
+[NG] [AN] type:UserTask,name:payment task,UID:paymentTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:notification,UID:notification,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ScriptTask,name:mail insufficient stock,UID:scripttask1,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

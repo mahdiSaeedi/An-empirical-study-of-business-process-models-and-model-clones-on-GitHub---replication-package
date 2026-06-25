@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess incoming request,UID:Task_0etki1p,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:query allot resource aai,UID:Task_1ujnqtj,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:query nsi aai,UID:Task_1fqiyb4,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:query nsi aai,UID:Task_1fqiyb4,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:query nssus list aai,UID:Task_1u755sr,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:query nssus list aai,UID:Task_1u755sr,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:terminate nsi query,UID:Task_1iuls9p,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:nssus finish,UID:ExclusiveGateway_1ogbunu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ScriptTask,name:deletensifromaai,UID:Task_10yni6k,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:nssus finish,UID:ExclusiveGateway_1ogbunu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ScriptTask,name:get current nssus,UID:Task_1iomfas,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:preprocess incoming request,UID:Task_0etki1p,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:query serviceprofile aai,UID:Task_13k9usx,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:get current nssus,UID:Task_1iomfas,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:deallocate nssus,UID:Task_1rc7mcw
+[NG] [AN] type:ScriptTask,name:parse next nssus,UID:ScriptTask_159855t,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:nssus finish,UID:ExclusiveGateway_1ogbunu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:query serviceprofile aai,UID:Task_13k9usx,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:query allot resource aai,UID:Task_1ujnqtj,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:deallocate nssus,UID:Task_1rc7mcw;[ST] outgoing_null;[AN] type:ScriptTask,name:parse next nssus,UID:ScriptTask_159855t,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:deallocate nssus,UID:Task_1rc7mcw;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:terminate nsi query,UID:Task_1iuls9p,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:get current nssus,UID:Task_1iomfas,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:deletensifromaai,UID:Task_10yni6k,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_0jaitqv

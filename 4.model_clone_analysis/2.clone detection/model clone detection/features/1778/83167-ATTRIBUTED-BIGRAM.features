@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:request receive,UID:StartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:logincheck,UID:Activity_1setxqv
+[NG] [AN] type:UserTask,name:customer information,UID:Activity_0dzcwd2;[ST] outgoing_null;[AN] type:ScriptTask,name:-,UID:Activity_1xj8q2f,scriptFormat:javascript
+[NG] [AN] type:ServiceTask,name:logincheck,UID:Activity_1setxqv;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1cfp54n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1cfp54n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:customer information,UID:Activity_0dzcwd2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1cfp54n,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_03237ds
+[NG] [AN] type:BusinessRuleTask,name:conditional check,UID:Activity_0hxgll2;[ST] outgoing_null;[AN] type:ScriptTask,name:print emi,UID:Activity_0duid3u,scriptFormat:javascript
+[NG] [AN] type:UserTask,name:user approval,UID:Activity_0csxmwe;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1jmkgn2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1jmkgn2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:payment gate way,UID:Activity_0vji2ah
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1jmkgn2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:user reject,UID:Activity_1ioabjs,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:user reject,UID:Activity_1ioabjs,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ScriptTask,name:broker call,UID:Activity_1g1d1z5,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:-,UID:Activity_1xj8q2f,scriptFormat:javascript;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:conditional check,UID:Activity_0hxgll2
+[NG] [AN] type:ScriptTask,name:print emi,UID:Activity_0duid3u,scriptFormat:javascript;[ST] outgoing_null;[AN] type:UserTask,name:user approval,UID:Activity_0csxmwe
+[NG] [AN] type:CallActivity,name:payment gate way,UID:Activity_0vji2ah;[ST] outgoing_null;[AN] type:ScriptTask,name:req detail,UID:Activity_0fpo2nh,scriptFormat:javascript
+[NG] [AN] type:CallActivity,name:payment gate way,UID:Activity_0vji2ah;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:broker call,UID:Activity_1g1d1z5,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0iy00x7
+[NG] [AN] type:ScriptTask,name:req detail,UID:Activity_0fpo2nh,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0rszaxm

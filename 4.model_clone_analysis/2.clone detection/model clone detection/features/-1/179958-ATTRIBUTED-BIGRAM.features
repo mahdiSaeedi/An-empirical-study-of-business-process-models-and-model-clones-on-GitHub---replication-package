@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:get payment status,UID:conformPayment
+[NG] [AN] type:UserTask,name:get payment status,UID:conformPayment;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:order conform,UID:orderConform,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:order fail,UID:paymentFailed
+[NG] [AN] type:ServiceTask,name:order conform,UID:orderConform,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:check duplicate,UID:checkDuplicate
+[NG] [AN] type:BoundaryEvent,name:-,UID:orderConformError,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:handle error,UID:handleError
+[NG] [AN] type:ServiceTask,name:handle error,UID:handleError;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ServiceTask,name:order fail,UID:paymentFailed;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:UserTask,name:check duplicate,UID:checkDuplicate;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:decideDuplicate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decideDuplicate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:suspend order,UID:suspendOrder
+[NG] [AN] type:ExclusiveGateway,name:-,UID:decideDuplicate,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:create job,UID:createJob
+[NG] [AN] type:ServiceTask,name:suspend order,UID:suspendOrder;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end
+[NG] [AN] type:ServiceTask,name:create job,UID:createJob;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

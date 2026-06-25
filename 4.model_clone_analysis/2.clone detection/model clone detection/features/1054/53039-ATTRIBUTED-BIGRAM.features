@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:payment request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:calculate discount,UID:Task_1i4m1t2
+[NG] [AN] type:ExclusiveGateway,name:remain amount,UID:ExclusiveGateway_02e9fh1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:charge credit card,UID:Task_0y16639
+[NG] [AN] type:ExclusiveGateway,name:remain amount,UID:ExclusiveGateway_02e9fh1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:payment receive,UID:EndEvent_1hilrom
+[NG] [AN] type:ServiceTask,name:deduct loyalty point,UID:Task_1a23273;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:remain amount,UID:ExclusiveGateway_02e9fh1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:charge credit card,UID:Task_0y16639;[ST] outgoing_null;[AN] type:EndEvent,name:payment receive,UID:EndEvent_1hilrom
+[NG] [AN] type:ExclusiveGateway,name:discount possible,UID:ExclusiveGateway_1dsyv2m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:apply discount,UID:Task_06ir9pk
+[NG] [AN] type:ExclusiveGateway,name:discount possible,UID:ExclusiveGateway_1dsyv2m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:deduct loyalty point,UID:Task_1a23273
+[NG] [AN] type:ServiceTask,name:calculate discount,UID:Task_1i4m1t2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:discount possible,UID:ExclusiveGateway_1dsyv2m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:apply discount,UID:Task_06ir9pk;[ST] outgoing_null;[AN] type:ServiceTask,name:deduct loyalty point,UID:Task_1a23273

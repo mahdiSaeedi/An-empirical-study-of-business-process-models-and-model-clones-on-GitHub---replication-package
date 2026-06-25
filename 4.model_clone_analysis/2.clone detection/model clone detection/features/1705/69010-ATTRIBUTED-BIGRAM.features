@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:triage,UID:triageTask
+[NG] [AN] type:UserTask,name:triage,UID:triageTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Response;[AN] type:ServiceTask,name:response,UID:noResponseTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Official;[AN] type:ServiceTask,name:create case,UID:createCaseTask
+[NG] [AN] type:ServiceTask,name:response,UID:noResponseTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:compose,UID:composeTask;[ST] outgoing_null;[AN] type:UserTask,name:review,UID:usertask2
+[NG] [AN] type:UserTask,name:review,UID:usertask2;[ST] outgoing_null;[AN] type:ServiceTask,name:save reviewer note,UID:saveReviewerNotesTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:UserTask,name:compose,UID:composeTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approve;[AN] type:UserTask,name:approve,UID:usertask3
+[NG] [AN] type:UserTask,name:approve,UID:usertask3;[ST] outgoing_null;[AN] type:ServiceTask,name:save approver note,UID:saveApproverNotesTask
+[NG] [AN] type:UserTask,name:close,UID:closeTask;[ST] outgoing_null;[AN] type:ServiceTask,name:mark close,UID:markAsClosedTask
+[NG] [AN] type:ServiceTask,name:create case,UID:createCaseTask;[ST] outgoing_null;[AN] type:UserTask,name:compose,UID:composeTask
+[NG] [AN] type:ServiceTask,name:save reviewer note,UID:saveReviewerNotesTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:mark close,UID:markAsClosedTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent

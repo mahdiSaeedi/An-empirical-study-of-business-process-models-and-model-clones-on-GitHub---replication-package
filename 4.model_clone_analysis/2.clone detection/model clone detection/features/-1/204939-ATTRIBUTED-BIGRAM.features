@@ -1,0 +1,7 @@
+[NG] [AN] type:ServiceTask,name:service-task,UID:service-task;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:UserTask,name:test task,UID:test-task;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2
+[NG] [AN] type:UserTask,name:approve loan,UID:UserTask_1;[ST] outgoing_;[AN] type:ServiceTask,name:approve loan,UID:approve-loan-2
+[NG] [AN] type:StartEvent,name:loan request receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:approve loan,UID:UserTask_1
+[NG] [AN] type:ServiceTask,name:approve loan,UID:approve-loan-2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${customerId == 123};[AN] type:UserTask,name:test task,UID:test-task
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_${customerId != 123};[AN] type:ServiceTask,name:service-task,UID:service-task

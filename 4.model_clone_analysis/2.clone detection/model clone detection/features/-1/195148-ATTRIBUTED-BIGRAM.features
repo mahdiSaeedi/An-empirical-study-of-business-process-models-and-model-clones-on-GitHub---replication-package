@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:accountant activate,UID:start_process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:make appointment -lrb- devowner -rrb-,UID:process_appointment
+[NG] [AN] type:UserTask,name:make appointment -lrb- devowner -rrb-,UID:process_appointment;[ST] outgoing_;[AN] type:UserTask,name:handover checklist -lrb- dev -rrb-,UID:handover_checklist
+[NG] [AN] type:UserTask,name:handover checklist -lrb- dev -rrb-,UID:handover_checklist;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:handover_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:handover_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Cancel;[AN] type:UserTask,name:make appointment -lrb- devowner -rrb-,UID:process_appointment
+[NG] [AN] type:ExclusiveGateway,name:-,UID:handover_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Submit;[AN] type:UserTask,name:defect report -lrb- owner -rrb-,UID:defect_report
+[NG] [AN] type:UserTask,name:defect report -lrb- owner -rrb-,UID:defect_report;[ST] outgoing_;[AN] type:UserTask,name:make appointment -lrb- devowner -rrb-,UID:defect_appointment
+[NG] [AN] type:UserTask,name:validate detect -lrb- dev -rrb-,UID:defect_validation;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:defect_validation_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:make appointment -lrb- devowner -rrb-,UID:defect_appointment;[ST] outgoing_;[AN] type:UserTask,name:validate detect -lrb- dev -rrb-,UID:defect_validation
+[NG] [AN] type:UserTask,name:fix defect -lrb- contractor -rrb-,UID:fix_defect;[ST] outgoing_;[AN] type:UserTask,name:accept fix -lrb- devowner -rrb-,UID:accept_fix
+[NG] [AN] type:ExclusiveGateway,name:-,UID:defect_validation_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Cancel;[AN] type:UserTask,name:make appointment -lrb- devowner -rrb-,UID:defect_appointment
+[NG] [AN] type:ExclusiveGateway,name:-,UID:defect_validation_gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_submit;[AN] type:UserTask,name:fix defect -lrb- contractor -rrb-,UID:fix_defect
+[NG] [AN] type:UserTask,name:accept fix -lrb- devowner -rrb-,UID:accept_fix;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:end_process

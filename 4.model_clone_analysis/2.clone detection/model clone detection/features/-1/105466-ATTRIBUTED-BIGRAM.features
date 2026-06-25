@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:user provide info,UID:Activity_03p5f72
+[NG] [AN] type:UserTask,name:user provide info,UID:Activity_03p5f72;[ST] outgoing_null;[AN] type:ServiceTask,name:validate nif,UID:Activity_0ckg50i
+[NG] [AN] type:ServiceTask,name:validate nif,UID:Activity_0ckg50i;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid nif,UID:Gateway_1mfk3tq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:validate amount,UID:Activity_177ldix;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid amount,UID:Gateway_0ci3zwd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:load account,UID:Activity_0025m24;[ST] outgoing_null;[AN] type:ServiceTask,name:get user email,UID:Activity_149xo6g
+[NG] [AN] type:ServiceTask,name:confirm load,UID:Activity_0lcre1o;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:previous balance,UID:Gateway_04d1ru3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid nif,UID:Gateway_1mfk3tq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:load cancel,UID:Event_1tya32t
+[NG] [AN] type:ExclusiveGateway,name:valid nif,UID:Gateway_1mfk3tq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:validate amount,UID:Activity_177ldix
+[NG] [AN] type:ExclusiveGateway,name:valid amount,UID:Gateway_0ci3zwd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:load cancel,UID:Event_0ghn25a
+[NG] [AN] type:ExclusiveGateway,name:valid amount,UID:Gateway_0ci3zwd,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:check nif register system,UID:Activity_115i8ja
+[NG] [AN] type:ServiceTask,name:check nif register system,UID:Activity_115i8ja;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1ijkvjc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1ijkvjc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:load account,UID:Activity_0025m24
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1ijkvjc,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:load cancel,UID:Event_1derlag
+[NG] [AN] type:ServiceTask,name:get user email,UID:Activity_149xo6g;[ST] outgoing_null;[AN] type:ServiceTask,name:confirm load,UID:Activity_0lcre1o
+[NG] [AN] type:ExclusiveGateway,name:new balance,UID:Gateway_0axd6v1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:end,UID:Event_0yp01d9
+[NG] [AN] type:ExclusiveGateway,name:new balance,UID:Gateway_0axd6v1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:stop dun,UID:Activity_0385c9o
+[NG] [AN] type:ServiceTask,name:stop dun,UID:Activity_0385c9o;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:Event_051yma4
+[NG] [AN] type:ExclusiveGateway,name:previous balance,UID:Gateway_04d1ru3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:EndEvent,name:end,UID:Event_1ain6u7
+[NG] [AN] type:ExclusiveGateway,name:previous balance,UID:Gateway_04d1ru3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ExclusiveGateway,name:new balance,UID:Gateway_0axd6v1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

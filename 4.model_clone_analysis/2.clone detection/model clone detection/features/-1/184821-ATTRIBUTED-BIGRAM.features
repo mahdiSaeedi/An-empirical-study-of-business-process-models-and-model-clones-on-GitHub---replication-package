@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:validate order,UID:order.validation
+[NG] [AN] type:UserTask,name:check order,UID:check.order;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ServiceTask,name:validate order,UID:order.validation;[ST] outgoing_;[AN] type:UserTask,name:check order,UID:check.order
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_;[AN] type:ServiceTask,name:create order erp,UID:create.order.in.erp
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_;[AN] type:ServiceTask,name:plan production,UID:plan.production
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_;[AN] type:ServiceTask,name:create invoice erp,UID:create.invoice.in.erp
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_;[AN] type:UserTask,name:arrange shipping,UID:arrange.shipping
+[NG] [AN] type:ServiceTask,name:plan production,UID:plan.production;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:create order erp,UID:create.order.in.erp;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:UserTask,name:send document customer,UID:send.confirmation
+[NG] [AN] type:UserTask,name:send document customer,UID:send.confirmation;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:create invoice erp,UID:create.invoice.in.erp;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:arrange shipping,UID:arrange.shipping;[ST] outgoing_;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:4,gatewayOutFlowSize:1

@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:start,UID:_0,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:setup,UID:_jbpm-unique-0,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:find old epg datum,UID:_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:result empty,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:find old epg datum,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:media manager purge,UID:_5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:loop start,UID:_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:media manager purge,UID:_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:media manager purge,UID:_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:result empty,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Nothing to delete;[AN] type:EndEvent,name:end,UID:_6,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:result empty,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:loop start,UID:_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:find old epg datum,UID:_3
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_7,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:log error,UID:_8,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:log error,UID:_8,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_9,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:setup,UID:_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:loop start,UID:_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:setup,UID:_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_7,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:CallActivity,name:purge endpoint,UID:_11;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:CallActivity,name:purge endpoint,UID:_11;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:purge endpoint,UID:_11;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:purge endpoint,UID:_11;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:CallActivity,name:purge endpoint,UID:_11;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_12,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:media manager purge,UID:_5
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More to Purge;[AN] type:CallActivity,name:purge endpoint,UID:_11
+[NG] [AN] type:ScriptTask,name:setup,UID:_jbpm-unique-0,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ParallelGateway,name:setup,UID:_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2

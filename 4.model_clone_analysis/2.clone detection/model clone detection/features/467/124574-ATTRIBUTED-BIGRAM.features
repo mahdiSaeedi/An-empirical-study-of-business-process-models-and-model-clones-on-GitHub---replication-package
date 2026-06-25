@@ -1,0 +1,49 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:choose magazine,UID:choose_magazine
+[NG] [AN] type:UserTask,name:choose magazine,UID:choose_magazine;[ST] outgoing_null;[AN] type:ServiceTask,name:open access,UID:open_access
+[NG] [AN] type:ServiceTask,name:open access,UID:open_access;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0jvfrfs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_04vduaa,containingSubprocess:payment,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:pay,UID:pay,containingSubprocess:payment
+[NG] [AN] type:UserTask,name:pay,UID:pay,containingSubprocess:payment;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0il8m03,containingSubprocess:payment
+[NG] [AN] type:SubProcess,name:payment,UID:payment,triggeredByEvent:false;[ST] outgoing_null;[AN] type:UserTask,name:issue info,UID:issue_info
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ll8upw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:SubProcess,name:payment,UID:payment,triggeredByEvent:false
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ll8upw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:issue info,UID:issue_info
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0jvfrfs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:membership,UID:membership
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0jvfrfs,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:issue info,UID:issue_info
+[NG] [AN] type:ServiceTask,name:membership,UID:membership;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1ll8upw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:issue info,UID:issue_info;[ST] outgoing_null;[AN] type:ServiceTask,name:email main editor author,UID:email_main_author
+[NG] [AN] type:UserTask,name:issue info,UID:issue_info;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_01swu7k,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:email main editor author,UID:email_main_author;[ST] outgoing_null;[AN] type:UserTask,name:overview,UID:overview
+[NG] [AN] type:UserTask,name:overview,UID:overview;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0xghy7i,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0xghy7i,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:overview pdf,UID:overview_pdf
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0xghy7i,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:appropriate,UID:not_appropriate
+[NG] [AN] type:UserTask,name:overview pdf,UID:overview_pdf;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0s21ppv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:appropriate,UID:not_appropriate;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0wn827p
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0s21ppv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:format valid email,UID:format_not_valid
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0s21ppv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:set editor,UID:set_editor
+[NG] [AN] type:ServiceTask,name:format valid email,UID:format_not_valid;[ST] outgoing_null;[AN] type:UserTask,name:issue info,UID:issue_info
+[NG] [AN] type:ServiceTask,name:set editor,UID:set_editor;[ST] outgoing_null;[AN] type:ServiceTask,name:email set editor,UID:email_set_editor
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_01swu7k,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:tech issue,UID:tech_issue
+[NG] [AN] type:ServiceTask,name:tech issue,UID:tech_issue;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0haca7b
+[NG] [AN] type:UserTask,name:reviewer choise,UID:reviewer_choise;[ST] outgoing_null;[AN] type:UserTask,name:review,UID:reviews
+[NG] [AN] type:ServiceTask,name:check reviewer,UID:check_reviewers;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0rms61x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0rms61x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:reviewer choise,UID:reviewer_choise
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0rms61x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:review,UID:reviews
+[NG] [AN] type:UserTask,name:review,UID:reviews;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_17nrxcg,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:review,UID:reviews;[ST] outgoing_null;[AN] type:UserTask,name:final decision,UID:final_decision
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_17nrxcg,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:editor email,UID:editor_email
+[NG] [AN] type:ServiceTask,name:editor email,UID:editor_email;[ST] outgoing_null;[AN] type:UserTask,name:reviewer choise,UID:reviewer_choise
+[NG] [AN] type:ServiceTask,name:email edit aggain,UID:email_author;[ST] outgoing_null;[AN] type:UserTask,name:comment answer,UID:comm_answer
+[NG] [AN] type:UserTask,name:comment answer,UID:comm_answer;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_0iay476,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:comment answer,UID:comm_answer;[ST] outgoing_null;[AN] type:UserTask,name:final decision,UID:final_decision
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:IntermediateThrowEvent_0iay476,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1d00s16
+[NG] [AN] type:UserTask,name:recommendation,UID:recommendation;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19ley5d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01q08wa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:recommendation,UID:recommendation
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01q08wa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:issue deny,UID:denied
+[NG] [AN] type:ServiceTask,name:indexing,UID:indexing;[ST] outgoing_null;[AN] type:ServiceTask,name:doi,UID:doi
+[NG] [AN] type:ServiceTask,name:issue accept,UID:issue_accept;[ST] outgoing_null;[AN] type:ServiceTask,name:indexing,UID:indexing
+[NG] [AN] type:ServiceTask,name:doi,UID:doi;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0pdk42s
+[NG] [AN] type:ServiceTask,name:issue deny,UID:denied;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0pdk42s
+[NG] [AN] type:ServiceTask,name:email set editor,UID:email_set_editor;[ST] outgoing_null;[AN] type:ServiceTask,name:check reviewer,UID:check_reviewers
+[NG] [AN] type:UserTask,name:final decision,UID:final_decision;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01q08wa,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19ley5d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:issue accept,UID:issue_accept
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19ley5d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:review,UID:reviews
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19ley5d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:email edit aggain,UID:email_author

@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start process,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:process generate,UID:Activity_08w098o
+[NG] [AN] type:Task,name:process generate,UID:Activity_08w098o;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:status,UID:Gateway_1kyfaqh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:process generate,UID:Activity_08w098o;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_1267dvp
+[NG] [AN] type:ExclusiveGateway,name:status,UID:Gateway_1kyfaqh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Draft;[AN] type:Task,name:author queue,UID:Activity_161ogio
+[NG] [AN] type:ExclusiveGateway,name:status,UID:Gateway_1kyfaqh,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Submitted;[AN] type:Task,name:facilitator queue,UID:Activity_17kq1vx
+[NG] [AN] type:Task,name:author queue,UID:Activity_161ogio;[ST] outgoing_Done;[AN] type:EndEvent,name:implementation,UID:Event_14vy19p
+[NG] [AN] type:Task,name:author queue,UID:Activity_161ogio;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_1ocebmi
+[NG] [AN] type:Task,name:facilitator queue,UID:Activity_17kq1vx;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:facilitator verify,UID:Gateway_190ni0u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:facilitator queue,UID:Activity_17kq1vx;[ST] outgoing_Withdraw;[AN] type:EndEvent,name:-,UID:Event_1lpy1o2
+[NG] [AN] type:Task,name:facilitator queue,UID:Activity_17kq1vx;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_0huz2ct
+[NG] [AN] type:ExclusiveGateway,name:facilitator verify,UID:Gateway_190ni0u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Facilitator Verified;[AN] type:Task,name:admin queue,UID:Activity_12ux9tt
+[NG] [AN] type:ExclusiveGateway,name:facilitator verify,UID:Gateway_190ni0u,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:Task,name:author queue,UID:Activity_161ogio
+[NG] [AN] type:Task,name:admin queue,UID:Activity_12ux9tt;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:request approve,UID:Gateway_1x8b65q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:admin queue,UID:Activity_12ux9tt;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:-,UID:DataStoreReference_1x89vn1
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:Gateway_1x8b65q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Admin Rejected;[AN] type:EndEvent,name:-,UID:Event_0vyyhwh
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:Gateway_1x8b65q,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:Task,name:author queue,UID:Activity_161ogio

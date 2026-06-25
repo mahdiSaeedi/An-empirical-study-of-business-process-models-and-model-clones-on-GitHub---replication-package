@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:invoice receive,UID:StartEvent_04yorym,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:assign approver,UID:UserTask_1ogluz8
+[NG] [AN] type:UserTask,name:assign approver,UID:UserTask_1ogluz8;[ST] outgoing_null;[AN] type:UserTask,name:approve invoice,UID:UserTask_1gtww7e
+[NG] [AN] type:UserTask,name:assign approver,UID:UserTask_1ogluz8;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:approver,UID:DataObjectReference_1plmdld
+[NG] [AN] type:UserTask,name:approve invoice,UID:UserTask_1gtww7e;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:invoice approve,UID:ExclusiveGateway_1ly0mmu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve invoice,UID:UserTask_1gtww7e;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:approve,UID:DataObjectReference_0ufkx5i
+[NG] [AN] type:ExclusiveGateway,name:invoice approve,UID:ExclusiveGateway_1ly0mmu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:rechnung klren,UID:UserTask_0up2vlr
+[NG] [AN] type:ExclusiveGateway,name:invoice approve,UID:ExclusiveGateway_1ly0mmu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:prepare bank transfer,UID:UserTask_1ih7cjo
+[NG] [AN] type:ExclusiveGateway,name:review successful,UID:ExclusiveGateway_0vss3io,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:approve invoice,UID:UserTask_1gtww7e
+[NG] [AN] type:ExclusiveGateway,name:review successful,UID:ExclusiveGateway_0vss3io,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:invoice process,UID:EndEvent_0x7159n
+[NG] [AN] type:UserTask,name:prepare bank transfer,UID:UserTask_1ih7cjo;[ST] outgoing_null;[AN] type:ServiceTask,name:archive invoice,UID:ServiceTask_1dwe594
+[NG] [AN] type:UserTask,name:rechnung klren,UID:UserTask_0up2vlr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:review successful,UID:ExclusiveGateway_0vss3io,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:rechnung klren,UID:UserTask_0up2vlr;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:clarify,UID:DataObjectReference_1hssfbh
+[NG] [AN] type:ServiceTask,name:archive invoice,UID:ServiceTask_1dwe594;[ST] outgoing_null;[AN] type:EndEvent,name:invoice process,UID:EndEvent_0h5e7gd

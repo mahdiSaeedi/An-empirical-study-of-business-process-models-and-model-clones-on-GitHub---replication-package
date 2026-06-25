@@ -1,0 +1,20 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:bd,UID:BDApprove;[ST] outgoing_null;[AN] type:UserTask,name:bdleader,UID:BDLeaderApprove
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:bd,UID:BDApprove
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:bdleader,UID:BDLeaderApprove
+[NG] [AN] type:UserTask,name:bdleader,UID:BDLeaderApprove;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:-,UID:AssertApprove;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:RMApprove
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:AssertApprove
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusivegateway3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:RMApprove
+[NG] [AN] type:UserTask,name:-,UID:RMApprove;[ST] outgoing_null;[AN] type:UserTask,name:fmc,UID:FMCCheckApprove
+[NG] [AN] type:UserTask,name:fmc,UID:FMCCheckApprove;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:fmc,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:fmc,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:ApprovePass
+[NG] [AN] type:ExclusiveGateway,name:fmc,UID:exclusivegateway4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:fmc,UID:FMCApprove
+[NG] [AN] type:UserTask,name:-,UID:ApprovePass;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent
+[NG] [AN] type:UserTask,name:fmc,UID:FMCApprove;[ST] outgoing_null;[AN] type:UserTask,name:fmc,UID:FMCOpinionCheckApprove
+[NG] [AN] type:UserTask,name:fmc,UID:FMCOpinionCheckApprove;[ST] outgoing_null;[AN] type:UserTask,name:fmcleader,UID:FMCLastApprove
+[NG] [AN] type:UserTask,name:fmcleader,UID:FMCLastApprove;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:cmc,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:cmc,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:ApprovePass
+[NG] [AN] type:ExclusiveGateway,name:cmc,UID:exclusivegateway5,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:cmc,UID:CMCApprove
+[NG] [AN] type:UserTask,name:cmc,UID:CMCApprove;[ST] outgoing_null;[AN] type:UserTask,name:cmcleader,UID:CMCLastApprove
+[NG] [AN] type:UserTask,name:cmcleader,UID:CMCLastApprove;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:ApprovePass

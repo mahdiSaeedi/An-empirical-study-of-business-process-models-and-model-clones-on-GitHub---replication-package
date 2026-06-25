@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:UpdateNetworkBB_Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:sdnc changeassign network,UID:SDNCChangeAssignNetwork
+[NG] [AN] type:ServiceTask,name:sdnc changeassign network,UID:SDNCChangeAssignNetwork;[ST] outgoing_null;[AN] type:CallActivity,name:sdnc change assign -lrb- network -rrb-,UID:CallActivity_sdncHandlerCallChangeAssign
+[NG] [AN] type:IntermediateCatchEvent,name:aai,UID:AAI_Start,parellelMultiple:false,eventDefinition:linkeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:query vpn binding -lrb- aai -rrb-,UID:QueryVpnBindingAAI
+[NG] [AN] type:ServiceTask,name:query vpn binding -lrb- aai -rrb-,UID:QueryVpnBindingAAI;[ST] outgoing_null;[AN] type:ServiceTask,name:query network policy -lrb- aai -rrb-,UID:QueryNetworkPolicyAAI
+[NG] [AN] type:ServiceTask,name:query network policy -lrb- aai -rrb-,UID:QueryNetworkPolicyAAI;[ST] outgoing_null;[AN] type:ServiceTask,name:query network tableref -lrb- aai -rrb-,UID:QueryNetworkTableRefAAI
+[NG] [AN] type:ServiceTask,name:query network tableref -lrb- aai -rrb-,UID:QueryNetworkTableRefAAI;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:aic,UID:AAI_End,eventDefinition:linkeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:aic,UID:IntermediateCatchEvent_0y5f10a,parellelMultiple:false,eventDefinition:linkeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:prepare request,UID:Create_Network_ServiceTask
+[NG] [AN] type:ServiceTask,name:update network -lrb- aai -rrb-,UID:Update_Network_AAI_ServiceTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:UpdateNetworkBB_End
+[NG] [AN] type:CallActivity,name:network adapter,UID:CallActivity_NetworkAdapterRestV1;[ST] outgoing_null;[AN] type:ServiceTask,name:process response openstack,UID:ServiceTask_ProcessResponse
+[NG] [AN] type:CallActivity,name:network adapter,UID:CallActivity_NetworkAdapterRestV1;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:process response openstack,UID:ServiceTask_ProcessResponse;[ST] outgoing_null;[AN] type:ServiceTask,name:update network -lrb- aai -rrb-,UID:Update_Network_AAI_ServiceTask
+[NG] [AN] type:ServiceTask,name:prepare request,UID:Create_Network_ServiceTask;[ST] outgoing_null;[AN] type:CallActivity,name:network adapter,UID:CallActivity_NetworkAdapterRestV1
+[NG] [AN] type:CallActivity,name:sdnc change assign -lrb- network -rrb-,UID:CallActivity_sdncHandlerCallChangeAssign;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:aai,UID:SDNC_End,eventDefinition:linkeventdefinitionimpl
+[NG] [AN] type:CallActivity,name:sdnc change assign -lrb- network -rrb-,UID:CallActivity_sdncHandlerCallChangeAssign;[ST] calledElementRef;[AN] type:CallableElement,name:-

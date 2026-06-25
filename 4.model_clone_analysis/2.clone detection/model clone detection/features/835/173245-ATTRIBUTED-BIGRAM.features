@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:create vacation request,UID:jira_4_Request,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:petal service invocation - nominal response,UID:jira_4_archiverLaDemandeService
+[NG] [AN] type:ServiceTask,name:petal service invocation - nominal response,UID:jira_4_archiverLaDemandeService;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:jira_4_TheEnd2
+[NG] [AN] type:StartEvent,name:create vacation request,UID:request,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:handle vacation request,UID:handleRequest
+[NG] [AN] type:UserTask,name:handle vacation request,UID:handleRequest;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:request approve,UID:requestApprovedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:requestApprovedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:petal service invocation - nominal response,UID:archiverLaDemandeService
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:requestApprovedDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:adjust vacation request,UID:adjustVacationRequestTask
+[NG] [AN] type:Task,name:send confirmation e-mail,UID:sendApprovalMail;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd1
+[NG] [AN] type:ServiceTask,name:petal service invocation - nominal response,UID:archiverLaDemandeService;[ST] outgoing_null;[AN] type:Task,name:send confirmation e-mail,UID:sendApprovalMail
+[NG] [AN] type:UserTask,name:adjust vacation request,UID:adjustVacationRequestTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:resend request,UID:resendRequestDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:resend request,UID:resendRequestDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:handle vacation request,UID:handleRequest
+[NG] [AN] type:ExclusiveGateway,name:resend request,UID:resendRequestDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd2

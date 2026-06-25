@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:wprowad dane rejestracyjne,UID:_3
+[NG] [AN] type:UserTask,name:wprowad dane rejestracyjne,UID:_3;[ST] outgoing_null;[AN] type:ServiceTask,name:weryfikuj poprawno kodu captcha,UID:_5
+[NG] [AN] type:ServiceTask,name:weryfikuj poprawno kodu captcha,UID:_5;[ST] outgoing_null;[AN] type:ServiceTask,name:utwrz konto uytkownika,UID:_7
+[NG] [AN] type:ServiceTask,name:utwrz konto uytkownika,UID:_7;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:wylij email rejestracyjny,UID:_9,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateThrowEvent,name:wylij email rejestracyjny,UID:_9,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:odbierz kod weryfikacyjny,UID:_11,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:odbierz kod weryfikacyjny,UID:_11,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:aktywuj konto,UID:_13
+[NG] [AN] type:ServiceTask,name:aktywuj konto,UID:_13;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_15

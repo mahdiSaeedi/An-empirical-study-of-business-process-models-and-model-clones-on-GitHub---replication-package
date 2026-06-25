@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:random number task,UID:randomNumberTask,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:random number task,UID:randomNumberTask,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:application number service,UID:applicationNiService
+[NG] [AN] type:ServiceTask,name:application number service,UID:applicationNiService;[ST] outgoing_null;[AN] type:UserTask,name:fill visaform,UID:visaForm
+[NG] [AN] type:UserTask,name:fill visaform,UID:visaForm;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:apply visa rule,UID:visaRuleTask
+[NG] [AN] type:BusinessRuleTask,name:apply visa rule,UID:visaRuleTask;[ST] outgoing_null;[AN] type:ScriptTask,name:business result,UID:Task_1mw23ge,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:activate sub process,UID:Task_1p5ysb4,containingSubprocess:null,scriptFormat:groovy;[ST] outgoing_null;[AN] type:CallActivity,name:flight book,UID:Task_1d56w2e,containingSubprocess:null
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0k59717,containingSubprocess:null,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:activate sub process,UID:Task_1p5ysb4,containingSubprocess:null,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:flight book,UID:Task_1d56w2e,containingSubprocess:null;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_16ta0s9,containingSubprocess:null
+[NG] [AN] type:CallActivity,name:flight book,UID:Task_1d56w2e,containingSubprocess:null;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:business result,UID:Task_1mw23ge,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1751xip,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1751xip,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Visa Rejected;[AN] type:EndEvent,name:-,UID:EndEvent_18jq97y
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1751xip,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Visa Accepted;[AN] type:EndEvent,name:-,UID:EndEvent_0q8fkd4,eventDefinition:messageeventdefinitionimpl

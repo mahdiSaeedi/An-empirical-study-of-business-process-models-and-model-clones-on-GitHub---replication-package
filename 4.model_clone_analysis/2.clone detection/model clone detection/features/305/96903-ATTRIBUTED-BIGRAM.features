@@ -1,0 +1,60 @@
+[NG] [AN] type:StartEvent,name:-,UID:theStart,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create,UID:create
+[NG] [AN] type:ServiceTask,name:create,UID:create;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:createGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:create approval,UID:createApproval
+[NG] [AN] type:UserTask,name:create approval,UID:createApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:sid-8CFA3152-19AA-4878-AD2C-96B63F6E98C7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:create approval evaluation,UID:CreateApprovalEvaluation,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:createApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:create approval,UID:createApproval
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:rejectedGw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:createApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ScriptTask,name:reject,UID:reject,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:generate token,UID:generateToken
+[NG] [AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:activate,UID:activate
+[NG] [AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ExclusiveGateway,name:-,UID:enableGW,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:suspend,UID:suspend
+[NG] [AN] type:ServiceTask,name:activate,UID:activate;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:generate token,UID:generateToken;[ST] outgoing_null;[AN] type:UserTask,name:create,UID:created
+[NG] [AN] type:UserTask,name:create,UID:created;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:optinGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:optinGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:remove token activate,UID:removeToken,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:optinGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:create,UID:created
+[NG] [AN] type:ScriptTask,name:remove token activate,UID:removeToken,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:UserTask,name:active,UID:active;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:UserTask,name:update approval,UID:updateApproval
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:UserTask,name:delete approval,UID:deleteApproval
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ServiceTask,name:update,UID:update
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ServiceTask,name:suspend,UID:suspend
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ServiceTask,name:generate token,UID:generateToken4PasswordReset
+[NG] [AN] type:ExclusiveGateway,name:-,UID:activeGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:7;[ST] outgoing_null;[AN] type:ServiceTask,name:check token remove update password,UID:checkToken4ConfirmPasswordReset
+[NG] [AN] type:UserTask,name:update approval,UID:updateApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:sid-4C9C9117-26DB-4326-A12B-EEDA42EADF07,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:update approval evaluation,UID:UpdateApprovalEvaluation,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:updateApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:updateApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:update approval,UID:updateApproval
+[NG] [AN] type:ExclusiveGateway,name:-,UID:updateApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:update,UID:update
+[NG] [AN] type:ExclusiveGateway,name:-,UID:updateApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ScriptTask,name:reject update,UID:rejectUpdate,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:updateApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ScriptTask,name:reject update,UID:rejectUpdate,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:update,UID:update;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:suspend,UID:suspend;[ST] outgoing_null;[AN] type:UserTask,name:suspend,UID:suspended
+[NG] [AN] type:UserTask,name:suspend,UID:suspended;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:reactivate,UID:reactivate
+[NG] [AN] type:ExclusiveGateway,name:-,UID:suspendedGw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ServiceTask,name:reactivate,UID:reactivate;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ScriptTask,name:reject,UID:reject,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:reject,UID:rejected
+[NG] [AN] type:UserTask,name:reject,UID:rejected;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:rejectedGw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:rejectedGw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ExclusiveGateway,name:-,UID:rejectedGw,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:reject,UID:rejected
+[NG] [AN] type:UserTask,name:delete approval,UID:deleteApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:deleteApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:deleteApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:delete,UID:delete
+[NG] [AN] type:ExclusiveGateway,name:-,UID:deleteApprovalGW,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:reject delete,UID:rejectDelete,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:reject delete,UID:rejectDelete,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:generate token,UID:generateToken4PasswordReset;[ST] outgoing_null;[AN] type:ServiceTask,name:notification,UID:notify4RequestPasswordReset
+[NG] [AN] type:ServiceTask,name:notification,UID:notify4RequestPasswordReset;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:check token remove update password,UID:checkToken4ConfirmPasswordReset;[ST] outgoing_null;[AN] type:ServiceTask,name:notification,UID:notify4ConfirmPasswordReset
+[NG] [AN] type:ServiceTask,name:notification,UID:notify4ConfirmPasswordReset;[ST] outgoing_null;[AN] type:UserTask,name:active,UID:active
+[NG] [AN] type:ServiceTask,name:delete,UID:delete;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:theEnd
+[NG] [AN] type:ServiceTask,name:update,UID:updateWhilePendingCreateApproval;[ST] outgoing_null;[AN] type:UserTask,name:create approval,UID:createApproval
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-8CFA3152-19AA-4878-AD2C-96B63F6E98C7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:create approval evaluation,UID:CreateApprovalEvaluation,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-8CFA3152-19AA-4878-AD2C-96B63F6E98C7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:update,UID:updateWhilePendingCreateApproval
+[NG] [AN] type:ServiceTask,name:update,UID:updateWhilePendingUpdateApproval;[ST] outgoing_null;[AN] type:UserTask,name:update approval,UID:updateApproval
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-4C9C9117-26DB-4326-A12B-EEDA42EADF07,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:update,UID:updateWhilePendingUpdateApproval
+[NG] [AN] type:ExclusiveGateway,name:-,UID:sid-4C9C9117-26DB-4326-A12B-EEDA42EADF07,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:update approval evaluation,UID:UpdateApprovalEvaluation,scriptFormat:groovy

@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:recaptcha,UID:ScriptTask_1,scriptFormat:null
+[NG] [AN] type:BusinessRuleTask,name:validate registration,UID:BusinessRuleTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:recaptcha,UID:ScriptTask_1,scriptFormat:null;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:validate registration,UID:BusinessRuleTask_1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:post process invalid registration,UID:ServiceTask_2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:dup check,UID:ServiceTask_3
+[NG] [AN] type:ServiceTask,name:post process invalid registration,UID:ServiceTask_2;[ST] outgoing_null;[AN] type:EndEvent,name:end error,UID:EndEvent_1
+[NG] [AN] type:ServiceTask,name:dup check,UID:ServiceTask_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:post process invalid registration,UID:ServiceTask_4
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:ParallelGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:post process invalid registration,UID:ServiceTask_4;[ST] outgoing_null;[AN] type:EndEvent,name:end error,UID:EndEvent_2
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:ParallelGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:notify user welcome email,UID:ServiceTask_6
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:ParallelGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:persist new user,UID:ServiceTask_7
+[NG] [AN] type:ServiceTask,name:notify user welcome email,UID:ServiceTask_6;[ST] outgoing_null;[AN] type:EndEvent,name:end success,UID:EndEvent_4
+[NG] [AN] type:ServiceTask,name:persist new user,UID:ServiceTask_7;[ST] outgoing_null;[AN] type:EndEvent,name:end success,UID:EndEvent_3

@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartProcess,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:quotation handle,UID:QuotationHandling
+[NG] [AN] type:Task,name:quotation handle,UID:QuotationHandling;[ST] outgoing_null;[AN] type:UserTask,name:approveorder,UID:ApproveOrder
+[NG] [AN] type:UserTask,name:approveorder,UID:ApproveOrder;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:OrderApprovedDecision,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:OrderApprovedDecision,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:TerminateProcess,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:OrderApprovedDecision,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:OrderAndShipment,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:OrderAndShipment,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:order handle,UID:OrderHandling
+[NG] [AN] type:ParallelGateway,name:-,UID:OrderAndShipment,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:shipment handle,UID:ShipmentHandling
+[NG] [AN] type:Task,name:order handle,UID:OrderHandling;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:OrderAndShipmentMerge,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:shipment handle,UID:ShipmentHandling;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:OrderAndShipmentMerge,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:OrderAndShipmentMerge,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:review order,UID:ReviewOrder
+[NG] [AN] type:UserTask,name:review order,UID:ReviewOrder;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndProcess

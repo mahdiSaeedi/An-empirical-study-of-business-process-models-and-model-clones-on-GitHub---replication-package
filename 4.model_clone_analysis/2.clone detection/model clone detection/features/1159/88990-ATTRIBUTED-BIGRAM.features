@@ -1,0 +1,7 @@
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:isProjectApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:UserTask,name:fill project detail,UID:fillProjectDetails
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:isProjectApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:fill external party detail,UID:fillExternalPartyDetails
+[NG] [AN] type:UserTask,name:fill external party detail,UID:fillExternalPartyDetails;[ST] outgoing_null;[AN] type:ServiceTask,name:send email team member,UID:sendEmail
+[NG] [AN] type:StartEvent,name:create project,UID:createProject,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:fill project detail,UID:fillProjectDetails
+[NG] [AN] type:UserTask,name:fill project detail,UID:fillProjectDetails;[ST] outgoing_;[AN] type:UserTask,name:validate project detail,UID:validateProjectDetails
+[NG] [AN] type:ServiceTask,name:send email team member,UID:sendEmail;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1
+[NG] [AN] type:UserTask,name:validate project detail,UID:validateProjectDetails;[ST] outgoing_;[AN] type:ExclusiveGateway,name:approve,UID:isProjectApproved,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:image upload,UID:IMAGE_UPLOADED,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validate image,UID:VALIDATE_IMAGE,boundaryEventName:invalid image,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:validate image,UID:VALIDATE_IMAGE,boundaryEventName:invalid image,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:approve image,UID:APPROVE_IMAGE
+[NG] [AN] type:BoundaryEvent,name:invalid image,UID:INVALID_IMAGE,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:reject image,UID:REJECT_IMAGE
+[NG] [AN] type:ServiceTask,name:reject image,UID:REJECT_IMAGE;[ST] outgoing_null;[AN] type:EndEvent,name:image reject,UID:IMAGE_REJECTED
+[NG] [AN] type:ServiceTask,name:approve image,UID:APPROVE_IMAGE;[ST] outgoing_null;[AN] type:EndEvent,name:image approve,UID:IMAGE_APPROVED
+[NG] [AN] type:BoundaryEvent,name:poor quality image,UID:POOR_QUALITY_IMAGE,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:enhance image qualify,UID:ENHANCE_IMAGE_QUALITY
+[NG] [AN] type:ServiceTask,name:enhance image qualify,UID:ENHANCE_IMAGE_QUALITY;[ST] outgoing_null;[AN] type:EndEvent,name:image quality enhance,UID:IMAGE_QUALITY_ENHANCED

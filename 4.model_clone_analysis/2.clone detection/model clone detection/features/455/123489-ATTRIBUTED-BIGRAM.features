@@ -1,0 +1,6 @@
+[NG] [AN] type:UserTask,name:order entry,UID:ORDER_ENTRY;[ST] outgoing_null;[AN] type:ServiceTask,name:initiate order draft,UID:ServiceTask_InitiateOrder
+[NG] [AN] type:StartEvent,name:order place,UID:START_ORDER_EVENT,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:order entry,UID:ORDER_ENTRY
+[NG] [AN] type:ServiceTask,name:initiate order draft,UID:ServiceTask_InitiateOrder;[ST] outgoing_null;[AN] type:SendTask,name:retrieve payment,UID:RetrievePaymentCommand
+[NG] [AN] type:ServiceTask,name:deliver order,UID:Task_Delivered_Order;[ST] outgoing_null;[AN] type:EndEvent,name:order deliver,UID:END_ORDER_EVENT
+[NG] [AN] type:ReceiveTask,name:payment recieve,UID:Task_Payment_Recieved,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:deliver order,UID:Task_Delivered_Order
+[NG] [AN] type:SendTask,name:retrieve payment,UID:RetrievePaymentCommand;[ST] outgoing_null;[AN] type:ReceiveTask,name:payment recieve,UID:Task_Payment_Recieved,instantiate:false

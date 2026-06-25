@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create order document -lrb- datum adapter -rrb-,UID:CreateOrderDocument
+[NG] [AN] type:ServiceTask,name:send order document seller -lrb- datum channel -rrb-,UID:SendOrderDocumenttoSeller;[ST] outgoing_null;[AN] type:UserTask,name:wait order response,UID:WaitOrderResponse
+[NG] [AN] type:UserTask,name:wait order response,UID:WaitOrderResponse;[ST] outgoing_null;[AN] type:ServiceTask,name:create order response document -lrb- datum adapter -rrb-,UID:CreateOrderResponseDocument
+[NG] [AN] type:ServiceTask,name:send order response buyer -lrb- datum channel -rrb-,UID:SendOrderResponsetoBuyer;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent
+[NG] [AN] type:ServiceTask,name:create order document -lrb- datum adapter -rrb-,UID:CreateOrderDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:process order document -lrb- datum processor -rrb-,UID:ProcessOrderDocument
+[NG] [AN] type:ServiceTask,name:create order response document -lrb- datum adapter -rrb-,UID:CreateOrderResponseDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:process order response -lrb- datum processor -rrb-,UID:ProcessOrderResponse
+[NG] [AN] type:ServiceTask,name:process order document -lrb- datum processor -rrb-,UID:ProcessOrderDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:send order document seller -lrb- datum channel -rrb-,UID:SendOrderDocumenttoSeller
+[NG] [AN] type:ServiceTask,name:process order response -lrb- datum processor -rrb-,UID:ProcessOrderResponse;[ST] outgoing_null;[AN] type:ServiceTask,name:send order response buyer -lrb- datum channel -rrb-,UID:SendOrderResponsetoBuyer

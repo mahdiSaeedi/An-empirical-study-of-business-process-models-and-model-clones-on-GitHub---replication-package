@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:expense submit,UID:expenseSubmitted
+[NG] [AN] type:ServiceTask,name:expense submit,UID:expenseSubmitted;[ST] outgoing_null;[AN] type:UserTask,name:accounting review,UID:accountingReview
+[NG] [AN] type:UserTask,name:accounting review,UID:accountingReview;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:accounting review,UID:accountingReview;[ST] outgoing_null;[AN] type:UserTask,name:expense report creator revision,UID:creatorRevision
+[NG] [AN] type:UserTask,name:expense report creator revision,UID:creatorRevision;[ST] outgoing_null;[AN] type:ServiceTask,name:expense submit,UID:expenseSubmitted
+[NG] [AN] type:UserTask,name:expense report creator revision,UID:creatorRevision;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:third party review,UID:thirdPartyReview
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:expense report approve,UID:expenseApproved
+[NG] [AN] type:UserTask,name:third party review,UID:thirdPartyReview;[ST] outgoing_null;[AN] type:UserTask,name:expense report creator revision,UID:creatorRevision
+[NG] [AN] type:UserTask,name:third party review,UID:thirdPartyReview;[ST] outgoing_null;[AN] type:UserTask,name:expense report approve,UID:expenseApproved
+[NG] [AN] type:UserTask,name:expense report approve,UID:expenseApproved;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

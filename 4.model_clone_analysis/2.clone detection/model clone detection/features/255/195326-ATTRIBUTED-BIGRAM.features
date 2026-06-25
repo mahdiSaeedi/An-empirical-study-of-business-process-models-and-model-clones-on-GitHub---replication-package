@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:process payment,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:prepare book shipping,UID:usertask1
+[NG] [AN] type:UserTask,name:prepare book shipping,UID:usertask1;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:send email arrival date,UID:usertask3
+[NG] [AN] type:UserTask,name:send email arrival date,UID:usertask3;[ST] outgoing_null;[AN] type:UserTask,name:send shipment,UID:usertask4
+[NG] [AN] type:ScriptTask,name:process payment,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ParallelGateway,name:exclusive gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

@@ -1,0 +1,19 @@
+[NG] [AN] type:SendTask,name:refund payment,UID:SendTask_1nkzdff;[ST] outgoing_null;[AN] type:ServiceTask,name:notify server,UID:Task_1fl0nn0
+[NG] [AN] type:StartEvent,name:receive input,UID:StartEvent_1f4g5p7,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validate request,UID:ServiceTask_0rscujp
+[NG] [AN] type:ServiceTask,name:validate request,UID:ServiceTask_0rscujp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:request validation,UID:ExclusiveGateway_0disbob,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:request validation,UID:ExclusiveGateway_0disbob,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Valid;[AN] type:ServiceTask,name:pay order check,UID:ServiceTask_1plrizu
+[NG] [AN] type:ExclusiveGateway,name:request validation,UID:ExclusiveGateway_0disbob,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Invalid;[AN] type:SendTask,name:notify cancel book fail,UID:SendTask_1835lhs
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19u6qay,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Paid;[AN] type:ServiceTask,name:unpaid order check,UID:Task_08r4275
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19u6qay,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Status Paid;[AN] type:SendTask,name:refund payment,UID:SendTask_1nkzdff
+[NG] [AN] type:ServiceTask,name:pay order check,UID:ServiceTask_1plrizu;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_19u6qay,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:cancel order,UID:ServiceTask_0h6bm8c;[ST] outgoing_null;[AN] type:ServiceTask,name:release ticket,UID:ServiceTask_0j5rcbt
+[NG] [AN] type:ServiceTask,name:release ticket,UID:ServiceTask_0j5rcbt;[ST] outgoing_null;[AN] type:SendTask,name:notify cancel book success,UID:SendTask_0r4ryou
+[NG] [AN] type:SendTask,name:notify cancel book success,UID:SendTask_0r4ryou;[ST] outgoing_null;[AN] type:EndEvent,name:book cancel,UID:EndEvent_0752ks0
+[NG] [AN] type:ExclusiveGateway,name:refund status,UID:ExclusiveGateway_1xr8l3a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:ServiceTask,name:cancel order,UID:ServiceTask_0h6bm8c
+[NG] [AN] type:ExclusiveGateway,name:refund status,UID:ExclusiveGateway_1xr8l3a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Failed;[AN] type:SendTask,name:notify cancel book fail,UID:SendTask_1835lhs
+[NG] [AN] type:ServiceTask,name:unpaid order check,UID:Task_08r4275;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1mq4oaw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1mq4oaw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Status Pending;[AN] type:ServiceTask,name:cancel order,UID:ServiceTask_0h6bm8c
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1mq4oaw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Status Cancelled;[AN] type:SendTask,name:notify cancel book fail,UID:SendTask_1835lhs
+[NG] [AN] type:SendTask,name:notify cancel book fail,UID:SendTask_1835lhs;[ST] outgoing_null;[AN] type:EndEvent,name:cancel order fail,UID:EndEvent_15j40vo
+[NG] [AN] type:ServiceTask,name:notify server,UID:Task_1fl0nn0;[ST] outgoing_null;[AN] type:ServiceTask,name:wait refund,UID:ServiceTask_1l0yijb
+[NG] [AN] type:ServiceTask,name:wait refund,UID:ServiceTask_1l0yijb;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:refund status,UID:ExclusiveGateway_1xr8l3a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

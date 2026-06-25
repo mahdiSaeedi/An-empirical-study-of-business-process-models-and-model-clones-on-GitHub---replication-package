@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:Event_s1xy23b,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:deduct inventory,UID:Activity_1d1wxns
+[NG] [AN] type:ServiceTask,name:deduct inventory,UID:Activity_1d1wxns;[ST] outgoing_null;[AN] type:ServiceTask,name:create order,UID:Activity_0llytrl
+[NG] [AN] type:ServiceTask,name:create order,UID:Activity_0llytrl;[ST] outgoing_null;[AN] type:ServiceTask,name:debit account,UID:Activity_1fokqq2
+[NG] [AN] type:ServiceTask,name:debit account,UID:Activity_1fokqq2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:virtual commodity,UID:Gateway_1lub71a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:virtual commodity,UID:Gateway_1lub71a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:ship commodity,UID:Activity_12wblyw
+[NG] [AN] type:ExclusiveGateway,name:virtual commodity,UID:Gateway_1lub71a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ReceiveTask,name:customer delivery,UID:Activity_1pthuev,instantiate:false
+[NG] [AN] type:ServiceTask,name:ship commodity,UID:Activity_12wblyw;[ST] outgoing_null;[AN] type:ReceiveTask,name:customer delivery,UID:Activity_1pthuev,instantiate:false
+[NG] [AN] type:ReceiveTask,name:customer delivery,UID:Activity_1pthuev,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:Event_17bn06q

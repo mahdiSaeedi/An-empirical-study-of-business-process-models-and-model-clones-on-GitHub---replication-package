@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:bond item return mail isit mgr,UID:bondedItemReturnTask
+[NG] [AN] type:ServiceTask,name:bond item return mail isit mgr,UID:bondedItemReturnTask;[ST] outgoing_null;[AN] type:UserTask,name:isit manager approval task,UID:isitManagerApprovalTask
+[NG] [AN] type:UserTask,name:isit manager approval task,UID:isitManagerApprovalTask;[ST] outgoing_null;[AN] type:ServiceTask,name:set decision variable,UID:setDecisionVariableTask
+[NG] [AN] type:ServiceTask,name:set decision variable,UID:setDecisionVariableTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ServiceTask,name:approve mail isit member update task,UID:ApproveMailToISITMember
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:reject mail isit member update task,UID:RejectMailToISITUser
+[NG] [AN] type:ServiceTask,name:approve mail isit member update task,UID:ApproveMailToISITMember;[ST] outgoing_null;[AN] type:ServiceTask,name:approve mail employee,UID:ApproveMailToEmployee
+[NG] [AN] type:ServiceTask,name:approve mail employee,UID:ApproveMailToEmployee;[ST] outgoing_null;[AN] type:ServiceTask,name:approve mail security,UID:ApproveMailToSecurity
+[NG] [AN] type:ServiceTask,name:approve mail security,UID:ApproveMailToSecurity;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:reject mail isit member update task,UID:RejectMailToISITUser;[ST] outgoing_null;[AN] type:ServiceTask,name:assign isit member,UID:AssigntoISITMember
+[NG] [AN] type:ServiceTask,name:correction mail manager,UID:correctionMailToManager;[ST] outgoing_null;[AN] type:ServiceTask,name:assign isit manager,UID:AssignToISITManager
+[NG] [AN] type:ServiceTask,name:assign isit manager,UID:AssignToISITManager;[ST] outgoing_null;[AN] type:UserTask,name:isit manager approval task,UID:isitManagerApprovalTask

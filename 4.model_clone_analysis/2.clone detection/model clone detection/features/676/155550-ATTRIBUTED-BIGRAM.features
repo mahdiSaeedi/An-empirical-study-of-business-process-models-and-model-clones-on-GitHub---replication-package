@@ -1,0 +1,32 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:preprocess,UID:_5
+[NG] [AN] type:UserTask,name:manual review,UID:_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:accept reviewer,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:manual review,UID:_3;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:preprocess,UID:_5;[ST] outgoing_null;[AN] type:Task,name:validate,UID:_6
+[NG] [AN] type:Task,name:preprocess,UID:_5;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:preprocess,UID:_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate,UID:_6;[ST] outgoing_null;[AN] type:InclusiveGateway,name:reject verify,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:validate,UID:_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:validate,UID:_6;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:InclusiveGateway,name:reject verify,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_failure;[AN] type:Task,name:reject application,UID:_9
+[NG] [AN] type:InclusiveGateway,name:reject verify,UID:_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_success;[AN] type:Task,name:check exclude provider list oig,UID:_10
+[NG] [AN] type:Task,name:reject application,UID:_9;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_2,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:reject application,UID:_9;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:check exclude provider list oig,UID:_10;[ST] outgoing_null;[AN] type:Task,name:auto screening,UID:_15
+[NG] [AN] type:Task,name:check exclude provider list oig,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:check exclude provider list oig,UID:_10;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:auto screening,UID:_15;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:initial screening complete,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:auto screening,UID:_15;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:auto screening,UID:_15;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:accept reviewer,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reject;[AN] type:Task,name:reject application,UID:_18
+[NG] [AN] type:ExclusiveGateway,name:accept reviewer,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_accepted;[AN] type:Task,name:auto screening,UID:_31
+[NG] [AN] type:Task,name:reject application,UID:_18;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_19,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:reject application,UID:_18;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:accept application,UID:_21;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_22,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:accept application,UID:_21;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:accept application,UID:_21;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:auto screening,UID:_31;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:re-screening complete,UID:_32,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:auto screening,UID:_31;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:auto screening,UID:_31;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:re-screening complete,UID:_32,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_passed;[AN] type:Task,name:accept application,UID:_21
+[NG] [AN] type:ExclusiveGateway,name:re-screening complete,UID:_32,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_failed;[AN] type:ExclusiveGateway,name:initial screening complete,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:initial screening complete,UID:_33,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:manual review,UID:_3

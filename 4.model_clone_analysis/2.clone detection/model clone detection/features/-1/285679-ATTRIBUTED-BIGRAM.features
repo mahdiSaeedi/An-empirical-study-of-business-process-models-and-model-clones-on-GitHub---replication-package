@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:BusinessRuleTask,name:calc price,UID:BusinessRuleTask_1
+[NG] [AN] type:BusinessRuleTask,name:calc price,UID:BusinessRuleTask_1;[ST] outgoing_;[AN] type:ServiceTask,name:process request,UID:ServiceTask_1
+[NG] [AN] type:ServiceTask,name:process request,UID:ServiceTask_1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:EndEvent_1,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:process request,UID:ServiceTask_1;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:startexcp,UID:StartEvent_3,containingSubprocess:handle error,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:handle error,UID:ServiceTask_3,containingSubprocess:handle error
+[NG] [AN] type:ServiceTask,name:handle error,UID:ServiceTask_3,containingSubprocess:handle error;[ST] outgoing_null;[AN] type:EndEvent,name:endexcp,UID:EndEvent_4,containingSubprocess:handle error
+[NG] [AN] type:ServiceTask,name:handle error,UID:ServiceTask_3,containingSubprocess:handle error;[ST] dataInputAssociations;[AN] type:Property,name:-

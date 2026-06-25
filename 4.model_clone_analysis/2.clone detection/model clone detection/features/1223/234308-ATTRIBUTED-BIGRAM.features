@@ -1,0 +1,22 @@
+[NG] [AN] type:StartEvent,name:-,UID:startEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:check inventory,UID:task_9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:create order,UID:task_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:reserve fund,UID:task_6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:reprocess order,UID:task_12
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:endEvent_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:approve order,UID:task_5
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:release fund,UID:task_4
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:receive invoice,UID:task_10
+[NG] [AN] type:ParallelGateway,name:-,UID:parallel_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:receive packing slip,UID:task_1
+[NG] [AN] type:Task,name:receive packing slip,UID:task_1;[ST] outgoing_;[AN] type:Task,name:record packing slip,UID:task_11
+[NG] [AN] type:Task,name:send order,UID:task_2;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:create order,UID:task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:release fund,UID:task_4;[ST] outgoing_;[AN] type:Task,name:issue payment,UID:task_8
+[NG] [AN] type:Task,name:approve order,UID:task_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:reserve fund,UID:task_6;[ST] outgoing_;[AN] type:Task,name:send order,UID:task_2
+[NG] [AN] type:Task,name:record invoice,UID:task_7;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:issue payment,UID:task_8;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check inventory,UID:task_9;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:receive invoice,UID:task_10;[ST] outgoing_;[AN] type:Task,name:record invoice,UID:task_7
+[NG] [AN] type:Task,name:record packing slip,UID:task_11;[ST] outgoing_;[AN] type:ParallelGateway,name:-,UID:parallel_1,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:reprocess order,UID:task_12;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

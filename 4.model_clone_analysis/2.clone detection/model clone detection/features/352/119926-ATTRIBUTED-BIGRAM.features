@@ -1,0 +1,24 @@
+[NG] [AN] type:Task,name:prparer commande -lrb- info client info produit -rrb-,UID:_4;[ST] outgoing_null;[AN] type:ServiceTask,name:dbuter paiement,UID:_6
+[NG] [AN] type:ServiceTask,name:dbuter paiement,UID:_6;[ST] outgoing_null;[AN] type:UserTask,name:naviguer ver urlprecisepaiement,UID:_14
+[NG] [AN] type:UserTask,name:naviguer ver urlprecisepaiement,UID:_14;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:receptionner issue paiement,UID:_36,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:debutachat,UID:_5,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:prparer commande -lrb- info client info produit -rrb-,UID:_4
+[NG] [AN] type:Task,name:afficher message prise en compte,UID:_44;[ST] outgoing_null;[AN] type:EndEvent,name:fin,UID:_45
+[NG] [AN] type:ServiceTask,name:finaliser commande,UID:_49;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_53,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:annuler commande,UID:_50;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:_53,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:receptionner issue paiement,UID:_36,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:paiementok,UID:_37,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:paiementok,UID:_37,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_oui;[AN] type:ServiceTask,name:finaliser commande,UID:_49
+[NG] [AN] type:ExclusiveGateway,name:paiementok,UID:_37,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_non;[AN] type:ServiceTask,name:annuler commande,UID:_50
+[NG] [AN] type:ExclusiveGateway,name:-,UID:_53,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:reprise,UID:_46,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:reprise,UID:_46,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:afficher message prise en compte,UID:_44
+[NG] [AN] type:ServiceTask,name:initialiser paiement,UID:_10;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:formulaire paiementactiv,UID:_16,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:UserTask,name:remplir formulaire paiement,UID:_19;[ST] outgoing_null;[AN] type:ServiceTask,name:verif -lrb- validation -rrb-,UID:_21
+[NG] [AN] type:ServiceTask,name:verif -lrb- validation -rrb-,UID:_21;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:paiement ok,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:enregistrer confirmation,UID:_25;[ST] outgoing_null;[AN] type:SendTask,name:email ver payeur,UID:_64
+[NG] [AN] type:ServiceTask,name:enregistrer echec,UID:_26;[ST] outgoing_null;[AN] type:SendTask,name:notification issuepaiement ver applivente,UID:_29
+[NG] [AN] type:SendTask,name:notification issuepaiement ver applivente,UID:_29;[ST] outgoing_null;[AN] type:Task,name:redirection utilisateur -lrb- client -rrb- ver site vente,UID:_30
+[NG] [AN] type:Task,name:redirection utilisateur -lrb- client -rrb- ver site vente,UID:_30;[ST] outgoing_null;[AN] type:EndEvent,name:fin,UID:_34
+[NG] [AN] type:ExclusiveGateway,name:paiement ok,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_oui;[AN] type:ServiceTask,name:enregistrer confirmation,UID:_25
+[NG] [AN] type:ExclusiveGateway,name:paiement ok,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_non;[AN] type:ServiceTask,name:enregistrer echec,UID:_26
+[NG] [AN] type:IntermediateCatchEvent,name:formulaire paiementactiv,UID:_16,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:remplir formulaire paiement,UID:_19
+[NG] [AN] type:StartEvent,name:debutprocess paiement,UID:_9,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:initialiser paiement,UID:_10
+[NG] [AN] type:SendTask,name:email ver payeur,UID:_64;[ST] outgoing_null;[AN] type:SendTask,name:notification issuepaiement ver applivente,UID:_29

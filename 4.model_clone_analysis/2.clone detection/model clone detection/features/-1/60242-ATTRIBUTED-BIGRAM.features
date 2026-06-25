@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ScriptTask,name:initflowdata,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:user approve,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:startcallback,UID:Task_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:isautorelease,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:salescallback,UID:Task_3;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:isautorelease,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:getuserid,UID:Task_4
+[NG] [AN] type:ExclusiveGateway,name:isautorelease,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:tasknotify,UID:Task_5;[ST] outgoing_;[AN] type:Task,name:user approve,UID:Task_1
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approve;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:closecallback,UID:Task_6;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_1,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:closecallback,UID:Task_6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_4,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:salescallback,UID:Task_3
+[NG] [AN] type:ScriptTask,name:initflowdata,UID:ScriptTask_1,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:Task,name:startcallback,UID:Task_2
+[NG] [AN] type:Task,name:getuserid,UID:Task_4;[ST] outgoing_;[AN] type:Task,name:getplanner,UID:Task_7
+[NG] [AN] type:ScriptTask,name:inittaskdata,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_;[AN] type:Task,name:tasknotify,UID:Task_5
+[NG] [AN] type:Task,name:getplanner,UID:Task_7;[ST] outgoing_;[AN] type:ScriptTask,name:inittaskdata,UID:ScriptTask_2,scriptFormat:http   wwwjavacomjava

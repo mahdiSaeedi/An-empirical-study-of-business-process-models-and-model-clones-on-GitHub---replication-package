@@ -1,0 +1,12 @@
+[NG] [AN] type:ScriptTask,name:preprocess,UID:Task_Preprocess,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:call,UID:Task_callHAS
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_Start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:preprocess,UID:Task_Preprocess,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:call,UID:Task_callHAS;[ST] outgoing_null;[AN] type:ScriptTask,name:log response,UID:Task_logResponse,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:log response,UID:Task_logResponse,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15rg38f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15rg38f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OK, Accepted;[AN] type:CallActivity,name:wait message,UID:Task_receiveWorkflowMessage
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_15rg38f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Bad Synchronous Response;[AN] type:ScriptTask,name:set bad response exception,UID:Task_badResponse,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:set bad response exception,UID:Task_badResponse,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:exception,UID:StartEvent_exceptionEnd,eventDefinition:erroreventdefinitionimpl
+[NG] [AN] type:CallActivity,name:wait message,UID:Task_receiveWorkflowMessage;[ST] outgoing_null;[AN] type:ScriptTask,name:post success,UID:Task_postSuccess,scriptFormat:groovy
+[NG] [AN] type:CallActivity,name:wait message,UID:Task_receiveWorkflowMessage;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ScriptTask,name:post success,UID:Task_postSuccess,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:StartEvent_end
+[NG] [AN] type:ScriptTask,name:process error,UID:ScriptTask_16jrkqv,containingSubprocess:error handle,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_errorEnd,containingSubprocess:error handle
+[NG] [AN] type:StartEvent,name:error start,UID:StartEvent_errorStart,containingSubprocess:error handle,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:process error,UID:ScriptTask_16jrkqv,containingSubprocess:error handle,scriptFormat:groovy

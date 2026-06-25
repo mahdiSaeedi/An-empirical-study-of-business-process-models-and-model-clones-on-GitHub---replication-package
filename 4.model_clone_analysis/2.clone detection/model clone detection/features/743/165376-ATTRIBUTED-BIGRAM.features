@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0cebtfp,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:verify input,UID:verify,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:verify input,UID:verify,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04n8k6e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04n8k6e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_To Delete;[AN] type:Task,name:lvthricdelete,UID:delete
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_04n8k6e,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:mark test failure,UID:ScriptTask_1d0llw5,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:mark test failure,UID:ScriptTask_1d0llw5,scriptFormat:javascript;[ST] outgoing_null;[AN] type:Task,name:utillogtestresult,UID:ServiceTask_0yfqtmz
+[NG] [AN] type:ScriptTask,name:mark test success,UID:ScriptTask_0zeodmx,scriptFormat:javascript;[ST] outgoing_null;[AN] type:Task,name:utillogtestresult,UID:ServiceTask_0yfqtmz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0df2lf1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Deleted;[AN] type:ScriptTask,name:mark test success,UID:ScriptTask_0zeodmx,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0df2lf1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:mark test failure,UID:ScriptTask_1d0llw5,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:verify delete,UID:checkDelete,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0df2lf1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:utillogtestresult,UID:ServiceTask_0yfqtmz;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0wf03rq,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:lvthricdelete,UID:delete;[ST] outgoing_null;[AN] type:ScriptTask,name:verify delete,UID:checkDelete,scriptFormat:javascript

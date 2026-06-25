@@ -1,0 +1,13 @@
+[NG] [AN] type:ServiceTask,name:check weather,UID:Activity_0k6ffvy;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:Event_0up1kyk,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:manual check,UID:Gateway_0mkedve,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:check weather,UID:Activity_0k6ffvy
+[NG] [AN] type:ExclusiveGateway,name:manual check,UID:Gateway_0mkedve,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:validate,UID:Activity_0swvt3u
+[NG] [AN] type:UserTask,name:validate,UID:Activity_0swvt3u;[ST] outgoing_null;[AN] type:ServiceTask,name:validate,UID:Activity_1tghchk
+[NG] [AN] type:ServiceTask,name:validate,UID:Activity_1tghchk;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0gwxf5g
+[NG] [AN] type:StartEvent,name:loan request receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:manual check,UID:Gateway_0mkedve,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:loan request receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:Event_1etg6s9,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_0up1kyk,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ServiceTask,name:print weather,UID:Activity_1g2w7hk
+[NG] [AN] type:ServiceTask,name:print weather,UID:Activity_1g2w7hk;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:Event_12s2oye,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_1etg6s9,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:execute example script,UID:Activity_185qxtt,scriptFormat:groovy
+[NG] [AN] type:ServiceTask,name:message throw capture,UID:Activity_0ubcqio;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0gwxf5g
+[NG] [AN] type:IntermediateThrowEvent,name:-,UID:Event_12s2oye,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0gwxf5g
+[NG] [AN] type:ScriptTask,name:execute example script,UID:Activity_185qxtt,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:message throw capture,UID:Activity_0ubcqio

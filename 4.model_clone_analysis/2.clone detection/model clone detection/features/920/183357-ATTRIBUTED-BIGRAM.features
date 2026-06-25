@@ -1,0 +1,142 @@
+[NG] [AN] type:Task,name:set input experiment,UID:_64;[ST] outgoing_null;[AN] type:Task,name:setup ptf,UID:_93
+[NG] [AN] type:Task,name:set input experiment,UID:_64;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_64;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_64;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_64;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_64;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_64;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_64;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:select application,UID:_3
+[NG] [AN] type:Task,name:build application ptf,UID:_65;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_66,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:build application ptf,UID:_65;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_66,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:pick experiment ptf,UID:_90
+[NG] [AN] type:Task,name:select application,UID:_3;[ST] outgoing_null;[AN] type:Task,name:configure mpiomp,UID:_4
+[NG] [AN] type:Task,name:select application,UID:_3;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:configure mpiomp,UID:_4;[ST] outgoing_null;[AN] type:Task,name:select hpc system,UID:_5
+[NG] [AN] type:Task,name:configure mpiomp,UID:_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:configure mpiomp,UID:_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_68;[ST] outgoing_null;[AN] type:Task,name:wait experiment,UID:_69
+[NG] [AN] type:Task,name:run experiment,UID:_68;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_68;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:select hpc system,UID:_5;[ST] outgoing_null;[AN] type:Task,name:create system manager,UID:_8
+[NG] [AN] type:Task,name:select hpc system,UID:_5;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_69;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_71,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:wait experiment,UID:_69;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_69;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:select tool,UID:_6;[ST] outgoing_null;[AN] type:Task,name:create experiment,UID:_7
+[NG] [AN] type:Task,name:select tool,UID:_6;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_7;[ST] outgoing_null;[AN] type:Task,name:set input experiment,UID:_20
+[NG] [AN] type:Task,name:create experiment,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_7;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_71,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_more inputs;[AN] type:ExclusiveGateway,name:gateway,UID:_66,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_71,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_DTA Done;[AN] type:Task,name:collect tuning model,UID:_92
+[NG] [AN] type:Task,name:create system manager,UID:_8;[ST] outgoing_null;[AN] type:Task,name:select tool,UID:_6
+[NG] [AN] type:Task,name:create system manager,UID:_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create system manager,UID:_8;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:setup scorep-autofilter,UID:_10;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_58,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:setup scorep-autofilter,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:setup scorep-autofilter,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:select ptf dta,UID:_75;[ST] outgoing_null;[AN] type:Task,name:create experiment,UID:_63
+[NG] [AN] type:Task,name:select ptf dta,UID:_75;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:select application rat,UID:_77;[ST] outgoing_null;[AN] type:Task,name:configure mpiomp rat,UID:_79
+[NG] [AN] type:Task,name:select application rat,UID:_77;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:execute scorep-autofilter,UID:_14;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:execute scorep-autofilter,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:execute scorep-autofilter,UID:_14;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:select tool rat,UID:_78;[ST] outgoing_null;[AN] type:Task,name:create experiment,UID:_80
+[NG] [AN] type:Task,name:select tool rat,UID:_78;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Continue filtering;[AN] type:ExclusiveGateway,name:gateway,UID:_58,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Stop filtering;[AN] type:Task,name:build application readex-dyn-detect,UID:_59
+[NG] [AN] type:Task,name:configure mpiomp rat,UID:_79;[ST] outgoing_null;[AN] type:Task,name:select tool rat,UID:_78
+[NG] [AN] type:Task,name:configure mpiomp rat,UID:_79;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:configure mpiomp rat,UID:_79;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:setup readex-dyn-detect,UID:_16;[ST] outgoing_null;[AN] type:Task,name:run experiment,UID:_25
+[NG] [AN] type:Task,name:setup readex-dyn-detect,UID:_16;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:setup readex-dyn-detect,UID:_16;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_80;[ST] outgoing_null;[AN] type:Task,name:set input experiment,UID:_81
+[NG] [AN] type:Task,name:create experiment,UID:_80;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_80;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_80;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_80;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_80;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_80;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_81;[ST] outgoing_null;[AN] type:Task,name:run experiment,UID:_87
+[NG] [AN] type:Task,name:set input experiment,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_81;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_81;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:execute readex-dyn-detect,UID:_19;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:execute readex-dyn-detect,UID:_19;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:execute readex-dyn-detect,UID:_19;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:execute readex-dyn-detect,UID:_19;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_20;[ST] outgoing_null;[AN] type:Task,name:build application scorep-autofilter,UID:_57
+[NG] [AN] type:Task,name:set input experiment,UID:_20;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_20;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_20;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_20;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_20;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_20;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:set input experiment,UID:_20;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_84,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_74,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:tune,UID:_85,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Perform DTA;[AN] type:Task,name:select ptf dta,UID:_75
+[NG] [AN] type:ExclusiveGateway,name:tune,UID:_85,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Tuning Potential;[AN] type:ExclusiveGateway,name:gateway,UID:_84,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:wait experiment,UID:_86;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_84,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:wait experiment,UID:_86;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_86;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Tuning potential analysis done;[AN] type:ExclusiveGateway,name:tune,UID:_85,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_23,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_more inputs;[AN] type:ExclusiveGateway,name:gateway,UID:_60,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:run experiment,UID:_87;[ST] outgoing_null;[AN] type:Task,name:wait experiment,UID:_86
+[NG] [AN] type:Task,name:run experiment,UID:_87;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_87;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_24;[ST] outgoing_null;[AN] type:Task,name:wait experiment,UID:_26
+[NG] [AN] type:Task,name:run experiment,UID:_24;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_24;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_25;[ST] outgoing_null;[AN] type:Task,name:wait experiment,UID:_27
+[NG] [AN] type:Task,name:run experiment,UID:_25;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:run experiment,UID:_25;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_26;[ST] outgoing_null;[AN] type:Task,name:execute scorep-autofilter,UID:_14
+[NG] [AN] type:Task,name:wait experiment,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_26;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment ptf,UID:_90;[ST] outgoing_null;[AN] type:Task,name:run experiment,UID:_68
+[NG] [AN] type:Task,name:pick experiment ptf,UID:_90;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment ptf,UID:_90;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment ptf,UID:_90;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment ptf,UID:_90;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment ptf,UID:_90;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_27;[ST] outgoing_null;[AN] type:Task,name:execute readex-dyn-detect,UID:_19
+[NG] [AN] type:Task,name:wait experiment,UID:_27;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait experiment,UID:_27;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:collect tuning model,UID:_92;[ST] outgoing_null;[AN] type:Task,name:select application rat,UID:_77
+[NG] [AN] type:Task,name:collect tuning model,UID:_92;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:collect tuning model,UID:_92;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:setup ptf,UID:_93;[ST] outgoing_null;[AN] type:Task,name:build application ptf,UID:_65
+[NG] [AN] type:Task,name:setup ptf,UID:_93;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:setup ptf,UID:_93;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:build application scorep-autofilter,UID:_57;[ST] outgoing_null;[AN] type:Task,name:pick experiment scorep-autofilter,UID:_62
+[NG] [AN] type:Task,name:build application scorep-autofilter,UID:_57;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_58,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:run experiment,UID:_24
+[NG] [AN] type:Task,name:build application readex-dyn-detect,UID:_59;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_60,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:build application readex-dyn-detect,UID:_59;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_60,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:pick experiment readex-dyn-detect,UID:_61
+[NG] [AN] type:Task,name:pick experiment readex-dyn-detect,UID:_61;[ST] outgoing_null;[AN] type:Task,name:setup readex-dyn-detect,UID:_16
+[NG] [AN] type:Task,name:pick experiment readex-dyn-detect,UID:_61;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment readex-dyn-detect,UID:_61;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment readex-dyn-detect,UID:_61;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment scorep-autofilter,UID:_62;[ST] outgoing_null;[AN] type:Task,name:setup scorep-autofilter,UID:_10
+[NG] [AN] type:Task,name:pick experiment scorep-autofilter,UID:_62;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment scorep-autofilter,UID:_62;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:pick experiment scorep-autofilter,UID:_62;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_63;[ST] outgoing_null;[AN] type:Task,name:set input experiment,UID:_64
+[NG] [AN] type:Task,name:create experiment,UID:_63;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_63;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_63;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_63;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_63;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create experiment,UID:_63;[ST] dataOutputAssociations;[AN] type:Property,name:-

@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:retrieve document,UID:_8
+[NG] [AN] type:Task,name:grid task,UID:_2;[ST] outgoing_null;[AN] type:InclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:grid task,UID:_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:grid task,UID:_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:grid task,UID:_2;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:InclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Has document errors;[AN] type:Task,name:grid task error notification,UID:_4
+[NG] [AN] type:InclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No document errors;[AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:grid task error notification,UID:_4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:grid task error notification,UID:_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:grid task error notification,UID:_4;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:finalize,UID:_7
+[NG] [AN] type:Task,name:finalize,UID:_7;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_6,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:finalize,UID:_7;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:retrieve document,UID:_8;[ST] outgoing_null;[AN] type:Task,name:grid task,UID:_2
+[NG] [AN] type:Task,name:retrieve document,UID:_8;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:retrieve document,UID:_8;[ST] dataOutputAssociations;[AN] type:Property,name:-

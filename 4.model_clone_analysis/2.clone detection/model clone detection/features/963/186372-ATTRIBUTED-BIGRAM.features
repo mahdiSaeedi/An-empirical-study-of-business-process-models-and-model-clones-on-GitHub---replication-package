@@ -1,0 +1,18 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:ask emergency information,UID:_2
+[NG] [AN] type:UserTask,name:ask emergency information,UID:_2;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:suggest process emergency,UID:_3
+[NG] [AN] type:UserTask,name:ask emergency information,UID:_2;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:BusinessRuleTask,name:suggest process emergency,UID:_3;[ST] outgoing_null;[AN] type:UserTask,name:accept decline suggestion,UID:_4
+[NG] [AN] type:UserTask,name:accept decline suggestion,UID:_4;[ST] outgoing_null;[AN] type:SubProcess,name:multiple instance,UID:_7,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:accept decline suggestion,UID:_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:accept decline suggestion,UID:_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:accept decline suggestion,UID:_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:UserTask,name:accept decline suggestion,UID:_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:StartEvent,name:start,UID:_7-2-2,containingSubprocess:multiple instance,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:start procedure,UID:_7-2-4,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:start procedure,UID:_7-2-4,containingSubprocess:multiple instance;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_7-2-3,containingSubprocess:multiple instance
+[NG] [AN] type:Task,name:start procedure,UID:_7-2-4,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:start procedure,UID:_7-2-4,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:start procedure,UID:_7-2-4,containingSubprocess:multiple instance;[ST] dataInputAssociations;[AN] type:DataInput,name:-
+[NG] [AN] type:SubProcess,name:multiple instance,UID:_7,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_8,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_9,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:report,UID:_10
+[NG] [AN] type:Task,name:report,UID:_10;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_6,eventDefinition:terminateeventdefinitionimpl

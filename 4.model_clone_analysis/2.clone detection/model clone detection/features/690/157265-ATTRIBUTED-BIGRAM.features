@@ -1,0 +1,13 @@
+[NG] [AN] type:ExclusiveGateway,name:filecheck,UID:Id_b132731f-e914-4052-867f-c952569e3c15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fail;[AN] type:Task,name:failedtoread,UID:Id_b1c8b97d-2092-424b-af4b-4e585f7018e0
+[NG] [AN] type:ExclusiveGateway,name:filecheck,UID:Id_b132731f-e914-4052-867f-c952569e3c15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OK;[AN] type:Task,name:processcsv,UID:Id_437da6be-94dd-402b-8ea9-104172e93e5d
+[NG] [AN] type:ExclusiveGateway,name:odmcheck,UID:Id_885b5e5e-f12a-427c-86c9-bb7f2ee09266,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Fail;[AN] type:Task,name:followupfail,UID:Id_0504b012-d9f8-49fa-b130-06835cd9ad07
+[NG] [AN] type:ExclusiveGateway,name:odmcheck,UID:Id_885b5e5e-f12a-427c-86c9-bb7f2ee09266,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_OK;[AN] type:Task,name:getfollowup,UID:Id_c8219ad9-a9f8-4dc2-b916-1ac2dcbdb1f6
+[NG] [AN] type:StartEvent,name:start,UID:Id_a736a66c-45da-4205-a508-af8fac4ee131,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:initialize,UID:Id_56773385-39d6-45e8-b1c5-b3d2c126c049
+[NG] [AN] type:Task,name:initialize,UID:Id_56773385-39d6-45e8-b1c5-b3d2c126c049;[ST] outgoing_;[AN] type:Task,name:readcsv,UID:Id_ac4a8251-0785-4afa-8de0-9ff3fcf0f7ee
+[NG] [AN] type:Task,name:processcsv,UID:Id_437da6be-94dd-402b-8ea9-104172e93e5d;[ST] outgoing_;[AN] type:Task,name:insertleaddata,UID:Id_bf19674c-4d3b-4904-a7c6-732748dac5d5
+[NG] [AN] type:Task,name:failedtoread,UID:Id_b1c8b97d-2092-424b-af4b-4e585f7018e0;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:Id_fd1bb1ab-e68a-4c9c-8d2d-7ec3afb1aa24
+[NG] [AN] type:Task,name:readcsv,UID:Id_ac4a8251-0785-4afa-8de0-9ff3fcf0f7ee;[ST] outgoing_;[AN] type:ExclusiveGateway,name:filecheck,UID:Id_b132731f-e914-4052-867f-c952569e3c15,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:insertleaddata,UID:Id_bf19674c-4d3b-4904-a7c6-732748dac5d5;[ST] outgoing_;[AN] type:Task,name:callodmfollowup,UID:Id_75d6f4ed-91e6-4756-b47a-e2b750b26b33
+[NG] [AN] type:Task,name:callodmfollowup,UID:Id_75d6f4ed-91e6-4756-b47a-e2b750b26b33;[ST] outgoing_;[AN] type:ExclusiveGateway,name:odmcheck,UID:Id_885b5e5e-f12a-427c-86c9-bb7f2ee09266,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:getfollowup,UID:Id_c8219ad9-a9f8-4dc2-b916-1ac2dcbdb1f6;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:Id_fd1bb1ab-e68a-4c9c-8d2d-7ec3afb1aa24
+[NG] [AN] type:Task,name:followupfail,UID:Id_0504b012-d9f8-49fa-b130-06835cd9ad07;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:Id_fd1bb1ab-e68a-4c9c-8d2d-7ec3afb1aa24

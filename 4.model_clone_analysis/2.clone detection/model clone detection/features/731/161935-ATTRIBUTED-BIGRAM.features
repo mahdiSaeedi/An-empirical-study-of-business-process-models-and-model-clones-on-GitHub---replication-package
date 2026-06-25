@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create request quotation document -lrb- datum adapter -rrb-,UID:CreateRFQDocument
+[NG] [AN] type:ServiceTask,name:send request quotation document seller -lrb- datum channel -rrb-,UID:SendRFQDocumenttoSeller;[ST] outgoing_null;[AN] type:UserTask,name:wait quotation,UID:WaitQuotation
+[NG] [AN] type:UserTask,name:wait quotation,UID:WaitQuotation;[ST] outgoing_null;[AN] type:ServiceTask,name:create quotation document -lrb- datum adapter -rrb-,UID:CreateQuotationDocument
+[NG] [AN] type:ServiceTask,name:send quotation buyer -lrb- datum channel -rrb-,UID:SendQuotationtoBuyer;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent
+[NG] [AN] type:ServiceTask,name:create request quotation document -lrb- datum adapter -rrb-,UID:CreateRFQDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:process request quotation document -lrb- datum processor -rrb-,UID:ProcessRFQDocument
+[NG] [AN] type:ServiceTask,name:create quotation document -lrb- datum adapter -rrb-,UID:CreateQuotationDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:process quotation -lrb- datum processor -rrb-,UID:ProcessQuotation
+[NG] [AN] type:ServiceTask,name:process request quotation document -lrb- datum processor -rrb-,UID:ProcessRFQDocument;[ST] outgoing_null;[AN] type:ServiceTask,name:send request quotation document seller -lrb- datum channel -rrb-,UID:SendRFQDocumenttoSeller
+[NG] [AN] type:ServiceTask,name:process quotation -lrb- datum processor -rrb-,UID:ProcessQuotation;[ST] outgoing_null;[AN] type:ServiceTask,name:send quotation buyer -lrb- datum channel -rrb-,UID:SendQuotationtoBuyer

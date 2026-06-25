@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:order receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:determine customer datum,UID:Task_10ezfyv
+[NG] [AN] type:Task,name:determine customer datum,UID:Task_10ezfyv;[ST] outgoing_null;[AN] type:Task,name:determine credit,UID:Task_1ln4tse
+[NG] [AN] type:Task,name:determine credit,UID:Task_1ln4tse;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:credit enough,UID:ExclusiveGateway_15jc5bb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:credit enough,UID:ExclusiveGateway_15jc5bb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:query account information,UID:Task_03szjxo
+[NG] [AN] type:ExclusiveGateway,name:credit enough,UID:ExclusiveGateway_15jc5bb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:debit asset,UID:Task_18dgu5a
+[NG] [AN] type:Task,name:query account information,UID:Task_03szjxo;[ST] outgoing_null;[AN] type:Task,name:debit account,UID:Task_1ltyctb
+[NG] [AN] type:Task,name:determine customer address,UID:Task_0qrrkdw;[ST] outgoing_null;[AN] type:Task,name:pack order,UID:Task_0a5of59
+[NG] [AN] type:Task,name:pack order,UID:Task_0a5of59;[ST] outgoing_null;[AN] type:Task,name:send order,UID:Task_11htqd9
+[NG] [AN] type:Task,name:send order,UID:Task_11htqd9;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1r7driw
+[NG] [AN] type:Task,name:debit account,UID:Task_1ltyctb;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0axo3ei,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:debit asset,UID:Task_18dgu5a;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0axo3ei,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0axo3ei,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:determine customer address,UID:Task_0qrrkdw

@@ -1,0 +1,8 @@
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:ExclusiveGateway_1szc9hf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:notify requester result,UID:Task_16kveqw
+[NG] [AN] type:ExclusiveGateway,name:request approve,UID:ExclusiveGateway_1szc9hf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:update reference datum,UID:Task_0en36br
+[NG] [AN] type:StartEvent,name:reference datum change request receive,UID:ReferenceDataChangeRequestReceived,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:record change request,UID:Task_0bpuqyb
+[NG] [AN] type:Task,name:record change request,UID:Task_0bpuqyb;[ST] outgoing_null;[AN] type:Task,name:review change request,UID:Task_16cune7
+[NG] [AN] type:Task,name:review change request,UID:Task_16cune7;[ST] outgoing_null;[AN] type:Task,name:approve change request,UID:Task_0bvkhvk
+[NG] [AN] type:Task,name:approve change request,UID:Task_0bvkhvk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:request approve,UID:ExclusiveGateway_1szc9hf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:update reference datum,UID:Task_0en36br;[ST] outgoing_null;[AN] type:Task,name:notify requester result,UID:Task_16kveqw
+[NG] [AN] type:Task,name:notify requester result,UID:Task_16kveqw;[ST] outgoing_null;[AN] type:EndEvent,name:request complete,UID:EndEvent_1jp6sj5

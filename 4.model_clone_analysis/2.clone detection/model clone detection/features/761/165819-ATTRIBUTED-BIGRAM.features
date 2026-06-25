@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:receive quote request,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:prepare quote,UID:Task_0l1sh5s
+[NG] [AN] type:UserTask,name:prepare quote,UID:Task_0l1sh5s;[ST] outgoing_null;[AN] type:Task,name:subscribe shipment delay,UID:Task_1flrr9f
+[NG] [AN] type:IntermediateThrowEvent,name:send quote,UID:IntermediateThrowEvent_0dy1v45,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:order place,UID:IntermediateThrowEvent_1ua0m5w,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:order place,UID:IntermediateThrowEvent_1ua0m5w,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:prepare shipping,UID:Task_1y257tw,boundaryEventName:null,boundaryEventType:messageeventdefinitionimpl
+[NG] [AN] type:UserTask,name:prepare shipping,UID:Task_1y257tw,boundaryEventName:null,boundaryEventType:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:UserTask,name:ship,UID:Task_1to2mqi
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_0h0qovm,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:UserTask,name:inform late shipment,UID:Task_1jjispb
+[NG] [AN] type:UserTask,name:ship,UID:Task_1to2mqi;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_19w6gv9
+[NG] [AN] type:Task,name:subscribe shipment delay,UID:Task_1flrr9f;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:send quote,UID:IntermediateThrowEvent_0dy1v45,eventDefinition:messageeventdefinitionimpl

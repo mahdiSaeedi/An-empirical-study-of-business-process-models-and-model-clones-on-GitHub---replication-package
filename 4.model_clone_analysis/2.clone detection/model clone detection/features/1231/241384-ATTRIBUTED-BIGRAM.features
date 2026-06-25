@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask1
+[NG] [AN] type:UserTask,name:-,UID:usertask1;[ST] outgoing_null;[AN] type:SubProcess,name:sub process,UID:subprocess1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start,UID:startevent2,containingSubprocess:sub process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask2,containingSubprocess:sub process
+[NG] [AN] type:UserTask,name:-,UID:usertask2,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask4,containingSubprocess:sub process
+[NG] [AN] type:UserTask,name:-,UID:usertask4,containingSubprocess:sub process;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1,containingSubprocess:sub process
+[NG] [AN] type:SubProcess,name:sub process,UID:subprocess1,boundaryEventName:timer,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask5
+[NG] [AN] type:UserTask,name:-,UID:usertask5;[ST] outgoing_null;[AN] type:UserTask,name:-,UID:usertask6
+[NG] [AN] type:UserTask,name:-,UID:usertask6;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:BoundaryEvent,name:timer,UID:boundarytimer1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:service task,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3

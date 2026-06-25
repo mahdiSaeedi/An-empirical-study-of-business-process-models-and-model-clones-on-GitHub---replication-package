@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:start event,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:log process start,UID:LogProcessStart
+[NG] [AN] type:ServiceTask,name:log process start,UID:LogProcessStart;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:normal execution,UID:NormalExecution
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_;[AN] type:ServiceTask,name:provoke error,UID:ProvokeError
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:handle error,UID:HandleError
+[NG] [AN] type:ServiceTask,name:normal execution,UID:NormalExecution;[ST] outgoing_;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:provoke error,UID:ProvokeError;[ST] outgoing_;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:handle error,UID:HandleError;[ST] outgoing_;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:ExclusiveGateway_2,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:ReceiveTask,name:receive result,UID:ReceiveResult,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive result,UID:ReceiveResult,instantiate:false;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:EndEvent_1

@@ -1,0 +1,18 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:newjournaltask,UID:newJournalTask
+[NG] [AN] type:UserTask,name:newjournaltask,UID:newJournalTask;[ST] outgoing_null;[AN] type:ScriptTask,name:activationscripttask,UID:activationScriptTask,scriptFormat:javascript
+[NG] [AN] type:UserTask,name:addredactorstask,UID:addRedactorsTask;[ST] outgoing_null;[AN] type:UserTask,name:addreviewerstask,UID:addReviewersTask
+[NG] [AN] type:UserTask,name:addreviewerstask,UID:addReviewersTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_168hixa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ufdmb1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_activate;[AN] type:ServiceTask,name:savejournalservice,UID:saveJournalServiceTask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ufdmb1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_do not activate;[AN] type:ServiceTask,name:saveservice,UID:save
+[NG] [AN] type:UserTask,name:sendnotificationtask,UID:sendNotificationTask;[ST] outgoing_null;[AN] type:UserTask,name:correctjournaldatatask,UID:correctJournalDataTask
+[NG] [AN] type:UserTask,name:correctjournaldatatask,UID:correctJournalDataTask;[ST] outgoing_null;[AN] type:UserTask,name:newjournaltask,UID:newJournalTask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02nmhqe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_additional redactor exists;[AN] type:UserTask,name:addredactorstask,UID:addRedactorsTask
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02nmhqe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_additional redactor do not exist;[AN] type:UserTask,name:addreviewerstask,UID:UserTask_020205d
+[NG] [AN] type:UserTask,name:addreviewerstask,UID:UserTask_020205d;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_168hixa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_168hixa,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:UserTask,name:checkjournaldatatask,UID:UserTask_16rfbga
+[NG] [AN] type:ServiceTask,name:changingroleandprocessingdataservice,UID:ChangingRoleServiceTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ufdmb1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:savejournalservice,UID:saveJournalServiceTask;[ST] outgoing_null;[AN] type:ScriptTask,name:activejournalscript,UID:activeJournalScript,scriptFormat:javascript
+[NG] [AN] type:UserTask,name:checkjournaldatatask,UID:UserTask_16rfbga;[ST] outgoing_null;[AN] type:ServiceTask,name:changingroleandprocessingdataservice,UID:ChangingRoleServiceTask
+[NG] [AN] type:ScriptTask,name:activationscripttask,UID:activationScriptTask,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_02nmhqe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:activejournalscript,UID:activeJournalScript,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_07lfv3j
+[NG] [AN] type:ServiceTask,name:saveservice,UID:save;[ST] outgoing_null;[AN] type:UserTask,name:sendnotificationtask,UID:sendNotificationTask

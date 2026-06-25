@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:processstart,UID:_2,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:processstart,UID:_2,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:agecheck,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:agecheck,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Older than 17;[AN] type:ScriptTask,name:age ok,UID:_5,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:agecheck,UID:_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Younger than 17;[AN] type:ScriptTask,name:underage,UID:_7,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:age ok,UID:_5,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:cartypecheck,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:underage,UID:_7,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:endprocess,UID:_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:cartypecheck,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_model ok;[AN] type:ScriptTask,name:car model ok,UID:_10,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:cartypecheck,UID:_8,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_model failed;[AN] type:ScriptTask,name:model fail,UID:_14,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:car model ok,UID:_10,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:enginesizecheck,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:enginesizecheck,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_engine size ok;[AN] type:ScriptTask,name:engine size ok,UID:_12,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:enginesizecheck,UID:_11,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_engine size fail;[AN] type:ScriptTask,name:engine size fail,UID:_15,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:engine size ok,UID:_12,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:calculatepremium,UID:_16
+[NG] [AN] type:ScriptTask,name:model fail,UID:_14,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_6,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:engine size fail,UID:_15,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_9,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:goodbyemessage,UID:_17,scriptFormat:null;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_13,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:calculatepremium,UID:_16;[ST] outgoing_null;[AN] type:ScriptTask,name:goodbyemessage,UID:_17,scriptFormat:null

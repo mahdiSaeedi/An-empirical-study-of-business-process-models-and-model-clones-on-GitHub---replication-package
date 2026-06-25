@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:start,UID:startEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:submit registration,UID:registrationTask
+[NG] [AN] type:UserTask,name:submit registration,UID:registrationTask;[ST] outgoing_null;[AN] type:UserTask,name:validate request,UID:validationTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_rejected;[AN] type:ServiceTask,name:send reject mail,UID:mailRejectTask
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_approved;[AN] type:ServiceTask,name:send approval mail,UID:mailApprovalTask
+[NG] [AN] type:UserTask,name:validate request,UID:validationTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:send reject mail,UID:mailRejectTask;[ST] outgoing_null;[AN] type:UserTask,name:submit registration,UID:registrationTask
+[NG] [AN] type:ServiceTask,name:send approval mail,UID:mailApprovalTask;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endEvent

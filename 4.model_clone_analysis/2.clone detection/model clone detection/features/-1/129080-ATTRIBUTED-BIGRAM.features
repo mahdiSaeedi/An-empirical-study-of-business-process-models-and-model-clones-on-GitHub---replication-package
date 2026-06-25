@@ -1,0 +1,27 @@
+[NG] [AN] type:StartEvent,name:-,UID:startevent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_flow 1;[AN] type:UserTask,name:create soa apply,UID:createsoa
+[NG] [AN] type:UserTask,name:create soa apply,UID:createsoa;[ST] outgoing_flow 2;[AN] type:UserTask,name:manager approve,UID:managerapprove
+[NG] [AN] type:UserTask,name:manager approve,UID:managerapprove;[ST] outgoing_flow 3;[AN] type:ExclusiveGateway,name:gw,UID:gw1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_flow further;[AN] type:UserTask,name:approve,UID:furtherapprove
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_flow approve1;[AN] type:UserTask,name:sm approve,UID:smapprove
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_flow reject 1;[AN] type:UserTask,name:author modify,UID:auhtormodify
+[NG] [AN] type:UserTask,name:sm approve,UID:smapprove;[ST] outgoing_flow 4;[AN] type:ExclusiveGateway,name:gw,UID:gw2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:approve,UID:furtherapprove;[ST] outgoing_flow 18;[AN] type:ExclusiveGateway,name:gw,UID:gw3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow reject2;[AN] type:UserTask,name:author modify,UID:auhtormodify
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow approve2;[AN] type:UserTask,name:sm approve,UID:smapprove
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow approve3;[AN] type:UserTask,name:sm input finish date,UID:sminputfinishdate
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow reject3;[AN] type:UserTask,name:author modify,UID:auhtormodify
+[NG] [AN] type:UserTask,name:sm input finish date,UID:sminputfinishdate;[ST] outgoing_flow 5;[AN] type:UserTask,name:sm batch,UID:smbatch
+[NG] [AN] type:UserTask,name:sm batch,UID:smbatch;[ST] outgoing_flow 6;[AN] type:ExclusiveGateway,name:gw,UID:gw4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow 7;[AN] type:ParallelGateway,name:pgw,UID:pgw2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw4,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_flow 8;[AN] type:ParallelGateway,name:pgw,UID:pgw1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ParallelGateway,name:pgw,UID:pgw2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:qc report,UID:qcreport
+[NG] [AN] type:ParallelGateway,name:pgw,UID:pgw2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:sm,UID:smreport2
+[NG] [AN] type:ParallelGateway,name:pgw,UID:pgw2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_flow13;[AN] type:UserTask,name:sm,UID:smbatch3
+[NG] [AN] type:ParallelGateway,name:pgw,UID:pgw2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:UserTask,name:author,UID:authorreview2
+[NG] [AN] type:ParallelGateway,name:pgw,UID:pgw1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_flow 9;[AN] type:UserTask,name:sm,UID:smbatch2
+[NG] [AN] type:ParallelGateway,name:pgw,UID:pgw1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_flow 10;[AN] type:UserTask,name:sm report,UID:smreport
+[NG] [AN] type:ParallelGateway,name:pgw,UID:pgw1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:UserTask,name:author review,UID:authorreview
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_flow reject4;[AN] type:UserTask,name:sm input finish date,UID:sminputfinishdate
+[NG] [AN] type:ExclusiveGateway,name:gw,UID:gw5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_flow approve4;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:UserTask,name:author review,UID:authorreview;[ST] outgoing_flow 12;[AN] type:ExclusiveGateway,name:gw,UID:gw5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:author,UID:authorreview2;[ST] outgoing_flow 17;[AN] type:ExclusiveGateway,name:gw,UID:gw5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2

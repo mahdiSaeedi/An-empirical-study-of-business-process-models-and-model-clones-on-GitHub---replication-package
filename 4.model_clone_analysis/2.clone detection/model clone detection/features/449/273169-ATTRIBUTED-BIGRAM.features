@@ -1,0 +1,11 @@
+[NG] [AN] type:ScriptTask,name:initialize,UID:_17,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:qualify age,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:initialize,UID:_17,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:underaged,UID:_16,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:minor customer end,UID:_14,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:rich customer,UID:_19,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_21,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:decide financial status,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_loaded;[AN] type:ScriptTask,name:rich customer,UID:_19,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:decide financial status,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_broke;[AN] type:ScriptTask,name:poor customer,UID:_20,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:poor customer,UID:_20,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:valid end,UID:_12,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:finance rule,UID:_22;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decide financial status,UID:_18,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:qualify age,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_under age;[AN] type:ScriptTask,name:underaged,UID:_16,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:qualify age,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_adult;[AN] type:ScriptTask,name:adult customer,UID:_15,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ScriptTask,name:adult customer,UID:_15,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:finance rule,UID:_22

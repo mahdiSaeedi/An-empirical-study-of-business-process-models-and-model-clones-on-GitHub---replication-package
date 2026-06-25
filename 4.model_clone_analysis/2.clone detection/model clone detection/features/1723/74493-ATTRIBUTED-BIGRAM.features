@@ -1,0 +1,12 @@
+[NG] [AN] type:Task,name:download wl hospital repository spreadsheet,UID:Task_1gnodrn;[ST] outgoing_null;[AN] type:Task,name:delete ge urgency procedure case spreadsheet,UID:Task_0qldmfr
+[NG] [AN] type:Task,name:download wl hospital repository spreadsheet,UID:Task_1gnodrn;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:raw spreadsheet,UID:DataObjectReference_0larvil
+[NG] [AN] type:Task,name:delete ge urgency procedure case spreadsheet,UID:Task_0qldmfr;[ST] outgoing_null;[AN] type:SubProcess,name:review spreadsheet system,UID:Task_0yvt6bz,triggeredByEvent:false
+[NG] [AN] type:Task,name:delete ge urgency procedure case spreadsheet,UID:Task_0qldmfr;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:raw spreadsheet,UID:DataObjectReference_0larvil
+[NG] [AN] type:Task,name:delete ge urgency procedure case spreadsheet,UID:Task_0qldmfr;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:manually process spreadsheet,UID:DataObjectReference_1h4naur
+[NG] [AN] type:SubProcess,name:review spreadsheet system,UID:Task_0yvt6bz,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:upload review spreadsheet national repository,UID:Task_0peusa2
+[NG] [AN] type:SubProcess,name:review spreadsheet system,UID:Task_0yvt6bz,triggeredByEvent:false;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:manually process spreadsheet,UID:DataObjectReference_1h4naur
+[NG] [AN] type:SubProcess,name:review spreadsheet system,UID:Task_0yvt6bz,triggeredByEvent:false;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:review spreadsheet,UID:DataObjectReference_0wmmb6b
+[NG] [AN] type:Task,name:upload review spreadsheet national repository,UID:Task_0peusa2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_12c3usc
+[NG] [AN] type:Task,name:upload review spreadsheet national repository,UID:Task_0peusa2;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:review spreadsheet,UID:DataObjectReference_0wmmb6b
+[NG] [AN] type:StartEvent,name:week,UID:StartEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:download wl hospital repository spreadsheet,UID:Task_1gnodrn
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1fpu020,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check case ge urgency procedure,UID:Task_0ibqmzs

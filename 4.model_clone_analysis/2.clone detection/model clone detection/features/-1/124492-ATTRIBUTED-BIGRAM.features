@@ -1,0 +1,16 @@
+[NG] [AN] type:Task,name:read cache header,UID:Task_0xpih0h;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18b8t3d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18b8t3d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Caching Headers exist;[AN] type:Task,name:validate cache dto cache header,UID:Task_0ss6vky
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_18b8t3d,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Caching Headers exist;[AN] type:Task,name:normal handle http request,UID:Task_1jt2zdl
+[NG] [AN] type:Task,name:validate cache dto cache header,UID:Task_0ss6vky;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1gctcn7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:normal handle http request,UID:Task_1jt2zdl;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_0h9m4jh
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:read cache header,UID:Task_0xpih0h
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1gctcn7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Cache is valid;[AN] type:Task,name:throw suitable exception,UID:Task_1wksqdn
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1gctcn7,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Cache is invalid;[AN] type:Task,name:write response datum,UID:Task_0bpaj08
+[NG] [AN] type:Task,name:throw suitable exception,UID:Task_1wksqdn;[ST] outgoing_null;[AN] type:Task,name:write response,UID:Task_1wn89h7
+[NG] [AN] type:Task,name:write response,UID:Task_1wn89h7;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_1nrllu0
+[NG] [AN] type:Task,name:write response datum,UID:Task_0bpaj08;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_1dbwloe
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_0xyjge1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:handle get request,UID:Task_0x9i34b
+[NG] [AN] type:Task,name:handle get request,UID:Task_0x9i34b;[ST] outgoing_null;[AN] type:Task,name:retrieve datum directory,UID:Task_0ygxxek
+[NG] [AN] type:Task,name:retrieve datum directory,UID:Task_0ygxxek;[ST] outgoing_null;[AN] type:Task,name:generate etag,UID:Task_0m00cl3
+[NG] [AN] type:Task,name:generate etag,UID:Task_0m00cl3;[ST] outgoing_null;[AN] type:Task,name:write response etag,UID:Task_051nryv
+[NG] [AN] type:Task,name:write response etag,UID:Task_051nryv;[ST] outgoing_null;[AN] type:IntermediateThrowEvent,name:-,UID:IntermediateThrowEvent_1w5fgqg

@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:change package status new,UID:servicetask1
+[NG] [AN] type:ServiceTask,name:change package status new,UID:servicetask1;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait assigningpackage new,UID:waitAssingPackageAsNew,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait assigningpackage new,UID:waitAssingPackageAsNew,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:get pickup location hub,UID:servicetask2
+[NG] [AN] type:ServiceTask,name:get pickup location hub,UID:servicetask2;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait hub response,UID:WAIT_HUB_RESPONSE,instantiate:false
+[NG] [AN] type:ReceiveTask,name:wait hub response,UID:WAIT_HUB_RESPONSE,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:send push notification customer pickup loction cover,UID:servicetask3
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:change package status schedule pickup,UID:servicetask4
+[NG] [AN] type:ServiceTask,name:send push notification customer pickup loction cover,UID:servicetask3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ServiceTask,name:change package status schedule pickup,UID:servicetask4;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2

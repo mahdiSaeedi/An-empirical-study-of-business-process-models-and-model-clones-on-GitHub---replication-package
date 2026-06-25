@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:customer apply credit,UID:StartEvent_1o4r4ju,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:customer send request per mail internet,UID:Activity_1dqaziq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0whs3hb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_if the volume of the credit is more than twice customers monthly salary;[AN] type:Task,name:request decline automatically without review,UID:Activity_1b2zy6x
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0whs3hb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_if the requested volume of the credit is below half of the customers monthly salary;[AN] type:Task,name:request accept automatically without review,UID:Activity_07l22yd
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0whs3hb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_neither nore;[AN] type:Task,name:request review,UID:Activity_18x5cg6
+[NG] [AN] type:Task,name:request decline automatically without review,UID:Activity_1b2zy6x;[ST] outgoing_null;[AN] type:EndEvent,name:accepetd credit,UID:Event_0dj6xui
+[NG] [AN] type:Task,name:request accept automatically without review,UID:Activity_07l22yd;[ST] outgoing_null;[AN] type:EndEvent,name:accepetd credit,UID:Event_0dj6xui
+[NG] [AN] type:Task,name:request review,UID:Activity_18x5cg6;[ST] outgoing_null;[AN] type:Task,name:via internet,UID:Activity_0ekgddp
+[NG] [AN] type:Task,name:request review,UID:Activity_18x5cg6;[ST] outgoing_null;[AN] type:Task,name:via post,UID:Activity_0agzm56
+[NG] [AN] type:Task,name:customer send request per mail internet,UID:Activity_1dqaziq;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0whs3hb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1q1kdff,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_declaimed;[AN] type:EndEvent,name:end process - archive,UID:Event_1jul0ue
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1q1kdff,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_accepted;[AN] type:Task,name:bank spend three copy contract,UID:Activity_0jpmbv0
+[NG] [AN] type:Task,name:bank spend three copy contract,UID:Activity_0jpmbv0;[ST] outgoing_null;[AN] type:Task,name:signing contract -lrb- side -rrb-,UID:Activity_1jjfelb
+[NG] [AN] type:Task,name:signing contract -lrb- side -rrb-,UID:Activity_1jjfelb;[ST] outgoing_null;[AN] type:Task,name:money ready take,UID:Activity_0v9iayq
+[NG] [AN] type:Task,name:money ready take,UID:Activity_0v9iayq;[ST] outgoing_null;[AN] type:EndEvent,name:end process - succesfully end,UID:Event_1yijzwz
+[NG] [AN] type:Task,name:via internet,UID:Activity_0ekgddp;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1q1kdff,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:via post,UID:Activity_0agzm56;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1q1kdff,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2

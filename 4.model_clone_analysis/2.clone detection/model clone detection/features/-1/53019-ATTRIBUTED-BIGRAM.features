@@ -1,0 +1,17 @@
+[NG] [AN] type:BusinessRuleTask,name:check sample,UID:check_sample;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_1bph47a,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1bph47a,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_ok;[AN] type:BusinessRuleTask,name:assign laboratory,UID:Activity_1qqdeo6
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_1bph47a,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_nok;[AN] type:ParallelGateway,name:-,UID:Gateway_0puwk8x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:sample receive,UID:Event_1pq1vob,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:enter sample,UID:enter_sample
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0puwk8x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:send cancellation mail,UID:sample_cancel_notification
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_0puwk8x,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:dispose sample,UID:Activity_0943gel
+[NG] [AN] type:Task,name:dispose sample,UID:Activity_0943gel;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1q41252,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1q41252,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0ggp35l,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:BusinessRuleTask,name:assign laboratory,UID:Activity_1qqdeo6;[ST] outgoing_null;[AN] type:ManualTask,name:store sample,UID:Activity_05yyot3
+[NG] [AN] type:BusinessRuleTask,name:assign laboratory,UID:Activity_1qqdeo6;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_15w108l
+[NG] [AN] type:ManualTask,name:store sample,UID:Activity_05yyot3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0ggp35l,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ManualTask,name:store sample,UID:Activity_05yyot3;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_15w108l
+[NG] [AN] type:UserTask,name:enter sample,UID:enter_sample;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check sample,UID:check_sample
+[NG] [AN] type:UserTask,name:enter sample,UID:enter_sample;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:lim,UID:DataStoreReference_15w108l
+[NG] [AN] type:ServiceTask,name:send cancellation mail,UID:sample_cancel_notification;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1q41252,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0ggp35l,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:store order,UID:store_order
+[NG] [AN] type:ServiceTask,name:store order,UID:store_order;[ST] outgoing_null;[AN] type:EndEvent,name:sample process,UID:sample_entry_finished

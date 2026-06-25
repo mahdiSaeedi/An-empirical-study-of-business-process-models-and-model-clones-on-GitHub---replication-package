@@ -1,0 +1,56 @@
+[NG] [AN] type:Task,name:abortprocessinstance,UID:_68;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_69
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_70,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_70,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_76,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_70,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_72,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_70,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_74,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_70,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_jbpm-unique-13,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:Task,name:asynchronous signal,UID:_64;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_50
+[NG] [AN] type:Task,name:asynchronous signal,UID:_64;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:asynchronous signal,UID:_65;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_58
+[NG] [AN] type:Task,name:asynchronous signal,UID:_65;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:asynchronous signal,UID:_66;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_59
+[NG] [AN] type:Task,name:asynchronous signal,UID:_66;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:cancel human qa,UID:_67;[ST] outgoing_null;[AN] type:Task,name:cancel automate post-qa,UID:_62
+[NG] [AN] type:Task,name:qa,UID:_8;[ST] outgoing_null;[AN] type:Task,name:read latest version,UID:_30
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_76,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_26,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_72,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_20,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_73,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_72,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_73,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:extract qa datum,UID:_36,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_74,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:handle activation,UID:_28,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_75,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_76,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_75,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:log error,UID:_51,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:Task,name:correct human qa,UID:_25
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accept;[AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_20,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_73,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:correct human qa,UID:_25;[ST] outgoing_null;[AN] type:Task,name:asynchronous signal,UID:_64
+[NG] [AN] type:Task,name:read latest version,UID:_27;[ST] outgoing_null;[AN] type:Task,name:configuration task,UID:_jbpm-unique-7
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_26,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_75,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:handle activation,UID:_28,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:read latest version,UID:_27
+[NG] [AN] type:Task,name:read latest version,UID:_30;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_17,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:automatic post-validation,UID:_41,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_32,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_QA Required;[AN] type:Task,name:qa,UID:_8
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_32,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_QA Not Required;[AN] type:ExclusiveGateway,name:gateway,UID:_35,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Pre-Validation Errors;[AN] type:Task,name:correct automate pre-qa,UID:_47
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Errors;[AN] type:Task,name:cancel automate pre-qa,UID:_60
+[NG] [AN] type:ScriptTask,name:automatic pre-validation,UID:_39,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_38,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:extract qa datum,UID:_36,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_74,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_42,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Post-Validation Errors;[AN] type:Task,name:correct automate post-qa,UID:_52
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_42,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Errors;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:automatic post-validation,UID:_41,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_42,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_46,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:cancel automate pre-qa,UID:_61
+[NG] [AN] type:Task,name:correct automate pre-qa,UID:_47;[ST] outgoing_null;[AN] type:Task,name:asynchronous signal,UID:_66
+[NG] [AN] type:Task,name:set status approve,UID:_44;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_46,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:set status approve,UID:_44;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Status is Approved;[AN] type:ExclusiveGateway,name:gateway,UID:_46,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Status Is Pending;[AN] type:Task,name:set status approve,UID:_44
+[NG] [AN] type:ScriptTask,name:log error,UID:_51,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:abortprocessinstance,UID:_68
+[NG] [AN] type:Task,name:correct automate post-qa,UID:_52;[ST] outgoing_null;[AN] type:Task,name:asynchronous signal,UID:_65
+[NG] [AN] type:Task,name:cancel automate post-qa,UID:_62;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_18,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:cancel automate pre-qa,UID:_61;[ST] outgoing_null;[AN] type:Task,name:cancel human qa,UID:_67
+[NG] [AN] type:Task,name:cancel automate pre-qa,UID:_60;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_32,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_45,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Proceed to QA;[AN] type:ScriptTask,name:automatic pre-validation,UID:_39,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Skip All Human Tasks;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-5,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:configuration task,UID:_jbpm-unique-7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_jbpm-unique-6,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:configuration task,UID:_jbpm-unique-7;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_jbpm-unique-13,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_46,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1

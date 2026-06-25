@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:event bikeapproval process start,UID:BikeCreatedEvent_Received,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create approval,UID:Task_CreateApproval
+[NG] [AN] type:BusinessRuleTask,name:evaluate approval,UID:Task_Decide_Bike_Automatically;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_automaticDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:reject,UID:Task_Reject_Bike;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_Rejected
+[NG] [AN] type:ServiceTask,name:approve,UID:Task_Approve_Bike;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_Approved
+[NG] [AN] type:UserTask,name:manual approval,UID:Task_Decide_Bike_Manually;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_manualDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:create approval,UID:Task_CreateApproval;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:evaluate approval,UID:Task_Decide_Bike_Automatically
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_automaticDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:reject,UID:Task_Reject_Bike
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_automaticDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Manual;[AN] type:UserTask,name:manual approval,UID:Task_Decide_Bike_Manually
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_automaticDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Approved;[AN] type:ServiceTask,name:approve,UID:Task_Approve_Bike
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_manualDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:ServiceTask,name:approve,UID:Task_Approve_Bike
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_manualDecision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Rejected;[AN] type:ServiceTask,name:reject,UID:Task_Reject_Bike

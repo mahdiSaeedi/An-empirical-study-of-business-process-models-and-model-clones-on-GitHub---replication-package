@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:-,UID:start_process,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:change document status,UID:business_submit_action
+[NG] [AN] type:UserTask,name:business user review document,UID:business_review_task;[ST] outgoing_null;[AN] type:ServiceTask,name:change document status,UID:business_submit_action
+[NG] [AN] type:UserTask,name:country user review document,UID:country_review_task;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:country_submit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:regional user review document,UID:regional_review_task;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:regional_submit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:regional_submit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:ServiceTask,name:return document business user,UID:reject_service
+[NG] [AN] type:ExclusiveGateway,name:-,UID:regional_submit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approve;[AN] type:ServiceTask,name:change document status,UID:regional_approve_action
+[NG] [AN] type:ExclusiveGateway,name:-,UID:country_submit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Reject;[AN] type:ServiceTask,name:return document business user,UID:reject_service
+[NG] [AN] type:ExclusiveGateway,name:-,UID:country_submit,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approve;[AN] type:ServiceTask,name:change document status,UID:country_approve_action
+[NG] [AN] type:ServiceTask,name:return document business user,UID:reject_service;[ST] outgoing_null;[AN] type:UserTask,name:business user review document,UID:business_review_task
+[NG] [AN] type:ServiceTask,name:change document status,UID:business_submit_action;[ST] outgoing_null;[AN] type:UserTask,name:country user review document,UID:country_review_task
+[NG] [AN] type:ServiceTask,name:change document status,UID:country_approve_action;[ST] outgoing_null;[AN] type:UserTask,name:regional user review document,UID:regional_review_task
+[NG] [AN] type:ServiceTask,name:change document status,UID:regional_approve_action;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end_process

@@ -1,0 +1,11 @@
+[NG] [AN] type:ServiceTask,name:cek status pembayaran,UID:Task_0td0ob9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ei5meb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:cek status pembayaran,UID:Task_0td0ob9;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:invoice datum store,UID:DataStoreReference_0z6jskn
+[NG] [AN] type:StartEvent,name:permintaan pembatalan,UID:StartEvent_1yj4meo,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:cek status pembayaran,UID:Task_0td0ob9
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ei5meb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:SendTask,name:kirim detail refund,UID:Task_0c00vc3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0ei5meb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_05k803q,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:SendTask,name:kirim detail refund,UID:Task_0c00vc3;[ST] outgoing_null;[AN] type:ServiceTask,name:ubah status pembayaran,UID:Task_054qzyk
+[NG] [AN] type:ServiceTask,name:ubah status pembayaran,UID:Task_054qzyk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_05k803q,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:ubah status pembayaran,UID:Task_054qzyk;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:invoice datum store,UID:DataStoreReference_1cla60e
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_05k803q,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:SendTask,name:kirim detail pembatalan,UID:Task_1ap6314
+[NG] [AN] type:SendTask,name:kirim detail pembatalan,UID:Task_1ap6314;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1dh414w
+[NG] [AN] type:SendTask,name:kirim detail pembatalan,UID:Task_1ap6314;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:car datum store,UID:DataStoreReference_0izqak3

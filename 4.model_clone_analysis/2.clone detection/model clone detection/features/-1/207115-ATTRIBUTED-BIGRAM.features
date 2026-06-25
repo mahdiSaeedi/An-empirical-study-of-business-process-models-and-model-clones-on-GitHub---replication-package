@@ -1,0 +1,7 @@
+[NG] [AN] type:ServiceTask,name:persist ticket,UID:ServiceTask_1;[ST] outgoing_;[AN] type:ServiceTask,name:send notification teacher,UID:ServiceTask_2
+[NG] [AN] type:StartEvent,name:new ticket,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:persist ticket,UID:ServiceTask_1
+[NG] [AN] type:UserTask,name:accept ticket,UID:UserTask_1,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_;[AN] type:UserTask,name:close ticketmake note,UID:UserTask_2
+[NG] [AN] type:ServiceTask,name:send notification teacher,UID:ServiceTask_2;[ST] outgoing_;[AN] type:UserTask,name:accept ticket,UID:UserTask_1,boundaryEventName:,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:close ticketmake note,UID:UserTask_2;[ST] outgoing_;[AN] type:EndEvent,name:ticket close,UID:EndEvent_1
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_;[AN] type:ServiceTask,name:resend notification,UID:ServiceTask_3
+[NG] [AN] type:ServiceTask,name:resend notification,UID:ServiceTask_3;[ST] outgoing_;[AN] type:EndEvent,name:resend,UID:EndEvent_2

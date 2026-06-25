@@ -1,0 +1,32 @@
+[NG] [AN] type:StartEvent,name:september year,UID:_6-84,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:SendTask,name:send nomination form,UID:_6-97
+[NG] [AN] type:SendTask,name:send nomination form,UID:_6-97;[ST] outgoing_;[AN] type:ReceiveTask,name:collect complete form,UID:_6-346,instantiate:false
+[NG] [AN] type:SendTask,name:send nomination form,UID:_6-97;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:nominator,UID:_6-1235
+[NG] [AN] type:ReceiveTask,name:collect complete form,UID:_6-346,instantiate:false;[ST] outgoing_;[AN] type:UserTask,name:screen select preliminary candidate,UID:_6-429
+[NG] [AN] type:ReceiveTask,name:collect complete form,UID:_6-346,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:complete nomination form,UID:_6-53
+[NG] [AN] type:UserTask,name:screen select preliminary candidate,UID:_6-429;[ST] outgoing_;[AN] type:UserTask,name:determine need expert assistance,UID:_6-1102
+[NG] [AN] type:UserTask,name:screen select preliminary candidate,UID:_6-429;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:complete nomination form,UID:_6-53
+[NG] [AN] type:UserTask,name:screen select preliminary candidate,UID:_6-429;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:preliminary candidate,UID:_6-399
+[NG] [AN] type:SendTask,name:send list select preliminary candidate,UID:_6-495;[ST] outgoing_;[AN] type:ReceiveTask,name:collect candidate work assessment report,UID:_6-695,instantiate:false
+[NG] [AN] type:SendTask,name:send list select preliminary candidate,UID:_6-495;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:preliminary candidate,UID:_6-399
+[NG] [AN] type:ReceiveTask,name:collect candidate work assessment report,UID:_6-695,instantiate:false;[ST] outgoing_;[AN] type:UserTask,name:select final candidate work,UID:_6-1244
+[NG] [AN] type:ReceiveTask,name:collect candidate work assessment report,UID:_6-695,instantiate:false;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:candidate assessment,UID:_6-486
+[NG] [AN] type:ExclusiveGateway,name:expert assistance require,UID:_6-675,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:SendTask,name:send list select preliminary candidate,UID:_6-495
+[NG] [AN] type:ExclusiveGateway,name:expert assistance require,UID:_6-675,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:SubProcess,name:write recommendation report,UID:_6-176,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:determine need expert assistance,UID:_6-1102;[ST] outgoing_;[AN] type:ExclusiveGateway,name:expert assistance require,UID:_6-675,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SubProcess,name:write recommendation report,UID:_6-176,triggeredByEvent:false;[ST] outgoing_;[AN] type:SendTask,name:submit report recommendation,UID:_6-669
+[NG] [AN] type:SubProcess,name:write recommendation report,UID:_6-176,triggeredByEvent:false;[ST] dataOutputAssociations;[AN] type:DataObjectReference,name:report recommendation,UID:_6-337
+[NG] [AN] type:SendTask,name:submit report recommendation,UID:_6-669;[ST] outgoing_;[AN] type:UserTask,name:hold nobel prize award ceremony,UID:_6-414
+[NG] [AN] type:SendTask,name:submit report recommendation,UID:_6-669;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:report recommendation,UID:_6-337
+[NG] [AN] type:UserTask,name:hold nobel prize award ceremony,UID:_6-414;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:_6-801
+[NG] [AN] type:UserTask,name:select final candidate work,UID:_6-1244;[ST] outgoing_;[AN] type:SubProcess,name:write recommendation report,UID:_6-176,triggeredByEvent:false
+[NG] [AN] type:UserTask,name:select final candidate work,UID:_6-1244;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:candidate assessment,UID:_6-486
+[NG] [AN] type:StartEvent,name:-,UID:_6-835,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:discuss nomination -lrb- meeting,UID:_6-917
+[NG] [AN] type:UserTask,name:announce nobel prize laureate,UID:_6-848;[ST] outgoing_;[AN] type:EndEvent,name:announcement make,UID:_6-901
+[NG] [AN] type:UserTask,name:discuss nomination -lrb- meeting,UID:_6-917;[ST] outgoing_;[AN] type:UserTask,name:select laureate -lrb- meeting,UID:_6-990
+[NG] [AN] type:UserTask,name:select laureate -lrb- meeting,UID:_6-990;[ST] outgoing_;[AN] type:UserTask,name:announce nobel prize laureate,UID:_6-848
+[NG] [AN] type:StartEvent,name:-,UID:_6-150,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:identify potential nominee -lrb- -rrb-,UID:_6-209
+[NG] [AN] type:UserTask,name:identify potential nominee -lrb- -rrb-,UID:_6-209;[ST] outgoing_;[AN] type:SendTask,name:send nominee complete form -lrb- -rrb-,UID:_6-260
+[NG] [AN] type:SendTask,name:send nominee complete form -lrb- -rrb-,UID:_6-260;[ST] outgoing_;[AN] type:EndEvent,name:nomination form -lrb- -rrb- send,UID:_6-1068
+[NG] [AN] type:StartEvent,name:-,UID:_6-163,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:assess candidate work,UID:_6-550
+[NG] [AN] type:UserTask,name:assess candidate work,UID:_6-550;[ST] outgoing_;[AN] type:SendTask,name:send candidate assessment report,UID:_6-601
+[NG] [AN] type:SendTask,name:send candidate assessment report,UID:_6-601;[ST] outgoing_;[AN] type:EndEvent,name:assessment complete,UID:_6-1215

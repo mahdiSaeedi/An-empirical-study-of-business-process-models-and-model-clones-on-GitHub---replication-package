@@ -1,0 +1,10 @@
+[NG] [AN] type:BoundaryEvent,name:raise sla incident,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_;[AN] type:ServiceTask,name:raiseslaincident,UID:ServiceTask_2
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_2,containingSubprocess:valueinstructionfile,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:createjob,UID:ServiceTask_1,containingSubprocess:valueinstructionfile
+[NG] [AN] type:ServiceTask,name:createjob,UID:ServiceTask_1,containingSubprocess:valueinstructionfile;[ST] outgoing_;[AN] type:CallActivity,name:invokevalueinstructionfile,UID:CallActivity_1,containingSubprocess:valueinstructionfile
+[NG] [AN] type:CallActivity,name:invokevalueinstructionfile,UID:CallActivity_1,containingSubprocess:valueinstructionfile;[ST] outgoing_;[AN] type:ServiceTask,name:check remain,UID:ServiceTask_4,containingSubprocess:valueinstructionfile
+[NG] [AN] type:CallActivity,name:invokevalueinstructionfile,UID:CallActivity_1,containingSubprocess:valueinstructionfile;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:check remain,UID:ServiceTask_4,containingSubprocess:valueinstructionfile;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_3,containingSubprocess:valueinstructionfile
+[NG] [AN] type:SubProcess,name:valueinstructionfile,UID:SubProcess_1,boundaryEventName:raise sla incident,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_;[AN] type:EndEvent,name:end value instruction file,UID:EndEvent_1
+[NG] [AN] type:ServiceTask,name:initialise,UID:ServiceTask_3;[ST] outgoing_;[AN] type:SubProcess,name:valueinstructionfile,UID:SubProcess_1,boundaryEventName:raise sla incident,boundaryEventType:timereventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start value instruction file,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ServiceTask,name:initialise,UID:ServiceTask_3
+[NG] [AN] type:ServiceTask,name:raiseslaincident,UID:ServiceTask_2;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:EndEvent_2

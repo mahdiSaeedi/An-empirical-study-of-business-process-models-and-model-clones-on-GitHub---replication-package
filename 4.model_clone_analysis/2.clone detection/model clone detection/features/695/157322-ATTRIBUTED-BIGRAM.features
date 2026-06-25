@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:product order receive,UID:startFlow,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check requirement start sprint,UID:checkProductTimeFrame
+[NG] [AN] type:ExclusiveGateway,name:time,UID:newSprintLabel,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:ServiceTask,name:groom session,UID:groomingSession
+[NG] [AN] type:ExclusiveGateway,name:time,UID:newSprintLabel,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:EndEvent,name:product lifecycle finish,UID:endFlow
+[NG] [AN] type:ServiceTask,name:check requirement start sprint,UID:checkProductTimeFrame;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:time,UID:newSprintLabel,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:groom session,UID:groomingSession;[ST] outgoing_null;[AN] type:ServiceTask,name:plan session,UID:planningSession
+[NG] [AN] type:ServiceTask,name:daily meeting,UID:implementationStage;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:day implementation,UID:implementationInProgressLabel,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:retrospective meeting,UID:retrospectiveMeeging;[ST] outgoing_null;[AN] type:ServiceTask,name:check requirement start sprint,UID:checkProductTimeFrame
+[NG] [AN] type:ExclusiveGateway,name:day implementation,UID:implementationInProgressLabel,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_NO;[AN] type:ServiceTask,name:review meeting,UID:reviewMeeting
+[NG] [AN] type:ExclusiveGateway,name:day implementation,UID:implementationInProgressLabel,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_YES;[AN] type:ServiceTask,name:daily meeting,UID:implementationStage
+[NG] [AN] type:ServiceTask,name:plan session,UID:planningSession;[ST] outgoing_null;[AN] type:ServiceTask,name:daily meeting,UID:implementationStage
+[NG] [AN] type:ServiceTask,name:review meeting,UID:reviewMeeting;[ST] outgoing_null;[AN] type:ServiceTask,name:retrospective meeting,UID:retrospectiveMeeging

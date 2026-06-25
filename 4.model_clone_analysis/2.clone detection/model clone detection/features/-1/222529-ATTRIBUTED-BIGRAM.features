@@ -1,0 +1,26 @@
+[NG] [AN] type:Task,name:check config file exist,UID:Task_0mrk3y7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06fe6em,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:get prepareservlet request,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:check config file exist,UID:Task_0mrk3y7
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06fe6em,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:Task,name:send config file find json response,UID:Task_1x6srx4
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06fe6em,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:Task,name:load configuration file,UID:Task_0rz1p3z
+[NG] [AN] type:Task,name:prepare request json body,UID:Task_1jh2f3k;[ST] outgoing_null;[AN] type:Task,name:send register file master request,UID:Task_19r2364
+[NG] [AN] type:Task,name:load configuration file,UID:Task_0rz1p3z;[ST] outgoing_null;[AN] type:Task,name:generate servlet request token,UID:Task_0tkstdf
+[NG] [AN] type:Task,name:generate servlet request token,UID:Task_0tkstdf;[ST] outgoing_null;[AN] type:Task,name:prepare request json body,UID:Task_1jh2f3k
+[NG] [AN] type:Task,name:send config file find json response,UID:Task_1x6srx4;[ST] outgoing_null;[AN] type:EndEvent,name:end request process,UID:EndEvent_0ybhycg
+[NG] [AN] type:Task,name:receive response,UID:Task_13qvgdx;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check response status,UID:ExclusiveGateway_1fhjxea,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:check response status,UID:ExclusiveGateway_1fhjxea,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Error;[AN] type:Task,name:write log status response,UID:Task_1f7io9d
+[NG] [AN] type:ExclusiveGateway,name:check response status,UID:ExclusiveGateway_1fhjxea,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:Task,name:write log status response,UID:Task_1f7io9d
+[NG] [AN] type:Task,name:write log status response,UID:Task_1f7io9d;[ST] outgoing_null;[AN] type:Task,name:send success register json response,UID:Task_01y33b0
+[NG] [AN] type:Task,name:write log status response,UID:Task_1f7io9d;[ST] outgoing_null;[AN] type:Task,name:send fail register json response,UID:Task_1gsvarw
+[NG] [AN] type:Task,name:send fail register json response,UID:Task_1gsvarw;[ST] outgoing_null;[AN] type:EndEvent,name:end request process,UID:EndEvent_0ybhycg
+[NG] [AN] type:Task,name:send success register json response,UID:Task_01y33b0;[ST] outgoing_null;[AN] type:EndEvent,name:end request process,UID:EndEvent_0ybhycg
+[NG] [AN] type:Task,name:validate request,UID:Task_1m8ov0u;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0fx3h7f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0fx3h7f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Invalid;[AN] type:EndEvent,name:ignor request,UID:EndEvent_0ogy1zx
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0fx3h7f,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Valid;[AN] type:Task,name:parse json request body,UID:Task_025ey9i
+[NG] [AN] type:Task,name:parse json request body,UID:Task_025ey9i;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid json body,UID:ExclusiveGateway_0q8z314,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid json body,UID:ExclusiveGateway_0q8z314,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_False;[AN] type:Task,name:send error -lrb- invalid json body -rrb- response,UID:Task_1k155yy
+[NG] [AN] type:ExclusiveGateway,name:valid json body,UID:ExclusiveGateway_0q8z314,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_True;[AN] type:Task,name:save file slave link token tuple database,UID:Task_1af0mb6
+[NG] [AN] type:Task,name:save file slave link token tuple database,UID:Task_1af0mb6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1863m18,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1863m18,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:Task,name:write log file status save db,UID:Task_12lz46h
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1863m18,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Error;[AN] type:Task,name:write log file status save db,UID:Task_12lz46h
+[NG] [AN] type:Task,name:write log file status save db,UID:Task_12lz46h;[ST] outgoing_null;[AN] type:Task,name:send error register json response,UID:Task_06n38ub
+[NG] [AN] type:Task,name:write log file status save db,UID:Task_12lz46h;[ST] outgoing_null;[AN] type:Task,name:send successfully register response,UID:Task_1c6liue

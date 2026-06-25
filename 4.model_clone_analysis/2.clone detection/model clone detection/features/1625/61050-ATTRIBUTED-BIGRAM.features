@@ -1,0 +1,15 @@
+[NG] [AN] type:Task,name:evaluate application,UID:Activity_0c7pr2l;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_18rc02m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:reject application,UID:Activity_1fzir3p;[ST] outgoing_null;[AN] type:Task,name:notify customer mail,UID:Activity_0bbrjb1
+[NG] [AN] type:Task,name:notify customer mail,UID:Activity_0bbrjb1;[ST] outgoing_null;[AN] type:EndEvent,name:application reject,UID:Event_1pix15t
+[NG] [AN] type:Task,name:approve application,UID:Activity_13q73wn;[ST] outgoing_null;[AN] type:Task,name:create new bank account,UID:Activity_1g25xsh
+[NG] [AN] type:Task,name:create new bank account,UID:Activity_1g25xsh;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_10y40cx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:send welcome pack,UID:Activity_0jwgxpw;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1mwks43,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send pin number,UID:Activity_0chedcb;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1mwks43,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send bank card,UID:Activity_122ai0l;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:Gateway_1mwks43,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_18rc02m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:approve application,UID:Activity_13q73wn
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_18rc02m,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:reject application,UID:Activity_1fzir3p
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_10y40cx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send bank card,UID:Activity_122ai0l
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_10y40cx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send welcome pack,UID:Activity_0jwgxpw
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_10y40cx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:send pin number,UID:Activity_0chedcb
+[NG] [AN] type:ParallelGateway,name:-,UID:Gateway_1mwks43,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:account create,UID:Event_1uvo9h0
+[NG] [AN] type:StartEvent,name:new online application receive,UID:Event_01l6s3s,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:evaluate application,UID:Activity_0c7pr2l

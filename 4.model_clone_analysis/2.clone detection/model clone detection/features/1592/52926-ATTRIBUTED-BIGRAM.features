@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:Event_0e38gcj,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:decide shipping route,UID:Activity_0h3b55g
+[NG] [AN] type:IntermediateCatchEvent,name:shipment arrive,UID:Event_1xixkxl,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ManualTask,name:handover order,UID:Activity_0abhm2u
+[NG] [AN] type:BusinessRuleTask,name:decide shipping route,UID:Activity_0h3b55g;[ST] outgoing_null;[AN] type:UserTask,name:inform shipping company,UID:Activity_1wkfpn1
+[NG] [AN] type:BusinessRuleTask,name:decide shipping route,UID:Activity_0h3b55g;[ST] dataInputAssociations;[AN] type:DataObjectReference,name:shipping criterion,UID:Flow_15srbnk
+[NG] [AN] type:UserTask,name:inform shipping company,UID:Activity_1wkfpn1;[ST] outgoing_null;[AN] type:UserTask,name:print lablel delivery note,UID:Activity_0jytkw8
+[NG] [AN] type:UserTask,name:print lablel delivery note,UID:Activity_0jytkw8;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:shipment arrive,UID:Event_1xixkxl,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl
+[NG] [AN] type:ManualTask,name:handover order,UID:Activity_0abhm2u;[ST] outgoing_null;[AN] type:UserTask,name:send shipping confirmation,UID:Activity_0sgc2ab
+[NG] [AN] type:UserTask,name:send shipping confirmation,UID:Activity_0sgc2ab;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0gynchg

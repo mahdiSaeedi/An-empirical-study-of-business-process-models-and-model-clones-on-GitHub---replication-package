@@ -1,0 +1,12 @@
+[NG] [AN] type:SendTask,name:send bt request manager,UID:SendTask_1;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive answer manager,UID:ReceiveTask_1,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive answer manager,UID:ReceiveTask_1,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:bt approve,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:bt approve,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:go bt,UID:Task_1
+[NG] [AN] type:ExclusiveGateway,name:bt approve,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:end,UID:EndEvent_2
+[NG] [AN] type:Task,name:go bt,UID:Task_1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_1
+[NG] [AN] type:StartEvent,name:fill bt request,UID:StartEvent_3,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SendTask,name:send bt request manager,UID:SendTask_1
+[NG] [AN] type:UserTask,name:decide bt request,UID:UserTask_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:bt approve,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:bt approve,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:SendTask,name:send bt approval employee,UID:SendTask_2
+[NG] [AN] type:ExclusiveGateway,name:bt approve,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:SendTask,name:send bt rejection employee,UID:SendTask_3
+[NG] [AN] type:SendTask,name:send bt approval employee,UID:SendTask_2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_3
+[NG] [AN] type:SendTask,name:send bt rejection employee,UID:SendTask_3;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:EndEvent_4
+[NG] [AN] type:StartEvent,name:receive bt request employee,UID:StartEvent_4,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:decide bt request,UID:UserTask_2

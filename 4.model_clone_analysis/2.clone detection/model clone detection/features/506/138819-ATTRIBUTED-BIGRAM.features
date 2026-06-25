@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:order request,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:set business key,UID:Activity_08l232d,scriptFormat:javascript
+[NG] [AN] type:IntermediateCatchEvent,name:payment receive,UID:Event_1h1ponr,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:payment successful,UID:Gateway_0bis6y8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:send payment request,UID:Activity_1oll1vg;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:payment receive,UID:Event_1h1ponr,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:fetch goods,UID:Activity_0lq867s,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ScriptTask,name:ship goods,UID:Activity_1rgydg0,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:ship goods,UID:Activity_1rgydg0,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:order deliver,UID:Event_0vwxebc
+[NG] [AN] type:ScriptTask,name:set business key,UID:Activity_08l232d,scriptFormat:javascript;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:apply discount,UID:Activity_17wsyo6
+[NG] [AN] type:BusinessRuleTask,name:apply discount,UID:Activity_17wsyo6;[ST] outgoing_null;[AN] type:ScriptTask,name:calculate amount,UID:Activity_1h9j7xj,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:calculate amount,UID:Activity_1h9j7xj,scriptFormat:javascript;[ST] outgoing_null;[AN] type:SendTask,name:send payment request,UID:Activity_1oll1vg
+[NG] [AN] type:ExclusiveGateway,name:payment successful,UID:Gateway_0bis6y8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:notify failure,UID:Activity_0vyxbkd,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:payment successful,UID:Gateway_0bis6y8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:fetch goods,UID:Activity_0lq867s,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:notify failure,UID:Activity_0vyxbkd,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:order fail,UID:Event_15lca96

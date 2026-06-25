@@ -1,0 +1,20 @@
+[NG] [AN] type:UserTask,name:fill opportunity datum,UID:fill_data;[ST] outgoing_null;[AN] type:UserTask,name:approve opportunity,UID:approve
+[NG] [AN] type:UserTask,name:approve opportunity,UID:approve;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:legal approve opportunity,UID:approve_legal
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:fill opportunity datum,UID:fill_data
+[NG] [AN] type:UserTask,name:legal approve opportunity,UID:approve_legal;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:legal approve,UID:legal_approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:legal approve,UID:legal_approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:rework agreement,UID:rework_agreement
+[NG] [AN] type:ExclusiveGateway,name:legal approve,UID:legal_approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:fill legal datum,UID:fill_legal_data
+[NG] [AN] type:UserTask,name:rework agreement,UID:rework_agreement;[ST] outgoing_null;[AN] type:UserTask,name:legal approve opportunity,UID:approve_legal
+[NG] [AN] type:UserTask,name:fill legal datum,UID:fill_legal_data;[ST] outgoing_null;[AN] type:UserTask,name:approve legal manager,UID:approve_legal_manager
+[NG] [AN] type:UserTask,name:approve legal manager,UID:approve_legal_manager;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:legal manager approve,UID:approve_legal_manager_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:legal manager approve,UID:approve_legal_manager_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:ceo approve,UID:ceo_approve
+[NG] [AN] type:ExclusiveGateway,name:legal manager approve,UID:approve_legal_manager_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:decide rework,UID:decide_rework
+[NG] [AN] type:UserTask,name:ceo approve,UID:ceo_approve;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ceo approve,UID:ceo_approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:decide rework,UID:decide_rework;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:rework,UID:decice_rework_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:rework,UID:decice_rework_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:fill opportunity datum,UID:fill_data
+[NG] [AN] type:ExclusiveGateway,name:rework,UID:decice_rework_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:EndEvent,name:abort,UID:aborted
+[NG] [AN] type:ExclusiveGateway,name:ceo approve,UID:ceo_approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:UserTask,name:decide rework,UID:decide_rework
+[NG] [AN] type:ExclusiveGateway,name:ceo approve,UID:ceo_approve_gw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:upload sign document,UID:upload_signed_document
+[NG] [AN] type:UserTask,name:upload sign document,UID:upload_signed_document;[ST] outgoing_null;[AN] type:EndEvent,name:accept,UID:accepted
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:fill opportunity datum,UID:fill_data

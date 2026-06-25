@@ -1,0 +1,82 @@
+[NG] [AN] type:ScriptTask,name:check require video,UID:_137,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_96,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_167,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_136,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Test Complete;[AN] type:ScriptTask,name:check require video,UID:_137,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_136,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More to Test;[AN] type:Task,name:read subcontent profile,UID:_101
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_139,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_All Video Present;[AN] type:Task,name:signal wait point,UID:_141
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_139,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Missing Video;[AN] type:Task,name:wait video,UID:_140
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_138,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_139,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_138,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare image publish,UID:_102,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:signal wait point,UID:_141;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_143
+[NG] [AN] type:Task,name:wait video,UID:_140;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_142
+[NG] [AN] type:Task,name:image arrive,UID:_131;[ST] outgoing_null;[AN] type:Task,name:read related metadata,UID:_78
+[NG] [AN] type:Task,name:publish endpoint,UID:_130;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_159,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:publish endpoint,UID:_130;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:wait image,UID:_133;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_135
+[NG] [AN] type:Task,name:require video arrive,UID:_132;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_138,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:wait require video,UID:_134;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_126
+[NG] [AN] type:Task,name:signal wait point,UID:_155;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_108,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_154,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_All Prerequisites;[AN] type:Task,name:signal wait point,UID:_155
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_154,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Missing Prerequisites;[AN] type:Task,name:wait prerequisite,UID:_158
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_20,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_171,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:update last publish date,UID:_157;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_160,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:update last publish date,UID:_157;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_159,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:Task,name:update last publish date,UID:_157
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_159,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Failure;[AN] type:ExclusiveGateway,name:gateway,UID:_160,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:wait prerequisite,UID:_158;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_153
+[NG] [AN] type:Task,name:supersede attain lock,UID:_145;[ST] outgoing_null;[AN] type:Task,name:read related term,UID:_88
+[NG] [AN] type:ScriptTask,name:release lock,UID:_144,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_109
+[NG] [AN] type:Task,name:require term present,UID:_147;[ST] outgoing_null;[AN] type:Task,name:profile read,UID:_91
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_171,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_172,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_171,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:log error,UID:_123,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:wait term,UID:_148;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_146
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_169,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_66,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_170,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_169,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_170,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_65,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:subtitle arrive,UID:_163;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_93,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_162,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Subtitle Media present;[AN] type:Task,name:subtitle arrive,UID:_163
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_162,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Subtitle Media Missing;[AN] type:Task,name:wait subtitle,UID:_164
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_172,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_20,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_167,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_169,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_167,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_172,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_167,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_124
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_166,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Video Has Subtitles;[AN] type:ScriptTask,name:prepare subtitle publish,UID:_161,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_166,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Subtitles for Video;[AN] type:ExclusiveGateway,name:gateway,UID:_93,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:prepare subtitle publish,UID:_161,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_162,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_160,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_3
+[NG] [AN] type:Task,name:read current version,UID:_69;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_93,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_65,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:read latest approve,UID:_112
+[NG] [AN] type:Task,name:wait subtitle,UID:_164;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_165
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_93,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_All Content Present;[AN] type:Task,name:require video arrive,UID:_132
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_More Content to Test;[AN] type:ScriptTask,name:prepare video content,UID:_98,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_66,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_170,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:read related metadata,UID:_78;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_154,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:read related metadata,UID:_78;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:read related metadata,UID:_78;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_136,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:prepare image publish,UID:_102,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_115,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:profile read,UID:_91;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_120,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:profile read,UID:_91;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:read related term,UID:_88;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:read related term,UID:_88;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:read related term,UID:_88;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_110,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Publish;[AN] type:Task,name:supersede attain lock,UID:_145
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_110,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Publish Entity;[AN] type:EndEvent,name:end,UID:_111
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_96,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Required Content Not Ready;[AN] type:Task,name:wait require video,UID:_134
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_96,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Test Passed;[AN] type:ExclusiveGateway,name:gateway,UID:_166,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:prepare video content,UID:_98,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:read subcontent profile,UID:_101;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_100,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:read subcontent profile,UID:_101;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:read subcontent profile,UID:_101;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Read Profiles;[AN] type:Task,name:require term present,UID:_147
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Terms Missing;[AN] type:Task,name:wait term,UID:_148
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_119,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_No Terms Required;[AN] type:ScriptTask,name:setup term,UID:_121,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_108,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Publish Required;[AN] type:Task,name:publish endpoint,UID:_130
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_108,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Publish Not Required;[AN] type:ScriptTask,name:release lock,UID:_144,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:commit point,UID:_124;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_65,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:read latest approve,UID:_112;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_110,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_115,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Image Media Present;[AN] type:Task,name:image arrive,UID:_131
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_115,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Image Media Missing;[AN] type:Task,name:wait image,UID:_133
+[NG] [AN] type:ScriptTask,name:log error,UID:_123,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_37
+[NG] [AN] type:ScriptTask,name:setup term,UID:_121,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_120,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_120,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:read current version,UID:_69

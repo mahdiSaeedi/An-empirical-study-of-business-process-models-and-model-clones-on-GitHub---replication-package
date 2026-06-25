@@ -1,0 +1,17 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_0sbcz83,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_0sbcz83,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:SendTask,name:send message,UID:SendTask_1axeo6e
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_0sbcz83,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:read datum db,UID:ServiceTask_110tz80
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_0sbcz83,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:SendTask,name:send message,UID:SendTask_1ykga4l
+[NG] [AN] type:ParallelGateway,name:-,UID:ParallelGateway_0gc3qfl,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:CallActivity,name:call sub-process,UID:CallActivity_0cmk5ye
+[NG] [AN] type:SendTask,name:send message,UID:SendTask_1axeo6e;[ST] outgoing_null;[AN] type:Task,name:continue flow,UID:Task_042nzpr
+[NG] [AN] type:SendTask,name:send message,UID:SendTask_1ykga4l;[ST] outgoing_null;[AN] type:Task,name:continue flow,UID:Task_19l4udg
+[NG] [AN] type:ServiceTask,name:log business uuid,UID:ServiceTask_1svr76w;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_0gc3qfl,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ReceiveTask,name:read message,UID:IntermediateCatchEvent_0kumx69,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:log business uuid,UID:ServiceTask_1svr76w
+[NG] [AN] type:CallActivity,name:call sub-process,UID:CallActivity_0cmk5ye;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0o0bl02
+[NG] [AN] type:CallActivity,name:call sub-process,UID:CallActivity_0cmk5ye;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:ServiceTask,name:read datum db,UID:ServiceTask_110tz80;[ST] outgoing_null;[AN] type:Task,name:continue flow,UID:Task_1xw5d01
+[NG] [AN] type:ReceiveTask,name:wait rest call,UID:ReceiveTask_0rq88j4,instantiate:false;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_0gc3qfl,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:log business datum,UID:ServiceTask_1r1jsma;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ParallelGateway_0gc3qfl,gatewayDirection:unspecified,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:continue flow,UID:Task_042nzpr;[ST] outgoing_null;[AN] type:ReceiveTask,name:read message,UID:IntermediateCatchEvent_0kumx69,instantiate:false
+[NG] [AN] type:Task,name:continue flow,UID:Task_19l4udg;[ST] outgoing_null;[AN] type:ReceiveTask,name:wait rest call,UID:ReceiveTask_0rq88j4,instantiate:false
+[NG] [AN] type:Task,name:continue flow,UID:Task_1xw5d01;[ST] outgoing_null;[AN] type:ServiceTask,name:log business datum,UID:ServiceTask_1r1jsma

@@ -1,0 +1,14 @@
+[NG] [AN] type:StartEvent,name:start,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:InclusiveGateway,name:diverge,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4
+[NG] [AN] type:InclusiveGateway,name:diverge,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_constraint1;[AN] type:Task,name:-,UID:_4
+[NG] [AN] type:InclusiveGateway,name:diverge,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_constraint2;[AN] type:Task,name:-,UID:_5
+[NG] [AN] type:InclusiveGateway,name:diverge,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_constraint3;[AN] type:Task,name:-,UID:_6
+[NG] [AN] type:InclusiveGateway,name:diverge,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:4;[ST] outgoing_constraint4;[AN] type:ExclusiveGateway,name:xor converge,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:-,UID:_4;[ST] outgoing_null;[AN] type:InclusiveGateway,name:converge,UID:_7,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:-,UID:_5;[ST] outgoing_null;[AN] type:InclusiveGateway,name:converge,UID:_7,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:-,UID:_6;[ST] outgoing_null;[AN] type:InclusiveGateway,name:converge,UID:_7,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:InclusiveGateway,name:converge,UID:_7,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:-,UID:_10
+[NG] [AN] type:Task,name:-,UID:_10;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_11
+[NG] [AN] type:Task,name:script,UID:_12;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:xor diverge,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:xor diverge,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_constraint;[AN] type:InclusiveGateway,name:converge,UID:_7,gatewayDirection:converge,gatewayInFlowSize:4,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:xor diverge,UID:_13,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_constraint2;[AN] type:ExclusiveGateway,name:xor converge,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:xor converge,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:script,UID:_12

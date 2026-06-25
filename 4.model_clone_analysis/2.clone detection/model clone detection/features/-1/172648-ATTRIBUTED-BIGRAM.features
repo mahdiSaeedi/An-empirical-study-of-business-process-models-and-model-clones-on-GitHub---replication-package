@@ -1,0 +1,66 @@
+[NG] [AN] type:StartEvent,name:add feed source,UID:StartEvent_1juwmzv,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:parse feed source,UID:Task_12cryjx
+[NG] [AN] type:Task,name:parse feed source,UID:Task_12cryjx;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1wqskps,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:multiple,UID:ExclusiveGateway_0bfgyc9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_multiple feeds;[AN] type:Task,name:show feed source,UID:Task_01qg39x
+[NG] [AN] type:ExclusiveGateway,name:multiple,UID:ExclusiveGateway_0bfgyc9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_one feed;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wb9o6f,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:show feed source,UID:Task_01qg39x;[ST] outgoing_null;[AN] type:Task,name:select feed save,UID:Task_0hdcqoy
+[NG] [AN] type:Task,name:select feed save,UID:Task_0hdcqoy;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wb9o6f,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1wb9o6f,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:check duplicate,UID:Task_1cd4674
+[NG] [AN] type:Task,name:check duplicate,UID:Task_1cd4674;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1tdxvqv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1tdxvqv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:save source,UID:Task_03pvksk
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1tdxvqv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_duplicates;[AN] type:EndEvent,name:-,UID:EndEvent_07ys9vr
+[NG] [AN] type:Task,name:save source,UID:Task_03pvksk;[ST] outgoing_null;[AN] type:Task,name:commit,UID:Task_1qw5sma
+[NG] [AN] type:Task,name:save source,UID:Task_03pvksk;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:feed source,UID:DataStoreReference_0m5abnu
+[NG] [AN] type:Task,name:commit,UID:Task_1qw5sma;[ST] outgoing_null;[AN] type:Task,name:push,UID:Task_19zi8wk
+[NG] [AN] type:Task,name:push,UID:Task_19zi8wk;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_059nise
+[NG] [AN] type:StartEvent,name:gather article,UID:StartEvent_0o4cee8,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:CallActivity,name:git repo config,UID:Task_1d0pifq
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1wqskps,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:multiple,UID:ExclusiveGateway_0bfgyc9,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1wqskps,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:CallActivity,name:git repo config,UID:Task_12v38kc
+[NG] [AN] type:ExclusiveGateway,name:git config,UID:ExclusiveGateway_134kggr,containingSubprocess:git repo config,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no config;[AN] type:Task,name:show git setup,UID:Task_0r9ato5,containingSubprocess:git repo config
+[NG] [AN] type:ExclusiveGateway,name:git config,UID:ExclusiveGateway_134kggr,containingSubprocess:git repo config,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_has git config;[AN] type:Task,name:git pull,UID:Task_0lct2bv,containingSubprocess:git repo config
+[NG] [AN] type:Task,name:show git setup,UID:Task_0r9ato5,containingSubprocess:git repo config;[ST] outgoing_null;[AN] type:UserTask,name:setup git,UID:UserTask_0pe1lmn,containingSubprocess:git repo config
+[NG] [AN] type:UserTask,name:setup git,UID:UserTask_0pe1lmn,containingSubprocess:git repo config;[ST] outgoing_null;[AN] type:Task,name:git clone,UID:Task_1l4bjgk,containingSubprocess:git repo config
+[NG] [AN] type:UserTask,name:setup git,UID:UserTask_0pe1lmn,containingSubprocess:git repo config;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:repo config,UID:DataStoreReference_1t0ew9t
+[NG] [AN] type:Task,name:git clone,UID:Task_1l4bjgk,containingSubprocess:git repo config;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1iyywwd,containingSubprocess:git repo config,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1iyywwd,containingSubprocess:git repo config,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0783avs,containingSubprocess:git repo config
+[NG] [AN] type:Task,name:git pull,UID:Task_0lct2bv,containingSubprocess:git repo config;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_1iyywwd,containingSubprocess:git repo config,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_062zszo,containingSubprocess:git repo config,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:git config,UID:ExclusiveGateway_134kggr,containingSubprocess:git repo config,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:CallActivity,name:git repo config,UID:Task_12v38kc;[ST] outgoing_null;[AN] type:Task,name:commit,UID:Task_1qw5sma
+[NG] [AN] type:CallActivity,name:git repo config,UID:Task_1d0pifq;[ST] outgoing_null;[AN] type:Task,name:pick feed,UID:Task_0rupej9
+[NG] [AN] type:Task,name:pick feed,UID:Task_0rupej9;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1wa67bv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:pick feed,UID:Task_0rupej9;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:feed source,UID:DataStoreReference_0m5abnu
+[NG] [AN] type:Task,name:gather article,UID:Task_19xzwhv;[ST] outgoing_null;[AN] type:Task,name:filter update article,UID:Task_1fg3s5t
+[NG] [AN] type:Task,name:filter update article,UID:Task_1fg3s5t;[ST] outgoing_null;[AN] type:Task,name:remove duplicate,UID:Task_0xwdxse
+[NG] [AN] type:Task,name:remove duplicate,UID:Task_0xwdxse;[ST] outgoing_null;[AN] type:Task,name:updateadd article,UID:Task_0mne8ci
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_1wa67bv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:gather article,UID:Task_19xzwhv
+[NG] [AN] type:Task,name:updateadd article,UID:Task_0mne8ci;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1k0mmj2
+[NG] [AN] type:Task,name:updateadd article,UID:Task_0mne8ci;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:StartEvent,name:filter human,UID:StartEvent_170mofp,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:-,UID:Task_04yq626
+[NG] [AN] type:StartEvent,name:filter machine,UID:StartEvent_0ngnl8q,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:-,UID:Task_00karxu
+[NG] [AN] type:StartEvent,name:read article,UID:StartEvent_083osxr,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:-,UID:Task_080fl0b
+[NG] [AN] type:StartEvent,name:evaluate article,UID:StartEvent_0skitr6,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:-,UID:Task_1eudgzr
+[NG] [AN] type:StartEvent,name:categorize article machine,UID:StartEvent_0jdhkve,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:-,UID:Task_0hk9103
+[NG] [AN] type:Task,name:-,UID:Task_04yq626;[ST] outgoing_null;[AN] type:UserTask,name:set predict label,UID:Task_15dc4lk
+[NG] [AN] type:Task,name:-,UID:Task_04yq626;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:Task,name:-,UID:Task_00karxu;[ST] outgoing_null;[AN] type:Task,name:set score,UID:Task_0bnymo4
+[NG] [AN] type:Task,name:-,UID:Task_00karxu;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:Task,name:-,UID:Task_00karxu;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:score model,UID:DataStoreReference_13ydnze
+[NG] [AN] type:Task,name:-,UID:Task_080fl0b;[ST] outgoing_null;[AN] type:Task,name:open toolbar,UID:Task_0efazgg
+[NG] [AN] type:Task,name:-,UID:Task_080fl0b;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:Task,name:-,UID:Task_1eudgzr;[ST] outgoing_null;[AN] type:UserTask,name:set actual label,UID:Task_16evyc3
+[NG] [AN] type:Task,name:-,UID:Task_0hk9103;[ST] outgoing_null;[AN] type:Task,name:set score,UID:Task_0jwkjgd
+[NG] [AN] type:Task,name:-,UID:Task_0hk9103;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:Task,name:-,UID:Task_0hk9103;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:categorize model,UID:DataStoreReference_170gh07
+[NG] [AN] type:Task,name:set score,UID:Task_0bnymo4;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0uymoxp
+[NG] [AN] type:Task,name:set score,UID:Task_0bnymo4;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:Task,name:open toolbar,UID:Task_0efazgg;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0zicxox
+[NG] [AN] type:Task,name:set score,UID:Task_0jwkjgd;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_073dqy7
+[NG] [AN] type:Task,name:set score,UID:Task_0jwkjgd;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:StartEvent,name:learn model,UID:StartEvent_0znxh6b,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:-,UID:Task_02ouava
+[NG] [AN] type:Task,name:-,UID:Task_02ouava;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_00ysyr6
+[NG] [AN] type:Task,name:-,UID:Task_02ouava;[ST] dataInputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:Task,name:-,UID:Task_02ouava;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:score model,UID:DataStoreReference_13ydnze
+[NG] [AN] type:Task,name:-,UID:Task_02ouava;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:categorize model,UID:DataStoreReference_170gh07
+[NG] [AN] type:UserTask,name:set predict label,UID:Task_15dc4lk;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_07y586k
+[NG] [AN] type:UserTask,name:set predict label,UID:Task_15dc4lk;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u
+[NG] [AN] type:UserTask,name:set actual label,UID:Task_16evyc3;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_03l7axr
+[NG] [AN] type:UserTask,name:set actual label,UID:Task_16evyc3;[ST] dataOutputAssociations;[AN] type:DataStoreReference,name:article,UID:DataStoreReference_0yg746u

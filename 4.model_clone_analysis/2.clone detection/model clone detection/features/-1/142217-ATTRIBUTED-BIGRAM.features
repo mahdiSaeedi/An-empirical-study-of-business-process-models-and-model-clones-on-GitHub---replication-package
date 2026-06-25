@@ -1,0 +1,13 @@
+[NG] [AN] type:UserTask,name:vno osnovnih podatkov,UID:Vnos_osnovnih_podatkov;[ST] outgoing_SequenceFlow;[AN] type:UserTask,name:vno klininih podatkov,UID:Vnos_klinicnih_podatkov
+[NG] [AN] type:StartEvent,name:startnoneevent,UID:StartNoneEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_SequenceFlow;[AN] type:UserTask,name:vno osnovnih podatkov,UID:Vnos_osnovnih_podatkov
+[NG] [AN] type:UserTask,name:vno klininih podatkov,UID:Vnos_klinicnih_podatkov;[ST] outgoing_SequenceFlow;[AN] type:UserTask,name:vno vpraalnika,UID:Vnos_vprasalnika_
+[NG] [AN] type:UserTask,name:vno vpraalnika,UID:Vnos_vprasalnika_;[ST] outgoing_SequenceFlow;[AN] type:UserTask,name:pregled vneenih podatkov,UID:Pregled_vnesenih_podatkov
+[NG] [AN] type:UserTask,name:pregled vneenih podatkov,UID:Pregled_vnesenih_podatkov;[ST] outgoing_SequenceFlow;[AN] type:UserTask,name:vno diagnoze,UID:Vnos_diagnoze
+[NG] [AN] type:UserTask,name:vno diagnoze,UID:Vnos_diagnoze;[ST] outgoing_SequenceFlow;[AN] type:ServiceTask,name:doloi skupino,UID:Doloci_skupino_
+[NG] [AN] type:UserTask,name:vno diagnoze,UID:Vnos_diagnoze;[ST] outgoing_SequenceFlow;[AN] type:EndEvent,name:endnoneevent,UID:EndNoneEvent
+[NG] [AN] type:ServiceTask,name:doloi skupino,UID:Doloci_skupino_;[ST] outgoing_SequenceFlow;[AN] type:ParallelGateway,name:parallelgateway,UID:ParallelGateway,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ParallelGateway,name:parallelgateway,UID:ParallelGateway,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_skupina_kontrolna;[AN] type:ServiceTask,name:dodaj pacienta kontrolno,UID:Dodaj_pacienta_v_kontrolno
+[NG] [AN] type:ParallelGateway,name:parallelgateway,UID:ParallelGateway,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_skupina_eksperiment;[AN] type:ServiceTask,name:dodaj pacienta eksperimentalno,UID:Dodaj_pacienta_v__eksperimentalno
+[NG] [AN] type:ServiceTask,name:dodaj pacienta kontrolno,UID:Dodaj_pacienta_v_kontrolno;[ST] outgoing_SequenceFlow;[AN] type:ParallelGateway,name:parallelgateway,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallelgateway,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_SequenceFlow;[AN] type:EndEvent,name:endnoneevent,UID:EndNoneEvent
+[NG] [AN] type:ServiceTask,name:dodaj pacienta eksperimentalno,UID:Dodaj_pacienta_v__eksperimentalno;[ST] outgoing_SequenceFlow;[AN] type:ParallelGateway,name:parallelgateway,UID:ParallelGateway_2,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1

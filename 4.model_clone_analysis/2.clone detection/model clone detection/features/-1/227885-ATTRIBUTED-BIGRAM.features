@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:create screenshot job,UID:Activity_16tkiw6
+[NG] [AN] type:IntermediateCatchEvent,name:wait seconds,UID:Event_0dkomns,parellelMultiple:false,eventDefinition:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:check screenshot,UID:Activity_0evcz41
+[NG] [AN] type:ServiceTask,name:create screenshot job,UID:Activity_16tkiw6;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:wait seconds,UID:Event_0dkomns,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:upload cloud bucket,UID:Activity_0vyzjsa;[ST] outgoing_null;[AN] type:Task,name:notify slack channel,UID:Activity_16bjybt
+[NG] [AN] type:Task,name:check screenshot,UID:Activity_0evcz41;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:-,UID:Event_1t66mh3,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:IntermediateCatchEvent,name:-,UID:Event_1t66mh3,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:Gateway_1w6fmaw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_1w6fmaw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:upload cloud bucket,UID:Activity_0vyzjsa
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:Gateway_1w6fmaw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:notify slack channel,UID:Activity_1dktaco
+[NG] [AN] type:Task,name:notify slack channel,UID:Activity_1dktaco;[ST] outgoing_null;[AN] type:EndEvent,name:screenshot reject,UID:Event_1l5hwma
+[NG] [AN] type:Task,name:notify slack channel,UID:Activity_16bjybt;[ST] outgoing_null;[AN] type:EndEvent,name:screenshot upload,UID:Event_0yx0mkt

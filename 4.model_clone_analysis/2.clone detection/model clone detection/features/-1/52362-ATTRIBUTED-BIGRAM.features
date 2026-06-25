@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_l1;[AN] type:UserTask,name:assign,UID:assign
+[NG] [AN] type:UserTask,name:assign,UID:assign;[ST] outgoing_l2;[AN] type:ParallelGateway,name:-,UID:e1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:design,UID:design;[ST] outgoing_l5;[AN] type:ParallelGateway,name:-,UID:e2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:UserTask,name:develop,UID:develop;[ST] outgoing_l6;[AN] type:ParallelGateway,name:-,UID:e2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:e1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_l3;[AN] type:UserTask,name:design,UID:design
+[NG] [AN] type:ParallelGateway,name:-,UID:e1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_l4;[AN] type:UserTask,name:develop,UID:develop
+[NG] [AN] type:ParallelGateway,name:-,UID:e2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_l7;[AN] type:UserTask,name:test,UID:test
+[NG] [AN] type:UserTask,name:test,UID:test;[ST] outgoing_l8;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:UserTask,name:test,UID:test;[ST] outgoing_l9;[AN] type:ExclusiveGateway,name:-,UID:e3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:e3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_l11;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:ExclusiveGateway,name:-,UID:e3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_l10;[AN] type:UserTask,name:assign,UID:assign

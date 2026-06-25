@@ -1,0 +1,13 @@
+[NG] [AN] type:ExclusiveGateway,name:validate,UID:ExclusiveGateway_16dfcwp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Valid;[AN] type:ServiceTask,name:create event,UID:Task_0rbppsk
+[NG] [AN] type:ExclusiveGateway,name:validate,UID:ExclusiveGateway_16dfcwp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Invalid;[AN] type:SendTask,name:notify fail event creation,UID:Task_034kmrh
+[NG] [AN] type:ServiceTask,name:validate create event request,UID:Task_00m5xe1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:validate,UID:ExclusiveGateway_16dfcwp,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:create event,UID:Task_0rbppsk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06bg1jw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:receive input,UID:StartEvent_1,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validate create event request,UID:Task_00m5xe1
+[NG] [AN] type:ServiceTask,name:issue ticket,UID:Task_1mypp0p;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0vyrntw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:SendTask,name:notify event create,UID:Task_0jhxdtq;[ST] outgoing_null;[AN] type:EndEvent,name:create event success,UID:EndEvent_04tgayf
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0vyrntw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:SendTask,name:notify event create,UID:Task_0jhxdtq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_0vyrntw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Success;[AN] type:ServiceTask,name:delete event,UID:Task_0epgiwu
+[NG] [AN] type:SendTask,name:notify fail event creation,UID:Task_034kmrh;[ST] outgoing_null;[AN] type:EndEvent,name:create event fail,UID:EndEvent_0mlppsl,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:delete event,UID:Task_0epgiwu;[ST] outgoing_null;[AN] type:SendTask,name:notify fail event creation,UID:Task_034kmrh
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06bg1jw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Success;[AN] type:SendTask,name:notify fail event creation,UID:Task_034kmrh
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_06bg1jw,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:ServiceTask,name:issue ticket,UID:Task_1mypp0p

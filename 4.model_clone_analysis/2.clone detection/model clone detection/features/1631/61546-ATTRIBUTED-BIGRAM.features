@@ -1,0 +1,9 @@
+[NG] [AN] type:Task,name:enter informationsin csi,UID:task_0;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:week school start,UID:timerIntermediateEvent_11,parellelMultiple:false,eventDefinition:timereventdefinitionimpl
+[NG] [AN] type:Task,name:collect description,UID:task_1;[ST] outgoing_null;[AN] type:Task,name:enter informationsin csi,UID:task_0
+[NG] [AN] type:Task,name:assign student free course,UID:task_3;[ST] outgoing_null;[AN] type:Task,name:rebook student csi,UID:task_4
+[NG] [AN] type:Task,name:rebook student csi,UID:task_4;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endEvent_10
+[NG] [AN] type:StartEvent,name:receive description,UID:messageIntermediateCatchEvent_8,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:collect description,UID:task_1
+[NG] [AN] type:StartEvent,name:receive list approve student,UID:messageIntermediateThrowEvent_12,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:assign student free course,UID:task_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:0,gatewayOutFlowSize:2;[ST] outgoing_to many students;[AN] type:Task,name:choose student,UID:task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:exclusiveGateway_7,gatewayDirection:unspecified,gatewayInFlowSize:0,gatewayOutFlowSize:2;[ST] outgoing_not to meany students;[AN] type:EndEvent,name:-,UID:endEvent_6
+[NG] [AN] type:StartEvent,name:month befor school start,UID:timerStartEvent_14,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:give course describtion,UID:task_2

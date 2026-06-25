@@ -1,0 +1,49 @@
+[NG] [AN] type:StartEvent,name:startprocess,UID:_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:set workflow context,UID:_jbpm-unique-5
+[NG] [AN] type:ScriptTask,name:prepare filter asset,UID:_2,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:read content exist,UID:_6
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_EntityFound in MM;[AN] type:ExclusiveGateway,name:gateway,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Entity Not Found in Media Manager;[AN] type:ScriptTask,name:setup content create mm,UID:_17,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:update content mm,UID:_4;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_88
+[NG] [AN] type:Task,name:update content mm,UID:_4;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:read content exist,UID:_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_3,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:read content exist,UID:_6;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:load configuration,UID:_9;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:load configuration,UID:_9;[ST] dataOutputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:create content mm,UID:_10;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_86
+[NG] [AN] type:Task,name:create content mm,UID:_10;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:move content mezzanine,UID:_40
+[NG] [AN] type:ScriptTask,name:log error,UID:_85,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_21,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ScriptTask,name:setup content create mm,UID:_17,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:create content mm,UID:_10
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_84,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:trigger contain entity,UID:_42
+[NG] [AN] type:IntermediateCatchEvent,name:signal,UID:_19,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl;[ST] outgoing_null;[AN] type:ScriptTask,name:log error,UID:_85,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:commit point,UID:_87;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_84,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:setup entity update mm,UID:_18,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:update content mm,UID:_4
+[NG] [AN] type:Task,name:commit point,UID:_86;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_14,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ScriptTask,name:handle activation,UID:_23,scriptFormat:http   wwwjavacomjava;[ST] outgoing_null;[AN] type:Task,name:load configuration,UID:_9
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_83,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Content;[AN] type:ExclusiveGateway,name:gateway,UID:_84,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_83,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Has Content;[AN] type:Task,name:update content approve,UID:_82
+[NG] [AN] type:Task,name:hybrid delete,UID:_93;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:update content approve,UID:_82;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_87
+[NG] [AN] type:Task,name:update content approve,UID:_82;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:retrieve video info file,UID:_24;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_52,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:commit point,UID:_89
+[NG] [AN] type:Task,name:retrieve subtitle file,UID:_94;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_52,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_95,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:IntermediateCatchEvent,name:signal,UID:_19,parellelMultiple:false,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:ParallelGateway,name:gateway,UID:_95,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:handle activation,UID:_23,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:read content mm,UID:_29;[ST] outgoing_null;[AN] type:ScriptTask,name:setup entity update mm,UID:_18,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:commit point,UID:_89;[ST] outgoing_null;[AN] type:Task,name:attain lock,UID:_90
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_91,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Remove From Processed Folder;[AN] type:Task,name:hybrid delete,UID:_93
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_91,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Retain In Processed Folder;[AN] type:ExclusiveGateway,name:gateway,UID:_92,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:commit point,UID:_88;[ST] outgoing_null;[AN] type:Task,name:read contain entity,UID:_53
+[NG] [AN] type:Task,name:trigger contain entity,UID:_42;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:_54,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:trigger contain entity,UID:_42;[ST] dataInputAssociations;[AN] type:Property,name:-
+[NG] [AN] type:Task,name:attain lock,UID:_90;[ST] outgoing_null;[AN] type:Task,name:read content mm,UID:_29
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is Video;[AN] type:Task,name:retrieve video info file,UID:_24
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is Subtitle;[AN] type:Task,name:retrieve subtitle file,UID:_94
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_51,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Is Image;[AN] type:Task,name:retrieve image info file,UID:_49
+[NG] [AN] type:Task,name:retrieve image info file,UID:_49;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_52,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:move content mezzanine,UID:_40;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_91,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Orphan Content;[AN] type:EndEvent,name:end,UID:_16,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Notify Containing Entity;[AN] type:ExclusiveGateway,name:gateway,UID:_83,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:gateway,UID:_52,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ScriptTask,name:prepare filter asset,UID:_2,scriptFormat:http   wwwjavacomjava
+[NG] [AN] type:Task,name:set workflow context,UID:_jbpm-unique-5;[ST] outgoing_null;[AN] type:ParallelGateway,name:gateway,UID:_95,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:read contain entity,UID:_53;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:gateway,UID:_41,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2

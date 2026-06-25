@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:timesheet_submit,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:validate timssheet,UID:ts_validation
+[NG] [AN] type:ServiceTask,name:validate timssheet,UID:ts_validation;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid,UID:valid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:valid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Valid;[AN] type:ServiceTask,name:save approval,UID:disable_and_save_for_approval
+[NG] [AN] type:ExclusiveGateway,name:valid,UID:valid,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Invalid;[AN] type:ServiceTask,name:invalidnotification,UID:invalid_ts_notification
+[NG] [AN] type:ServiceTask,name:save approval,UID:disable_and_save_for_approval;[ST] outgoing_null;[AN] type:UserTask,name:approver review,UID:approve_decision
+[NG] [AN] type:ServiceTask,name:invalidnotification,UID:invalid_ts_notification;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:UserTask,name:approver review,UID:approve_decision;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:approval_result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:approval_result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ServiceTask,name:approval,UID:timesheet_approved_task
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:approval_result,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Denied;[AN] type:ServiceTask,name:denial task,UID:deny_task
+[NG] [AN] type:ServiceTask,name:approval,UID:timesheet_approved_task;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:ServiceTask,name:denial task,UID:deny_task;[ST] outgoing_null;[AN] type:ScriptTask,name:email notification task,UID:scripttask1,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:email notification task,UID:scripttask1,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2

@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:load irb personnel,UID:ScriptTask_LoadPersonnel,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:load irb personnel,UID:ScriptTask_LoadPersonnel,scriptFormat:null;[ST] outgoing_null;[AN] type:ScriptTask,name:check pi,UID:Activity_0bg56lv,scriptFormat:null
+[NG] [AN] type:UserTask,name:update pi info,UID:Activity_EditPI;[ST] outgoing_null;[AN] type:ScriptTask,name:check study coordinator,UID:Activity_0r8pam5,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:check pi,UID:Activity_0bg56lv,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:pi cnt,UID:Gateway_CheckForPI,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:pi cnt,UID:Gateway_CheckForPI,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_1 PI from PB;[AN] type:UserTask,name:update pi info,UID:Activity_EditPI
+[NG] [AN] type:ExclusiveGateway,name:pi cnt,UID:Gateway_CheckForPI,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No PI from PB;[AN] type:ManualTask,name:show pi,UID:Activity_1qwzwyi
+[NG] [AN] type:ManualTask,name:show pi,UID:Activity_1qwzwyi;[ST] outgoing_null;[AN] type:ScriptTask,name:check study coordinator,UID:Activity_0r8pam5,scriptFormat:null
+[NG] [AN] type:ScriptTask,name:check study coordinator,UID:Activity_0r8pam5,scriptFormat:null;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0jykh6r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0jykh6r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_1 or more Study Coordinators;[AN] type:UserTask,name:update sc info,UID:Activity_1bcnjyq
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0jykh6r,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No Study Coordinators;[AN] type:EndEvent,name:-,UID:EndEvent_1qor16n
+[NG] [AN] type:UserTask,name:update sc info,UID:Activity_1bcnjyq;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1qor16n

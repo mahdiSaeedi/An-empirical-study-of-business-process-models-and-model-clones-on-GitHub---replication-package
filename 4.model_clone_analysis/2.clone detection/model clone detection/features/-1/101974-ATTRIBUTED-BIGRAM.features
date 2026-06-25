@@ -1,0 +1,19 @@
+[NG] [AN] type:StartEvent,name:order payment receive,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0vgfn6a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check inventory,UID:Task_0gvsaac;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:ingredient stock,UID:ExclusiveGateway_0x9eqdv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:ingredient stock,UID:ExclusiveGateway_0x9eqdv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:print order barcode,UID:Task_0wjqqpv
+[NG] [AN] type:ExclusiveGateway,name:ingredient stock,UID:ExclusiveGateway_0x9eqdv,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:order miss ingredient,UID:Task_12rfp1l
+[NG] [AN] type:Task,name:print order barcode,UID:Task_0wjqqpv;[ST] outgoing_null;[AN] type:Task,name:pick base carton,UID:Task_1jn5l4u
+[NG] [AN] type:Task,name:estimate dispatch date,UID:Task_09tsv3u;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ml2o69,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0vgfn6a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:check inventory,UID:Task_0gvsaac
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0vgfn6a,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_10uxvy3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:calcuate order weight,UID:Task_07c9yde;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ml2o69,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:print shipping label,UID:Task_1ya6wz2;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0w1i0h3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:add ingredient mix,UID:Task_023fe3l;[ST] outgoing_null;[AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0w1i0h3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0w1i0h3,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:EndEvent,name:order ready delivery,UID:EndEvent_04frc7v
+[NG] [AN] type:Task,name:pick base carton,UID:Task_1jn5l4u;[ST] outgoing_null;[AN] type:Task,name:add ingredient mix,UID:Task_023fe3l
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_10uxvy3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:estimate dispatch date,UID:Task_09tsv3u
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_10uxvy3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:calcuate order weight,UID:Task_07c9yde
+[NG] [AN] type:ParallelGateway,name:-,UID:ExclusiveGateway_0ml2o69,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:obtain delivery quote,UID:Task_17kdb8m
+[NG] [AN] type:ServiceTask,name:obtain delivery quote,UID:Task_17kdb8m;[ST] outgoing_null;[AN] type:ServiceTask,name:order delivery collection,UID:Task_1fg2q32
+[NG] [AN] type:ServiceTask,name:order delivery collection,UID:Task_1fg2q32;[ST] outgoing_null;[AN] type:Task,name:print shipping label,UID:Task_1ya6wz2
+[NG] [AN] type:ServiceTask,name:order miss ingredient,UID:Task_12rfp1l;[ST] outgoing_null;[AN] type:Task,name:check inventory,UID:Task_0gvsaac

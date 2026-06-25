@@ -1,0 +1,7 @@
+[NG] [AN] type:StartEvent,name:-,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check-form,UID:check-form
+[NG] [AN] type:ServiceTask,name:check-form,UID:check-form;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:form-completed-decision-gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:form-completed-decision-gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_formOK;[AN] type:ServiceTask,name:send-confirmation-email,UID:send-confirmation-email
+[NG] [AN] type:ExclusiveGateway,name:-,UID:form-completed-decision-gateway,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_formNotOK;[AN] type:UserTask,name:fix-error,UID:fix-errors
+[NG] [AN] type:UserTask,name:fix-error,UID:fix-errors;[ST] outgoing_null;[AN] type:ServiceTask,name:check-form,UID:check-form
+[NG] [AN] type:ServiceTask,name:send-confirmation-email,UID:send-confirmation-email;[ST] outgoing_null;[AN] type:UserTask,name:confirm-email,UID:confirm-email
+[NG] [AN] type:UserTask,name:confirm-email,UID:confirm-email;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:end

@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:persist order,UID:persistOrder
+[NG] [AN] type:ServiceTask,name:persist order,UID:persistOrder;[ST] outgoing_null;[AN] type:UserTask,name:approve order,UID:approveOrder
+[NG] [AN] type:UserTask,name:approve order,UID:approveOrder;[ST] outgoing_null;[AN] type:ServiceTask,name:persist validation,UID:persistValidation
+[NG] [AN] type:ServiceTask,name:send rejection,UID:Task_14l7676;[ST] outgoing_null;[AN] type:EndEvent,name:order reject,UID:EndEvent_0ph31zc
+[NG] [AN] type:ExclusiveGateway,name:order approve,UID:ExclusiveGateway_1l1iqey,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:send rejection,UID:Task_14l7676
+[NG] [AN] type:ExclusiveGateway,name:order approve,UID:ExclusiveGateway_1l1iqey,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:UserTask,name:prepare pizza,UID:PreparePizza
+[NG] [AN] type:ServiceTask,name:persist validation,UID:persistValidation;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:order approve,UID:ExclusiveGateway_1l1iqey,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:prepare pizza,UID:PreparePizza;[ST] outgoing_null;[AN] type:EndEvent,name:pizza prepared,UID:EndEvent_0qoillw,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:StartEvent,name:pick pizza,UID:PickUpPizza,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:select deliver,UID:Task_0gfp08g
+[NG] [AN] type:UserTask,name:deliver pizza,UID:DeliverPizza;[ST] outgoing_null;[AN] type:EndEvent,name:pizza deliver,UID:PizzaDelivered,eventDefinition:messageeventdefinitionimpl
+[NG] [AN] type:BusinessRuleTask,name:select deliver,UID:Task_0gfp08g;[ST] outgoing_null;[AN] type:UserTask,name:deliver pizza,UID:DeliverPizza

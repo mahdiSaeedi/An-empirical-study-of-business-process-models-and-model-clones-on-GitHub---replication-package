@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:initialise delivery process,UID:init,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:initialise delivery process,UID:init,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ScriptTask,name:update status preparation,UID:status_preparation,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:update status preparation,UID:status_preparation,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:preparation,UID:preparation
+[NG] [AN] type:UserTask,name:preparation,UID:preparation;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:release cancel,UID:delivery_decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:release cancel,UID:delivery_decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:release,UID:release,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:release cancel,UID:delivery_decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:cancel delivery,UID:cancel,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:release,UID:release,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:release,UID:released
+[NG] [AN] type:UserTask,name:release,UID:released;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:release cancel,UID:received_decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:release cancel,UID:received_decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:mark delivery receive,UID:receive,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:release cancel,UID:received_decision,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:cancel delivery,UID:cancel,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:mark delivery receive,UID:receive,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:end
+[NG] [AN] type:ScriptTask,name:cancel delivery,UID:cancel,scriptFormat:groovy;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:end

@@ -1,0 +1,10 @@
+[NG] [AN] type:StartEvent,name:-,UID:sid-3371E92F-28BA-40BD-A72C-BCBC1B39B547,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:checkcredit,UID:checkCredit,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:checkcredit,UID:checkCredit,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:createapplication,UID:createApplication
+[NG] [AN] type:ServiceTask,name:createapplication,UID:createApplication;[ST] outgoing_null;[AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:escalation timer,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:UserTask,name:evaluate loan request,UID:evaluateLoanRequest,boundaryEventName:escalation timer,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:escalation timer,UID:escalationTimer,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:loan evaluation manager,UID:evaluateRequestByManager
+[NG] [AN] type:UserTask,name:loan evaluation manager,UID:evaluateRequestByManager;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:mail task,UID:mailtask1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:approvalGateway,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:process request,UID:processRequest
+[NG] [AN] type:ServiceTask,name:mail task,UID:mailtask1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-DE846D7E-6429-4C31-BD48-8239AB39F633
+[NG] [AN] type:UserTask,name:process request,UID:processRequest;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:sid-DE846D7E-6429-4C31-BD48-8239AB39F633

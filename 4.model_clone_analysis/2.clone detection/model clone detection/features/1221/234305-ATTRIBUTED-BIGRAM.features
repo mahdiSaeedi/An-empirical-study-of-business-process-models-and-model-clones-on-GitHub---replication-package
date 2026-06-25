@@ -1,0 +1,15 @@
+[NG] [AN] type:Task,name:a-syntax,UID:task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:b-preliminary,UID:task_2
+[NG] [AN] type:Task,name:b-preliminary,UID:task_2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:c-request,UID:task_3
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:Task,name:e-evaluation,UID:task_5
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_3,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:c-request,UID:task_3;[ST] outgoing_;[AN] type:Task,name:d-expecting,UID:task_4
+[NG] [AN] type:Task,name:d-expecting,UID:task_4;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:e-evaluation,UID:task_5;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:Task,name:a-syntax,UID:task_1
+[NG] [AN] type:StartEvent,name:-,UID:startEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:-,UID:endEvent_1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_5,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:-,UID:xor_6,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:xor_4,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:1

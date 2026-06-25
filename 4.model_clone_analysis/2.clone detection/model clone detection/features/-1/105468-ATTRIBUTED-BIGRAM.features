@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:user provide info,UID:Activity_0hvxta2
+[NG] [AN] type:ServiceTask,name:create user,UID:Activity_19r8pyo;[ST] outgoing_null;[AN] type:ServiceTask,name:confirm creation,UID:Activity_1u65vbd
+[NG] [AN] type:ServiceTask,name:validate user info,UID:Activity_0bilv0b;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid info,UID:Gateway_0a77wsk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid info,UID:Gateway_0a77wsk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:validate user nif,UID:Activity_1v5k2ye
+[NG] [AN] type:ExclusiveGateway,name:valid info,UID:Gateway_0a77wsk,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:creation cancel,UID:Event_1ikhuea
+[NG] [AN] type:ExclusiveGateway,name:user already exist,UID:Gateway_1hdfvfq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ServiceTask,name:validate user info,UID:Activity_0bilv0b
+[NG] [AN] type:ExclusiveGateway,name:user already exist,UID:Gateway_1hdfvfq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:EndEvent,name:creation cancel,UID:Event_1f5jzxq
+[NG] [AN] type:UserTask,name:user provide info,UID:Activity_0hvxta2;[ST] outgoing_null;[AN] type:ServiceTask,name:check user exist,UID:Activity_1qodhjr
+[NG] [AN] type:ServiceTask,name:check user exist,UID:Activity_1qodhjr;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:user already exist,UID:Gateway_1hdfvfq,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:validate user nif,UID:Activity_1v5k2ye;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:valid nif,UID:Gateway_1x0vl1p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:valid nif,UID:Gateway_1x0vl1p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ServiceTask,name:create user,UID:Activity_19r8pyo
+[NG] [AN] type:ExclusiveGateway,name:valid nif,UID:Gateway_1x0vl1p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:EndEvent,name:creation cancel,UID:Event_0pwqspn
+[NG] [AN] type:ServiceTask,name:confirm creation,UID:Activity_1u65vbd;[ST] outgoing_null;[AN] type:EndEvent,name:user create,UID:Event_042kgfq

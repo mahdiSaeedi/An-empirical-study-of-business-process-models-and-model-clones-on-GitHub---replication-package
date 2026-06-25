@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:print user info,UID:printUserInfo
+[NG] [AN] type:ServiceTask,name:print user info,UID:printUserInfo;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check user gender,UID:checkUserGender,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:print male info,UID:printMaleInfo;[ST] outgoing_null;[AN] type:ReceiveTask,name:decide user result,UID:decideUserResult,instantiate:false
+[NG] [AN] type:ServiceTask,name:print female info,UID:printFemaleInfo;[ST] outgoing_null;[AN] type:ReceiveTask,name:decide user result,UID:decideUserResult,instantiate:false
+[NG] [AN] type:ExclusiveGateway,name:check user gender,UID:checkUserGender,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_male;[AN] type:ServiceTask,name:print male info,UID:printMaleInfo
+[NG] [AN] type:ExclusiveGateway,name:check user gender,UID:checkUserGender,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_female;[AN] type:ServiceTask,name:print female info,UID:printFemaleInfo
+[NG] [AN] type:ReceiveTask,name:decide user result,UID:decideUserResult,instantiate:false;[ST] outgoing_null;[AN] type:ServiceTask,name:print user result,UID:printUserResult
+[NG] [AN] type:ServiceTask,name:print user result,UID:printUserResult;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent

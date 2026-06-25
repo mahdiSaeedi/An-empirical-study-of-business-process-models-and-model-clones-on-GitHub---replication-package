@@ -1,0 +1,8 @@
+[NG] [AN] type:UserTask,name:review application,UID:_4D8B1228-EC62-4C90-B375-B07645213469;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:decision,UID:_B6E8020C-45F8-46BD-B6ED-658A9D2EA729,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:Task,name:send email,UID:_8269B0D0-3AA0-426C-8911-EB82CF9656DE;[ST] outgoing_null;[AN] type:UserTask,name:review application,UID:_4D8B1228-EC62-4C90-B375-B07645213469
+[NG] [AN] type:UserTask,name:manager review,UID:_6C735840-DF49-47DA-B8EA-D414E3C1DDA3;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_DA97CE76-0AA9-4BA6-9C2C-935BE7409BC7
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:_B6E8020C-45F8-46BD-B6ED-658A9D2EA729,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_reject;[AN] type:UserTask,name:legal review,UID:_F7A7CB7F-B1AD-4E15-9DBC-69BB927DFEC1
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:_B6E8020C-45F8-46BD-B6ED-658A9D2EA729,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_approve;[AN] type:EndEvent,name:end,UID:_5C30321D-61B7-4D5B-9B6E-ACBEB1CA99A0
+[NG] [AN] type:ExclusiveGateway,name:decision,UID:_B6E8020C-45F8-46BD-B6ED-658A9D2EA729,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_send_to_manager;[AN] type:UserTask,name:manager review,UID:_6C735840-DF49-47DA-B8EA-D414E3C1DDA3
+[NG] [AN] type:UserTask,name:legal review,UID:_F7A7CB7F-B1AD-4E15-9DBC-69BB927DFEC1;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:_0190BA2E-F2A6-49FB-82AF-AD018CAB4323
+[NG] [AN] type:StartEvent,name:start,UID:_49093764-A049-41E6-9592-E8E18AD5886C,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:send email,UID:_8269B0D0-3AA0-426C-8911-EB82CF9656DE

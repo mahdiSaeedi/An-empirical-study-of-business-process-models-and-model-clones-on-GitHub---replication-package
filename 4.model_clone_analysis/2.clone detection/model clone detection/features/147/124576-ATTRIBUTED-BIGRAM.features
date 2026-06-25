@@ -1,0 +1,13 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:registrationform,UID:user_task_form
+[NG] [AN] type:UserTask,name:registrationform,UID:user_task_form;[ST] outgoing_null;[AN] type:ServiceTask,name:validation,UID:Validation
+[NG] [AN] type:ServiceTask,name:validation,UID:Validation;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:user validation,UID:userValidation,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:email verification,UID:Email_verification;[ST] outgoing_null;[AN] type:UserTask,name:verify email,UID:verify_email
+[NG] [AN] type:UserTask,name:verify email,UID:verify_email;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:token valid,UID:ExclusiveGateway_1ncggbb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ExclusiveGateway,name:reviewer,UID:ExclusiveGateway_1by9lbg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0rowaxl
+[NG] [AN] type:ExclusiveGateway,name:reviewer,UID:ExclusiveGateway_1by9lbg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:approve reviewer,UID:approve_reviewer
+[NG] [AN] type:UserTask,name:approve reviewer,UID:approve_reviewer;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_1tx1a22
+[NG] [AN] type:ExclusiveGateway,name:user validation,UID:userValidation,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:email verification,UID:Email_verification
+[NG] [AN] type:ExclusiveGateway,name:user validation,UID:userValidation,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:UserTask,name:registrationform,UID:user_task_form
+[NG] [AN] type:ExclusiveGateway,name:token valid,UID:ExclusiveGateway_1ncggbb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reviewer,UID:ExclusiveGateway_1by9lbg,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:token valid,UID:ExclusiveGateway_1ncggbb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:ServiceTask,name:email verification,UID:Email_verification
+[NG] [AN] type:ExclusiveGateway,name:token valid,UID:ExclusiveGateway_1ncggbb,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0q78qgc

@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_explicit approval required;[AN] type:UserTask,name:explicit approval,UID:explicitApproval
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_explicit approval not required;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4
+[NG] [AN] type:UserTask,name:explicit approval,UID:explicitApproval;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4
+[NG] [AN] type:UserTask,name:check order scf west,UID:checkOrderSCFWest;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_SCF West;[AN] type:UserTask,name:check order scf west,UID:checkOrderSCFWest
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_SCF Middle;[AN] type:UserTask,name:check order scf middle,UID:checkOrderSCFMiddle
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_SCF East;[AN] type:UserTask,name:check order scf east,UID:checkOrderSCFEast
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:2,gatewayOutFlowSize:4;[ST] outgoing_SCF South;[AN] type:UserTask,name:check order scf south,UID:checkOrderSCFSouth
+[NG] [AN] type:UserTask,name:check order scf middle,UID:checkOrderSCFMiddle;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:check order scf east,UID:checkOrderSCFEast;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1
+[NG] [AN] type:UserTask,name:check order scf south,UID:checkOrderSCFSouth;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

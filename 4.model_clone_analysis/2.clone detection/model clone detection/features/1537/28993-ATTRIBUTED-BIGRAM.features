@@ -1,0 +1,11 @@
+[NG] [AN] type:UserTask,name:se connecter,UID:usertask1,lane:salarie,process:;[ST] outgoing_null;[AN] type:CallActivity,name:call activity,UID:callactivity1,lane:salarie,process:
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,lane:salarie,process:,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:se connecter,UID:usertask1,lane:salarie,process:
+[NG] [AN] type:CallActivity,name:call activity,UID:callactivity1,lane:salarie,process:;[ST] outgoing_null;[AN] type:UserTask,name:soumettre demande,UID:usertask2,lane:salarie,process:
+[NG] [AN] type:CallActivity,name:call activity,UID:callactivity1,lane:salarie,process:;[ST] calledElementRef;[AN] type:CallableElement,name:-
+[NG] [AN] type:UserTask,name:soumettre demande,UID:usertask2,lane:salarie,process:;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,lane:salarie,process:,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,lane:salarie,process:,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:script resaisir,UID:scripttask1,lane:salarie,process:,scriptFormat:groovy
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,lane:salarie,process:,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ScriptTask,name:nombrejoursok,UID:scripttask2,lane:salarie,process:,scriptFormat:groovy
+[NG] [AN] type:ScriptTask,name:script resaisir,UID:scripttask1,lane:salarie,process:,scriptFormat:groovy;[ST] outgoing_null;[AN] type:UserTask,name:soumettre demande,UID:usertask2,lane:salarie,process:
+[NG] [AN] type:ScriptTask,name:nombrejoursok,UID:scripttask2,lane:salarie,process:,scriptFormat:groovy;[ST] outgoing_null;[AN] type:ServiceTask,name:service task,UID:servicetask1,lane:secretaire,process:
+[NG] [AN] type:ServiceTask,name:service task,UID:servicetask1,lane:secretaire,process:;[ST] outgoing_null;[AN] type:UserTask,name:reccuperer info,UID:usertask3,lane:secretaire,process:
+[NG] [AN] type:UserTask,name:reccuperer info,UID:usertask3,lane:secretaire,process:;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1,lane:secretaire,process:

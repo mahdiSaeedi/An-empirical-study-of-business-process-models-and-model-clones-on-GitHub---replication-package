@@ -1,0 +1,24 @@
+[NG] [AN] type:StartEvent,name:start,UID:eStartIDS,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:initiate id,UID:stInitiateIDS
+[NG] [AN] type:ServiceTask,name:initiate id,UID:stInitiateIDS;[ST] outgoing_null;[AN] type:UserTask,name:build id,UID:utBuildIDS
+[NG] [AN] type:UserTask,name:build id,UID:utBuildIDS;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:foreign npl upload,UID:utUploadDocs;[ST] outgoing_null;[AN] type:ServiceTask,name:generate file,UID:stGenerateFiles
+[NG] [AN] type:ServiceTask,name:generate file,UID:stGenerateFiles;[ST] outgoing_Filing Decision;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exManualOrAuto,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exManualOrAuto,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Manual Upload;[AN] type:UserTask,name:upload manually,UID:utUploadManually
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exManualOrAuto,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Automatic;[AN] type:ServiceTask,name:update id upload queue,UID:stUpdateUploadQueue
+[NG] [AN] type:UserTask,name:upload manually,UID:utUploadManually;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:eFinish
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exUploadStatus,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Success;[AN] type:ServiceTask,name:update internal filing info,UID:stUpdateFilingInfo
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exUploadStatus,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Failure;[AN] type:UserTask,name:upload manually,UID:utUploadManually
+[NG] [AN] type:ServiceTask,name:update internal filing info,UID:stUpdateFilingInfo;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:eFinish
+[NG] [AN] type:ManualTask,name:upload pto -lrb- asynch -rrb-,UID:mtUploadFiles;[ST] outgoing_Upload Status;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exUploadStatus,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:notify attorney,UID:stNotifyAttorney;[ST] outgoing_null;[AN] type:ManualTask,name:close notification,UID:mtCloseNotification
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exAttorneyResponse,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Don't File IDS;[AN] type:ServiceTask,name:discard id,UID:stDiscardIDS
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exAttorneyResponse,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Approve;[AN] type:ServiceTask,name:approve id,UID:stApproveIDS
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exAttorneyResponse,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Request Changes;[AN] type:ServiceTask,name:request change,UID:stRequestChanges
+[NG] [AN] type:ManualTask,name:close notification,UID:mtCloseNotification;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exAttorneyResponse,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:ServiceTask,name:discard id,UID:stDiscardIDS;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:eFinish
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_File IDS;[AN] type:UserTask,name:foreign npl upload,UID:utUploadDocs
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Submit to Attorney;[AN] type:ServiceTask,name:notify attorney,UID:stNotifyAttorney
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway2,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_Discard IDS;[AN] type:ServiceTask,name:discard id,UID:stDiscardIDS
+[NG] [AN] type:ServiceTask,name:update id upload queue,UID:stUpdateUploadQueue;[ST] outgoing_null;[AN] type:ManualTask,name:upload pto -lrb- asynch -rrb-,UID:mtUploadFiles
+[NG] [AN] type:ServiceTask,name:approve id,UID:stApproveIDS;[ST] outgoing_null;[AN] type:UserTask,name:build id,UID:utBuildIDS
+[NG] [AN] type:ServiceTask,name:request change,UID:stRequestChanges;[ST] outgoing_null;[AN] type:UserTask,name:build id,UID:utBuildIDS

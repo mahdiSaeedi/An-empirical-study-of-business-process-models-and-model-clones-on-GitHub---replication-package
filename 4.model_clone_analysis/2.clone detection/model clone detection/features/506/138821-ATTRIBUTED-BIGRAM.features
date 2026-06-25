@@ -1,0 +1,11 @@
+[NG] [AN] type:StartEvent,name:order place,UID:OrderPlacedStartEvent,parellelMultiple:false,eventDefinition:messageeventdefinitionimpl,isInterrupting:true;[ST] outgoing_null;[AN] type:ScriptTask,name:set business key,UID:SetBusinessKeyTask,scriptFormat:javascript
+[NG] [AN] type:SendTask,name:send payment request,UID:SendPaymentRequestTask;[ST] outgoing_null;[AN] type:ReceiveTask,name:receive payment,UID:ReceivePaymentTask,instantiate:false
+[NG] [AN] type:ReceiveTask,name:receive payment,UID:ReceivePaymentTask,instantiate:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:payment ok,UID:Gateway_0q9v2bx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ScriptTask,name:fetch goods,UID:FetchGoodsTask,scriptFormat:javascript;[ST] outgoing_null;[AN] type:ScriptTask,name:ship goods,UID:ShipGoodsTask,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:ship goods,UID:ShipGoodsTask,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:order complete,UID:Event_16gyk51
+[NG] [AN] type:ScriptTask,name:set business key,UID:SetBusinessKeyTask,scriptFormat:javascript;[ST] outgoing_null;[AN] type:BusinessRuleTask,name:check discount,UID:Activity_1c8kyoz
+[NG] [AN] type:BusinessRuleTask,name:check discount,UID:Activity_1c8kyoz;[ST] outgoing_null;[AN] type:ScriptTask,name:calculate discount,UID:Activity_0dxm8b9,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:calculate discount,UID:Activity_0dxm8b9,scriptFormat:javascript;[ST] outgoing_null;[AN] type:SendTask,name:send payment request,UID:SendPaymentRequestTask
+[NG] [AN] type:ExclusiveGateway,name:payment ok,UID:Gateway_0q9v2bx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:ScriptTask,name:fetch goods,UID:FetchGoodsTask,scriptFormat:javascript
+[NG] [AN] type:ExclusiveGateway,name:payment ok,UID:Gateway_0q9v2bx,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:ScriptTask,name:notify payment fail,UID:Activity_0lvacck,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:notify payment fail,UID:Activity_0lvacck,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:payment fail,UID:Event_0j3utal

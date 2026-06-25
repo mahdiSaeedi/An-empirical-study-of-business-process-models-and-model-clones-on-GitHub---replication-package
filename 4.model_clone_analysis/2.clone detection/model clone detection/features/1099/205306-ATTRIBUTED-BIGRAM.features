@@ -1,0 +1,16 @@
+[NG] [AN] type:StartEvent,name:startregistrationevent,UID:startRegistrationEvent,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:click-registrationtask,UID:Task1_Registration
+[NG] [AN] type:UserTask,name:click-registrationtask,UID:Task1_Registration;[ST] outgoing_null;[AN] type:ServiceTask,name:saveregistrationsubmissiondataservice,UID:saveRegistrationSubmissionDataService
+[NG] [AN] type:ServiceTask,name:sendingemail,UID:sendingEmailServiceTask;[ST] outgoing_null;[AN] type:UserTask,name:confirmationemailtask,UID:confirmationEmailTask
+[NG] [AN] type:UserTask,name:confirmationemailtask,UID:confirmationEmailTask;[ST] outgoing_null;[AN] type:ServiceTask,name:activatinguser,UID:activatingUserServiceTask
+[NG] [AN] type:ExclusiveGateway,name:reviewer,UID:ExclusiveGateway_Reviewer,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ServiceTask,name:saveusersevice,UID:saveUserSeviceTask
+[NG] [AN] type:ExclusiveGateway,name:reviewer,UID:ExclusiveGateway_Reviewer,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:UserTask,name:confirmationreviewertask,UID:confirmationReviewerTask
+[NG] [AN] type:UserTask,name:confirmationreviewertask,UID:confirmationReviewerTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01laxpf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:scientificfieldstask,UID:Task2_ScientificFields;[ST] outgoing_null;[AN] type:ServiceTask,name:savedataservice,UID:saveDataServiceTask
+[NG] [AN] type:ServiceTask,name:activatinguser,UID:activatingUserServiceTask;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:reviewer,UID:ExclusiveGateway_Reviewer,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ServiceTask,name:saveuserreviewersevicetask,UID:saveUserReviewerSeviceTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endRegistrationEvent1
+[NG] [AN] type:ServiceTask,name:saveusersevice,UID:saveUserSeviceTask;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:endRegistrationEvent2
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01laxpf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_user is simple user;[AN] type:ServiceTask,name:saveuserservice,UID:Task_1paqdxz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_01laxpf,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_user is reviewer;[AN] type:ServiceTask,name:saveuserreviewersevicetask,UID:saveUserReviewerSeviceTask
+[NG] [AN] type:ServiceTask,name:saveuserservice,UID:Task_1paqdxz;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:EndEvent_0778jub
+[NG] [AN] type:ServiceTask,name:savedataservice,UID:saveDataServiceTask;[ST] outgoing_null;[AN] type:ServiceTask,name:sendingemail,UID:sendingEmailServiceTask
+[NG] [AN] type:ServiceTask,name:saveregistrationsubmissiondataservice,UID:saveRegistrationSubmissionDataService;[ST] outgoing_null;[AN] type:UserTask,name:scientificfieldstask,UID:Task2_ScientificFields

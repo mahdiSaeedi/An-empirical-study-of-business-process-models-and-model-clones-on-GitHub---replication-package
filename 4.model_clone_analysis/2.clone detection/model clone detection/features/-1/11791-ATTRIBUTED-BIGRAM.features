@@ -1,0 +1,12 @@
+[NG] [AN] type:StartEvent,name:search option,UID:StartEvent_1iuxl2z,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:get request,UID:Task_0mrc1ua
+[NG] [AN] type:Task,name:get request,UID:Task_0mrc1ua;[ST] outgoing_null;[AN] type:Task,name:prompt signing signup,UID:Task_0v12uo5
+[NG] [AN] type:Task,name:prompt signing signup,UID:Task_0v12uo5;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:sign sign,UID:ExclusiveGateway_1l375a8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:propose order member,UID:Task_1588q7f;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:response,UID:ExclusiveGateway_1qmyc3p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:sign sign,UID:ExclusiveGateway_1l375a8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Yes;[AN] type:Task,name:propose order member,UID:Task_1588q7f
+[NG] [AN] type:ExclusiveGateway,name:sign sign,UID:ExclusiveGateway_1l375a8,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_No;[AN] type:Task,name:propose order guest,UID:Task_1sk5iv1
+[NG] [AN] type:Task,name:propose order guest,UID:Task_1sk5iv1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_03lredu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:response,UID:ExclusiveGateway_1qmyc3p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Accepted;[AN] type:EndEvent,name:end,UID:EndEvent_1nh8tfm
+[NG] [AN] type:ExclusiveGateway,name:response,UID:ExclusiveGateway_1qmyc3p,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:Task,name:payment option,UID:Task_11ill4x
+[NG] [AN] type:Task,name:payment option,UID:Task_11ill4x;[ST] outgoing_null;[AN] type:EndEvent,name:payment,UID:EndEvent_16hbqzz
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_03lredu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Accepted;[AN] type:EndEvent,name:end,UID:EndEvent_1nh8tfm
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_03lredu,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Accepted;[AN] type:Task,name:payment option,UID:Task_11ill4x

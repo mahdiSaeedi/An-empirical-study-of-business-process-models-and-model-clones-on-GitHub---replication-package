@@ -1,0 +1,8 @@
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0fptn49,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Approved;[AN] type:ServiceTask,name:publish twitter,UID:ServiceTask_0gfjq4h,boundaryEventName:duplicate tweet,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0fptn49,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_Not Approved;[AN] type:ScriptTask,name:publish,UID:ScriptTask_0cahv0b,scriptFormat:javascript
+[NG] [AN] type:ScriptTask,name:publish,UID:ScriptTask_0cahv0b,scriptFormat:javascript;[ST] outgoing_null;[AN] type:EndEvent,name:tweet reject,UID:EndEvent_10r0lsj
+[NG] [AN] type:ServiceTask,name:publish twitter,UID:ServiceTask_0gfjq4h,boundaryEventName:duplicate tweet,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_;[AN] type:EndEvent,name:tweet handle,UID:EndEvent_0516lne
+[NG] [AN] type:UserTask,name:review tweet,UID:UserTask_04ephwk;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:approve,UID:ExclusiveGateway_0fptn49,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:StartEvent,name:tweet write,UID:StartEvent_1m9iiei,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:UserTask,name:review tweet,UID:UserTask_04ephwk
+[NG] [AN] type:BoundaryEvent,name:duplicate tweet,UID:BoundaryEvent_00elrt9,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:UserTask,name:amend tweet,UID:Task_1ozmq66
+[NG] [AN] type:UserTask,name:amend tweet,UID:Task_1ozmq66;[ST] outgoing_null;[AN] type:UserTask,name:review tweet,UID:UserTask_04ephwk

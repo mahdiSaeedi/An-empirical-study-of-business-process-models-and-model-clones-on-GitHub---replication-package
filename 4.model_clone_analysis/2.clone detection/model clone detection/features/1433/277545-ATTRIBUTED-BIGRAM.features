@@ -1,0 +1,76 @@
+[NG] [AN] type:StartEvent,name:start,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_;[AN] type:Task,name:lock node,UID:Task_11
+[NG] [AN] type:Task,name:send mail,UID:Task_14;[ST] outgoing_;[AN] type:Task,name:unlock node,UID:Task_16
+[NG] [AN] type:Task,name:unlock node,UID:Task_16;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:unlock node,UID:Task_16;[ST] dataInputAssociations;[AN] type:Property,name:nodeid
+[NG] [AN] type:Task,name:unlock node,UID:Task_16;[ST] dataInputAssociations;[AN] type:Property,name:workspace
+[NG] [AN] type:Task,name:send mail,UID:Task_12;[ST] outgoing_;[AN] type:UserTask,name:review,UID:UserTask_1
+[NG] [AN] type:Task,name:send mail,UID:Task_12;[ST] dataInputAssociations;[AN] type:Property,name:locale
+[NG] [AN] type:UserTask,name:review,UID:UserTask_1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:review accept,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:review,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:review,UID:UserTask_1;[ST] dataInputAssociations;[AN] type:Property,name:scheduleddate
+[NG] [AN] type:UserTask,name:review,UID:UserTask_1;[ST] dataOutputAssociations;[AN] type:Property,name:publicationoutcome
+[NG] [AN] type:UserTask,name:review,UID:UserTask_1;[ST] dataOutputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:UserTask,name:review,UID:UserTask_1;[ST] dataOutputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:review,UID:UserTask_1;[ST] dataOutputAssociations;[AN] type:Property,name:scheduleddate
+[NG] [AN] type:ExclusiveGateway,name:review accept,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_reject;[AN] type:Task,name:send mail,UID:Task_14
+[NG] [AN] type:ExclusiveGateway,name:review accept,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_publishNow;[AN] type:ExclusiveGateway,name:publish,UID:ExclusiveGateway_11yu2xh,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:review accept,UID:ExclusiveGateway_1,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_accept;[AN] type:ExclusiveGateway,name:date specify,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:lock node,UID:Task_11;[ST] outgoing_null;[AN] type:Task,name:check task permission,UID:Task_1
+[NG] [AN] type:Task,name:lock node,UID:Task_11;[ST] dataInputAssociations;[AN] type:Property,name:nodeid
+[NG] [AN] type:Task,name:lock node,UID:Task_11;[ST] dataInputAssociations;[AN] type:Property,name:workspace
+[NG] [AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_;[AN] type:EndEvent,name:end,UID:EndEvent_3,eventDefinition:terminateeventdefinitionimpl
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] outgoing_;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:nodeid
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:workspace
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:user
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:workflow
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:Task,name:publish node,UID:Task_15;[ST] dataInputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:Task,name:send mail,UID:Task_13;[ST] outgoing_;[AN] type:Task,name:publish node,UID:Task_15
+[NG] [AN] type:ExclusiveGateway,name:publish,UID:ExclusiveGateway_11yu2xh,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:send mail,UID:Task_13
+[NG] [AN] type:UserTask,name:reschedule,UID:UserTask_2,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:bypass type,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:UserTask,name:reschedule,UID:UserTask_2,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] dataInputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:reschedule,UID:UserTask_2,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] dataInputAssociations;[AN] type:Property,name:scheduleddate
+[NG] [AN] type:UserTask,name:reschedule,UID:UserTask_2,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] dataOutputAssociations;[AN] type:Property,name:bypassoutcome
+[NG] [AN] type:UserTask,name:reschedule,UID:UserTask_2,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] dataOutputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:UserTask,name:reschedule,UID:UserTask_2,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] dataOutputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:reschedule,UID:UserTask_2,boundaryEventName:,boundaryEventType:timereventdefinitionimpl;[ST] dataOutputAssociations;[AN] type:Property,name:scheduleddate
+[NG] [AN] type:Task,name:check task permission,UID:Task_1;[ST] outgoing_;[AN] type:ExclusiveGateway,name:user validation permission,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:check task permission,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:nodeid
+[NG] [AN] type:Task,name:check task permission,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:workspace
+[NG] [AN] type:Task,name:check task permission,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:locale
+[NG] [AN] type:Task,name:check task permission,UID:Task_1;[ST] dataInputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:ExclusiveGateway,name:user validation permission,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:send mail,UID:Task_12
+[NG] [AN] type:ExclusiveGateway,name:user validation permission,UID:ExclusiveGateway_2,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:ExclusiveGateway,name:check date validity,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:schedule,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:ExclusiveGateway,name:publish,UID:ExclusiveGateway_11yu2xh,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:schedule,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:send mail,UID:Task_4
+[NG] [AN] type:ExclusiveGateway,name:publication ready,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_publishRightNow;[AN] type:ExclusiveGateway,name:publish,UID:ExclusiveGateway_11yu2xh,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:publication ready,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_abort;[AN] type:Task,name:send mail,UID:Task_5
+[NG] [AN] type:ExclusiveGateway,name:publication ready,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3;[ST] outgoing_schedulePublication;[AN] type:ExclusiveGateway,name:check date validity,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check date valid,UID:Task_2;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:scheduling entry point,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:check date valid,UID:Task_2;[ST] dataInputAssociations;[AN] type:Property,name:scheduleddate
+[NG] [AN] type:Task,name:check date valid,UID:Task_2;[ST] dataOutputAssociations;[AN] type:Property,name:scheduling
+[NG] [AN] type:UserTask,name:schedule,UID:UserTask_3;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:publication ready,UID:ExclusiveGateway_5,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:3
+[NG] [AN] type:UserTask,name:schedule,UID:UserTask_3;[ST] dataInputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:schedule,UID:UserTask_3;[ST] dataInputAssociations;[AN] type:Property,name:scheduleddate
+[NG] [AN] type:UserTask,name:schedule,UID:UserTask_3;[ST] dataOutputAssociations;[AN] type:Property,name:bypassoutcome
+[NG] [AN] type:UserTask,name:schedule,UID:UserTask_3;[ST] dataOutputAssociations;[AN] type:Property,name:currentuser
+[NG] [AN] type:UserTask,name:schedule,UID:UserTask_3;[ST] dataOutputAssociations;[AN] type:Property,name:jcrtitle
+[NG] [AN] type:UserTask,name:schedule,UID:UserTask_3;[ST] dataOutputAssociations;[AN] type:Property,name:scheduleddate
+[NG] [AN] type:ExclusiveGateway,name:bypass type,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_reschedule;[AN] type:ExclusiveGateway,name:scheduling entry point,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:bypass type,UID:ExclusiveGateway_7,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_publishNow;[AN] type:ExclusiveGateway,name:publish,UID:ExclusiveGateway_11yu2xh,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:ExclusiveGateway,name:scheduling entry point,UID:ExclusiveGateway_8,gatewayDirection:converge,gatewayInFlowSize:2,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:schedule,UID:ExclusiveGateway_4,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:Task,name:send mail,UID:Task_3;[ST] outgoing_null;[AN] type:UserTask,name:schedule,UID:UserTask_3
+[NG] [AN] type:Task,name:send mail,UID:Task_3;[ST] dataInputAssociations;[AN] type:Property,name:locale
+[NG] [AN] type:BoundaryEvent,name:-,UID:BoundaryEvent_1,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:publish,UID:ExclusiveGateway_11yu2xh,gatewayDirection:converge,gatewayInFlowSize:5,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send mail,UID:Task_4;[ST] outgoing_null;[AN] type:UserTask,name:reschedule,UID:UserTask_2,boundaryEventName:,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:Task,name:send mail,UID:Task_4;[ST] dataInputAssociations;[AN] type:Property,name:locale
+[NG] [AN] type:Task,name:send mail,UID:Task_5;[ST] outgoing_null;[AN] type:Task,name:unlock node,UID:Task_6
+[NG] [AN] type:Task,name:unlock node,UID:Task_6;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:ExclusiveGateway_3,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:unlock node,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:nodeid
+[NG] [AN] type:Task,name:unlock node,UID:Task_6;[ST] dataInputAssociations;[AN] type:Property,name:workspace
+[NG] [AN] type:ExclusiveGateway,name:check date validity,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:Task,name:check date valid,UID:Task_2
+[NG] [AN] type:ExclusiveGateway,name:date specify,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_no;[AN] type:Task,name:send mail,UID:Task_3
+[NG] [AN] type:ExclusiveGateway,name:date specify,UID:ExclusiveGateway_9,gatewayDirection:diverge,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_yes;[AN] type:Task,name:send mail,UID:Task_7
+[NG] [AN] type:Task,name:send mail,UID:Task_7;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:check date validity,UID:ExclusiveGateway_6,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:1
+[NG] [AN] type:Task,name:send mail,UID:Task_7;[ST] dataInputAssociations;[AN] type:Property,name:locale

@@ -1,0 +1,30 @@
+[NG] [AN] type:StartEvent,name:start,UID:startevent1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:ServiceTask,name:check termination date,UID:CheckForTerminationDate,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ServiceTask,name:get email config list,UID:getConfigDetails,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6
+[NG] [AN] type:UserTask,name:receive ack pmo,UID:AckFormPMO;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:mail remove account access,UID:MailToIT
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:mail tm,UID:mailToTMS
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:mail lm,UID:mailToLMS
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:mail expense,UID:mailToExpense
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:mail pmo close project,UID:mailtask1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:6;[ST] outgoing_null;[AN] type:ServiceTask,name:mail admin,UID:adminMailtask
+[NG] [AN] type:ServiceTask,name:mail remove account access,UID:MailToIT;[ST] outgoing_null;[AN] type:UserTask,name:receive ack,UID:AckFormIT
+[NG] [AN] type:UserTask,name:receive ack,UID:AckFormIT;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:mail tm,UID:mailToTMS;[ST] outgoing_null;[AN] type:UserTask,name:receive ack tm,UID:usertask2
+[NG] [AN] type:UserTask,name:receive ack tm,UID:usertask2;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:mail lm,UID:mailToLMS;[ST] outgoing_null;[AN] type:UserTask,name:receive ack lm,UID:usertask3
+[NG] [AN] type:UserTask,name:receive ack lm,UID:usertask3;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:mail expense,UID:mailToExpense;[ST] outgoing_null;[AN] type:UserTask,name:receive ack expense system,UID:usertask4
+[NG] [AN] type:UserTask,name:receive ack expense system,UID:usertask4;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:1;[ST] outgoing_null;[AN] type:ServiceTask,name:mail hr,UID:mailtask3
+[NG] [AN] type:ServiceTask,name:mail pmo close project,UID:mailtask1;[ST] outgoing_null;[AN] type:UserTask,name:receive ack pmo,UID:AckFormPMO
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror1,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error mail admin,UID:mailtask2
+[NG] [AN] type:ServiceTask,name:check termination date,UID:CheckForTerminationDate,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:ServiceTask,name:get email config list,UID:getConfigDetails,boundaryEventName:error,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:ExclusiveGateway,name:exclusive gateway,UID:exclusivegateway1,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent3
+[NG] [AN] type:ServiceTask,name:error mail admin,UID:mailtask2;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent2
+[NG] [AN] type:BoundaryEvent,name:error,UID:boundaryerror2,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:error mail admin,UID:mailtask2
+[NG] [AN] type:ServiceTask,name:mail hr,UID:mailtask3;[ST] outgoing_null;[AN] type:UserTask,name:receive ack hr team,UID:usertask5
+[NG] [AN] type:UserTask,name:receive ack hr team,UID:usertask5;[ST] outgoing_null;[AN] type:ServiceTask,name:notification employee,UID:notificationToEmployee
+[NG] [AN] type:ServiceTask,name:mail admin,UID:adminMailtask;[ST] outgoing_null;[AN] type:UserTask,name:receive ack admin team,UID:ackFromAdminUserTask
+[NG] [AN] type:UserTask,name:receive ack admin team,UID:ackFromAdminUserTask;[ST] outgoing_null;[AN] type:ParallelGateway,name:parallel gateway,UID:parallelgateway2,gatewayDirection:unspecified,gatewayInFlowSize:6,gatewayOutFlowSize:1
+[NG] [AN] type:ServiceTask,name:notification employee,UID:notificationToEmployee;[ST] outgoing_null;[AN] type:EndEvent,name:end,UID:endevent1

@@ -1,0 +1,9 @@
+[NG] [AN] type:StartEvent,name:start,UID:start,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:SubProcess,name:multiple user approval task,UID:mutipleApproval,boundaryEventName:intercept reject,boundaryEventType:conditionaleventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:StartEvent,name:start sub,UID:startSub,containingSubprocess:multiple user approval task,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:manual approval,UID:manualApproval,containingSubprocess:multiple user approval task
+[NG] [AN] type:UserTask,name:manual approval,UID:manualApproval,containingSubprocess:multiple user approval task;[ST] outgoing_null;[AN] type:EndEvent,name:end sub,UID:endSub,containingSubprocess:multiple user approval task
+[NG] [AN] type:SubProcess,name:multiple user approval task,UID:mutipleApproval,boundaryEventName:intercept reject,boundaryEventType:conditionaleventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ServiceTask,name:user approve,UID:approveUser
+[NG] [AN] type:BoundaryEvent,name:intercept reject,UID:interceptRejected,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:ServiceTask,name:user reject,UID:rejectUser
+[NG] [AN] type:ServiceTask,name:user reject,UID:rejectUser;[ST] outgoing_null;[AN] type:EndEvent,name:complete,UID:end
+[NG] [AN] type:ServiceTask,name:user approve,UID:approveUser;[ST] outgoing_null;[AN] type:EndEvent,name:complete,UID:end
+[NG] [AN] type:BoundaryEvent,name:validate manual approval,UID:interceptAccepted,parellelMultiple:false,eventDefinition:conditionaleventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:ServiceTask,name:validate approval,UID:approvalValidation
+[NG] [AN] type:ServiceTask,name:validate approval,UID:approvalValidation;[ST] outgoing_null;[AN] type:EndEvent,name:complete,UID:end

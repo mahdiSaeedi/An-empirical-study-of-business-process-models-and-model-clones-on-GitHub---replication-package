@@ -1,0 +1,8 @@
+[NG] [AN] type:StartEvent,name:-,UID:StartEvent_1,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:UserTask,name:accept book reveiw form,UID:AcceptBookReveiwForm
+[NG] [AN] type:UserTask,name:accept book reveiw form,UID:AcceptBookReveiwForm;[ST] outgoing_null;[AN] type:ServiceTask,name:set book status,UID:SetBookStatus
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0l6cepe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_interestedInBook;[AN] type:SendTask,name:send confirmation mail writer,UID:SendConfirmationMailToWriter
+[NG] [AN] type:ExclusiveGateway,name:-,UID:Gateway_0l6cepe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2;[ST] outgoing_bookDenied;[AN] type:UserTask,name:add explenation deny,UID:AddExplenationForDenying
+[NG] [AN] type:UserTask,name:add explenation deny,UID:AddExplenationForDenying;[ST] outgoing_null;[AN] type:SendTask,name:send cancelation mail writer,UID:SendCancelationMailToWriter
+[NG] [AN] type:SendTask,name:send cancelation mail writer,UID:SendCancelationMailToWriter;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0a3h1ep,eventDefinition:signaleventdefinitionimpl
+[NG] [AN] type:SendTask,name:send confirmation mail writer,UID:SendConfirmationMailToWriter;[ST] outgoing_null;[AN] type:EndEvent,name:-,UID:Event_0wnjfxi
+[NG] [AN] type:ServiceTask,name:set book status,UID:SetBookStatus;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:-,UID:Gateway_0l6cepe,gatewayDirection:unspecified,gatewayInFlowSize:1,gatewayOutFlowSize:2

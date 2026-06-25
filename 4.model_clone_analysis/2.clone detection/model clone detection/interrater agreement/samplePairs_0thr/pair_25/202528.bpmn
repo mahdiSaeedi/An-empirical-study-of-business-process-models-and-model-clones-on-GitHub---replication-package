@@ -1,0 +1,403 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:camunda="http://camunda.org/schema/1.0/bpmn" id="Definitions_1" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="1.2.2">
+  <bpmn:collaboration id="Collaboration_1p3y7xj">
+    <bpmn:participant id="Participant_1y1abmx" name="Hiring" processRef="HiringEmployee" />
+  </bpmn:collaboration>
+  <bpmn:process id="HiringEmployee" name="Hirring new employee" isExecutable="true">
+    <bpmn:laneSet>
+      <bpmn:lane id="Lane_1niocqh" name="Head of Dep">
+        <bpmn:flowNodeRef>ExclusiveGateway_16fk8yg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_1i8dq6z</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_dep_head</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_05ubjif</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1vr15zf" name="HR">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_0ja2hei</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_00ihmi4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_1f87fx0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_0zuc3x4</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0sdp66q" name="IT DEP">
+        <bpmn:flowNodeRef>Task_0oq0y4e</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_1hxkhy7" name="Office-manager">
+        <bpmn:flowNodeRef>Task_1yyo3w9</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0y3king" name="Head of Unit">
+        <bpmn:flowNodeRef>ExclusiveGateway_1glarty</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_unit_head</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>ExclusiveGateway_1jus1w0</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_0gx2u0h" name="System">
+        <bpmn:flowNodeRef>Task_096mgzv</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:sequenceFlow id="SequenceFlow_17mckii" sourceRef="ExclusiveGateway_1jus1w0" targetRef="ExclusiveGateway_05ubjif">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${managersApprove}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_0005jmd" sourceRef="Task_0ja2hei" targetRef="EndEvent_0zuc3x4" />
+    <bpmn:sequenceFlow id="SequenceFlow_0uithym" sourceRef="Task_0ja2hei" targetRef="ExclusiveGateway_1glarty" />
+    <bpmn:sequenceFlow id="SequenceFlow_0ufn0mk" name="No&#10;" sourceRef="ExclusiveGateway_1i8dq6z" targetRef="Task_0ja2hei">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!managersApprove}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_1f7nqi6" name="No" sourceRef="ExclusiveGateway_1jus1w0" targetRef="Task_0ja2hei">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!managersApprove}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_1u01lwb" sourceRef="StartEvent_1" targetRef="ExclusiveGateway_1glarty" />
+    <bpmn:sequenceFlow id="SequenceFlow_0f5xvrt" sourceRef="Task_unit_head" targetRef="ExclusiveGateway_1jus1w0" />
+    <bpmn:startEvent id="StartEvent_1" name="open application&#10;" camunda:formKey="embedded:/forms/hiring/hr-request.html">
+      <bpmn:extensionElements>
+        <camunda:executionListener delegateExpression="${hiringStartEvent}" event="end" />
+      </bpmn:extensionElements>
+      <bpmn:outgoing>SequenceFlow_1u01lwb</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:sequenceFlow id="SequenceFlow_15n0scw" sourceRef="ExclusiveGateway_1i8dq6z" targetRef="ExclusiveGateway_16fk8yg">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${managersApprove}</bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:userTask id="Task_0ja2hei" name="edit application" camunda:formKey="embedded:/forms/hiring/hr-edit.html">
+      <bpmn:incoming>SequenceFlow_0ufn0mk</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_1f7nqi6</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0005jmd</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_0uithym</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="SequenceFlow_05p2l2l" name="yes" sourceRef="ExclusiveGateway_1glarty" targetRef="Task_unit_head">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${application.job.unit != '--' }]]></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:sequenceFlow id="SequenceFlow_0f669la" sourceRef="ExclusiveGateway_1glarty" targetRef="Task_dep_head">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${application.job.unit == '--' }]]></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_1glarty" name="is unit exist?">
+      <bpmn:incoming>SequenceFlow_1u01lwb</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0uithym</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_05p2l2l</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_0f669la</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_unit_head" name="approve head of unit " camunda:formKey="embedded:/forms/hiring/manager-approve.html">
+      <bpmn:extensionElements>
+        <camunda:taskListener delegateExpression="${managerAssignment}" event="create" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_05p2l2l</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0f5xvrt</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_1jus1w0" name="Approved?">
+      <bpmn:incoming>SequenceFlow_0f5xvrt</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_17mckii</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_1f7nqi6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_0oq0y4e" name="it dep">
+      <bpmn:incoming>SequenceFlow_0wy5b5u</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1v05jub</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Task_1yyo3w9" name="office-manager">
+      <bpmn:incoming>SequenceFlow_0lqvptb</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1fmk1yx</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:parallelGateway id="ExclusiveGateway_00ihmi4">
+      <bpmn:incoming>SequenceFlow_1v05jub</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_1fmk1yx</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0ntb6qo</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:userTask id="Task_1f87fx0" name="finish application">
+      <bpmn:incoming>SequenceFlow_0ntb6qo</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1dkvt7f</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Task_096mgzv" name="send mail to employee and accountant" camunda:delegateExpression="${hiringStartEvent}">
+      <bpmn:incoming>SequenceFlow_1dkvt7f</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_19iqqyl</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_0zuc3x4">
+      <bpmn:incoming>SequenceFlow_19iqqyl</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0005jmd</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:parallelGateway id="ExclusiveGateway_16fk8yg" name="Parallel">
+      <bpmn:incoming>SequenceFlow_15n0scw</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_1s3rguk</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0wy5b5u</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_0lqvptb</bpmn:outgoing>
+    </bpmn:parallelGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_0wy5b5u" sourceRef="ExclusiveGateway_16fk8yg" targetRef="Task_0oq0y4e" />
+    <bpmn:sequenceFlow id="SequenceFlow_1v05jub" sourceRef="Task_0oq0y4e" targetRef="ExclusiveGateway_00ihmi4" />
+    <bpmn:sequenceFlow id="SequenceFlow_0lqvptb" sourceRef="ExclusiveGateway_16fk8yg" targetRef="Task_1yyo3w9" />
+    <bpmn:sequenceFlow id="SequenceFlow_1fmk1yx" sourceRef="Task_1yyo3w9" targetRef="ExclusiveGateway_00ihmi4" />
+    <bpmn:sequenceFlow id="SequenceFlow_0ntb6qo" sourceRef="ExclusiveGateway_00ihmi4" targetRef="Task_1f87fx0" />
+    <bpmn:sequenceFlow id="SequenceFlow_1dkvt7f" sourceRef="Task_1f87fx0" targetRef="Task_096mgzv" />
+    <bpmn:sequenceFlow id="SequenceFlow_19iqqyl" sourceRef="Task_096mgzv" targetRef="EndEvent_0zuc3x4" />
+    <bpmn:exclusiveGateway id="ExclusiveGateway_1i8dq6z" name="Approved?">
+      <bpmn:incoming>SequenceFlow_0p2fubj</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_15n0scw</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_0ufn0mk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Task_dep_head" name="approve head of dep" camunda:formKey="embedded:/forms/hiring/manager-approve.html">
+      <bpmn:extensionElements>
+        <camunda:taskListener delegateExpression="${managerAssignment}" event="create" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>SequenceFlow_1cvvfg0</bpmn:incoming>
+      <bpmn:incoming>SequenceFlow_0f669la</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_0p2fubj</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:sequenceFlow id="SequenceFlow_0p2fubj" sourceRef="Task_dep_head" targetRef="ExclusiveGateway_1i8dq6z" />
+    <bpmn:sequenceFlow id="SequenceFlow_1cvvfg0" name="yes" sourceRef="ExclusiveGateway_05ubjif" targetRef="Task_dep_head">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${application.job.department != '--' }]]></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+    <bpmn:exclusiveGateway id="ExclusiveGateway_05ubjif" name="is dep exist?">
+      <bpmn:incoming>SequenceFlow_17mckii</bpmn:incoming>
+      <bpmn:outgoing>SequenceFlow_1cvvfg0</bpmn:outgoing>
+      <bpmn:outgoing>SequenceFlow_1s3rguk</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="SequenceFlow_1s3rguk" sourceRef="ExclusiveGateway_05ubjif" targetRef="ExclusiveGateway_16fk8yg">
+      <bpmn:conditionExpression xsi:type="bpmn:tFormalExpression"><![CDATA[${application.job.department == '--' }]]></bpmn:conditionExpression>
+    </bpmn:sequenceFlow>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_1p3y7xj">
+      <bpmndi:BPMNShape id="Participant_1y1abmx_di" bpmnElement="Participant_1y1abmx">
+        <dc:Bounds x="257" y="128" width="1149" height="805" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_0zuc3x4_di" bpmnElement="EndEvent_0zuc3x4">
+        <dc:Bounds x="1013" y="349" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="986" y="385" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="_BPMNShape_StartEvent_2" bpmnElement="StartEvent_1">
+        <dc:Bounds x="329" y="349" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="302" y="385" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1vr15zf_di" bpmnElement="Lane_1vr15zf">
+        <dc:Bounds x="287" y="289" width="1119" height="152" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1niocqh_di" bpmnElement="Lane_1niocqh">
+        <dc:Bounds x="287" y="561" width="1119" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0sdp66q_di" bpmnElement="Lane_0sdp66q">
+        <dc:Bounds x="287" y="681" width="1119" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_1hxkhy7_di" bpmnElement="Lane_1hxkhy7">
+        <dc:Bounds x="287" y="801" width="1119" height="132" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0y3king_di" bpmnElement="Lane_0y3king">
+        <dc:Bounds x="287" y="441" width="1119" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_0gx2u0h_di" bpmnElement="Lane_0gx2u0h">
+        <dc:Bounds x="287" y="128" width="1119" height="161" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1jus1w0_di" bpmnElement="ExclusiveGateway_1jus1w0" isMarkerVisible="true">
+        <dc:Bounds x="613" y="477" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="593" y="527" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_17mckii_di" bpmnElement="SequenceFlow_17mckii">
+        <di:waypoint xsi:type="dc:Point" x="638" y="527" />
+        <di:waypoint xsi:type="dc:Point" x="638" y="609" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="608" y="558" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1i8dq6z_di" bpmnElement="ExclusiveGateway_1i8dq6z" isMarkerVisible="true">
+        <dc:Bounds x="898" y="596" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="878" y="646" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0p2fubj_di" bpmnElement="SequenceFlow_0p2fubj">
+        <di:waypoint xsi:type="dc:Point" x="867" y="620" />
+        <di:waypoint xsi:type="dc:Point" x="898" y="621" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="837.5" y="595.5" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_15n0scw_di" bpmnElement="SequenceFlow_15n0scw">
+        <di:waypoint xsi:type="dc:Point" x="948" y="621" />
+        <di:waypoint xsi:type="dc:Point" x="987" y="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="922.5" y="595.5" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0wy5b5u_di" bpmnElement="SequenceFlow_0wy5b5u">
+        <di:waypoint xsi:type="dc:Point" x="1011" y="644" />
+        <di:waypoint xsi:type="dc:Point" x="1011" y="744" />
+        <di:waypoint xsi:type="dc:Point" x="1045" y="744" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="981" y="684" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0lqvptb_di" bpmnElement="SequenceFlow_0lqvptb">
+        <di:waypoint xsi:type="dc:Point" x="1011" y="644" />
+        <di:waypoint xsi:type="dc:Point" x="1011" y="869" />
+        <di:waypoint xsi:type="dc:Point" x="1045" y="869" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="981" y="747" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1v05jub_di" bpmnElement="SequenceFlow_1v05jub">
+        <di:waypoint xsi:type="dc:Point" x="1145" y="744" />
+        <di:waypoint xsi:type="dc:Point" x="1188" y="744" />
+        <di:waypoint xsi:type="dc:Point" x="1188" y="391" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1122" y="719" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1fmk1yx_di" bpmnElement="SequenceFlow_1fmk1yx">
+        <di:waypoint xsi:type="dc:Point" x="1145" y="869" />
+        <di:waypoint xsi:type="dc:Point" x="1188" y="869" />
+        <di:waypoint xsi:type="dc:Point" x="1188" y="391" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1122" y="844" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0ntb6qo_di" bpmnElement="SequenceFlow_0ntb6qo">
+        <di:waypoint xsi:type="dc:Point" x="1214" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="1241" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="1241" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="1262" y="367" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1211" y="357" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1dkvt7f_di" bpmnElement="SequenceFlow_1dkvt7f">
+        <di:waypoint xsi:type="dc:Point" x="1311" y="327" />
+        <di:waypoint xsi:type="dc:Point" x="1312" y="228" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1267" y="253" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_19iqqyl_di" bpmnElement="SequenceFlow_19iqqyl">
+        <di:waypoint xsi:type="dc:Point" x="1262" y="188" />
+        <di:waypoint xsi:type="dc:Point" x="1131" y="188" />
+        <di:waypoint xsi:type="dc:Point" x="1131" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="1049" y="367" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1101" y="268" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="UserTask_0u2yoff_di" bpmnElement="Task_unit_head">
+        <dc:Bounds x="477" y="462" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_1dhptok_di" bpmnElement="Task_dep_head">
+        <dc:Bounds x="767" y="580" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_0cre28a_di" bpmnElement="Task_0oq0y4e">
+        <dc:Bounds x="1045" y="705" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_1j6hnsd_di" bpmnElement="Task_1yyo3w9">
+        <dc:Bounds x="1045" y="830" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_10vusoc_di" bpmnElement="Task_1f87fx0">
+        <dc:Bounds x="1262" y="327" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_17mbmul_di" bpmnElement="Task_096mgzv">
+        <dc:Bounds x="1262" y="148" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ParallelGateway_1jouspa_di" bpmnElement="ExclusiveGateway_16fk8yg">
+        <dc:Bounds x="987" y="595" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="967" y="572" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ParallelGateway_0eb3fjp_di" bpmnElement="ExclusiveGateway_00ihmi4">
+        <dc:Bounds x="1164" y="342" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1143" y="392" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="UserTask_1do0yca_di" bpmnElement="Task_0ja2hei">
+        <dc:Bounds x="569" y="327" width="100" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_0005jmd_di" bpmnElement="SequenceFlow_0005jmd">
+        <di:waypoint xsi:type="dc:Point" x="669" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="1013" y="367" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="796" y="342" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0uithym_di" bpmnElement="SequenceFlow_0uithym">
+        <di:waypoint xsi:type="dc:Point" x="569" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="435" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="419" y="477" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="457" y="342" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0ufn0mk_di" bpmnElement="SequenceFlow_0ufn0mk">
+        <di:waypoint xsi:type="dc:Point" x="923" y="596" />
+        <di:waypoint xsi:type="dc:Point" x="923" y="394" />
+        <di:waypoint xsi:type="dc:Point" x="669" y="394" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="893" y="485.50248756218906" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1f7nqi6_di" bpmnElement="SequenceFlow_1f7nqi6">
+        <di:waypoint xsi:type="dc:Point" x="638" y="477" />
+        <di:waypoint xsi:type="dc:Point" x="638" y="430" />
+        <di:waypoint xsi:type="dc:Point" x="638" y="407" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="535.580465532022" y="442.12769743115234" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1u01lwb_di" bpmnElement="SequenceFlow_1u01lwb">
+        <di:waypoint xsi:type="dc:Point" x="365" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="419" y="367" />
+        <di:waypoint xsi:type="dc:Point" x="419" y="477" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="347" y="342" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0f5xvrt_di" bpmnElement="SequenceFlow_0f5xvrt">
+        <di:waypoint xsi:type="dc:Point" x="577" y="502" />
+        <di:waypoint xsi:type="dc:Point" x="614" y="501" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="550.5" y="476.5" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_1glarty_di" bpmnElement="ExclusiveGateway_1glarty" isMarkerVisible="true">
+        <dc:Bounds x="394.3688888888889" y="477" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="336.3688888888889" y="523" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_05p2l2l_di" bpmnElement="SequenceFlow_05p2l2l">
+        <di:waypoint xsi:type="dc:Point" x="444" y="502" />
+        <di:waypoint xsi:type="dc:Point" x="477" y="502" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="415.5" y="477" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_0f669la_di" bpmnElement="SequenceFlow_0f669la">
+        <di:waypoint xsi:type="dc:Point" x="419" y="527" />
+        <di:waypoint xsi:type="dc:Point" x="419" y="584" />
+        <di:waypoint xsi:type="dc:Point" x="765" y="584" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="389" y="545.5" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="ExclusiveGateway_05ubjif_di" bpmnElement="ExclusiveGateway_05ubjif" isMarkerVisible="true">
+        <dc:Bounds x="612.7537942664419" y="609" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="547.7537942664419" y="653" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="SequenceFlow_1cvvfg0_di" bpmnElement="SequenceFlow_1cvvfg0">
+        <di:waypoint xsi:type="dc:Point" x="663" y="634" />
+        <di:waypoint xsi:type="dc:Point" x="742" y="634" />
+        <di:waypoint xsi:type="dc:Point" x="742" y="634.0796460176991" />
+        <di:waypoint xsi:type="dc:Point" x="767" y="634.0796460176991" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="661" y="610.0398230088496" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="SequenceFlow_1s3rguk_di" bpmnElement="SequenceFlow_1s3rguk">
+        <di:waypoint xsi:type="dc:Point" x="638" y="659" />
+        <di:waypoint xsi:type="dc:Point" x="638" y="670" />
+        <di:waypoint xsi:type="dc:Point" x="940" y="670" />
+        <di:waypoint xsi:type="dc:Point" x="982" y="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="744" y="645" width="90" height="20" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

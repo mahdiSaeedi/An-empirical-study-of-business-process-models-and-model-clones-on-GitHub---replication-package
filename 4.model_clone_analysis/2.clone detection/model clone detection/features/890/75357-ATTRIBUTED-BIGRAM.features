@@ -1,0 +1,21 @@
+[NG] [AN] type:Task,name:run http server,UID:_3;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_16
+[NG] [AN] type:Task,name:create secret -lcb- ingressobject -rcb-,UID:_12,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:SubProcess,name:sub-process,UID:_48,triggeredByEvent:false
+[NG] [AN] type:Task,name:create secret -lcb- ingressobject -rcb-,UID:_12,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:add tl secret ingress -lcb- ingressobject -rcb-,UID:_36
+[NG] [AN] type:Task,name:log error,UID:_24;[ST] outgoing_null;[AN] type:SubProcess,name:sub-process,UID:_48,triggeredByEvent:false
+[NG] [AN] type:Task,name:log error,UID:_24;[ST] outgoing_null;[AN] type:Task,name:revert ingress object -lcb- ingressobject -rcb-,UID:_35
+[NG] [AN] type:Task,name:wait http server,UID:_6;[ST] outgoing_null;[AN] type:Task,name:create service register domain,UID:_23
+[NG] [AN] type:Task,name:exit error,UID:_26;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_16
+[NG] [AN] type:SubProcess,name:wait connectivity,UID:_29,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl,triggeredByEvent:false;[ST] outgoing_null;[AN] type:Task,name:create certificate -lcb- domainname -rcb-,UID:_5,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:Task,name:create certificate -lcb- domainname -rcb-,UID:_5,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl;[ST] outgoing_null;[AN] type:Task,name:create secret -lcb- ingressobject -rcb-,UID:_12,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:-,UID:_14,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:log error,UID:_24
+[NG] [AN] type:Task,name:patch ingress object -lcb- ingressobject -rcb-,UID:_32;[ST] outgoing_null;[AN] type:SubProcess,name:wait connectivity,UID:_29,boundaryEventName:null,boundaryEventType:erroreventdefinitionimpl,triggeredByEvent:false
+[NG] [AN] type:Task,name:revert ingress object -lcb- ingressobject -rcb-,UID:_35;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:error,UID:_49,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:2
+[NG] [AN] type:BoundaryEvent,name:-,UID:_17,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:log error,UID:_24
+[NG] [AN] type:Task,name:create service register domain,UID:_23;[ST] outgoing_null;[AN] type:Task,name:patch ingress object -lcb- ingressobject -rcb-,UID:_32
+[NG] [AN] type:Task,name:add tl secret ingress -lcb- ingressobject -rcb-,UID:_36;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:error,UID:_49,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:2
+[NG] [AN] type:SubProcess,name:sub-process,UID:_48,triggeredByEvent:false;[ST] outgoing_null;[AN] type:ExclusiveGateway,name:error,UID:_49,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:2
+[NG] [AN] type:ExclusiveGateway,name:error,UID:_49,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:Task,name:exit error,UID:_26
+[NG] [AN] type:ExclusiveGateway,name:error,UID:_49,gatewayDirection:converge,gatewayInFlowSize:3,gatewayOutFlowSize:2;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_16
+[NG] [AN] type:BoundaryEvent,name:-,UID:_53,parellelMultiple:false,eventDefinition:erroreventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:log error,UID:_24
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:run http server,UID:_3
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:wait http server,UID:_6

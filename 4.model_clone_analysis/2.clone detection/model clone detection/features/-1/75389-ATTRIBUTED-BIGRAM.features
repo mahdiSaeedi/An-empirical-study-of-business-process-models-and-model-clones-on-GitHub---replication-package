@@ -1,0 +1,9 @@
+[NG] [AN] type:Task,name:long run task,UID:_3,boundaryEventName:seconds,boundaryEventType:timereventdefinitionimpl;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_5
+[NG] [AN] type:Task,name:task timeout,UID:_4;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_5
+[NG] [AN] type:StartEvent,name:start event,UID:_2,parellelMultiple:false,isInterrupting:true;[ST] outgoing_null;[AN] type:Task,name:long run task,UID:_3,boundaryEventName:seconds,boundaryEventType:timereventdefinitionimpl
+[NG] [AN] type:BoundaryEvent,name:seconds,UID:_11,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:false;[ST] outgoing_null;[AN] type:Task,name:seconds warn,UID:_12
+[NG] [AN] type:BoundaryEvent,name:minute,UID:_7,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:task timeout,UID:_4
+[NG] [AN] type:BoundaryEvent,name:every seconds,UID:_14,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:status check,UID:_15
+[NG] [AN] type:Task,name:status check,UID:_15;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_5
+[NG] [AN] type:BoundaryEvent,name:every month twice,UID:_18,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:Task,name:status check,UID:_15
+[NG] [AN] type:BoundaryEvent,name:specific date,UID:_20,parellelMultiple:false,eventDefinition:timereventdefinitionimpl,cancelActivity:true;[ST] outgoing_null;[AN] type:EndEvent,name:end event,UID:_5
